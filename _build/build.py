@@ -796,7 +796,7 @@ ORG = {
 TJENESTE = {
     "@type": "Service",
     "@id": DOMAENE + "/#tjeneste",
-    "name": "Sammenligning af mobilabonnementer",
+    "name": "Sammenligning af mobilabonnementer og internet",
     "serviceType": "Prissammenligning",
     "provider": {"@id": DOMAENE + "/#organisation"},
     "areaServed": {"@type": "Country", "name": "Danmark"},
@@ -824,7 +824,7 @@ PERSON = {
         "name": "Redaktør og stifter",
         "occupationLocation": {"@type": "Country", "name": "Danmark"},
         "responsibilities": ("Gennemgang af udbyderes produktvilkår, fastlæggelse af metode "
-                             "og redaktionelle vurderinger af mobilabonnementer."),
+                             "og redaktionelle vurderinger af mobilabonnementer og internetabonnementer."),
     },
     "worksFor": {"@id": DOMAENE + "/#organisation"},
 }
@@ -992,7 +992,7 @@ def guide_datoer(sti):
 def artikelld(sti, titel, beskrivelse, ordtal=None, emne=None, billede=None):
     g = next((x for x in globals().get("GUIDER", []) if x[0] == sti), None)
     if emne is None:
-        internet = (sti.startswith(("/bredbaand", "/internet-priser"))
+        internet = (sti.startswith(("/bredbaand", "/internet-priser")) or sti in INTERNET_GUIDER
                     or (g is not None and g[5] in {"Bredbånd", "Internet", "Wifi", "Hotspot",
                                                    "Gaming", "Flytning"}))
         emne = "Internet" if internet else "Mobilabonnement"
@@ -1321,6 +1321,7 @@ def hero_forside():
     <p class="led">Vælg, hvor meget data du bruger. Så viser vi de billigste abonnementer
     regnet på hele året.</p>
     <p class="hf-tillid"><span>{D['antal']} abonnementer fra {D['antal_udbydere']} selskaber</span><span>Priser opdateret {e(OPDATERET)}</span><span>Ingen betalt placering</span></p>
+    {'<p class="hf-internet">Leder du efter internet? <a href="/bredbaand/">Se billigste bredbånd</a> eller <a href="/bredbaand/adressetjek/">tjek din adresse</a>.</p>' if BB else ''}
     {vaelger()}
     <p class="hv-tillid">Opdateret {e(OPDATERET)}<span>·</span>{D['antal']} abonnementer fra
     {D['antal_udbydere']} selskaber<span>·</span>Ingen betalt placering</p>
@@ -3688,7 +3689,10 @@ def byg_forside():
     titel = med_maaned(f"Sammenlign mobilabonnementer — fra {D['min_normalpris']} kr./md.")
     besk = (f"Sammenlign {D['antal']} mobilabonnementer fra {D['antal_udbydere']} udbydere. "
             f"Normalpris fra {D['min_normalpris']} kr./md. Vi viser intropris, normalpris og snitpris over 12 mdr."
-            + (" Sammenlign også internet og bredbånd." if BB else ""))
+            )
+    if BB:
+        besk = (f"Sammenlign {D['antal']} mobilabonnementer fra {D['antal_udbydere']} udbydere, fra "
+                f"{D['min_normalpris']} kr./md. Vi regner på hele det første år. Sammenlign også internet og bredbånd.")
 
     faq = [
         {"sp": "Hvordan sammenligner jeg mobilabonnementer bedst?",
@@ -3755,6 +3759,8 @@ def byg_forside():
 
 {mini_beregner()}
 
+{forside_internet()}
+
 {hf_hvordan()}
 
 {forside_guide()}
@@ -3777,8 +3783,6 @@ def byg_forside():
     ])}
   </div>
 </section>
-
-{forside_internet()}
 
 <section class="sektion baand">
   <div class="sektion-hoved afslør">
@@ -5989,7 +5993,7 @@ koster det første år. Fra år to gælder normalprisen, som står ved hvert for
 
 def byg_speedtest():
     sti = "/speedtest/"
-    krumme = [("/", "Forside"), (None, "Hastighedstest")]
+    krumme = [("/", "Forside"), ("/bredbaand/", "Bredbånd"), (None, "Hastighedstest")]
     faq = [
         {"sp": "Hvor præcis er testen?",
          "sv": "Den måler med fire parallelle forbindelser mellem din enhed og vores server og ser "
@@ -6028,7 +6032,7 @@ def byg_speedtest():
             sammenlign = f"""<h2 id="pris-pr-hastighed">Hvad koster hastigheden?</h2>
   <p>Måler du langt under det, du betaler for — eller betaler du for mere, end du bruger? Her er
   det billigste internet på hvert hastighedstrin i vores sammenligning, målt på snitprisen det
-  første år. Se alle tilbud på <a href="/internet-priser/">internet priser</a>, eller tjek hvad
+  første år. Se alle tilbud under <a href="/bredbaand/">billigt internet til hjemmet</a>, eller tjek hvad
   der kan leveres på <a href="/bredbaand/adressetjek/">din adresse</a>.</p>
   <div class="tabelramme"><table class="datatabel">
   <caption>Billigste internet pr. hastighedstrin, snit pr. måned det første år inkl. oprettelse.</caption>
@@ -6581,6 +6585,7 @@ INTERNET_GUIDER_GRUPPER = [
         "/guides/flyt-internettet/", "/guides/opsig-internet/", "/guides/internet-i-sommerhus/"]),
 ]
 INTERNET_GUIDER = {s for _, l in INTERNET_GUIDER_GRUPPER for s in l}
+skabelon.INTERNET_STIER = INTERNET_GUIDER
 
 
 def byg_guide(sti, etiket, h1, titel, besk, brodtekst, faq, links, billede=None,
@@ -7569,6 +7574,12 @@ def bb_tabel_profil():
     raekker = ""
     for navn, hvad, lav, hoej, forbrug in profiler:
         kand = [a for a in BB if lav <= a["ned"] <= hoej] or BB
+        # Et abonnement med dataloft passer ikke til en profil med stort forbrug, og
+        # til spil og videomøder anbefaler vi en fast forbindelse frem for mobilt internet.
+        if navn != "Sommerhus":
+            kand = [a for a in kand if not bb_data_gb(a)] or kand
+        if navn in ("Gamer", "Hjemmearbejde"):
+            kand = [a for a in kand if a["teknologi"] in ("fiber", "coax")] or kand
         b = min(kand, key=bb_aarspris)
         raekker += f"""<tr>
   <td><strong>{e(navn)}</strong><br><span class="tabel-under">{e(hvad)}</span></td>
@@ -7953,7 +7964,7 @@ def bb_maalgrupper(udvalg, hvad="bredbånd", tek=None):
     if billigst:
         b = billigst[0]
         ud += f"""
-<h2 id="billigste">Stram økonomi: {e(hvad)} til lavest pris</h2>
+<h2 id="billigste">Billigt {e(hvad)}: lavest pris det første år</h2>
 <p>Målt på hele det første år er {e(b['udbyder_navn'])} {e(b['navn'])} billigst til
 {kr(round(bb_aarspris(b) / 12))} kr. om måneden i snit. Flere abonnementer starter
 på samme tilbudspris, men de er ikke lige billige — tilbudsperioden er forskellig, og
@@ -8174,7 +8185,7 @@ def byg_bredbaand_maalgruppe(d):
     fra = round(bb_aarspris(udvalg[0]) / 12)
     selskaber = len({a["udbyder"] for a in udvalg})
     n, s = len(udvalg), selskaber
-    hurtigst = max(udvalg, key=lambda a: a["ned"])
+    hurtigst = max(udvalg, key=lambda a: (a["ned"], a["op"]))
 
     titel = d["titel"].format(n=n, s=s, fra=kr(fra))
     besk = d["besk"].format(n=n, s=s, fra=kr(fra))
@@ -8520,17 +8531,17 @@ Streamer du mest, mærker du ikke forskellen.</p>""",
 
 BB_SEO = {
     "fiber": {"kw": "fibernet", "h1": "Billigste fibernet",
-              "titel": "Billigste fibernet {m} {a}: fra {q} kr./md. – {n} tilbud",
+              "titel": "Billigste fibernet: priser fra {q} kr./md. – {n} tilbud",
               "besk": "Billigste fibernet i {m} {a}: {n} tilbud fra {s} selskaber sorteret efter "
-                      "reel pris det første år. Startpris fra {p} kr./md. Se pris pr. hastighed."},
+                      "reel pris det første år. Fra {q} kr./md. i snit, startpris {p} kr. Se pris pr. hastighed."},
     "5g": {"kw": "5G internet", "h1": "Billigste 5G internet",
-           "titel": "Billigste 5G internet {m} {a}: fra {q} kr./md. – {n} tilbud",
+           "titel": "Billigste 5G internet: priser fra {q} kr./md. – {n} tilbud",
            "besk": "Billigste 5G internet i {m} {a}: {n} tilbud fra {s} selskaber med net, "
-                   "hastighed og reel årspris. Startpris fra {p} kr./md. Ingen gravearbejde."},
+                   "hastighed og reel årspris. Fra {q} kr./md. i snit, startpris {p} kr."},
     "coax": {"kw": "kabel-internet", "h1": "Billigste kabel-internet",
-             "titel": "Billigste kabel-internet {m} {a}: fra {q} kr./md.",
+             "titel": "Billigste kabel-internet: priser fra {q} kr./md.",
              "besk": "Billigste internet via kabel-tv-stik i {m} {a}: {n} coax-tilbud sorteret "
-                     "efter reel pris det første år. Startpris fra {p} kr./md."},
+                     "efter reel pris det første år. Fra {q} kr./md. i snit, startpris {p} kr."},
 }
 
 
@@ -8604,11 +8615,11 @@ def _mbb_pris_afsnit():
     fi = [_ip_aar(a) for a in (BB or []) if a["teknologi"] == "fiber"]
     if not g5 or not fi:
         return ("<p>Prisen afhænger af datamængde og hastighed. Se de aktuelle priser på "
-                '<a href="/internet-priser/">internet priser</a>.</p>')
+                '<a href="/internet-priser/">internetpriser</a>.</p>')
     return (f"<p>I vores sammenligning koster 5G-internet i median {kr(_ip_med(g5))} kr. om måneden i "
             f"snit det første år, og fibernet {kr(_ip_med(fi))} kr. Routeren indgår som regel, men "
             f"tjek om den skal returneres, når du opsiger. Se alle tilbud på "
-            f'<a href="/internet-priser/">internet priser</a>.</p>')
+            f'<a href="/internet-priser/">internetpriser</a>.</p>')
 
 
 def _ip_tek_grupper():
@@ -8981,8 +8992,9 @@ kabel-internet. {pct(t['g1000'], n)} kan få mindst 1000 Mbit/s. Det billigste i
 
 <h2 id="tilbud">De billigste internettilbud lige nu</h2>
 <p>Priserne er de samme i {e(by)} som i resten af landet — det er udvalget på din adresse, der afgør, hvilke
-du kan få. Tjek adressen øverst, så filtreres listen. Alle {len(BB)} tilbud står på
-<a href="/internet-priser/">internet priser</a>.</p>
+du kan få. Tjek adressen øverst, så filtreres listen. Alle {len(BB)} tilbud står under
+<a href="/bredbaand/">billigste bredbånd</a>, og prisniveauet under
+<a href="/internet-priser/">internetpriser</a>.</p>
 {bb_minitabel(top, maks=6)}
 
 <h2 id="teknologi">Fiber, kabel og 5G i {e(by)}</h2>
@@ -9033,13 +9045,21 @@ der udbydes til private, men ikke hvilke selskaber der leverer. Priserne kommer 
 Adtraction og opdateres to gange i døgnet.</p>
 </section>
 <section class="sektion baand-smal">{forfatterboks()}{afsloering()}</section>"""
-        andre = [b for b in alle_byer if b != by][:5]
+        if len(pn) == 1:
+            # Én by, ét postnummer: en tabel med én række og spørgsmålet om "bedste postnummer"
+            # siger ingenting. Fjern begge dele.
+            krop = re.sub(r'<h2 id="postnumre">.*?(?=<h2 )', "", krop, count=1, flags=re.S)
+            krop = krop.replace(f"adgangsadresser i postnumrene {min(pn)}–{max(pn)}",
+                                f"adgangsadresser i postnummer {min(pn)}")
+            faq = [q for q in faq if not q["sp"].startswith("Hvilket postnummer")]
+        andre = [b for b in alle_byer if b != by]
         krop = krop.replace("</section>\n<section class=\"sektion baand-smal\">{",
                             "</section>\n<section class=\"sektion baand-smal\">{", 1)
-        andre_links = " · ".join(f'<a href="/internet-priser/{_by_slug(b)}/">{e(b)}</a>' for b in andre)
+        andre_links = " · ".join(f'<a href="/internet-priser/{_by_slug(b)}/">internet i {e(b)}</a>' for b in andre)
         krop = krop.replace('<h2 id="om-tallene">',
                             f'<p class="krydslink"><strong>Andre byer:</strong> {andre_links}</p>\n<h2 id="om-tallene">', 1)
-        krumme = [("/", "Forside"), ("/internet-priser/", "Internet priser"), (None, f"Internet i {by}")]
+        krumme = [("/", "Forside"), ("/bredbaand/", "Bredbånd"), ("/internet-priser/", "Internet priser"),
+                  (None, f"Internet i {by}")]
         titel = f"Internet i {by}: fiber, kabel og 5G — dækning og priser"
         if len(titel) > 60:
             titel = f"Internet i {by}: dækning og priser"
@@ -9945,12 +9965,15 @@ Internet priser, {e(hentet)}.</em> Flere datasæt ligger under <a href="/aabne-d
         {"sp": "Er internet dyrere på landet?",
          "sv": "Listepriserne er som regel de samme i hele landet. Forskellen er udvalget: kabel-tv-nettet "
                "findes mest i byerne, og på nogle adresser er mobilt internet det eneste valg."},
+        {"sp": "Er bredbåndspriser og internetpriser det samme?",
+         "sv": f"Ja. Bredbånd er fællesbetegnelsen for fiber, kabel-internet og mobilt internet på 5G og 4G, "
+               f"så bredbåndspriserne på denne side dækker de samme {n} abonnementer som internetpriserne."},
         {"sp": "Hvordan får jeg en lavere internetpris?",
          "sv": "Vælg den laveste hastighed, der dækker jeres forbrug, sammenlign på prisen over 12 måneder, "
                "og skift eller forhandl, når tilbuddet udløber."},
     ]
 
-    titel = f"Internet priser {maaned} {aar}: typisk {kr(med_aar)} kr./md."
+    titel = f"Internet priser: fra {kr(min(aarv))} kr./md., typisk {kr(med_aar)} kr."
     beskrivelse = (f"Internet koster typisk {kr(med_aar)} kr./md. det første år og {kr(med_norm)} kr. "
                    f"derefter. Se priser på {n} abonnementer med fiber, kabel og 5G fra {selskaber} selskaber.")
     feed_iso = (BREDBAAND.get("hentet") or ISO)[:10]
@@ -10016,8 +10039,13 @@ def _bb_udbydere():
     return dict(sorted(g.items(), key=lambda x: x[1][0]["udbyder_navn"].lower()))
 
 
+def _inet(navn):
+    """'Hiper internet' — men ikke '3 Internet internet'."""
+    return navn if navn.lower().endswith("internet") else f"{navn} internet"
+
+
 def _bb_udb_link(slug, navn):
-    return f'<a href="{BB_UDB_STI}{slug}/">{e(navn)} internet</a>'
+    return f'<a href="{BB_UDB_STI}{slug}/">{e(_inet(navn))}</a>'
 
 
 def bb_tabel_udbyder_produkter(k):
@@ -10089,7 +10117,7 @@ sammenligning, snit det første år.</caption>
 <thead><tr><th scope="col">Teknologi</th><th scope="col">{e(navn)}</th><th scope="col">Billigst i markedet</th>
 <th scope="col">Median i markedet</th></tr></thead><tbody>{rk}</tbody></table></div>"""
 
-    andre = [x for x in alle_udb if x[0] != slug][:6]
+    andre = [x for x in alle_udb if x[0] != slug]
     andre_tekst = ", ".join(_bb_udb_link(s_, kk[0]["udbyder_navn"]) for s_, kk in andre)
     links = []
     if os.path.exists(os.path.join(ROD, "udbydere", slug, "index.html")) or any(u["slug"] == slug for u in UDBYDERE):
@@ -10097,14 +10125,15 @@ sammenligning, snit det første år.</caption>
     if slug in BB_OPSIG_ANKER:
         links.append(f'Skal du opsige, så se <a href="/guides/opsig-internet/#{BB_OPSIG_ANKER[slug]}">opsigelse af '
                      f'{e(navn)} internet</a>.')
-    if any(u["slug"] == slug for u in UDBYDERE) and os.path.exists(os.path.join(ROD, "driftsstatus")):
+    if (any(u["slug"] == slug for u in UDBYDERE) and os.path.exists(os.path.join(ROD, "driftsstatus"))
+            and f"/driftsstatus/{slug}/" not in NOINDEX):
         links.append(f'Driftsstatus for {e(_gen(navn))} mobilnet står på <a href="/driftsstatus/{slug}/">{e(navn)} driftsstatus</a>.')
 
-    krop = bb_liste(k, titel=(f"{navn} internet: alle {len(k)} abonnementer" if len(k) > 1 else f"{navn} internet: abonnementet"),
+    krop = bb_liste(k, titel=(f"{_inet(navn)}: alle {len(k)} abonnementer" if len(k) > 1 else f"{_inet(navn)}: abonnementet"),
                     undertitel=f"{_antal_ab(len(k))} fra {navn} på {_tek_lille(_og(tek))}, sorteret efter "
                                f"hvad de koster det første år.") + f"""
 <section class="sektion baand-smal artikel">
-{gennemgangslinje(OPDATERET, fakta=f"{len(k)} {navn}-priser hentet fra selskabets datafeed")}
+{gennemgangslinje(OPDATERET, fakta=f"{_antal_ab(len(k))} hentet fra {_gen(navn)} datafeed")}
 <div class="udtag"><p><strong>Kort svar:</strong> {e(navn)} har {_antal_ab(len(k))} til internet i
 vores sammenligning på {e(_tek_lille(_og(tek)))} med {fspaend} download. Normalprisen ligger på
 {spaend} om måneden, og det billigste er {e(b['navn'])} til {kr(_ip_aar(b))} kr. om måneden i snit
@@ -10117,19 +10146,20 @@ på snitprisen over det første år, fordi den tager både kampagne, normalpris 
 
 <h2 id="marked">Er {e(navn)} billig? Sammenlignet med markedet</h2>
 {marked_tabel}
-<p>Se prisniveauet for alle selskaber på <a href="/internet-priser/">internet priser</a>.</p>
+<p>Sammenlign med <a href="/bredbaand/">det billigste bredbånd lige nu</a>, eller se prisniveauet
+for alle selskaber under <a href="/internet-priser/">internetpriser</a>.</p>
 
 {(lambda t: f"""<h2 id="trustpilot">Hvad siger kunderne om {e(navn)}?</h2>
 <p>{e(navn)} har {str(t[0]).replace(".", ",")} ud af 5 på <a href="{t[2]}" rel="noopener nofollow" target="_blank">Trustpilot</a>
 baseret på {kr(t[1])} anmeldelser (aflæst {BB_TP_HENTET}).{" Profilen dækker hele firmaet, ikke kun internet." if t[3] else ""}{" Stofa har skiftet navn til Norlys, og profilen tager ikke længere imod nye anmeldelser." if slug == "stofa" else ""}</p>""")(BB_TRUSTPILOT[slug]) if slug in BB_TRUSTPILOT else ""}
 
 <h2 id="hastighed">Hvilke hastigheder har {e(navn)}?</h2>
-<p>{e(navn)} sælger internet fra {fart[0]} til {fart[-1]} Mbit/s i vores sammenligning. Hvilken
+<p>{e(navn)} sælger internet {f"fra {fart[0]} til {fart[-1]}" if fart[0] != fart[-1] else f"med {fart[0]}"} Mbit/s i vores sammenligning. Hvilken
 hastighed, der passer til jer, står i <a href="/guides/god-internethastighed/">hvad er en god
 internethastighed</a>.</p>
 
 <h2 id="net">Hvilket net bruger {e(navn)}?</h2>
-<p>{(e(navn) + (" leverer på sit eget net. " if net == [navn] else " leverer på " + e(_og(net)) + ". ")) if net else ""}Det net, der ligger på din
+<p>Det net, der ligger på din
 adresse, afgør, om {e(navn)} kan levere. Skriv din adresse øverst på siden, og bekræft hos
 {e(navn)}, før du bestiller.</p>
 
@@ -10160,13 +10190,12 @@ hvis du bestiller via et link, men det ændrer ikke rækkefølgen. Læs mere om
                f"median på {kr(marked)} kr. for alle tilbud i vores sammenligning."},
     ]
     _kort = kort_maaned(MAANED_AAR.split()[0]) + " " + MAANED_AAR.split()[-1]
-    titel = f"{navn} internet priser {_kort}: {_antal_ab(len(k))} fra {kr(min(bb_start(a) for a in k))} kr."
+    titel = f"{_inet(navn)}: priser fra {kr(min(bb_start(a) for a in k))} kr./md. – {_antal_ab(len(k))}"
     skriv(sti, shell(
         sti=sti, titel=titel,
-        beskrivelse=(f"{navn} internet priser i {maaned} {aar}: {_antal_ab(len(k))} på "
-                     f"{_tek_lille(_og(tek))} med {fspaend}. Se normalpris, pris det første år og "
-                     f"hvordan {navn} ligger i forhold til markedet."),
-        hero=bb_hero(f"{navn} internet: priser og hastigheder",
+        beskrivelse=(f"{_inet(navn)}: {_antal_ab(len(k))} på {_tek_lille(_og(tek))} med {fspaend}. "
+                     f"Se normalpris og pris det første år, og sammenlign med resten af markedet."),
+        hero=bb_hero(f"{_inet(navn)}: priser og hastigheder",
                      f"Se alle {_gen(navn)} internetabonnementer med normalpris og pris det første år — og "
                      f"tjek, om {navn} kan levere på din adresse.", k),
         efter_hero="", krumme=[("/", "Forside"), ("/bredbaand/", "Bredbånd"),
@@ -10208,7 +10237,7 @@ def byg_bb_guidehub():
 <p class="led">Her er vores {len(alle)} guides om internet til hjemmet samlet. De forklarer forskellen på
 fiber, kabel og 5G, hvor meget hastighed en husstand har brug for, og hvad du gør, når forbindelsen er
 langsom, eller du skal flytte. Vil du se priserne med det samme, så gå til
-<a href="/bredbaand/">billigste bredbånd</a> eller <a href="/internet-priser/">internet priser</a>.</p>
+<a href="/bredbaand/">billigste bredbånd</a> eller <a href="/internet-priser/">internetpriser</a>.</p>
 {blokke}
 <h2 id="vaerktoejer">Værktøjer</h2>
 <div class="behov-gitter">
@@ -10268,7 +10297,7 @@ ikke kun internet.</p>
 <p>Der er ikke én bedste udbyder. Til en familie med hjemmearbejde er det den, der kan levere fiber
 på adressen til den laveste pris. Til en eller to personer kan det være 5G. Sammenlign på prisen
 over hele året, og se hastighed og upload, før du vælger. Prisniveauet for alle typer står på
-<a href="/internet-priser/">internet priser</a>.</p>
+<a href="/internet-priser/">internetpriser</a>.</p>
 
 <h2 id="net-og-udbyder">Udbyder og netejer er ikke det samme</h2>
 <p>Det selskab, du betaler, ejer sjældent selv kablet. Flere udbydere sælger internet på samme net,
@@ -10297,7 +10326,7 @@ andre lokale fiberselskaber, som ikke er med. Læs om <a href="/metode/">vores m
     ]
     _kort = kort_maaned(MAANED_AAR.split()[0]) + " " + MAANED_AAR.split()[-1]
     skriv(BB_UDB_STI, shell(
-        sti=BB_UDB_STI, titel=f"Internetudbydere {_kort}: {len(alle)} selskaber sammenlignet",
+        sti=BB_UDB_STI, titel=f"Internetudbydere: {len(alle)} selskaber sammenlignet på pris",
         beskrivelse=(f"Internetudbydere i Danmark sammenlignet: {len(alle)} selskaber med {len(BB)} tilbud "
                      f"på fiber, kabel og 5G. Se normalpris, hastigheder og den billigste udbyder i "
                      f"{maaned} {aar}."),
@@ -10338,8 +10367,8 @@ står i <a href="/guides/5g-internet-eller-fiber/">5G internet eller fiber</a> o
 
 <h2 id="billigste">Billigste internet på din adresse</h2>
 <p>Når du har skrevet adressen, filtrerer vi listen, så du kun ser tilbud, der kan leveres med den
-hastighed, der udbydes hos dig. Se prisniveauet på <a href="/internet-priser/">internet priser</a>
-og alle tilbud på <a href="/bredbaand/">bredbånd sammenlignet</a>.</p>
+hastighed, der udbydes hos dig. Se <a href="/internet-priser/">hvad internet koster lige nu</a>
+og alle <a href="/bredbaand/">internetabonnementer sorteret efter pris</a>.</p>
 
 {bb_officielle_tal()}
 {forfatterboks()}
@@ -10380,7 +10409,7 @@ def byg_bredbaand():
         return
 
     fra = min(round(bb_aarspris(a) / 12) for a in BB)
-    hurtigst = max(BB, key=lambda a: a["ned"])
+    hurtigst = max(BB, key=lambda a: (a["ned"], a["op"]))
     selskaber = len({a["udbyder"] for a in BB})
     pr_tek = {}
     for a in BB:
@@ -10416,7 +10445,7 @@ måneders binding. <strong>Snit år 1</strong> er det tal, der kan sammenlignes.
 
 <h2 id="hastighed">Billigste bredbånd pr. hastighed</h2>
 <p>Vil du se hele prisniveauet med medianpris og kr. pr. Mbit, så se
-<a href="/internet-priser/">internet priser</a>. Hastighed og pris hænger dårligere sammen, end man skulle tro. Kampagnerne sidder tit
+<a href="/internet-priser/">internetpriser</a>. Hastighed og pris hænger dårligere sammen, end man skulle tro. Kampagnerne sidder tit
 på de højeste hastigheder, så 1000 Mbit/s kan være billigere det første år end langt
 langsommere forbindelser.</p>
 {bb_tabel_trin(BB)}
@@ -10534,6 +10563,11 @@ ikke har adgang til priser for. Læs mere om
 </section>"""
 
     faq = [
+        {"sp": "Hvor finder jeg billigt bredbånd?",
+         "sv": (f"Listen øverst på siden er sorteret efter prisen over det første år, så det billigste "
+                f"bredbånd står først. Lige nu begynder priserne ved "
+                f"{kr(round(min(bb_aarspris(a) for a in BB) / 12))} kr. om måneden i snit. Billigt internet "
+                f"har ofte en tilbudspris de første måneder, så tjek også normalprisen bagefter.")},
         {"sp": "Hvad er det billigste bredbånd lige nu?",
          "sv": (lambda b_: f"Billigste bredbånd er {b_['udbyder_navn']} med "
                 f"{b_['ned']}/{b_['op']} Mbit/s til {kr(round(bb_aarspris(b_) / 12))} kr. om "
@@ -10572,15 +10606,14 @@ ikke har adgang til priser for. Læs mere om
 
     skriv("/bredbaand/", shell(
         sti="/bredbaand/",
-        titel=(lambda t: t if len(t) <= 60 else t.replace(vis_maaned()[0], kort_maaned(vis_maaned()[0])))(
-            f"Billigste bredbånd {vis_maaned()[0]} {vis_maaned()[1]}: {len(BB)} tilbud fra "
-            f"{kr(round(min(bb_aarspris(a) for a in BB) / 12))} kr./md."),
+        titel=(f"Billigste bredbånd: priser fra {kr(round(min(bb_aarspris(a) for a in BB) / 12))} kr./md. "
+               f"– {len(BB)} tilbud"),
         beskrivelse=(f"Billigste bredbånd i {vis_maaned()[0]} {vis_maaned()[1]}: {len(BB)} tilbud "
                      f"på fiber, 5G og coax fra {selskaber} selskaber, sorteret efter reel pris "
                      f"det første år. Fra {kr(round(min(bb_aarspris(a) for a in BB) / 12))} kr./md. i snit."),
         hero=bb_hero("Billigste bredbånd",
-                     "Skriv din adresse, og se om du kan få fiber, kabel eller 5G — og hvad det "
-                     "billigste koster regnet på hele året.", BB),
+                     "Skriv din adresse, og se hvilket bredbånd du kan få — fiber, kabel eller 5G — og "
+                     "hvad det billigste internet koster regnet på hele året.", BB),
         efter_hero="", krumme=[("/", "Forside"), (None, "Bredbånd")],
         indhold=krop + faqblok(faq), toc=False,
         jsonld=[graf(ORG, PERSON, WEBSITE,
@@ -10618,7 +10651,7 @@ def byg_bredbaand_type(noegle, navn, sti, besk, udvalg):
     _fmt = dict(m=maaned, a=aar, p=kr(min(bb_start(a) for a in udvalg)), n=len(udvalg),
                 q=kr(round(min(bb_aarspris(a) for a in udvalg) / 12)),
                 s=len({a["udbyder"] for a in udvalg}))
-    hurtigst = max(udvalg, key=lambda a: a["ned"])
+    hurtigst = max(udvalg, key=lambda a: (a["ned"], a["op"]))
     krumme = [("/", "Forside"), ("/bredbaand/", "Bredbånd"), (None, navn)]
 
     TEKST = {
@@ -10718,7 +10751,7 @@ hvem der er billigst.</p>
 <p>Forskellen mellem billigste og dyreste abonnement med {e(seo["kw"])} er
 {kr(bb_aarspris(dyrest) - bb_aarspris(billigst))} kr. over det første år — for en
 forbindelse, der i praksis gør det samme. Se hvordan {e(seo["kw"])} ligger i forhold til de
-andre typer på <a href="/internet-priser/">internet priser</a>. {uden_binding} af {len(udvalg)} tilbud er uden
+andre typer under <a href="/internet-priser/">bredbåndspriser pr. teknologi</a>. {uden_binding} af {len(udvalg)} tilbud er uden
 binding, og den højeste hastighed er {kr(hurtigst['ned'])}/{kr(hurtigst['op'])} Mbit/s.</p>
 
 <h2>Sådan læser du tabellen</h2>
@@ -14717,6 +14750,7 @@ def byg_404():
   <p>Linket er enten forældet, eller også har vi flyttet siden. Prøv en af disse i stedet:</p>
   <p style="margin-top:2rem">
     <a href="/billigste-mobilabonnement/" class="knap knap-primaer">Se billigste abonnementer</a>
+    <a href="/bredbaand/" class="knap knap-linje" style="margin-left:.6rem">Billigste bredbånd</a>
     <a href="/udbydere/" class="knap knap-linje" style="margin-left:.6rem">Alle udbydere</a>
   </p>
 </section>"""
@@ -15703,7 +15737,7 @@ KONTEKST_LINKS = {
         '<a href="/guides/del-internet-fra-mobil/">del internet fra mobilen</a>.',
     "/mobilabonnement-100-gb/":
         'Bruger du mobilen som internet derhjemme, så sammenlign også med <a href="/bredbaand/5g/">'
-        '5G-internet til hjemmet</a> og de samlede <a href="/internet-priser/">internet priser</a>.',
+        '5G-internet til hjemmet</a> og de samlede <a href="/internet-priser/">internetpriser</a>.',
 }
 
 
@@ -16856,7 +16890,7 @@ havde 331.805 danske 4G/5G-dataabonnementer et loft på mindst 1 TB, en stigning
 <h2 id="fast-eller-5g">Fast internet eller 5G?</h2>
 <p>Fiber, kabel og DSL har normalt intet dataloft. Ved 5G og mobilt internet er det datamængden, der afgør
 prisen. Se forskellene i <a href="/guides/5g-internet-eller-fiber/">5G internet eller fiber</a>,
-og prisniveauet på <a href="/internet-priser/">internet priser</a>. Skal du kun bruge data på
+og prisniveauet under <a href="/internet-priser/">internetpriser</a>. Skal du kun bruge data på
 mobilen, er det en anden regning — se <a href="/guides/hvor-meget-data/">hvor meget mobildata
 du har brug for</a>.</p>
 
@@ -17182,7 +17216,7 @@ coax er billigere til den hastighed, du har brug for. Sammenlign
 år i vores sammenligning, og det billigste er {_bb_kort(cb)} til {kr(_ip_aar(cb))} kr. Normalprisen,
 som du betaler efter en eventuel kampagne, er i median {kr(_ip_med([a["pris"] for a in c]))} kr.
 Coax er ofte et godt køb, hvis du mest streamer og ikke har brug for høj upload. Se hvordan det
-står i forhold til fiber og 5G på <a href="/internet-priser/">internet priser</a>.</p>
+står i forhold til fiber og 5G under <a href="/internet-priser/">internetpriser</a>.</p>
 
 {_bb_kilder(["bbk", "tdcnet_coax", "norlys_kabel", "tdcnet_kobber", "telestat_2h24"])}
 </section>"""
@@ -17605,7 +17639,7 @@ ikke efter hinanden. Det koster ingenting at prøve, før du køber udstyr.</p>
 <h2 id="abonnementet">Når problemet er abonnementet</h2>
 <p>Er forbindelsen langsom helt inde ved routeren, hjælper ingen forstærker. Så er det værd at
 se, om du betaler for en gammel, langsom forbindelse. Se hvad internet koster i dag på
-<a href="/internet-priser/">internet priser</a>, og hvilken hastighed jeres husstand har brug for
+<a href="/internet-priser/">internetpriser</a>, og hvilken hastighed jeres husstand har brug for
 i <a href="/guides/god-internethastighed/">hvad er en god internethastighed</a>.</p>
 
 {kilder(["taenk_mesh", "taenk_mesh_test", "hiper_wifi", "yousee_mesh", "norlys_fakta", "hiper_mesh"], ["Rådene er ikke en test af bestemte produkter."])}
@@ -17750,7 +17784,7 @@ din egen computer bliver flaskehalsen før forbindelsen.</p>
 {tabel_hastighed_merpris()}
 <p>Merprisen for mere fart er ofte mindre, end man tror, fordi kampagnerne sidder på de hurtigste
 forbindelser. Hele prisniveauet med kr. pr. 100 Mbit/s står på
-<a href="/internet-priser/">internet priser</a>.</p>
+<a href="/internet-priser/">internetpriser</a>.</p>
 
 <h2 id="upload">Glem ikke upload</h2>
 <p>Download er det tal, alle kigger på. Upload afgør, om andre kan se og høre dig på et
@@ -18974,8 +19008,8 @@ Priser kan ændre sig mellem to opdateringer, og selskabets egen side er altid g
             for r in raekker:
                 w.writerow([c.replace(".", ",") if re.fullmatch(r"-?\d+\.\d+", c) else c for c in r])
 
-    byg_statisk("/aabne-data/", "Åbne prisdata for mobilabonnementer — gratis CSV",
-                "Hent priser på danske mobilabonnementer som CSV. Opdateres to gange i "
+    byg_statisk("/aabne-data/", "Åbne prisdata for mobil og internet — gratis CSV",
+                "Hent priser på danske mobilabonnementer og internetabonnementer som CSV. Opdateres to gange i "
                 "døgnet og må bruges frit med kildeangivelse (CC BY 4.0).",
                 "Åbne data", "Åbne prisdata", brod, prioritet="0.6", jsonld_ekstra=ds)
 
@@ -19120,11 +19154,13 @@ def relaterede_guides(sti):
     stier = [g for g in GUIDER if g[0] != sti]
     if not stier:
         return ""
-    i = next((n for n, g in enumerate(GUIDER) if g[0] == sti), 0)
-    n = len(GUIDER)
+    # Internetguides peger på andre internetguides, mobilguides på mobilguides.
+    pulje = [g for g in GUIDER if (g[0] in INTERNET_GUIDER) == (sti in INTERNET_GUIDER)] or GUIDER
+    i = next((n for n, g in enumerate(pulje) if g[0] == sti), 0)
+    n = len(pulje)
     valg, set_ = [], set()
     for skridt in (1, 3, 7, 11):
-        g = GUIDER[(i + skridt) % n]
+        g = pulje[(i + skridt) % n]
         if g[0] != sti and g[0] not in set_:
             valg.append(g)
             set_.add(g[0])
@@ -20111,6 +20147,10 @@ def bb_hero(h1, led, udvalg, fokus=None):
                     f'<small>fra {kr(round(min(bb_aarspris(a) for a in k) / 12))} kr./md.</small></a>')
     n_bb = len(BB or [])
     n_sel = len({a["udbyder"] for a in (BB or [])})
+    if tek and h1 != "Billigste bredbånd" and BB:
+        # Undersiderne skal også pege op på hubben, ikke kun på de tre teknologier.
+        tek = (f'<a href="/bredbaand/">Alle bredbånd<small>{n_bb} tilbud fra '
+               f'{kr(round(min(bb_aarspris(a) for a in BB) / 12))} kr./md.</small></a>') + tek
     return f"""<section class="hero hero-lys hero-vaelger hero-adr hero-foto" data-fokus="{e(fokus or '')}">
   {_hero_foto("med-streaming")}
   <div class="baand">
@@ -21813,9 +21853,9 @@ have data i udlandet, og det kræver ingen udskiftning af kort.</p>
   {ordbog_dl("Bredbånd og net", ORDBOG_NET)}
   <p>Mangler der et ord? <a href="/kontakt/">Skriv til os</a>, så tilføjer vi det.</p>
 </section>"""
-    byg_statisk("/ordbog/", "Teleordbog — mobilbegreber forklaret på dansk",
-                "Alle de begreber du møder, når du vælger mobilabonnement — fra MVNO og "
-                "eSIM til PUK og VoWiFi, forklaret i almindeligt dansk.",
+    byg_statisk("/ordbog/", "Teleordbog — mobil- og internetbegreber forklaret",
+                "Alle de begreber du møder, når du vælger mobilabonnement eller internet — fra "
+                "eSIM og MVNO til coax, fiber og Mbit, forklaret i almindeligt dansk.",
                 "Ordbog", "Teleordbog", ordbog_krop, prioritet="0.5",
                 jsonld_ekstra={"@type": "DefinedTermSet", "name": "Teleordbog", "url": DOMAENE + "/ordbog/",
                                "inLanguage": "da-DK",
@@ -21887,8 +21927,8 @@ have data i udlandet, og det kræver ingen udskiftning af kort.</p>
                 "Hjælp", "PIN- og PUK-kode", pin_krop, prioritet="0.5")
 
     # Om-sider
-    byg_statisk("/om-os/", "Om Telemobil — sådan sammenligner vi mobilpriser",
-                "Telemobil sammenligner danske mobilabonnementer. Læs om vores "
+    byg_statisk("/om-os/", "Om Telemobil — sådan sammenligner vi mobil og internet",
+                "Telemobil sammenligner mobilabonnementer og internet til hjemmet. Læs om vores "
                 "metode, redaktionelle principper og hvem der står bag.",
                 "Om os", "Om Telemobil", _med_omtale(indhold.OM_OS), prioritet="0.6")
 
@@ -21902,9 +21942,9 @@ have data i udlandet, og det kræver ingen udskiftning af kort.</p>
                            | ({a["udbyder_navn"] for a in BB} if BB else set())))),
                 prioritet="0.6")
 
-    byg_statisk("/metode/", "Vores metode — sådan sammenligner vi mobilabonnementer",
+    byg_statisk("/metode/", "Vores metode — sådan sammenligner vi mobil og internet",
                 "Datagrundlag, beregninger og vurderingskriterier bag Telemobils "
-                "sammenligninger af mobilabonnementer.",
+                "sammenligninger af mobilabonnementer og internet.",
                 "Metode", "Sådan sammenligner vi", metode_krop() + metode_vurdering_sektion() + metode_test_sektion(),
                 prioritet="0.6")
 
@@ -21917,7 +21957,7 @@ have data i udlandet, og det kræver ingen udskiftning af kort.</p>
       <p class="led" style="margin-top:0">Jeg hedder Emil Rostgaard og står bag Telemobil. Jeg
       har arbejdet med digitale sammenligningstjenester siden 2018 og har i flere år arbejdet
       professionelt med søgemaskineoptimering og affiliate-markedsføring. Telemobil er mit
-      forsøg på at lave den sammenligning af mobilabonnementer, jeg selv manglede.</p>
+      forsøg på at lave den sammenligning af mobilabonnementer og internet, jeg selv manglede.</p>
       <p><a href="{FORFATTER['linkedin']}" rel="me noopener nofollow" target="_blank"
             class="knap knap-linje knap-lille">Se min profil på LinkedIn</a></p>
     </div>
@@ -21937,6 +21977,10 @@ have data i udlandet, og det kræver ingen udskiftning af kort.</p>
   De fleste sammenligninger viser det store tal fra annoncen. Jeg ville lave en, der viser,
   hvad abonnementet faktisk koster over et år, og som husker priserne fra dag til dag, så
   man kan se, om et tilbud er ægte.</p>
+  <p>Telemobil sammenligner også internet til hjemmet. Fiber, kabel og 5G sælges på samme måde som
+  mobil — lav pris de første måneder, fuld pris resten af tiden — så de regnes efter samme metode.
+  Dækningstallene er beregnet ud fra Digitaliseringsstyrelsens Bredbåndskortlægning, og dem har flere
+  lokalaviser brugt. Se <a href="/internet-priser/">hvad internet koster lige nu</a>.</p>
 
   <h2>Sådan arbejder jeg</h2>
   <ul class="pilliste">
@@ -22066,7 +22110,7 @@ have data i udlandet, og det kræver ingen udskiftning af kort.</p>
 
     presse_krop = """<section class="sektion baand-smal artikel">
   <h2>Om Telemobil</h2>
-  <p>Telemobil er en dansk prissammenligning for mobilabonnementer, finansieret af affiliateprovision. Vi følger
+  <p>Telemobil er en dansk prissammenligning af mobilabonnementer og internet til hjemmet, finansieret af affiliateprovision. Vi følger
   markedets udbydere, regner priserne om til sammenlignelige tal og skriver om, hvad
   forskellene betyder for forbrugeren.</p>
   <h2>Til journalister</h2>
@@ -22085,12 +22129,12 @@ have data i udlandet, og det kræver ingen udskiftning af kort.</p>
     <li><strong>Navn:</strong> Telemobil</li>
     <li><strong>Stiftet af:</strong> Emil Rostgaard</li>
     <li><strong>Adresse:</strong> Lundbyesgade 13, 8000 Aarhus C</li>
-    <li><strong>Dækker:</strong> Danske mobilabonnementer og mobilselskaber</li>
+    <li><strong>Dækker:</strong> Mobilabonnementer, bredbånd (fiber, kabel og 5G) og bredbåndsdækning pr. adresse</li>
     <li><strong>Forretningsmodel:</strong> Affiliateprovision — <a href="/saadan-tjener-vi-penge/">se hvordan</a></li>
     <li><strong>Metode:</strong> <a href="/metode/">Sådan sammenligner vi</a></li>
   </ul>
 </section>"""
-    byg_statisk("/presse/", "Presse — data og fakta om mobilpriser fra Telemobil",
+    byg_statisk("/presse/", "Presse — tal om mobil- og internetpriser fra Telemobil",
                 "Information til journalister om Telemobil: vores prisdata, nøgletal, metode og hvordan du må citere og bruge vores tal.",
                 "Presse", "Presse og fakta", _med_omtale(presse_krop), prioritet="0.3")
 

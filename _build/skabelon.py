@@ -116,6 +116,15 @@ PRISHIST = {}
 _MD_KORT = ["jan.", "feb.", "mar.", "apr.", "maj", "juni", "juli", "aug.", "sep.", "okt.", "nov.", "dec."]
 
 
+INTERNET_STIER = set()
+
+
+def er_internetside(sti):
+    """Sider i internetsektionen: her peger knappen i menuen på bredbånd, ikke mobil."""
+    return (sti.startswith(("/bredbaand/", "/internet-priser/")) or sti == "/speedtest/"
+            or sti in INTERNET_STIER)
+
+
 TOPSTRIBE = ""
 TOPSTRIBE_SIDER = set()
 
@@ -423,7 +432,8 @@ def shell(*, sti, titel, beskrivelse, indhold, jsonld=None, krumme=None,
   </button>
   <div class="nav-menu nav-menu-logoer" id="menu-udbydere">
     {udbyder_punkter}
-    <a href="/udbydere/" class="nav-alle">Se alle udbydere og anmeldelser</a>
+    <a href="/udbydere/" class="nav-alle">Alle mobilselskaber og anmeldelser</a>
+    {'<a href="/bredbaand/udbydere/" class="nav-alle">Internetudbydere</a>' if BREDBAAND_MENU else ''}
   </div>
 </div>'''
     for href, tekst in MENU:
@@ -431,7 +441,10 @@ def shell(*, sti, titel, beskrivelse, indhold, jsonld=None, krumme=None,
             continue
         a = ' aria-current="page"' if sti == href or (href != "/" and sti.startswith(href)) else ""
         navpunkter += f'<a href="{href}"{a}>{e(tekst)}</a>'
-    navpunkter += '<a href="/billigste-mobilabonnement/" class="nav-cta" data-hurtigpris>Se priser</a>'
+    if er_internetside(sti):
+        navpunkter += '<a href="/bredbaand/" class="nav-cta">Se internetpriser</a>'
+    else:
+        navpunkter += '<a href="/billigste-mobilabonnement/" class="nav-cta" data-hurtigpris>Se priser</a>'
 
     krummehtml = ""
     if krumme:
@@ -509,7 +522,7 @@ def shell(*, sti, titel, beskrivelse, indhold, jsonld=None, krumme=None,
 </main>
 
 {fod(opdateret)}
-{HURTIGPRIS}
+{"" if er_internetside(sti) else HURTIGPRIS}
 {blokke}<script src="/assets/js/telemobil.js?v={JS_V}" defer></script>
 </body>
 </html>
@@ -947,7 +960,7 @@ def prisrække(a, u, billigst_pr_gb=False, gnsnit_aar=None, dyn=None,
         prisblok += f'<div class="pk-manuel">Pris aflæst på {e(a["manuel"]["kilde"])} {e(_kort_dato(a["manuel"]["aflaest"]))}</div>'
 
     spar = ""
-    if gnsnit_aar and not forbrug and aar and aar < gnsnit_aar:
+    if gnsnit_aar and not forbrug and aar and (gnsnit_aar - aar) / 12 >= 5:
         spar = f'<div class="pk-spar">{kr((gnsnit_aar - aar) / 12)} kr./md. under listens gennemsnit</div>'
 
     # ---- Filterflag ------------------------------------------------------

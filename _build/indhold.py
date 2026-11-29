@@ -598,10 +598,10 @@ retter vi den og noterer datoen.</li>
 
 <h2>Det vi ikke gør</h2>
 
-<p>Vi laver ikke egne hastighedsmålinger, og vi udgiver ikke dækningskort. Netværksejerne
-og de uafhængige måleinstitutter har adgang til datamængder, vi ikke kan matche, og vi
-mener, det ville være uredeligt at foregive andet. Hvor dækning og hastighed er relevant,
-henviser vi til dem.</p>
+<p>Vi måler ikke selv dækning eller hastighed ude i landet. Netværksejerne og de uafhængige
+måleinstitutter har adgang til datamængder, vi ikke kan matche, og vi mener, det ville være
+uredeligt at foregive andet. Dækningen på din adresse kommer fra Digitaliseringsstyrelsens
+Bredbåndskortlægning, og vores hastighedstest måler kun din egen forbindelse.</p>
 
 <p>Vi sælger heller ikke dine oplysninger, og vi kræver ikke, at du opretter en bruger for
 at se priser. Der er ingen formular mellem dig og tallene.</p>
@@ -705,6 +705,15 @@ eller kampagnen slutter.</p>
 og normalprisen, når begge er oplyst. Er kampagneperioden kortere end tolv måneder,
 regner vi med normalprisen i vores sammenligninger, fordi det er den pris, du kommer til at
 betale i det meste af året.</p>
+
+<h2 id="internet">Sådan regner vi på internet</h2>
+
+<p>Internet til hjemmet regnes efter samme princip som mobil: tilbudspris, normalpris og
+oprettelse lagt sammen over det første år. Fragt af router tæller med, når selskabet oplyser
+den. Hastigheden er den, selskabet oplyser, ikke en, vi har målt. Hvad der kan leveres på en
+adresse, kommer fra Digitaliseringsstyrelsens Bredbåndskortlægning. Se
+<a href="/bredbaand/">alle bredbåndstilbud</a>, eller
+<a href="/bredbaand/adressetjek/">tjek din egen adresse</a>.</p>
 
 <h2>Beregninger</h2>
 
