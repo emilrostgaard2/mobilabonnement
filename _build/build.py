@@ -4302,11 +4302,11 @@ def byg_streamingoversigt():
 </section>
 <section class="sektion baand-smal">{forfatterboks()}{afsloering()}</section>"""
     return skriv(sti, shell(
-        sti=sti, titel=f"Mobilabonnement med streaming — {len(TJENESTER)} tjenester sammenlignet",
+        sti=sti, titel=f"Streamingtjenester i mobilabonnementer — {len(TJENESTER)} tjenester sammenlignet",
         beskrivelse=("Se hvilke mobilabonnementer der inkluderer Netflix, HBO Max, Disney+, "
                      "Viaplay og andre streamingtjenester. Én oversigt pr. tjeneste."),
         opdateret=OPDATERET,
-        hero=hero_side("Streamingtjenester", "Mobilabonnement med streaming — tjeneste for tjeneste",
+        hero=hero_side("Streamingtjenester", "Streamingtjenester i mobilabonnementer, tjeneste for tjeneste",
                        "Vi har delt det op, så du kan se præcis de abonnementer, hvor din "
                        "tjeneste indgår."),
         efter_hero=logobaand(), krumme=krumme, indhold=krop,
@@ -8931,6 +8931,23 @@ def byg_bysider():
                        f'<td class="tal"><strong>{kr(_ip_aar(b_))} kr.</strong></td>'
                        f'<td>{_bb_cta(b_, "Se tilbud")}</td></tr>')
 
+        # Det, der kun gælder denne by: placering blandt byerne og afstand til landstallet.
+        def _plads(noegle):
+            v = sorted(alle_byer, key=lambda b_: -totaler[b_][noegle] / totaler[b_]["n"])
+            return v.index(by) + 1
+
+        def _pp(noegle):
+            d = (t[noegle] / n - dk[noegle] / dk["n"]) * 100 if dk else 0
+            return (f"{abs(d):.1f}".replace(".", ",") + " procentpoint "
+                    + ("over" if d > 0 else "under") + " landstallet")
+        by_saerpraeg = (
+            f"<li><strong>Fiber:</strong> {kr(n - t['fiber'])} af {kr(n)} adresser i {e(by)} kan ikke få fiber. "
+            f"Dækningen er {_pp('fiber')}, og {e(by)} er nr. {_plads('fiber')} af {len(alle_byer)} byer.</li>\n"
+            f"<li><strong>Kabel-tv:</strong> {pct(t['kabel'], n)} af adresserne har kabel-tv-net, {_pp('kabel')} "
+            f"og nr. {_plads('kabel')} af {len(alle_byer)}.</li>\n"
+            f"<li><strong>1000 Mbit/s:</strong> {pct(t['g1000'], n)} kan få mindst 1000 Mbit/s download, "
+            f"{_pp('g1000')} og nr. {_plads('g1000')} af {len(alle_byer)}.</li>")
+
         # Postnumre
         pn_liste = sorted(((p_, v) for p_, v in pn.items() if v["n"] >= 50), key=lambda x: x[0])
         pn_rk = "".join(
@@ -9026,17 +9043,12 @@ kun kan få mobilt bredbånd.</caption>
 <th scope="col">Kabel-tv</th><th scope="col">1000+ Mbit/s</th><th scope="col">Kun mobilt</th></tr></thead>
 <tbody>{pn_rk}</tbody></table></div>
 
-<h2 id="vaelg">Sådan vælger du internet i {e(by)}</h2>
-<ol class="nummerliste">
-  <li><strong>Tjek din adresse</strong> i feltet øverst. Den viser, hvilke teknologier og hastigheder der er
-  udbudt hos dig.</li>
-  <li><strong>Vælg hastighed efter behov.</strong> 100 Mbit/s rækker til en eller to personer, 300–500 til en
-  familie. Se <a href="/guides/god-internethastighed/">hvad er en god internethastighed</a>.</li>
-  <li><strong>Sammenlign på prisen det første år</strong>, ikke på kampagneprisen, og tjek oprettelse og binding.</li>
-  <li><strong>Bekræft hos selskabet</strong>, før du bestiller. Kortlægningen viser, hvad der er udbudt, ikke hvilket
-  selskab der leverer på netop din adresse.</li>
-</ol>
-<p>Flytter du til {e(by)}, så se <a href="/guides/flyt-internettet/">sådan flytter du internettet med</a>.</p>
+<h2 id="skiller-ud">Det skiller {e(by)} ud</h2>
+<ul class="pilliste">
+{by_saerpraeg}
+</ul>
+<p>Tjek din egen adresse i feltet øverst, og bekræft hos selskabet, før du bestiller. Flytter du til {e(by)},
+så se <a href="/guides/flyt-internettet/">sådan flytter du internettet med</a>.</p>
 
 <h2 id="om-tallene">Om tallene</h2>
 <p>Dækningen er beregnet af Telemobil ud fra adressedata i Digitaliseringsstyrelsens Bredbåndskortlægning
@@ -9046,6 +9058,9 @@ Adtraction og opdateres to gange i døgnet.</p>
 </section>
 <section class="sektion baand-smal">{forfatterboks()}{afsloering()}</section>"""
         if len(pn) == 1:
+            # Byer med ét postnummer har kun de tal, der allerede står i bytabellen på
+            # /internet-priser/. De holdes ude af Google, til de har eget indhold.
+            NOINDEX.add(sti)
             # Én by, ét postnummer: en tabel med én række og spørgsmålet om "bedste postnummer"
             # siger ingenting. Fjern begge dele.
             krop = re.sub(r'<h2 id="postnumre">.*?(?=<h2 )', "", krop, count=1, flags=re.S)
@@ -10117,6 +10132,83 @@ sammenligning, snit det første år.</caption>
 <thead><tr><th scope="col">Teknologi</th><th scope="col">{e(navn)}</th><th scope="col">Billigst i markedet</th>
 <th scope="col">Median i markedet</th></tr></thead><tbody>{rk}</tbody></table></div>"""
 
+    # Placering pr. abonnement: det, der kun gælder dette selskab.
+    plads_rk = ""
+    for a in sorted(k, key=bb_aarspris):
+        samme = sorted([x for x in BB if x["teknologi"] == a["teknologi"]], key=bb_aarspris)
+        nr = 1 + len([x for x in samme if bb_aarspris(x) < bb_aarspris(a)])
+        med_t = _ip_med([_ip_aar(x) for x in samme])
+        d = _ip_aar(a) - med_t
+        plads_rk += (f'<tr><th scope="row">{e(a["navn"])}<br><span class="tabel-under">{_bb_fart(a)}{_ip_loft(a)}</span></th>'
+                     f'<td class="tal">{kr(_ip_aar(a))} kr.</td>'
+                     f'<td class="tal">Nr. {nr} af {len(samme)}</td>'
+                     f'<td class="tal">{("+" if d > 0 else "")}{kr(d)} kr.</td>'
+                     f'<td class="tal">{kr(round(_ip_aar(a) / a["ned"] * 100)) if a["ned"] else "–"} kr.</td></tr>')
+    plads_tabel = f"""<div class="tabelramme"><table class="datatabel">
+<caption>{e(_gen(navn))} abonnementer placeret blandt alle tilbud på samme teknologi i vores sammenligning,
+målt på snitprisen det første år. Forskellen er til medianen for teknologien. Priser hentet {e(bb_dato())}.</caption>
+<thead><tr><th scope="col">Abonnement</th><th scope="col">Snit år 1</th><th scope="col">Placering</th>
+<th scope="col">Mod medianen</th><th scope="col">Kr. pr. 100 Mbit/s</th></tr></thead><tbody>{plads_rk}</tbody></table></div>"""
+
+    aar_rk = ""
+    for a in sorted(k, key=bb_aarspris):
+        a1, a2 = bb_aarspris(a), a["pris"] * 12
+        aar_rk += (f'<tr><th scope="row">{e(a["navn"])}</th><td class="tal">{kr(a1)} kr.</td>'
+                   f'<td class="tal">{kr(a2)} kr.</td>'
+                   f'<td class="tal"><strong>{("+" if a2 > a1 else "")}{kr(a2 - a1)} kr.</strong></td>'
+                   f'<td class="tal">{kr(bb_total(a, 24))} kr.</td></tr>')
+    med_intro = [a for a in k if a.get("intro_pris") and a["intro_pris"] < a["pris"]]
+    if med_intro:
+        x = max(med_intro, key=lambda a: a["pris"] - a["intro_pris"])
+        if len(k) == 1:
+            aar_tekst = (f"{e(_gen(navn))} abonnement har en tilbudspris: det går fra {kr(x['intro_pris'])} til "
+                         f"{kr(x['pris'])} kr. om måneden efter {x['intro_mdr']} måneder.")
+        else:
+            aar_tekst = (f"{len(med_intro)} af {_antal_ab(len(k))} hos {e(navn)} har en tilbudspris. Den største "
+                         f"stigning er på {e(x['navn'])}, som går fra {kr(x['intro_pris'])} til {kr(x['pris'])} kr. om "
+                         f"måneden efter {x['intro_mdr']} måneder.")
+    else:
+        aar_tekst = (f"{e(navn)} har ingen tilbudspris på internet i vores sammenligning, så prisen er den samme "
+                     f"fra første måned. Forskellen mellem år 1 og år 2 er kun engangsbeløbet ved oprettelsen.")
+    aar_tabel = f"""<p>{aar_tekst}</p>
+<div class="tabelramme"><table class="datatabel">
+<caption>Hvad {e(_gen(navn))} internet koster i alt det første år (inklusive oprettelse og oplyst fragt), det andet
+år på normalpris og over to år. Priser hentet {e(bb_dato())}.</caption>
+<thead><tr><th scope="col">Abonnement</th><th scope="col">År 1 i alt</th><th scope="col">År 2 i alt</th>
+<th scope="col">Forskel</th><th scope="col">24 mdr. i alt</th></tr></thead><tbody>{aar_rk}</tbody></table></div>"""
+
+    # Vilkår, der kan læses direkte af feedet
+    vilkaar = []
+    eng = sorted({bb_engangs(a) for a in k})
+    vilkaar.append("<strong>Oprettelse og fragt:</strong> " + (
+        "ingen engangsbeløb ifølge prisfeedet." if eng == [0] else
+        f"{_spaend(eng)} kr. som engangsbeløb ifølge prisfeedet."))
+    bind = sorted({a.get("binding") or 0 for a in k})
+    vilkaar.append("<strong>Binding:</strong> " + (
+        "ingen binding." if bind == [0] else
+        (f"{bind[-1]} måneder." if 0 not in bind else f"ingen eller {bind[-1]} måneder, afhængigt af abonnement.")))
+    loft = [a for a in k if bb_data_gb(a)]
+    if loft:
+        vilkaar.append(f"<strong>Dataloft:</strong> {len(loft)} af {_antal_ab(len(k))} har et loft på "
+                       f"{_og([kr(bb_data_gb(a)) + ' GB' for a in loft])} om måneden.")
+    sym = [a for a in k if a["op"] >= a["ned"]]
+    if sym:
+        vilkaar.append(f"<strong>Upload:</strong> {len(sym)} af {_antal_ab(len(k))} har samme hastighed op og ned.")
+    else:
+        vilkaar.append(f"<strong>Upload:</strong> {_spaend([a['op'] for a in k])} Mbit/s, altså lavere end download.")
+    if fart[0] != fart[-1]:
+        vilkaar.append(f"<strong>Hastigheder:</strong> fra {kr(fart[0])} til {kr(fart[-1])} Mbit/s download.")
+    geb = next((r for r in IP_GEBYRER if r[0].lower() == navn.lower()), None)
+    geb_html = ""
+    if geb:
+        etik = ["Oprettelse", "Fragt", "Betalingsservice", "Papir/giro", "Rykker", "Router ikke retur", "Forgæves tekniker"]
+        geb_html = f"""<h3 id="gebyrer">Gebyrer hos {e(navn)}</h3>
+<div class="tabelramme"><table class="datatabel">
+<caption>Gebyrer hos {e(navn)} i kroner, aflæst på <a href="{geb[-1]}" rel="noopener nofollow" target="_blank">selskabets
+egen prisliste</a> {TJEKKET}. Gebyrerne er ikke regnet med i snitprisen, bortset fra oprettelse og oplyst fragt.</caption>
+<thead><tr>{"".join(f'<th scope="col">{x}</th>' for x in etik)}</tr></thead>
+<tbody><tr>{"".join(f'<td class="tal">{e(v)}</td>' for v in geb[1:-1])}</tr></tbody></table></div>"""
+
     andre = [x for x in alle_udb if x[0] != slug]
     andre_tekst = ", ".join(_bb_udb_link(s_, kk[0]["udbyder_navn"]) for s_, kk in andre)
     links = []
@@ -10145,7 +10237,15 @@ det første år. Det er {ift} medianen for alle tilbud i vores sammenligning på
 på snitprisen over det første år, fordi den tager både kampagne, normalpris og oprettelse med.</p>
 
 <h2 id="marked">Er {e(navn)} billig? Sammenlignet med markedet</h2>
+{plads_tabel}
 {marked_tabel}
+
+<h2 id="aar-2">Hvad koster {e(navn)} internet efter det første år?</h2>
+{aar_tabel}
+
+<h2 id="vilkaar">Vilkår hos {e(navn)}: binding, oprettelse og upload</h2>
+<ul class="pilliste">{"".join(f"<li>{v}</li>" for v in vilkaar)}</ul>
+{geb_html}
 <p>Sammenlign med <a href="/bredbaand/">det billigste bredbånd lige nu</a>, eller se prisniveauet
 for alle selskaber under <a href="/internet-priser/">internetpriser</a>.</p>
 
@@ -10153,18 +10253,10 @@ for alle selskaber under <a href="/internet-priser/">internetpriser</a>.</p>
 <p>{e(navn)} har {str(t[0]).replace(".", ",")} ud af 5 på <a href="{t[2]}" rel="noopener nofollow" target="_blank">Trustpilot</a>
 baseret på {kr(t[1])} anmeldelser (aflæst {BB_TP_HENTET}).{" Profilen dækker hele firmaet, ikke kun internet." if t[3] else ""}{" Stofa har skiftet navn til Norlys, og profilen tager ikke længere imod nye anmeldelser." if slug == "stofa" else ""}</p>""")(BB_TRUSTPILOT[slug]) if slug in BB_TRUSTPILOT else ""}
 
-<h2 id="hastighed">Hvilke hastigheder har {e(navn)}?</h2>
-<p>{e(navn)} sælger internet {f"fra {fart[0]} til {fart[-1]}" if fart[0] != fart[-1] else f"med {fart[0]}"} Mbit/s i vores sammenligning. Hvilken
-hastighed, der passer til jer, står i <a href="/guides/god-internethastighed/">hvad er en god
-internethastighed</a>.</p>
-
-<h2 id="net">Hvilket net bruger {e(navn)}?</h2>
-<p>Det net, der ligger på din
-adresse, afgør, om {e(navn)} kan levere. Skriv din adresse øverst på siden, og bekræft hos
-{e(navn)}, før du bestiller.</p>
-
-<h2 id="binding">Binding og opsigelse</h2>
-<p>{_alle(uden, len(k), e(navn))} {" ".join(links)}</p>
+<h2 id="binding">Kan {e(navn)} levere hos dig?</h2>
+<p>Det net, der ligger på din adresse, afgør, om {e(navn)} kan levere. Skriv din adresse øverst på
+siden, og bekræft hos {e(navn)}, før du bestiller. Hvilken hastighed, der passer til jer, står i
+<a href="/guides/god-internethastighed/">hvad er en god internethastighed</a>. {" ".join(links)}</p>
 
 <h2 id="alternativer">Alternativer til {e(navn)}</h2>
 <p>Sammenlign med {andre_tekst}, eller se alle selskaber på

@@ -2929,3 +2929,5 @@ body{font-variant-numeric:tabular-nums}
 .hf-internet{margin:-.2rem 0 1.1rem;text-align:center;font-size:.95rem;color:#fff;position:relative;z-index:2}
 .hf-internet a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 @media (max-width:640px){.hf-internet{text-align:left;font-size:.9rem;margin:.1rem 0 1rem}}
+.datatabel tbody th{text-align:left;font-weight:700;color:#141A33;background:transparent;text-transform:none;letter-spacing:0;font-size:inherit;font-family:inherit;padding:.9rem .85rem;border-bottom:1px solid #EEF1F8;vertical-align:middle}
+.datatabel tbody th .tabel-under{font-weight:400;text-transform:none;letter-spacing:0}
