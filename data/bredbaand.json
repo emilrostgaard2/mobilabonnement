@@ -1,5 +1,5 @@
 {
- "hentet": "2026-11-30",
+ "hentet": "2026-12-01",
  "abonnementer": [
   {
    "id": "bb-566679",
@@ -215,30 +215,6 @@
    "kampagnetekst": "Fra 149 kr/md første 6 mdr",
    "logo_url": "https://adtraction.com/image.htm?imgId=1832135798",
    "link": "https://pin.bornfiber.dk/t/t?a=1832135802&as=2102885611&t=2&tk=1&url=https://bornfiber.dk/"
-  },
-  {
-   "id": "bb-123843",
-   "udbyder": "ewii",
-   "udbyder_navn": "Ewii",
-   "navn": "Fiber 100/100",
-   "teknologi": "fiber",
-   "ned": 100,
-   "op": 100,
-   "pris": 319,
-   "intro_pris": 169,
-   "intro_mdr": 3,
-   "oprettelse": 0,
-   "binding": 0,
-   "seks_maaneder": 2034,
-   "seks_maaneder_tilbud": 1524,
-   "net": "Ewii",
-   "fordele": [
-    "Ingen binding",
-    "Gratis oprettelse"
-   ],
-   "kampagnetekst": "169 kr/md første 3 mdr - spar 510 kr",
-   "logo_url": "https://adtraction.com/image.htm?imgId=1693093220",
-   "link": "https://go.ewii.dk/t/t?a=1693093225&as=2102885611&t=2&tk=1&url=https://www.ewii.dk/privat/internet/"
   },
   {
    "id": "bb-125052",
@@ -457,6 +433,30 @@
    "link": "https://ion.dukatale.dk/t/t?a=1666106721&as=2102885611&t=2&tk=1&url=https://www.dukatale.dk/internetabonnementer"
   },
   {
+   "id": "bb-1238431",
+   "udbyder": "ewii",
+   "udbyder_navn": "Ewii",
+   "navn": "Fiber 1000/1000",
+   "teknologi": "fiber",
+   "ned": 1000,
+   "op": 1000,
+   "pris": 419,
+   "intro_pris": 269,
+   "intro_mdr": 3,
+   "oprettelse": 0,
+   "binding": 0,
+   "seks_maaneder": 2514,
+   "seks_maaneder_tilbud": 2064,
+   "net": "Ewii",
+   "fordele": [
+    "Ingen binding",
+    "Gratis oprettelse"
+   ],
+   "kampagnetekst": "Spar 150 kr/md første 3 mdr",
+   "logo_url": "https://adtraction.com/image.htm?imgId=1693093220",
+   "link": "https://go.ewii.dk/t/t?a=1693093225&as=2102885611&t=2&tk=1&url=https://www.ewii.dk/privat/internet/"
+  },
+  {
    "id": "bb-153570",
    "udbyder": "yousee",
    "udbyder_navn": "YouSee",
@@ -506,19 +506,19 @@
    "link": "https://go.ewii.dk/t/t?a=1693093225&as=2102885611&t=2&tk=1&url=https://www.ewii.dk/privat/internet/"
   },
   {
-   "id": "bb-1238431",
+   "id": "bb-123843",
    "udbyder": "ewii",
    "udbyder_navn": "Ewii",
-   "navn": "Fiber 1000/1000",
+   "navn": "Fiber 100/100",
    "teknologi": "fiber",
-   "ned": 1000,
-   "op": 1000,
-   "pris": 349,
+   "ned": 100,
+   "op": 100,
+   "pris": 319,
    "intro_pris": null,
    "intro_mdr": 0,
    "oprettelse": 0,
    "binding": 0,
-   "seks_maaneder": 2394,
+   "seks_maaneder": 2034,
    "seks_maaneder_tilbud": null,
    "net": "Ewii",
    "fordele": [
