@@ -3672,11 +3672,25 @@ def forside_internet():
         ("/bredbaand/udbydere/", "Internetudbydere", f"{selskaber} selskaber side om side"),
         ("/bredbaand/guides/", "Guides til internet", "Hastighed, wifi, flytning og opsigelse"),
     ]
+    top5 = "".join(
+        f'<li><span class="fi-navn"><b>{e(a["udbyder_navn"])}</b> {e(TEK_NAVN.get(a["teknologi"], a["teknologi"]))}'
+        f'<small>{kr(a["ned"])}/{kr(a["op"])} Mbit/s{_ip_loft(a)} · herefter {kr(a["pris"])} kr./md.</small></span>'
+        f'<span class="fi-pris"><b>{kr(round(bb_aarspris(a) / 12))} kr./md.</b><small>snit år 1</small></span>'
+        f'{_bb_cta(a, "Se tilbud")}</li>'
+        for a in sorted(BB, key=bb_aarspris)[:5])
     return f"""
 <section class="sektion baand behov" id="internet">
   <h2>Sammenlign internet og bredbånd</h2>
   <p class="led">Telemobil sammenligner også internet til hjemmet. Lige nu følger vi {len(BB)} abonnementer
   fra {selskaber} selskaber, og internet koster typisk {kr(median)} kr. om måneden i snit det første år.</p>
+  <div class="fi-top">
+    <h3>De 5 billigste internetabonnementer lige nu</h3>
+    <ol class="fi-liste">{top5}</ol>
+    <p class="fi-knapper"><a class="knap knap-primaer" href="/bredbaand/">Se alle {len(BB)} internettilbud</a>
+    <a class="knap knap-linje" href="/bredbaand/adressetjek/">Tjek hvad du kan få på din adresse</a></p>
+    <p class="tabel-under">Sorteret efter prisen pr. måned i snit det første år, inklusive oprettelse og oplyst fragt.
+    Knapperne er reklamelinks.</p>
+  </div>
   <div class="behov-gitter">
     {"".join(f'<a class="behov-flise" href="{h}"><b>{e(t)}</b><span>{e(u)}</span></a>' for h, t, u in fliser)}
   </div>

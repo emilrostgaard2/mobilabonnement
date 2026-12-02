@@ -2931,3 +2931,19 @@ body{font-variant-numeric:tabular-nums}
 @media (max-width:640px){.hf-internet{text-align:left;font-size:.9rem;margin:.1rem 0 1rem}}
 .datatabel tbody th{text-align:left;font-weight:700;color:#141A33;background:transparent;text-transform:none;letter-spacing:0;font-size:inherit;font-family:inherit;padding:.9rem .85rem;border-bottom:1px solid #EEF1F8;vertical-align:middle}
 .datatabel tbody th .tabel-under{font-weight:400;text-transform:none;letter-spacing:0}
+
+/* ---------- Forsiden: de billigste internetabonnementer ---------- */
+.fi-top{background:#fff;border:1px solid var(--graa-lys);border-radius:18px;padding:1.3rem 1.4rem;margin:0 0 1.4rem}
+.fi-top h3{margin:0 0 .6rem;font-size:1.15rem}
+.fi-liste{list-style:none;margin:0;padding:0;counter-reset:fi}
+.fi-liste li{counter-increment:fi;display:grid;grid-template-columns:1.8rem 1fr auto auto;gap:.9rem;align-items:center;padding:.75rem 0;border-top:1px solid #EEF1F8}
+.fi-liste li::before{content:counter(fi);font-weight:700;color:#8a90a6}
+.fi-navn small,.fi-pris small{display:block;font-size:.8rem;color:#5B6178;font-weight:400}
+.fi-pris{text-align:right;white-space:nowrap}
+.fi-knapper{display:flex;flex-wrap:wrap;gap:.7rem;margin:1rem 0 .5rem}
+@media (max-width:640px){
+  .fi-top{padding:1.1rem 1rem}
+  .fi-liste li{grid-template-columns:1.4rem 1fr auto;gap:.3rem .7rem}
+  .fi-liste li > a,.fi-liste li > .knap{grid-column:2 / -1;justify-self:start}
+  .fi-knapper .knap{width:100%;text-align:center;justify-content:center}
+}
