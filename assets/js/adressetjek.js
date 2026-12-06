@@ -1,4 +1,4 @@
-/* telemobil.dk — adressetjek på bredbåndssiderne. Indlæses kun dér. */
+/* telemobil.dk, adressetjek på bredbåndssiderne. Indlæses kun dér. */
 /* Adressetjek på bredbåndssiderne.
    Data: Digitaliseringsstyrelsens Bredbåndskortlægning 2026, delt op pr.
    postnummer (/assets/adr/p/) og et vejnavne-indeks pr. to bogstaver
@@ -21,7 +21,7 @@
 
   function hent(url) {
     if (!cache[url]) {
-      // 404 betyder "ingen veje med det begyndelsesbogstav" — ikke en fejl
+      // 404 betyder "ingen veje med det begyndelsesbogstav", ikke en fejl
       cache[url] = fetch(url).then(function (r) {
         if (r.status === 404) return [];
         if (!r.ok) { delete cache[url]; throw 0; }
@@ -173,7 +173,7 @@
       '<div class="vk-ind"><b class="vk-navn">' + ({ fiber: "Fiber", coax: "Kabel (coax)", "5g": "5G", "4g": "4G" }[a.t] || a.t) +
       " " + kr(a.n) + "/" + kr(a.o) + " Mbit/s</b>" +
       '<div class="vk-pris">' + kr(a.i || a.p) + "<span>kr./md." + (a.i ? " de første " + a.m + " mdr." : "") + "</span></div>" +
-      '<p class="vk-linje">' + (a.i ? "Herefter " + kr(a.p) + " kr./md." : "Fast pris — ingen intropris") + "</p>" +
+      '<p class="vk-linje">' + (a.i ? "Herefter " + kr(a.p) + " kr./md." : "Fast pris, ingen intropris") + "</p>" +
       '<div class="vk-aar"><span>Første år i alt</span><b>' + kr(a.y) + " kr.</b></div>" +
       '<ul class="vk-fordele">' + (a.f || []).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
       '<a class="knap knap-primaer vk-knap" href="' + esc(a.l) + '" rel="sponsored nofollow noopener" target="_blank" data-udgaaende="' + esc(a.s) + '">Tjek hos ' + esc(a.u) + ' <span aria-hidden="true">→</span></a>' +
@@ -185,7 +185,7 @@
     return k[0];
   }
   /* Trin-for-trin søgning: viser hvad der faktisk sker, før resultatet vises.
-     Alle trin er sande — vi påstår ikke at hente noget, vi ikke henter. */
+     Alle trin er sande, vi påstår ikke at hente noget, vi ikke henter. */
   var soegId = 0;
   function resultat(f) {
     var id = ++soegId;
@@ -235,7 +235,7 @@
     var kort = tek.map(function (t) { var a = billigst(t[0], t[2]); return a ? kortHtml(t[1], a, !nr++) : ""; })
       .filter(Boolean).slice(0, 3).join("");
     res.innerHTML = '<div class="adr-kort"><h2>Det kan du få på ' + esc(felt.value) + "</h2><ul>" + liste + "</ul>" +
-      '<p class="adr-note">Kilde: Digitaliseringsstyrelsens Bredbåndskortlægning 2026 — hastigheder udbudt til private. ' +
+      '<p class="adr-note">Kilde: Digitaliseringsstyrelsens Bredbåndskortlægning 2026, hastigheder udbudt til private. ' +
       "Kortlægningen viser ikke, hvilke selskaber der leverer på adressen, så bekræft altid hos selskabet." +
       (mdl ? " 5G-hastigheden svinger med dækningen indendørs og belastningen på masten." : "") + "</p>" +
       (liste2 ? '<a class="adr-hop" href="#sammenlign">Se alle tilbud på adressen</a>' : "") + "</div>" +

@@ -1,4 +1,4 @@
-/* telemobil.dk — interaktion. Ingen afhængigheder. */
+/* telemobil.dk, interaktion. Ingen afhængigheder. */
 (function () {
   "use strict";
   var roligt = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -166,7 +166,7 @@
 
     function tal(el, navn) { return parseFloat(el.getAttribute("data-" + navn)); }
 
-    /* Hver gruppe er et ELLER internt, og et OG på tværs af grupper —
+    /* Hver gruppe er et ELLER internt, og et OG på tværs af grupper:
        det er sådan folk forventer at filtre opfører sig. */
     function iData(p, v) {
       var gb = tal(p, "gb");
@@ -481,7 +481,7 @@
         (maal >= 999 ? "Fri data" : maal + " GB eller mere") +
         (svar.tale === "fri" ? " med fri tale" : "") +
         (svar.sted === "land" ? " på TDC NET" : "") + "</h3>" +
-        '<p class="quiz-note">Sorteret efter gennemsnitspris over 12 måneder — ikke intropris.</p><div class="quiz-kort">';
+        '<p class="quiz-note">Sorteret efter gennemsnitspris over 12 måneder, ikke intropris.</p><div class="quiz-kort">';
       top.forEach(function (p, i) {
         html += '<a class="quiz-plan' + (i === 0 ? " bedst" : "") + '" href="/udbydere/' + p.slug + '/">' +
           (i === 0 ? '<span class="maerke maerke-puls">Bedste match</span>' : "") +
@@ -603,13 +603,13 @@
     if (!fund) {
       svar.className = "opslag-svar advar";
       svar.innerHTML = "<h3>Landekoden er ikke i vores oversigt</h3><p>Vi dækker de mest " +
-        "brugte landekoder. Kender du ingen i udlandet, så ring ikke tilbage — det koster " +
+        "brugte landekoder. Kender du ingen i udlandet, så ring ikke tilbage, det koster " +
         "ikke noget at modtage opkaldet, kun at besvare det.</p>";
       return;
     }
     if (fund.risiko) {
       svar.className = "opslag-svar advar";
-      svar.innerHTML = "<h3>" + (fund.flag || "") + " " + fund.navn + " — vær opmærksom</h3>" +
+      svar.innerHTML = "<h3>" + (fund.flag || "") + " " + fund.navn + ": vær opmærksom</h3>" +
         "<p>Nummeret kommer fra <strong>" + fund.navn + "</strong> (+" + fund.kode + "). " +
         "Denne landekode optræder ofte i wangiri-svindel, hvor telefonen ringer én gang for " +
         "at lokke dig til at ringe tilbage til et dyrt nummer.</p>" +
@@ -621,7 +621,7 @@
         "<p>Nummeret kommer fra <strong>" + fund.navn + "</strong> (+" + fund.kode + "). " +
         "Vi har ikke markeret denne landekode som hyppig i svindelopkald.</p>" +
         "<p>Husk at det er gratis at modtage opkaldet. Ringer du tilbage til et udenlandsk " +
-        "nummer, betaler du selv taksten — og nummervisning kan forfalskes.</p>";
+        "nummer, betaler du selv taksten, og nummervisning kan forfalskes.</p>";
     }
   }
 
@@ -649,7 +649,7 @@
   var let_ = document.querySelector("[data-st-let]");
 
   function fmt(mbit) {
-    if (mbit == null || !isFinite(mbit)) return "—";
+    if (mbit == null || !isFinite(mbit)) return "–";
     return mbit < 10 ? mbit.toFixed(1).replace(".", ",") : String(Math.round(mbit)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
   }
   function median(v) { v = v.slice().sort(function (a, b) { return a - b; }); return v[Math.floor(v.length / 2)]; }
@@ -751,10 +751,10 @@
     if (ned < 10) t.push("Lav hastighed: nok til beskeder og musik, men video kan hakke.");
     else if (ned < 50) t.push("Nok til HD-video og videomøder for en eller to personer.");
     else if (ned < 300) t.push("God hastighed til en familie med flere samtidige skærme.");
-    else t.push("Meget hurtig forbindelse — over det, de fleste husstande har brug for.");
+    else t.push("Meget hurtig forbindelse, over det, de fleste husstande har brug for.");
     if (op != null && op < 5) t.push("Uploaden er lav, og det kan mærkes ved videomøder og backup.");
-    if (ping != null && ping > 60) t.push("Svartiden er høj, hvilket mærkes i online spil.");
-    t.push("Mål gerne igen med kabel direkte i routeren — wifi er ofte flaskehalsen.");
+    if (ping != null && ping > 60) t.push("Svartiden er høj, hvilket mærkes i onlinespil.");
+    t.push("Mål gerne igen med kabel direkte i routeren, wi-fi er ofte flaskehalsen.");
     return t.join(" ");
   }
 
@@ -762,11 +762,11 @@
     if (let_ && let_.checked) { MAKS_BYTES = 15e6; MAKS_OP = 5e6; } else { MAKS_BYTES = 120e6; MAKS_OP = 50e6; }
     knap.disabled = true; knap.textContent = "Måler …";
     boks.hidden = false; vurdering.textContent = "";
-    fNed.textContent = fOp.textContent = fPing.textContent = "—";
+    fNed.textContent = fOp.textContent = fPing.textContent = "–";
     var res = {};
     status.textContent = "Måler svartid …";
     maalPing().then(function (p) {
-      res.ping = p; fPing.textContent = p == null ? "—" : Math.round(p);
+      res.ping = p; fPing.textContent = p == null ? "–" : Math.round(p);
       status.textContent = "Måler download …";
       return maalNed(function (v) { fNed.textContent = fmt(v); });
     }).then(function (d) {
@@ -825,7 +825,7 @@
         '<div class="cb-tekst">' +
           '<strong>Vi bruger cookies</strong>' +
           '<p>Nødvendige cookies får siden til at fungere. Statistikcookies hjælper os med ' +
-          'at se, hvilke sider der bliver brugt — de sættes kun, hvis du siger ja. ' +
+          'at se, hvilke sider der bliver brugt, de sættes kun, hvis du siger ja. ' +
           '<a href="/cookiepolitik/">Læs cookiepolitikken</a>.</p>' +
         '</div>' +
         '<div class="cb-knapper">' +
@@ -963,7 +963,7 @@
       html =
         '<p class="rt-overskrift" id="rt-dialog-titel">Du betaler allerede skarpt</p>' +
         '<p class="rt-brod">Din pris på <strong>' + kr(belob) + ' kr.</strong> ligger på ' +
-        'niveau med markedets billigste. Der er ikke meget at hente — men tjek at du får ' +
+        'niveau med markedets billigste. Der er ikke meget at hente, men tjek at du får ' +
         'den datamængde, du faktisk bruger.</p>' +
         '<div class="rf-gitter">' + data.forslag.map(function (f) {
           return kort(f, belob);
@@ -974,7 +974,7 @@
         kr(spar * 12) + ' kr.</span> om året</p>' +
         '<p class="rt-brod">Du betaler <strong>' + kr(belob) + ' kr./md.</strong>' +
         (overMedian > 0
-          ? ' — <strong>' + kr(overMedian) + ' kr. mere</strong> end medianen på det ' +
+          ? ', <strong>' + kr(overMedian) + ' kr. mere</strong> end medianen på det ' +
             'danske marked (' + kr(data.median) + ' kr.).'
           : '. Du ligger allerede under medianen, men der er stadig billigere valg.') +
         ' Her er tre, der passer til forskellige behov:</p>' +
@@ -984,7 +984,7 @@
           }).join("") +
         '</div>' +
         '<p class="rf-note">Priserne er den pris, du starter på. Tallet i parentes er ' +
-        'gennemsnittet over 12 måneder. Annoncelinks — vi kan modtage provision.</p>';
+        'gennemsnittet over 12 måneder. Annoncelinks: vi kan modtage provision.</p>';
     }
 
     html += '<div class="rf-bund">' +
@@ -1105,7 +1105,7 @@
     var kunTilbud = false;
     var valgt = { fart: [], tek: [], pris: [], binding: [], slug: [], ekstra: [] };
 
-    /* Foldemenuerne skal åbnes her — mobilmotoren springer bredbåndslisten over */
+    /* Foldemenuerne skal åbnes her, mobilmotoren springer bredbåndslisten over */
     function lukBB(undtagen) {
       if (!bar) return;
       Array.prototype.forEach.call(bar.querySelectorAll(".fb-grp"), function (g) {
@@ -1332,7 +1332,7 @@
     var v = valgte();
     bar.hidden = v.length === 0;
     bar.querySelector(".sml-tal").textContent = v.length === 1
-      ? "1 valgt — vælg mindst ét mere" : v.length + " valgt";
+      ? "1 valgt, vælg mindst ét mere" : v.length + " valgt";
     bar.querySelector(".sml-vis").disabled = v.length < 2;
     bokse.forEach(function (b) { b.disabled = !b.checked && v.length >= MAKS; });
   }
@@ -1371,7 +1371,7 @@
       r("Startpris pr. md.", function (x) { return "<strong class=\"sml-pris\">" + esc(x.pris) + " kr.</strong>"; }) +
       r("Herefter / snit år 1", function (x) { return esc(x.under); }) +
       noegler.map(function (n) {
-        return r(esc(n.charAt(0).toUpperCase() + n.slice(1)), function (x) { return esc(x.stats[n] || "—"); });
+        return r(esc(n.charAt(0).toUpperCase() + n.slice(1)), function (x) { return esc(x.stats[n] || "–"); });
       }).join("") +
       r("", function (x) {
         return '<a class="knap knap-primaer" href="' + esc(x.href) + '" rel="sponsored nofollow noopener" target="_blank" data-udgaaende="' + esc(x.udbyder) + '">' + esc(x.knap) + "</a>";
