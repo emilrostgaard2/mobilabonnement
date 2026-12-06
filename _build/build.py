@@ -2158,8 +2158,8 @@ def tabel_fritale_undtagelser():
     """Hvad fri tale IKKE dækker. Det er dét, folk bliver overraskede over."""
     rk = [
         ("Danske mobil- og fastnetnumre", "Ja", "Det fri tale betyder i praksis"),
-        ("Opkald til EU-lande", "Hos de fleste", "Reguleret af EU — tjek dit selskabs vilkår"),
-        ("Opkald uden for EU", "Nej", "1-25 kr./min. afhængigt af land"),
+        ("Opkald til EU-lande", "Hos nogle", "EU-prisloft på 0,19 euro pr. minut plus moms. Tjek dit selskabs vilkår"),
+        ("Opkald uden for EU", "Nej", "Selskabets udlandstakst. Der er intet prisloft"),
         ("Servicenumre (90-numre)", "Nej", "Op til flere kroner i minuttet eller pr. opkald"),
         ("Udenlandske betalingsnumre", "Nej", "Kendt svindelmønster — ring aldrig tilbage"),
         ("Opkald til udlandet fra udlandet", "Nej", "Roaming plus udlandstakst"),
@@ -2729,13 +2729,13 @@ def tabel_udlandstakster():
     raekker = [
         ("EU-lande", "Højst 0,19 euro plus moms", "Ikke altid, tjek dit abonnement",
          "EU har et prisloft for opkald fra dit hjemland til et andet EU-land."),
-        ("Storbritannien", "1-3 kr./min.", "Nej", "Ikke længere omfattet af EU-reglerne efter brexit."),
-        ("Schweiz", "1-4 kr./min.", "Nej", "Ligger geografisk i Europa, men er ikke med i aftalen."),
-        ("USA og Canada", "2-6 kr./min.", "Nej", "Ofte billigere end mange EU-nabolande uden for aftalen."),
-        ("Tyrkiet", "4-12 kr./min.", "Nej", "En af de dyrere destinationer fra Danmark."),
-        ("Øvrige Europa", "3-10 kr./min.", "Nej", "Serbien, Ukraine, Albanien med flere."),
-        ("Asien", "3-15 kr./min.", "Nej", "Stor spredning — tjek det enkelte land."),
-        ("Afrika", "5-25 kr./min.", "Nej", "Dyreste kategori. Satellittelefoni koster endnu mere."),
+        ("Storbritannien", "Intet loft", "Nej", "Ikke længere omfattet af EU-reglerne efter brexit."),
+        ("Schweiz", "Intet loft", "Nej", "Ligger geografisk i Europa, men er ikke med i aftalen."),
+        ("USA og Canada", "Intet loft", "Nej", "Se dit selskabs prisliste for landet."),
+        ("Tyrkiet", "Intet loft", "Nej", "Se dit selskabs prisliste for landet."),
+        ("Øvrige Europa", "Intet loft", "Nej", "Serbien, Ukraine, Albanien med flere."),
+        ("Asien", "Intet loft", "Nej", "Prisen sættes land for land."),
+        ("Afrika", "Intet loft", "Nej", "Prisen sættes land for land."),
     ]
     krop = ""
     for omraade, pris, fri, note in raekker:
@@ -2747,10 +2747,10 @@ def tabel_udlandstakster():
 </tr>"""
     return f"""<div class="tabelramme">
 <table class="datatabel">
-  <caption>Vejledende minutpriser for opkald fra Danmark til udlandet. Intervallerne
-  dækker forskellen mellem danske selskaber — tjek altid dit eget selskabs prisliste.</caption>
+  <caption>Hvor EU's prisloft gælder for opkald fra Danmark til udlandet. Uden for EU bestemmer
+  selskabet selv prisen, så tjek altid dit eget selskabs prisliste.</caption>
   <thead><tr>
-    <th scope="col">Område</th><th scope="col">Pr. minut</th>
+    <th scope="col">Område</th><th scope="col">Prisloft pr. minut</th>
     <th scope="col">Med i fri tale</th><th scope="col">Bemærk</th>
   </tr></thead>
   <tbody>{krop}</tbody>
@@ -2826,18 +2826,18 @@ def tabel_dataplan():
 
 
 def tabel_landeopkald():
-    """De lande danskere oftest ringer til, med takst og landekode."""
+    """Ti lande med landekode og prisregel."""
     rk = [
-        ("Sverige", "+46", "Gratis", "EU"),
-        ("Tyskland", "+49", "Gratis", "EU"),
-        ("Norge", "+47", "Gratis", "Med i EU-aftalen"),
-        ("Polen", "+48", "Gratis", "EU"),
-        ("Spanien", "+34", "Gratis", "EU"),
-        ("Storbritannien", "+44", "1-3 kr./min.", "Uden for EU efter brexit"),
-        ("USA", "+1", "2-6 kr./min.", "Uden for EU"),
-        ("Tyrkiet", "+90", "4-12 kr./min.", "Uden for EU"),
-        ("Thailand", "+66", "3-12 kr./min.", "Uden for EU"),
-        ("Filippinerne", "+63", "5-15 kr./min.", "Uden for EU"),
+        ("Sverige", "+46", "EU-prisloft", "EU"),
+        ("Tyskland", "+49", "EU-prisloft", "EU"),
+        ("Norge", "+47", "Se prisliste", "Ikke EU-land"),
+        ("Polen", "+48", "EU-prisloft", "EU"),
+        ("Spanien", "+34", "EU-prisloft", "EU"),
+        ("Storbritannien", "+44", "Se prisliste", "Uden for EU efter brexit"),
+        ("USA", "+1", "Se prisliste", "Uden for EU"),
+        ("Tyrkiet", "+90", "Se prisliste", "Uden for EU"),
+        ("Thailand", "+66", "Se prisliste", "Uden for EU"),
+        ("Filippinerne", "+63", "Se prisliste", "Uden for EU"),
     ]
     krop = ""
     for i, (land, kode, pris, note) in enumerate(rk, 1):
@@ -2850,8 +2850,7 @@ def tabel_landeopkald():
 </tr>"""
     return f"""<div class="tabelramme">
 <table class="datatabel">
-  <caption>De lande danskere oftest ringer til, med landekode og vejledende minutpris
-  fra Danmark. Se alle koder i vores <a href="/landekoder/">oversigt over
+  <caption>Ti lande med landekode, og om EU's prisloft gælder for opkald fra Danmark. Se alle koder i vores <a href="/landekoder/">oversigt over
   landekoder</a>.</caption>
   <thead><tr>
     <th scope="col">#</th><th scope="col">Land</th><th scope="col">Kode</th>
@@ -4444,7 +4443,12 @@ def byg_streamingoversigt():
                  f'style="text-decoration:none;color:inherit">'
                  f'<h3>Mobilabonnement med {e(t)}</h3>'
                  f'<p>{e(linje)}</p></a>')
-    krop = f"""<section class="sektion baand">
+    _med_t = [t for t in TJENESTER if any(t in a.get("streaming", []) for a in ABON)]
+    krop = f"""<section class="sektion baand-smal artikel">
+<div class="udtag"><p><strong>Kort svar:</strong> Vi har en side for hver af {len(TJENESTER)} streamingtjenester:
+{e(_og_liste(list(TJENESTER)))}. {(f"Lige nu har vi priser på abonnementer med {e(_og_liste(_med_t))}." if _med_t else "Selskaberne oplyser ikke tjenesterne enkeltvis i deres prisdata lige nu.")}</p></div>
+</section>
+<section class="sektion baand">
   <div class="sektion-hoved afslør"><span class="etiket">Streamingtjenester</span>
   <h2>Vælg tjenesten, du vil have med</h2>
   <p class="led">Vi har en side pr. streamingtjeneste med præcis de abonnementer, hvor
@@ -6075,6 +6079,11 @@ def byg_prisberegner():
          "sv": "Nej. Beregningen sker i din egen browser, og tallene bliver ikke sendt til os."},
     ]
     krop = f"""
+<section class="sektion baand-smal artikel">
+<div class="udtag"><p><strong>Kort svar:</strong> Prisen for det første år er intropris gange antal intromåneder,
+plus normalpris i resten af de 12 måneder, plus oprettelse. Beregneren sammenligner dit tal med
+{len(betalte)} abonnementer fra {D['antal_udbydere']} selskaber, opdateret {e(OPDATERET)}.</p></div>
+</section>
 <section class="sektion baand">
   <div class="vaerktoej" data-prisberegner>
     <div class="vt-hoved">
@@ -6884,7 +6893,7 @@ GUIDER = [
      "Bredbånd", 5),
     ("/guides/mobilabonnement-i-udlandet/ringe-til-udlandet/",
      "Hvad koster det at ringe til udlandet?",
-     "EU er gratis. Resten koster fra 1 til 25 kr. i minuttet — se taksterne.",
+     "Fri tale gælder danske numre. Se EU's prisloft, og hvad der gælder uden for EU.",
      "ringe-til-udlandet",
      "Kvinde ringer til udlandet fra sit hjem med verdenskort på væggen", "Udland", 5),
     ("/guides/er-5g-pengene-vaerd/", "Er 5G pengene værd?",
@@ -7389,9 +7398,9 @@ for dig.</p>
         "Hvad opkald til udlandet koster fra Danmark, hvorfor fri tale ikke "
         "dækker, og de billigste måder at ringe på.",
         f"""<section class="sektion baand-smal artikel">
-<div class="udtag"><p><strong>Kort svar:</strong> Opkald til EU-lande er gratis og indgår
-i fri tale. Alt andet koster ekstra — fra omkring 1 kr. i minuttet til Storbritannien og
-op til 25 kr. til dele af Afrika.</p></div>
+<div class="udtag"><p><strong>Kort svar:</strong> Fri tale gælder danske numre. Til et
+andet EU-land må et minut højst koste 0,19 euro plus moms, og nogle abonnementer har EU-opkald med i prisen.
+Uden for EU er der intet prisloft, så dér gælder dit selskabs prisliste.</p></div>
 
 <p>Det her er en anden situation end at bruge telefonen, mens man er i udlandet. Ringer
 du <em>til</em> et udenlandsk nummer <em>fra</em> Danmark, gælder der helt andre regler
@@ -7410,17 +7419,14 @@ Sidder du i Danmark og ringer til et udenlandsk nummer, gælder dit selskabs udl
 <h2>Priser efter område</h2>
 {tabel_udlandstakster()}
 
-<h2>De ti lande danskere oftest ringer til</h2>
+<h2>Landekoder og prisregel for ti lande</h2>
 {tabel_landeopkald()}
 
-<h2>Hvorfor EU er gratis, og resten ikke er</h2>
-<p>EU har reguleret, hvad selskaberne må tage for opkald mellem medlemslandene. Loftet
-ligger så lavt, at de fleste danske selskaber har valgt at inkludere EU i fri tale frem
-for at fakturere småbeløb.</p>
-<p>Uden for EU findes der ingen regulering. Dit selskab betaler en afgift til
-modtagerlandets selskab, og den afgift varierer voldsomt — fra få øre til flere kroner i
-minuttet. Det er forklaringen på, at Afrika er dyrere end USA, selvom afstanden ikke er
-det, der afgør prisen.</p>
+<h2>Hvorfor der er loft i EU, men ikke uden for</h2>
+<p>EU har sat et loft over, hvad selskaberne må tage for opkald fra dit hjemland til et andet
+EU-land. Nogle selskaber har valgt at tage EU-opkald med i fri tale, andre tager en minutpris op til loftet.</p>
+<p>Uden for EU er der intet loft. Prisen afhænger af landet og af dit selskab, og forskellen
+mellem to selskaber kan være stor. Slå derfor landet op i prislisten, før du ringer.</p>
 
 <h2>Fem billigere måder at ringe til udlandet</h2>
 <ol class="nummerliste">
@@ -7443,7 +7449,7 @@ det, der afgør prisen.</p>
 
 <h2>Hvad koster det at sende sms til udlandet?</h2>
 <p>Sms fra Danmark til et andet EU-land er omfattet af et EU-prisloft, men er ikke altid med i fri sms. Uden for EU
-koster en sms typisk mellem 0,50 og 2,50 kr. Mms er dyrere — ofte 3-5 kr.</p>
+bestemmer selskabet prisen, og mms koster som regel mere end sms. Prisen står i selskabets prisliste.</p>
 <p>Skal du sende billeder eller længere beskeder, er WhatsApp, Messenger eller Signal
 gratis over wi-fi og koster nærmest ingenting over mobildata.</p>
 
@@ -7487,8 +7493,8 @@ og læs vilkårene for udland hos de selskaber, der ligger øverst.</p>
                 "med, og uden for EU koster hvert minut ekstra, også når abonnementet hedder fri tale "
                 "eller ubegrænset."},
          {"sp": "Hvad koster det at ringe til Storbritannien?",
-          "sv": "Typisk 1-3 kr. i minuttet. Storbritannien er ikke længere omfattet af "
-                "EU-reglerne efter brexit."},
+          "sv": "Det bestemmer dit selskab. Storbritannien er ikke længere omfattet af "
+                "EU-reglerne efter brexit, så der er intet prisloft. Prisen står i selskabets prisliste."},
          {"sp": "Hvordan ringer man billigst til udlandet?",
           "sv": "Over internettet med WhatsApp, Messenger eller FaceTime. På wi-fi er det "
                 "gratis, og over mobildata bruger en times samtale under 0,1 GB."}],
@@ -13846,6 +13852,7 @@ måling dækker {sidst["antal"]} abonnementer fra {sidst["udbydere"]} udbydere.<
 
     brod = f"""<section class="sektion baand-smal artikel">
 {gennemgangslinje(OPDATERET, fakta="Målingerne gemmes automatisk ved hvert build")}
+<div class="udtag"><p><strong>Kort svar:</strong> {(f"Vi har {len(maalinger)} målinger af priserne på mobilabonnementer siden {e(dansk_dato(date.fromisoformat(maalinger[0]['dato'])))}. Graferne viser, hvordan medianprisen har flyttet sig pr. datastørrelse." if maalinger else "Vi gemmer hver prismåling fra selskabernes datafeeds, så udviklingen kan følges over tid.")}</p></div>
 <p class="led">Alle sammenligningssider viser, hvad et abonnement koster i dag.
 Ingen viser, hvad det kostede for tre måneder siden. Vi gemmer hver eneste
 måling, så du kan se, om priserne rent faktisk falder — eller om det bare er
@@ -22111,6 +22118,8 @@ have data i udlandet, og det kræver ingen udskiftning af kort.</p>
                 "Metode", "12-måneders-prisen", tolv_krop, prioritet="0.6")
 
     ordbog_krop = f"""<section class="sektion baand-smal artikel">
+  <div class="udtag"><p><strong>Kort svar:</strong> Ordbogen forklarer de begreber, du møder, når du vælger
+  mobilabonnement eller internet: fra GB, Mbit/s og eSIM til binding, mindstepris, MVNO, coax og fiber.</p></div>
   <p class="led">Telemarkedet bruger en række ord, der ikke betyder helt det, man tror.
   Her er de vigtigste oversat til almindeligt dansk.</p>
   {begrebslink()}
