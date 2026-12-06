@@ -79,13 +79,13 @@ mellem det gennemsnitlige og det bedste køb, hvis du måler på data alene.</p>
 <ul>
 <li><strong>Ingen binding.</strong> {S['uden_binding']} ud af {S['antal']} abonnementer er
 uden bindingsperiode.</li>
-<li><strong>eSIM.</strong> {S['med_esim']} udbydere tilbyder det, så du kan være i gang
+<li><strong>eSIM.</strong> {S['med_esim']} abonnementer har det, så du kan være i gang
 samme dag. <a href="/guides/esim/">Se hvordan eSIM virker</a>.</li>
 <li><strong>5G.</strong> {S['med_5g']} abonnementer inkluderer det uden tillæg.</li>
 </ul>
 
 <p>Til gengæld er EU-data værd at kigge på. Gennemsnittet ligger på {S['gns_eu']} GB, altså
-markant lavere end datamængden i Danmark. Rejser du, er det den kolonne, du skal tjekke
+klart lavere end datamængden i Danmark. Rejser du, er det den kolonne, du skal tjekke
 først. <a href="/guides/mobilabonnement-i-udlandet/">Læs om roaming og EU-regler</a>.</p>
 
 {t['prisfordeling']}
@@ -253,7 +253,7 @@ gennemgang af <a href="/guides/mobilabonnement-trods-rki/">mobilabonnement trods
 økonomisk pres.</li>
 <li><strong>Alder og folkeregisteradresse.</strong> Er du under 18, kræves der typisk en
 forælder som medunderskriver.</li>
-<li><strong>Hardware på afbetaling.</strong> Telefon med i aftalen vurderes markant
+<li><strong>Hardware på afbetaling.</strong> Telefon med i aftalen vurderes meget
 strengere, fordi beløbet er større. <a href="/mobilabonnement-med-telefon/">Køb den
 kontant i stedet</a>.</li>
 </ul>
@@ -306,7 +306,7 @@ på totalen, ikke på rabatprocenten.</p>
 <p>Familiepakker markedsføres med en rabat pr. ekstra simkort. Det lyder som en besparelse,
 men rabatten regnes af en udgangspris, der i forvejen ligger over markedet.</p>
 
-<p>Regnestykket, du skal lave, er simpelt: gang prisen på det billigste abonnement, der
+<p>Regnestykket, du skal lave, er simpelt: læg prisen sammen for de billigste abonnementer, der
 dækker hvert familiemedlems behov, og sammenlign totalen med familiepakken. I langt de
 fleste tilfælde vinder de separate abonnementer.</p>
 

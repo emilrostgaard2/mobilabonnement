@@ -14,7 +14,7 @@ def musik(D, t):
 {kr(D['pris_musik'])} kr. om måneden. Musiktjenester er langt billigere at få med end
 video, fordi de fylder næsten ingenting i datamængden — og fordi de koster mindre at købe
 separat. Regnestykket er stadig det samme: betaler du allerede for tjenesten, sparer du
-penge. Gør du ikke, betaler du for noget, du ikke bruger.</p>
+penge. Gør du ikke det, betaler du for noget, du ikke bruger.</p>
 </div>
 
 <h2>Musik er den billigste streaming at få med</h2>
@@ -201,7 +201,7 @@ værd at bruge sin opmærksomhed der.</p>
 
 <p>Der findes telefoner bygget specifikt til ældre brugere med store taster, høj lyd,
 kraftig vibration, høreapparatkompatibilitet og en nødopkaldsknap på bagsiden. De er ofte
-billigere end en almindelig smartphone og markant lettere at bruge.</p>
+billigere end en almindelig smartphone og meget lettere at bruge.</p>
 
 <p>Køb telefonen for sig og abonnementet for sig. Køber du dem samlet på afbetaling, binder
 du dig typisk i 24 eller 36 måneder, og så kan du ikke skifte, hvis behovet ændrer sig.
@@ -290,7 +290,7 @@ ikke mener, svaret altid er nej.</p>
 <li><strong>Du kan ikke lægge pengene ud.</strong> Skal du bruge en telefon nu og har ikke
 5.000 kr., er afbetaling en reel finansieringsform. Sammenlign den effektive rente med et
 almindeligt forbrugslån, før du beslutter dig — nogle gange er den faktisk lavere.</li>
-<li><strong>Der er en ægte hardwarerabat.</strong> Sker det, at telefonen sælges markant
+<li><strong>Der er en ægte hardwarerabat.</strong> Sker det, at telefonen sælges klart
 under kontantpris som del af pakken, kan totalen falde ud til pakkens fordel. Det er
 sjældent, men det findes. Regnestykket ovenfor afslører det på fem minutter.</li>
 </ul>
@@ -298,7 +298,7 @@ sjældent, men det findes. Regnestykket ovenfor afslører det på fem minutter.<
 <h2>Brugt telefon er det oversete alternativ</h2>
 
 <p>Den billigste vej til en god telefon er en brugt eller renoveret model, der er et par år
-gammel. Forskellen i hverdagsbrug mellem en toppmodel fra i år og en fra for tre år siden
+gammel. Forskellen i hverdagsbrug mellem en topmodel fra i år og en fra for tre år siden
 er lille for de fleste — kameraet er lidt bedre, og batteriet er nyere.</p>
 
 <p>Køber du brugt, sparer du typisk halvdelen, du undgår binding helt, og du kan lægge
@@ -349,7 +349,7 @@ op.</p>
 </tbody>
 </table>
 
-<p>Den afgørende linje er den anden. Alt andet er en afvejning — men umuligheden af at
+<p>Den vigtigste linje er den anden. Alt andet er en afvejning — men umuligheden af at
 overskride er en egenskab, intet abonnement kan give dig, uanset hvor mange spærringer du
 slår til.</p>
 
@@ -429,7 +429,7 @@ BLACK_FRIDAY = """
 <div class="udtag">
 <p><strong>Kort svar:</strong> Black Friday er sjældent den bedste tid at købe
 mobilabonnement. Markedet kører intropriser hele året, og november-tilbuddene er som regel
-den samme mekanik med en anden overskrift. Det, der derimod bliver markant billigere, er
+den samme mekanik med en anden overskrift. Det, der derimod bliver meget billigere, er
 telefoner. Vores råd: køb telefonen på Black Friday og abonnementet, når du har brug for
 det.</p>
 </div>

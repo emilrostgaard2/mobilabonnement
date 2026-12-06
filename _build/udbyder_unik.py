@@ -25,17 +25,17 @@ UNIK = {
              "<p>Det, der gør CBB interessant i en kategori fuld af discountselskaber, er "
              "ikke den laveste pris. Det er, at prisen holder. Store dele af markedet kører "
              "på kampagnepriser, der gælder tre eller seks måneder, hvorefter de stiger "
-             "markant. CBB har historisk holdt sig fra den model.</p>"
+             "kraftigt. CBB har historisk holdt sig fra den model.</p>"
              "<p>Forskellen er større, end den lyder. Et abonnement til 39 kr. i seks "
              "måneder og 99 kr. derefter koster i gennemsnit 69 kr. over et år. Et CBB-"
              "abonnement til 69 kr. hele vejen koster 69 kr. Prisen er den samme — men den "
-             "ene kræver, at du husker at genforhandle, og den anden gør ikke. For de fleste "
+             "ene kræver, at du husker at genforhandle, og den anden gør det ikke. For de fleste "
              "danskere er det forskellen mellem at spare pengene og at tro, man sparede dem.</p>"
              "<p>Vores anbefaling er derfor, at du sammenligner CBB på normalpris mod andres "
              "normalpris, ikke mod deres kampagnepris. Gør du det, ligger CBB konkurrencedygtigt "
              "i næsten alle datakategorier.</p>"),
             ("CBB-appen og datastop",
-             "<p>Appen er et reelt konkurrenceparameter i den billige ende, hvor kundeservice "
+             "<p>Appen er en reel konkurrenceparameter i den billige ende, hvor kundeservice "
              "ellers er skåret ind til benet. Hos CBB kan du se dit forbrug løbende, skifte "
              "abonnement op og ned fra måned til måned, og slå datastop til uden at kontakte "
              "nogen.</p>"
@@ -115,7 +115,7 @@ UNIK = {
              "du 89 kr. for mobilen og 130 kr. for to tjenester, er din reelle udgift 219 kr. "
              "Og så er Telmore til 199 kr. pludselig en besparelse.</p>"
              "<p>Vender du regnestykket om og kun bruger én af de inkluderede tjenester, "
-             "betaler du markant over. Det er derfor, vi anbefaler at lave udregningen på "
+             "betaler du klart over. Det er derfor, vi anbefaler at lave udregningen på "
              "papir før bestilling — ikke efter. Tag kun de tjenester med, du reelt ser, og "
              "husk at trække fra, hvis du deler et abonnement med din husstand i forvejen.</p>"),
             ("Pakkens indhold kan ændre sig — sæt en påmindelse",
@@ -149,7 +149,7 @@ UNIK = {
         "sektioner": [
             ("Tjek dækningen før du bestiller — det er ikke en formalitet",
              "<p>Ved de fleste udbydere er dækningstjek et godt råd. Ved Oister er det "
-             "afgørende, og det er den ene ting, vi vil have dig til at gøre, før du "
+             "nødvendigt, og det er den ene ting, vi vil have dig til at gøre, før du "
              "bestiller.</p>"
              "<p>3's net er bygget med en anden prioritering end TDC NET: fokus på kapacitet "
              "og hastighed der, hvor der er mange mennesker, frem for maksimal geografisk "
@@ -184,7 +184,7 @@ UNIK = {
         "net_note": ("Lebara er en international MVNO, der lejer sig ind på et af de danske "
                      "netværk. Netværksaftaler for MVNO'er kan blive genforhandlet, og derfor "
                      "bør du tjekke den aktuelle netværksangivelse på Lebaras egen side, hvis "
-                     "dækning er afgørende for dit valg."),
+                     "dækning afgør dit valg."),
         "skift_note": ("Skifter du til Lebara på grund af udlandsopkald, så tjek landelisten "
                        "for netop dine numre <em>før</em> du opsiger noget. Det er den "
                        "hyppigste kilde til skuffelse: abonnementet dækker landet, men kun "
@@ -200,7 +200,7 @@ UNIK = {
              "<p><strong>Opkald til udlandet</strong> er, når du sidder i Danmark og ringer til "
              "et nummer i et andet land. Det er ikke reguleret, det er ikke inkluderet i "
              "almindelig fri tale, og priserne varierer med flere hundrede procent mellem "
-             "selskaberne. Det er her, Lebara er bygget, og det er her, forskellen kan løbe op "
+             "selskaberne. Det er det, Lebara er bygget til, og det er her, forskellen kan løbe op "
              "i hundredvis af kroner om måneden for en familie med bånd til udlandet.</p>"),
             ("Sådan læser du landelisten rigtigt",
              "<p>To abonnementer med 1.000 udlandsminutter kan være vidt forskellige "
@@ -226,7 +226,7 @@ UNIK = {
         "net_note": ("Greentel er en MVNO — et selskab uden eget mobilnet, der lejer kapacitet "
                      "hos en af de tre danske netværksejere. Vi angiver ikke et net her uden "
                      "at have verificeret det, fordi MVNO-aftaler bliver genforhandlet. Tjek "
-                     "den aktuelle angivelse hos Greentel, hvis dækning er afgørende."),
+                     "den aktuelle angivelse hos Greentel, hvis dækning er det vigtigste for dig."),
         "skift_note": ("Hos en lille udbyder som Greentel er kundeservice digital og "
                        "begrænset. Sørg for at have adgang til din mail og dit MitID, når du "
                        "bestiller, så du kan klare oprettelsen uden at skulle vente på svar."),
@@ -274,7 +274,7 @@ UNIK = {
         "sektioner": [
             ("EU-data: det Duka gør anderledes",
              "<p>Et punkt, der er værd at fremhæve ved Duka, er behandlingen af EU-data. Hos "
-             "mange danske udbydere er datamængden i EU markant lavere end i Danmark — du kan "
+             "mange danske udbydere er datamængden i EU meget lavere end i Danmark — du kan "
              "have 100 GB herhjemme og 15 GB på rejsen. Det opdager folk typisk på tredjedagen "
              "af ferien.</p>"
              "<p>Flere af Dukas abonnementer har den samme datamængde i EU som i Danmark, "
@@ -354,7 +354,7 @@ UNIK = {
              "dig. Det ændrer, hvordan du bruger abonnementet — og for de fleste til det bedre.</p>"
              "<p>Fordi alt ligger i appen, kan du skifte abonnement, slå datastop til, "
              "bestille et eSIM og se dit forbrug uden at tale med nogen. Ingen telefonkø, "
-             "ingen åbningstider. Det gør det også markant nemmere at optimere løbende, og det "
+             "ingen åbningstider. Det gør det også meget nemmere at optimere løbende, og det "
              "er værd at bruge aktivt: den største enkeltbesparelse på mobilabonnement er "
              "stadig at flytte ned i datamængde, når man opdager, at man ikke bruger den, man "
              "betaler for.</p>"

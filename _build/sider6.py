@@ -86,7 +86,7 @@ egentlige risiko, ikke taletiden.</p>
 
 <p>Flere udbydere sælger et ekstra kort, der deler abonnementets data med et ur, en tablet
 eller en bil. Tjek to ting: om det deler datapuljen eller har sin egen, og om der er et
-månedligt gebyr. Deler det puljen, er det samme datamængde, der nu skal dække flere
+månedligt gebyr. Deler det puljen, er det den samme datamængde, der nu skal dække flere
 enheder.</p>
 
 <p>Se hvordan det spiller ind i en husstand på vores side om
@@ -135,7 +135,7 @@ virker, er det abonnementet.</p>
 <table>
 <thead><tr><th>Symptom</th><th>Sandsynlig årsag</th><th>Løsning</th></tr></thead>
 <tbody>
-<tr><td>Ingen service overalt</td><td>Simkort eller registrering</td><td>Genstart, tjek kortet sidder rigtigt</td></tr>
+<tr><td>Ingen service overalt</td><td>Simkort eller registrering</td><td>Genstart, og tjek, at kortet sidder rigtigt</td></tr>
 <tr><td>Ingen service ét sted</td><td>Dækningshul</td><td>Tjek nettets dækningskort på adressen</td></tr>
 <tr><td>Dårligt signal indendørs</td><td>Bygningens mure</td><td>Slå wi-fi-opkald til</td></tr>
 <tr><td>Signal men ingen data</td><td>APN-indstilling eller datastop</td><td>Tjek APN og om datastop er aktivt</td></tr>
@@ -157,10 +157,10 @@ afstand til masten, hvor mange der er på nettet samtidig, bygningens materialer
 telefons modem.</p>
 
 <p>Før du klager, så mål hastigheden tre gange på forskellige tidspunkter. Én måling siger
-ikke meget. Ligger du konsekvent under 3 Mbit på et sted med god dækning ifølge kortet, er
+ikke meget. Ligger du konsekvent under 3 Mbit/s på et sted med god dækning ifølge kortet, er
 der noget galt — så er det værd at kontakte udbyderen med tallene i hånden.</p>
 
-<p>Husk også, at du sjældent har brug for meget. 5-10 Mbit rækker til video i HD, og 2 Mbit
+<p>Husk også, at du sjældent har brug for meget. 5-10 Mbit/s rækker til video i HD, og 2 Mbit/s
 til almindelig browsing. <a href="/speedtest/">Se hvad dine tal betyder</a>.</p>
 
 <h2>Kan ikke ringe eller sende sms</h2>
@@ -378,7 +378,7 @@ desuden skifte abonnement undervejs, hvis priserne falder. Se hele gennemgangen 
 <li><strong>Du kan ikke lægge pengene ud.</strong> Skal du bruge en telefon nu, er
 afbetaling en reel finansieringsform. Sammenlign den effektive rente med et almindeligt
 forbrugslån.</li>
-<li><strong>Der er en ægte hardwarerabat.</strong> Sælges telefonen markant under
+<li><strong>Der er en ægte hardwarerabat.</strong> Sælges telefonen klart under
 kontantpris som del af pakken, kan totalen falde ud til pakkens fordel. Regnestykket
 ovenfor afslører det på fem minutter.</li>
 </ul>

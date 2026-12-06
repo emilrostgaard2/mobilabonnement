@@ -276,6 +276,123 @@ def omtale_sektion(h="h2"):
 <ul class="pilliste">{li}</ul>"""
 
 
+_TS = r"(?:\u2014|&mdash;|&#8212;)"
+_TS_RE = re.compile(r"(\S?)[ \u00a0]*" + _TS + r"[ \u00a0]*")
+
+
+def _ts(tekst, skille):
+    """Erstat lange tankestreger. `skille` er det, der sættes i stedet midt i en sætning:
+    ', ' i løbende tekst, ': ' i overskrifter og ' – ' i titler. Står stregen alene
+    (en tom tabelcelle) eller efter et andet tegn, bliver den til en kort streg eller et mellemrum."""
+    def ret(m):
+        foer = m.group(1)
+        efter = m.string[m.end():m.end() + 1]
+        if not foer or foer in ">\"'(" or not efter or efter in "<\"')":
+            return foer + "–"                      # alene i en celle eller en attribut
+        if foer in ",.:;!?":
+            return foer + " "                      # der står allerede et tegn
+        return foer + skille
+    return _TS_RE.sub(ret, tekst)
+
+
+def _ts_ld(node, noegle=None, sp=False):
+    """Samme regler i JSON-LD: navne og overskrifter som titler, spørgsmål som overskrifter."""
+    if isinstance(node, dict):
+        q = node.get("@type") == "Question"
+        return {k: _ts_ld(v, k, q) for k, v in node.items()}
+    if isinstance(node, list):
+        return [_ts_ld(v, noegle, sp) for v in node]
+    if isinstance(node, str) and "\u2014" in node:
+        if noegle in ("name", "headline", "alternateName", "alternativeHeadline"):
+            return _ts(node, ": " if sp else " – ")
+        return _ts(node, ", ")
+    return node
+
+
+_ALLE_RE = re.compile(r"(^|[>\"“(]|[.!?:] |, | )(\d+) (?:ud )?af \2 (abonnementer|internettilbud|tilbud|selskaber)")
+
+
+def _kildelinks_follow(html):
+    """Links til kilder skal kunne følges: kun rel="noopener". Betalte links (sponsored) røres ikke."""
+    def ret(m):
+        tag = m.group(0)
+        rel = re.search(r'rel="([^"]*)"', tag)
+        if not rel or "sponsored" in rel.group(1) or "nofollow" not in rel.group(1):
+            return tag
+        ny = " ".join(t for t in rel.group(1).split() if t != "nofollow") or "noopener"
+        return tag.replace(rel.group(0), f'rel="{ny}"')
+    return re.sub(r'<a\b[^>]*\bhref="https?://(?!telemobil\.dk)[^"]*"[^>]*>', ret, html)
+
+
+_KILDER_IKKE = ("/", "/kontakt/", "/cookiepolitik/", "/privatlivspolitik/", "/om-os/", "/presse/",
+                "/rettelser/", "/saadan-tjener-vi-penge/", "/metode/", "/guides/", "/bredbaand/guides/",
+                "/sammenlign/", "/ordbog/", "/404.html")
+
+
+def _indsaet_kilder(sti, html):
+    """Prissider uden egen kildeliste får en kort, sand en: hvor tallene på siden kommer fra."""
+    if (sti in _KILDER_IKKE or sti.startswith("/om/") or sti in NOINDEX or "</main>" not in html
+            or "Kilder og grundlag" in html or 'class="kildeliste"' in html):
+        return html
+    net = sti.startswith(("/bredbaand/", "/internet-priser/"))
+    if net:
+        egne = [f"Priser, hastigheder og vilkår for internet er hentet fra selskabernes egne datafeeds via "
+                f"Adtraction, senest {e(bb_dato())}. Prisen det første år er regnet af Telemobil."]
+    else:
+        egne = [f"Priser, datamængder og vilkår er hentet fra selskabernes egne datafeeds via Adtraction, "
+                f"senest {e(OPDATERET)}. Snitprisen over 12 måneder er regnet af Telemobil."]
+    navne = ["bbk"] if "Bredbåndskortlægning" in html else []
+    blok = f'<section class="sektion baand-smal artikel">{kilder(navne, egne)}</section>'
+    i = html.rfind("</main>")
+    return html[:i] + blok + "\n" + html[i:]
+
+
+def _sprogvask(html):
+    """Retter det, skabelonerne ikke selv kan se: '59 af 59 abonnementer' og 'alle 2'."""
+    def alle(m):
+        foer, n, ord_ = m.group(1), m.group(2), m.group(3)
+        stort = foer.strip() in ("", ">", '"', "“", "(") or foer[:1] in ".!?:"
+        if n == "1":
+            return m.group(0)
+        t = ("Begge " if n == "2" else f"Alle {n} ") + ord_
+        return foer + (t if stort else t[0].lower() + t[1:])
+    html = _kildelinks_follow(html)
+    html = _ALLE_RE.sub(alle, html)
+    html = re.sub(r"(?<![\d.,/=\-])(\d{1,3})(\d{3}) kr\.", r"\1.\2 kr.", html)
+    html = re.sub(r"\b([Aa])lle 2 (abonnementer|tilbud|selskaber)", lambda m: ("Begge " if m.group(1) == "A" else "begge ") + m.group(2), html)
+    return html
+
+
+def _uden_tankestreg(html):
+    """Ingen lange tankestreger nogen steder på sitet: titler, overskrifter, brødtekst,
+    attributter og schema. Synlig FAQ og FAQ-schema behandles ens, så de stadig matcher."""
+    if "\u2014" not in html and "&mdash;" not in html and "&#8212;" not in html:
+        return html
+    gemt = []
+
+    def gem(tekst):
+        gemt.append(tekst)
+        return f"\x00{len(gemt) - 1}\x00"
+
+    def ld(m):
+        try:
+            data = _ts_ld(json.loads(m.group(2)))
+        except ValueError:
+            return gem(m.group(0))
+        return gem(m.group(1) + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + m.group(3))
+    html = re.sub(r'(<script type="application/ld\+json">)(.*?)(</script>)', ld, html, flags=re.S)
+    html = re.sub(r"<style\b.*?</style>", lambda m: gem(m.group(0)), html, flags=re.S)
+    html = re.sub(r"<script\b.*?</script>", lambda m: gem(_ts(m.group(0), ", ")), html, flags=re.S)
+    html = re.sub(r"<title>.*?</title>", lambda m: gem(_ts(m.group(0), " – ")), html, flags=re.S)
+    html = re.sub(r'<meta (?:property|name)="(?:og|twitter):title" content="[^"]*">',
+                  lambda m: gem(_ts(m.group(0), " – ")), html)
+    html = re.sub(r"<(h[1-6]|summary)\b[^>]*>.*?</\1>", lambda m: gem(_ts(m.group(0), ": ")), html, flags=re.S)
+    # Linktekster og korte etiketter læses som "emne: uddybning", ikke som en sætning.
+    html = re.sub(r"<a\b[^>]*>.*?</a>", lambda m: _ts(m.group(0), ": "), html, flags=re.S)
+    html = _ts(html, ", ")
+    return re.sub(r"\x00(\d+)\x00", lambda m: gemt[int(m.group(1))], html)
+
+
 def skriv(sti, html, prioritet="0.7", hyppighed="weekly", i_sitemap=True):
     # Kategoriteksterne indeholder pladsholdere til tabeller, der først kan
     # beregnes her. Løses ét sted frem for i hver enkelt sidebygger.
@@ -283,12 +400,16 @@ def skriv(sti, html, prioritet="0.7", hyppighed="weekly", i_sitemap=True):
         html = indsaet_kattabeller(html)
     html = _pak_tabeller(html)
     html = _indsaet_citat(sti, html)
+    if "Kort svar" not in html and 'id="kort-svar">' in html:
+        html = html.replace('id="kort-svar">', 'id="kort-svar"><strong>Kort svar:</strong> ', 1)
     html = _indsaet_gennemgang(sti, html)
+    html = _indsaet_kilder(sti, html)
     skabelon.UDVALG_SIDE.clear()
     html = _ret_ampersand(html)
     html = _fjern_dobbelt_maerke(html).replace("[[FRI_BEV]]", str(D["fri_bev"]))
     html = _indsaet_krydslinks(sti, html)
     html = _indsaet_kontekstlink(sti, html)
+    html = _uden_tankestreg(_sprogvask(html))
     if _tynd_side(sti):
         # Search Console (okt. 2026): Google crawlede ikke disse sider. De er
         # næsten ens skabeloner (driftsstatus) eller sideinddeling (guides/side-2).
@@ -475,6 +596,11 @@ except (FileNotFoundError, ValueError):
 site = indlaes("site.json")
 ud_data = indlaes("udbydere.json")
 ab_data = indlaes("abonnementer.json")
+for _a in (ab_data.get("abonnementer", []) if isinstance(ab_data, dict) else ab_data):
+    if isinstance(_a, dict) and _a.get("tale") == "1 timer":
+        _a["tale"] = "1 time"
+    if isinstance(_a, dict) and _a.get("streaming"):
+        _a["streaming"] = [re.sub(r"^Inkl ", "Inkl. ", t) for t in _a["streaming"]]
 
 
 def _manuelle_priser(liste):
@@ -993,7 +1119,7 @@ def artikelld(sti, titel, beskrivelse, ordtal=None, emne=None, billede=None):
     g = next((x for x in globals().get("GUIDER", []) if x[0] == sti), None)
     if emne is None:
         internet = (sti.startswith(("/bredbaand", "/internet-priser")) or sti in INTERNET_GUIDER
-                    or (g is not None and g[5] in {"Bredbånd", "Internet", "Wifi", "Hotspot",
+                    or (g is not None and g[5] in {"Bredbånd", "Internet", "Wi-fi", "Hotspot",
                                                    "Gaming", "Flytning"}))
         emne = "Internet" if internet else "Mobilabonnement"
     if not billede and g is not None:
@@ -1550,7 +1676,7 @@ SIDEBILLEDER = {
     "uden-binding": {
         "alt": "Et par sidder ved et blomstermarked og taler sammen med telefonerne "
                "liggende på bordet",
-        "h2": "Ingen binding betyder ikke ingen opsigelsesvarsel",
+        "h2": "Ingen binding betyder ikke intet opsigelsesvarsel",
         "tekst": [
             "De to ting forveksles konstant. Ingen binding betyder, at du ikke har "
             "forpligtet dig til at blive et bestemt antal måneder. Opsigelsesvarslet er "
@@ -1596,7 +1722,7 @@ SIDEBILLEDER = {
                "telefoner og en tablet",
         "h2": "Meget data, ingen binding — og et nummer der kan flyttes",
         "tekst": [
-            "Unge bruger markant mere data end gennemsnittet, fordi mere af forbruget "
+            "Unge bruger meget mere data end gennemsnittet, fordi mere af forbruget "
             "ligger uden for wi-fi: musik i bussen, video i pauserne, navigation og "
             "deling af forbindelsen til en bærbar. 30 til 50 GB er et realistisk "
             "udgangspunkt, hvor 10 GB ofte er for lidt.",
@@ -1613,7 +1739,7 @@ SIDEBILLEDER = {
         "tekst": [
             "Det er den ene side på hele sitet, hvor prisen ikke afgør rækkefølgen alene. "
             "De billigste udbydere sparer penge ved kun at have digital kundeservice — "
-            "chat, e-mail og selvbetjening i en app. Er telefonen et redskab og ikke en "
+            "chat, mail og selvbetjening i en app. Er telefonen et redskab og ikke en "
             "hobby, er et telefonnummer til kundeservice mere værd end tyve kroner.",
             "Tre ting kan alle udbydere ordne gratis over telefonen, og de er værd at "
             "bede om fra start: spærring for overtakserede numre, spærring for udgående "
@@ -1673,7 +1799,7 @@ SIDEBILLEDER = {
             "Abonnementet med tjenesten koster typisk 40 til 80 kr. mere om måneden "
             "end det samme abonnement uden — omtrent hvad tjenesten koster alene.",
             "Regnestykket er enkelt: betaler du allerede for tjenesten, sparer du "
-            "reelt pengene. Gør du ikke, betaler du for noget nyt. Og skifter du "
+            "reelt pengene. Gør du ikke det, betaler du for noget nyt. Og skifter du "
             "abonnement senere, forsvinder tjenesten med det.",
         ],
         "link": ("/mobilabonnement-med-streaming/", "Alle abonnementer med streaming"),
@@ -1939,7 +2065,7 @@ def prisaendringer(maks=8):
         return f"""
   <h2 id="aendringer">Ændringer siden sidste måling</h2>
   <p class="krydslink">Ingen af de {len(nu["priser"])} abonnementer har ændret pris
-  siden {e(foer["dato"])}. Vi måler to gange i døgnet — se hele udviklingen på
+  siden {e(dansk_dato(date.fromisoformat(foer["dato"])))}. Vi måler to gange i døgnet — se hele udviklingen på
   <a href="/prisudvikling/">prisudvikling</a>.</p>"""
 
     aendret.sort(key=lambda x: (x[2] - x[1]))
@@ -2268,7 +2394,7 @@ def toplister_billigste():
             beskriv=lambda a: f"fri data, "
                               f"{('fri tale' if a.get('tale') == 'fri' else 'begrænset tale')}"
                               f"{', 5G' if a.get('femg') else ''}",
-            indledning="Fri data uden loft. Bemærk, at prisen springer markant "
+            indledning="Fri data uden loft. Bemærk, at prisen springer tydeligt "
                        "op i forhold til de store abonnementer med loft.")
 
     # Bedst bedømte — den liste konkurrenten også har, men uden krydsanalyse
@@ -2601,10 +2727,10 @@ def tabel_udlandstakster():
     Tallene er intervaller, fordi de varierer mellem selskaberne. Vi angiver
     dem som intervaller frem for at opfinde præcision, vi ikke har."""
     raekker = [
-        ("EU, Norge, Island, Liechtenstein", "0 kr.", "Indgår i fri tale hos alle danske selskaber",
-         "Reguleret af EU. Du betaler samme takst som til danske numre."),
+        ("EU-lande", "Højst 0,19 euro plus moms", "Ikke altid, tjek dit abonnement",
+         "EU har et prisloft for opkald fra dit hjemland til et andet EU-land."),
         ("Storbritannien", "1-3 kr./min.", "Nej", "Ikke længere omfattet af EU-reglerne efter brexit."),
-        ("Schweiz", "1-4 kr./min.", "Nej", "Ligger geografisk i EU, men er ikke med i aftalen."),
+        ("Schweiz", "1-4 kr./min.", "Nej", "Ligger geografisk i Europa, men er ikke med i aftalen."),
         ("USA og Canada", "2-6 kr./min.", "Nej", "Ofte billigere end mange EU-nabolande uden for aftalen."),
         ("Tyrkiet", "4-12 kr./min.", "Nej", "En af de dyrere destinationer fra Danmark."),
         ("Øvrige Europa", "3-10 kr./min.", "Nej", "Serbien, Ukraine, Albanien med flere."),
@@ -2636,12 +2762,12 @@ def tabel_bredbaand_sammenlign():
     """Mobilt bredbånd mod fiber og coax — de tal der afgør valget."""
     raekker = [
         ("Hastighed ned", "50-300 Mbit/s", "300-1000 Mbit/s", "Fiber vinder klart"),
-        ("Hastighed op", "10-50 Mbit/s", "300-1000 Mbit/s", "Afgørende ved videomøder og upload"),
-        ("Svartid", "10-40 ms", "2-10 ms", "Mærkes ved online spil, ikke ved streaming"),
+        ("Hastighed op", "10-50 Mbit/s", "300-1000 Mbit/s", "Vigtigt ved videomøder og upload"),
+        ("Svartid", "10-40 ms", "2-10 ms", "Mærkes ved onlinespil, ikke ved streaming"),
         ("Stabilitet i myldretid", "Svinger med masten", "Konstant", "Mobilt deler kapacitet med naboerne"),
         ("Installation", "Sæt stikket i", "Gravearbejde eller tekniker", "Mobilt er klar samme dag"),
         ("Binding", "Ofte ingen", "Højst 6 måneder", "Mobilt er lettere at fortryde"),
-        ("Kan flyttes med", "Ja", "Nej", "Afgørende for lejeboliger og sommerhuse"),
+        ("Kan flyttes med", "Ja", "Nej", "Vigtigt i lejeboliger og sommerhuse"),
         ("Datamængde", "Ofte et loft", "Ubegrænset", "Den hyppigste ubehagelige overraskelse"),
     ]
     krop = ""
@@ -3010,7 +3136,7 @@ def statistik():
         stigninger = [a["pris"] - a["intro_pris"] for a in intro]
         s["gns_stigning"] = round(sum(stigninger) / len(stigninger))
         s["maks_stigning"] = max(stigninger)
-        s["gns_intro_mdr"] = round(sum(a["intro_mdr"] for a in intro) / len(intro), 1)
+        s["gns_intro_mdr"] = str(round(sum(a["intro_mdr"] for a in intro) / len(intro), 1)).replace(".", ",")
     else:
         s["gns_stigning"] = s["maks_stigning"] = 0
         s["gns_intro_mdr"] = 0
@@ -3119,15 +3245,20 @@ except (FileNotFoundError, ValueError):
     BREDBAAND = {"abonnementer": [], "hentet": None}
 
 BB = BREDBAAND.get("abonnementer", [])
+# Feednavne som "5G internet til kun 249 kr/md" gentager prisen og bliver forkerte,
+# når prisen ændrer sig. Prisen står i sin egen kolonne.
+for _a in BB:
+    if isinstance(_a.get("navn"), str):
+        _a["navn"] = re.sub(r"\s+til\s+kun\s+\d+\s*kr\.?\s*/\s*md\.?", "", _a["navn"]).strip()
 
-TEK_NAVN = {"fiber": "Fibernet", "coax": "Kabel-internet", "5g": "5G internet",
-            "4g": "4G internet", "dsl": "DSL"}
+TEK_NAVN = {"fiber": "Fibernet", "coax": "Kabel-internet", "5g": "5G-internet",
+            "4g": "4G-internet", "dsl": "DSL"}
 TEK_SIDER = [
     ("fiber", "Fibernet", "fibernet",
      "Fibernet er den hurtigste og mest stabile forbindelse — hvis den er "
      "gravet ned til din adresse."),
-    ("5g", "5G internet", "5g",
-     "5G internet er en router, du sætter i stikkontakten. Ingen gravearbejde, "
+    ("5g", "5G-internet", "5g",
+     "5G-internet er en router, du sætter i stikkontakten. Intet gravearbejde, "
      "ingen tekniker, klar samme dag."),
     ("coax", "Kabel-internet", "kabel-internet",
      "Kabel-internet kører gennem tv-kablet, også kaldet coax eller antennestik. "
@@ -3156,7 +3287,7 @@ def bb_engangs(a):
 
 
 def bb_data_gb(a):
-    """Dataloft i GB, når abonnementets navn oplyser et ("5G internet - 500 GB")."""
+    """Dataloft i GB, når abonnementets navn oplyser et ("5G-internet - 500 GB")."""
     m = _DATA_RE.search(a.get("navn") or "")
     return int(m.group(1).replace(".", "")) if m else None
 
@@ -3232,7 +3363,7 @@ def vejviser(aktuel=""):
                 ("/bredbaand/fibernet/", "Billigste fibernet",
                  f"fra {kr(min(round(bb_aarspris(a) / 12) for a in fiber))} kr."))
         if femg:
-            veje.append(("/bredbaand/5g/", "Billigste 5G internet", "klar samme dag"))
+            veje.append(("/bredbaand/5g/", "Billigste 5G-internet", "klar samme dag"))
         if coax:
             veje.append(
                 ("/bredbaand/kabel-internet/", "Kabel-internet (coax)",
@@ -3441,6 +3572,8 @@ verificeret, vil vi ikke gætte — se udbyderens egne vilkår, eller
 
 
 # Kun URL'er vi har verificeret. Vi linker aldrig til noget, vi ikke har tjekket.
+KILDER_UDEN_LINK = {"meremobil_bf25", "mobilsiden_bf25", "telebranchen_bf25"}
+
 KILDER = {
     "teleankenaevnet": ("Teleankenævnet", "https://teleanke.dk/",
                         "Privat godkendt ankenævn for klager på teleområdet"),
@@ -3479,7 +3612,11 @@ def kilder(noegler=None, egne=None):
     li = ""
     for n in (noegler or []):
         navn, url, hvad = KILDER[n]
-        li += (f'<li><a href="{url}" rel="noopener nofollow" target="_blank">{e(navn)}</a>'
+        if n in KILDER_UDEN_LINK:
+            # Medier, der selv sammenligner abonnementer: nævnes som kilde, men uden link.
+            li += f'<li>{e(navn)} <span class="kilde-hvad">{e(hvad)}</span></li>'
+            continue
+        li += (f'<li><a href="{url}" rel="noopener" target="_blank">{e(navn)}</a>'
                f' <span class="kilde-hvad">{e(hvad)}</span></li>')
     for tekst in (egne or []):
         li += f'<li><span class="kilde-egen">Eget grundlag</span> {tekst}</li>'
@@ -3662,7 +3799,7 @@ def forside_internet():
     median = aarv[len(aarv) // 2] if len(aarv) % 2 else round((aarv[len(aarv) // 2 - 1] + aarv[len(aarv) // 2]) / 2)
     selskaber = len({a["udbyder"] for a in BB})
     fliser = [("/bredbaand/", "Billigste bredbånd", f"Alle {len(BB)} tilbud sorteret efter pris")]
-    for t, sti, navn in (("fiber", "/bredbaand/fibernet/", "Fibernet"), ("5g", "/bredbaand/5g/", "5G internet"),
+    for t, sti, navn in (("fiber", "/bredbaand/fibernet/", "Fibernet"), ("5g", "/bredbaand/5g/", "5G-internet"),
                          ("coax", "/bredbaand/kabel-internet/", "Kabel-internet")):
         if tek.get(t):
             fliser.append((sti, navn, f"Fra {kr(fra(t))} kr./md. i snit det første år"))
@@ -3670,7 +3807,7 @@ def forside_internet():
         ("/internet-priser/", "Internet priser", "Hvad koster internet lige nu?"),
         ("/bredbaand/adressetjek/", "Tjek din adresse", "Se hvad du kan få, hvor du bor"),
         ("/bredbaand/udbydere/", "Internetudbydere", f"{selskaber} selskaber side om side"),
-        ("/bredbaand/guides/", "Guides til internet", "Hastighed, wifi, flytning og opsigelse"),
+        ("/bredbaand/guides/", "Guides til internet", "Hastighed, wi-fi, flytning og opsigelse"),
     ]
     top5 = "".join(
         f'<li><span class="fi-navn"><b>{e(a["udbyder_navn"])}</b> {e(TEK_NAVN.get(a["teknologi"], a["teknologi"]))}'
@@ -3964,8 +4101,8 @@ def byg_fridata():
         {"sp": "Hvornår kan fri data betale sig?",
          "sv": _fri_breakeven_svar()},
         {"sp": "Hvad sker der, når man rammer fair use-grænsen?",
-         "sv": "Hastigheden sættes ned resten af måneden: til 128 Kbit/s hos Telmore og Flexii og til 1 Mbit/s "
-               "hos YouSee, ifølge selskabernes egne vilkår. 128 Kbit/s rækker kun til beskeder, mens 1 Mbit/s "
+         "sv": "Hastigheden sættes ned resten af måneden: til 128 kbit/s hos Telmore og Flexii og til 1 Mbit/s "
+               "hos YouSee, ifølge selskabernes egne vilkår. 128 kbit/s rækker kun til beskeder, mens 1 Mbit/s "
                "også kan bruges til mail og musik."},
         {"sp": "Kan jeg bruge fri data som hotspot?",
          "sv": "Hos de fleste danske udbydere ja, men tjek vilkårene. Nogle abonnementer begrænser deling til "
@@ -3976,7 +4113,7 @@ def byg_fridata():
 {pristabel(udvalg, UMAP,
            titel="Fri data sammenlignet",
            undertitel="Listen viser abonnementer med fri data. Fjern filtret for også at se "
-                      "de store abonnementer fra 50 GB — de er ofte markant billigere.",
+                      "de store abonnementer fra 50 GB — de er ofte meget billigere.",
            billigst_id=min(fri, key=lambda a: a['pris'])['id'] if fri else None,
            forvalg={"data": ["fri"]})}
 
@@ -4316,7 +4453,7 @@ def byg_streamingoversigt():
 </section>
 <section class="sektion baand-smal">{forfatterboks()}{afsloering()}</section>"""
     return skriv(sti, shell(
-        sti=sti, titel=f"Streamingtjenester i mobilabonnementer — {len(TJENESTER)} tjenester sammenlignet",
+        sti=sti, titel=f"Streaming i mobilabonnementer — {len(TJENESTER)} tjenester sammenlignet",
         beskrivelse=("Se hvilke mobilabonnementer der inkluderer Netflix, HBO Max, Disney+, "
                      "Viaplay og andre streamingtjenester. Én oversigt pr. tjeneste."),
         opdateret=OPDATERET,
@@ -4355,7 +4492,7 @@ TJENESTE_EGET = {
                 "på grund af én bestemt rettighed, så tjek hvor længe aftalen løber."),
     "TV 2 Play": ("TV 2 Play har flere niveauer, fra basis til pakker med sport og flere "
                   "kanaler. Det er sjældent tydeligt i mobilabonnementets markedsføring, "
-                  "hvilket niveau der indgår — spørg, hvis det er afgørende.",
+                  "hvilket niveau der indgår — spørg, hvis det afgør dit valg.",
                   "Dansk indhold, nyheder og sport er styrken. Ser du primært "
                   "internationale serier, dækker tjenesten ikke dit behov alene."),
 }
@@ -4387,7 +4524,7 @@ TJENESTE_DYBDE = {
                 "grund af én bestemt sportsrettighed, så tjek hvor længe aftalen løber."),
     "TV 2 Play": ("TV 2 Play har flere niveauer, fra basis til pakker med sport og flere kanaler. "
                   "Det er sjældent tydeligt i mobilabonnementets markedsføring, hvilket niveau "
-                  "der indgår — spørg, hvis det er afgørende.",
+                  "der indgår — spørg, hvis det afgør dit valg.",
                   "Dansk indhold og nyheder er tjenestens styrke. Ser du primært internationale "
                   "serier, dækker den ikke dit behov alene."),
     "Nordisk Film+": ("Nordisk Film+ er en mindre tjeneste med nordisk indhold. Den er billig at "
@@ -4461,7 +4598,7 @@ def byg_tjenesteside(tjeneste):
         datarows = ("<tr><td>Normal</td><td>ca. 70 MB</td><td>ca. 700 timer</td></tr>"
                     "<tr><td>Høj</td><td>ca. 100-150 MB</td><td>ca. 350-500 timer</td></tr>"
                     "<tr><td>Tabsfri</td><td>ca. 350 MB</td><td>ca. 140 timer</td></tr>")
-        datanote = ("Lyd fylder så lidt, at datamængden sjældent er afgørende. Henter du "
+        datanote = ("Lyd fylder så lidt, at datamængden sjældent afgør valget. Henter du "
                     "indhold offline på wi-fi, koster det ingenting på farten.")
 
     if planer:
@@ -4516,7 +4653,7 @@ def byg_tjenesteside(tjeneste):
                 "vi henter, så deres priser fremgår ikke af vores tabeller.")},
         {"sp": f"Kan det betale sig at få {tjeneste} med i mobilabonnementet?",
          "sv": f"Det afhænger af merprisen mod at købe {tjeneste} separat. Betaler du allerede "
-               "for tjenesten, er et bundle ofte billigere. Gør du ikke, betaler du for noget, "
+               "for tjenesten, er et bundle ofte billigere. Gør du ikke det, betaler du for noget, "
                "du ikke bruger."},
         {"sp": f"Hvad sker der med {tjeneste}, hvis jeg opsiger abonnementet?",
          "sv": "Adgangen stopper sammen med mobilabonnementet. Din profil og historik ligger "
@@ -4536,8 +4673,8 @@ def byg_tjenesteside(tjeneste):
     if ref:
         benchmark = (f'<div class="tip"><h3>Regnestykket: hvad koster det uden?</h3>'
                      f'<p>Det billigste abonnement uden streamingtillæg i vores sammenligning '
-                     f'er <strong>{e(uref["navn"])} {e(ref["navn"])}</strong> med '
-                     f'{gb_tekst(ref["data_gb"])} til {kr(gns12(ref))} kr. om måneden. Læg '
+                     f'er <strong>{e(uref["navn"])} {e(ref["navn"])}</strong>'
+                     f'{"" if "GB" in ref["navn"] else " med " + gb_tekst(ref["data_gb"])} til {kr(gns12(ref))} kr. om måneden. Læg '
                      f'prisen på {e(tjeneste)} oveni, og du har det tal, et bundle skal slå. '
                      'Er bundlet dyrere, betaler du for bekvemmelighed — ikke for indhold.</p></div>')
 
@@ -4680,7 +4817,7 @@ def byg_netvaerksoversigt():
 <section class="sektion baand">
   <div class="sektion-hoved afslør"><span class="etiket">Mobilnetværk</span>
   <h2>Der findes kun tre mobilnet i Danmark</h2>
-  <p class="led">Alle andre selskaber lejer sig ind hos en af dem. Vælger du udbyder,
+  <p class="led">Alle andre selskaber lejer sig ind på et af dem. Vælger du udbyder,
   vælger du reelt to ting: et net og et selskab.</p></div>
   <div class="kortgitter kg-3">{kort}</div>
 </section>
@@ -4806,12 +4943,12 @@ def byg_netvaerksside(n):
     if not planer:
         return
     billigst_n = planer[0]
-    liste = ", ".join(u["navn"] for u in selskaber) or "ingen i vores sammenligning"
+    liste = _og_liste([u["navn"] for u in selskaber]) if selskaber else "ingen i vores sammenligning"
 
     faq = [
         {"sp": f"Hvilke selskaber kører på {n['navn']}?",
          "sv": f"I vores sammenligning er det {liste}. Bemærk at MVNO-aftaler kan ændre sig, "
-               "så tjek altid udbyderens egen side, hvis dækning er afgørende."},
+               "så tjek altid udbyderens egen side, hvis dækning er det vigtigste for dig."},
         {"sp": f"Hvad koster det billigste abonnement på {n['navn']}?",
          "sv": f"Billigst er {billigst_n['navn']} til {kr(gns12(billigst_n))} kr. om måneden "
                "regnet som gennemsnit over 12 måneder inklusive intropris."},
@@ -4921,8 +5058,7 @@ tabellen, ikke tallet på skiltet.</p>""",
         "h2": "Danmarks mest almindelige interval",
         "brød": """<p>Ligger du her, er du helt gennemsnitlig — og det er en fordel. Det er
 intervallet med flest abonnementer på markedet, og dermed den hårdeste
-konkurrence på pris. Du har typisk femten til tyve reelle valgmuligheder, hvor
-den lave ende har to eller tre.</p>
+konkurrence på pris. Her er der flere abonnementer at vælge mellem end i den lave ende.</p>
 <p>20-30 GB dækker daglig brug af sociale medier, musik, navigation og et par
 timers video om ugen uden for wi-fi. Det er nok til pendling med tog eller bus,
 så længe du ikke ser film hele vejen.</p>
@@ -4933,7 +5069,7 @@ væk. Ligger du omkring 12-15 GB i faktisk forbrug, skal du vælge 30 — ikke
 fordi du får brug for det hele, men fordi du så aldrig skal tænke over det.</p>
 <h3>Tjek dit forbrug tre måneder tilbage</h3>
 <p>Ikke den seneste måned alene. Ferie, sygdom og hjemmearbejde flytter
-forbruget markant, og du skal vælge efter din højeste normale måned — ikke
+forbruget meget, og du skal vælge efter din højeste normale måned — ikke
 gennemsnittet.</p>""",
     },
     "30-50-gb": {
@@ -4986,7 +5122,7 @@ tidspunkt, hvor alle ser tv.</p>
 <h3>Sammenlign med bredbånd, før du vælger</h3>
 <p>Fiberbredbånd til en husstand koster ofte det samme som et stort
 mobilabonnement og leverer stabil hastighed hele døgnet. Mobilt giver til
-gengæld ingen gravearbejde, ingen installation og fuld frihed til at flytte.
+gengæld intet gravearbejde, ingen installation og fuld frihed til at flytte.
 Læs <a href="/guides/mobilabonnement-eller-bredbaand/">vores sammenligning af
 de to</a>, før du beslutter dig.</p>
 <h3>Fair use gælder også ved store abonnementer</h3>
@@ -5059,7 +5195,7 @@ def byg_gb_side(slug, navn, lav, hoej, profil, beskrivelse):
                f"værd at slå datastop til, så et overforbrug ikke kan udløse et køb."},
         {"sp": "Kan jeg skifte til mere eller mindre data senere?",
          "sv": f"Ja, hos de fleste udbydere kan du skifte datamængde fra måned til måned i deres "
-               f"app uden at skifte selskab. Ligger du fast i toppen af {navn}, er det som regel "
+               f"app uden at skifte selskab. Rammer du loftet de fleste måneder, er det som regel "
                f"billigere at gå et trin op end at købe ekstra data."},
     ]
 
@@ -5158,6 +5294,9 @@ def _vs_dom(ua, ub, pa, pb):
     t = (f"{bil['navn']} har det billigste abonnement af de to: {_abonavn(bf)} til "
          f"{kr(round(gns12(bf)))} kr. om måneden i snit det første år mod "
          f"{kr(round(gns12(df)))} kr. hos {dyr['navn']}.")
+    if round(ga_) == round(gb2):
+        t = (f"{ua['navn']} og {ub['navn']} er lige billige i bunden: det billigste abonnement hos "
+             f"begge koster {kr(round(ga_))} kr. om måneden i snit det første år.")
     maks_a = max(a["data_gb"] for a in pa)
     maks_b = max(a["data_gb"] for a in pb)
     if maks_a != maks_b:
@@ -5216,8 +5355,8 @@ def byg_vs(slug_a, slug_b):
 
     faq = [
         {"sp": f"Er {ua['navn']} eller {ub['navn']} billigst?",
-         "sv": f"{billigst_u['navn']} har det billigste abonnement målt på gennemsnitspris over 12 "
-               f"måneder. {ua['navn']} starter ved {kr(gns12(fa))} kr./md. og {ub['navn']} ved "
+         "sv": ("De er lige billige i bunden. " if round(gns12(fa) or 0) == round(gns12(fb) or 0) else f"{billigst_u['navn']} har det billigste abonnement målt på gennemsnitspris over 12 måneder. ") +
+               f"{ua['navn']} starter ved {kr(gns12(fa))} kr./md. og {ub['navn']} ved "
                f"{kr(gns12(fb))} kr./md. Hvilket der er billigst for dig afhænger af, hvor meget "
                "data du skal bruge."},
         {"sp": f"Kører {ua['navn']} og {ub['navn']} på samme net?",
@@ -5235,7 +5374,7 @@ def byg_vs(slug_a, slug_b):
                  if len(pa) == len(pb) else
                  f"{ua['navn'] if len(pa) > len(pb) else ub['navn']} har flest med "
                  f"{max(len(pa), len(pb))} abonnementer mod {min(len(pa), len(pb))}. ")
-               + "Et større udvalg er ikke i sig selv en fordel — det afgørende er, om der "
+               + "Et større udvalg er ikke i sig selv en fordel — det vigtige er, om der "
                  "findes et abonnement i netop din datastørrelse.")},
     ]
 
@@ -5701,9 +5840,9 @@ def byg_hvem_ringer():
 
   <h2>Opkald der ser danske ud</h2>
   <p>Nummervisning kan forfalskes. Det betyder, at et opkald kan se ud til at komme fra et
-  dansk nummer, fra din bank eller fra en myndighed, selvom det gør det modsatte. Teknikken
+  dansk nummer, fra din bank eller fra en myndighed, selvom det ikke gør det. Teknikken
   hedder spoofing, og den er svær at opdage for modtageren.</p>
-  <p>Beskyttelsen er ikke teknisk, men en vane: giv aldrig NemID- eller MitID-oplysninger,
+  <p>Beskyttelsen er ikke teknisk, men en vane: giv aldrig MitID-oplysninger,
   kortnumre eller koder til nogen, der ringer til dig. Læg på, find selv nummeret til banken
   eller myndigheden, og ring op selv. Ingen legitim afsender vil have noget imod det.</p>
 
@@ -6015,12 +6154,12 @@ def byg_speedtest():
                "Det er et godt fingerpeg, men ikke en certificeret måling. Mål med kabel direkte i "
                "routeren og flere gange på forskellige tidspunkter for et retvisende billede."},
         {"sp": "Hvorfor er min hastighed lavere end den, jeg betaler for?",
-         "sv": "Den hyppigste grund er wifi: test med kabel i routeren først. Derudover deles coax "
+         "sv": "Den hyppigste grund er wi-fi: test med kabel i routeren først. Derudover deles coax "
                "og 5G med naboerne, så hastigheden kan falde om aftenen. Får du gentagne gange under "
                "det lovede med kabel, så klag skriftligt til selskabet."},
         {"sp": "Hvad er en god svartid (ping)?",
          "sv": "Under 20 millisekunder er meget godt, 20-40 er godt. Fiber ligger typisk på 2-10 ms, "
-               "coax på 10-20 og 5G på 10-40. Svartiden betyder mest for online spil og videomøder."},
+               "coax på 10-20 og 5G på 10-40. Svartiden betyder mest for onlinespil og videomøder."},
         {"sp": "Bruger testen af min datamængde?",
          "sv": "Ja. En fuld test henter op til 120 MB og sender op til 50 MB. Tester du på mobilen, så "
                "sæt flueben i Spar data — så bruger testen højst cirka 20 MB."},
@@ -6074,8 +6213,8 @@ def byg_speedtest():
         <div class="st-vurdering" data-st-vurdering></div>
       </div>
     </div>
-    <p class="vt-note">Mål med kabel direkte i routeren for at teste selve forbindelsen. Over wifi
-    måler du også wifi'en, som ofte er flaskehalsen. Resultatet er et fingerpeg, ikke en
+    <p class="vt-note">Mål med kabel direkte i routeren for at teste selve forbindelsen. Over wi-fi
+    måler du også wi-fi'et, som ofte er flaskehalsen. Resultatet er et fingerpeg, ikke en
     certificeret måling.</p>
   </div>
 </section>
@@ -6086,7 +6225,7 @@ def byg_speedtest():
   <div class="udtag">
   <p><strong>Kort svar:</strong> Testen viser din download, upload og svartid på cirka 15
   sekunder. 100 Mbit/s rækker til en eller to personer, 300–500 Mbit/s til en familie. Ligger du
-  markant under det, du betaler for, så test igen med kabel i routeren, før du klager eller
+  klart under det, du betaler for, så test igen med kabel i routeren, før du klager eller
   skifter.</p>
   </div>
 
@@ -6101,24 +6240,24 @@ def byg_speedtest():
   </table>
   <p>Fiber giver typisk samme hastighed begge veje og den laveste svartid. Kabel-internet (coax)
   har høj download men lavere upload. 5G svinger med dækningen og belastningen på masten. Se
-  forskellen i <a href="/guides/5g-internet-eller-fiber/">5G internet eller fiber</a>.</p>
+  forskellen i <a href="/guides/5g-internet-eller-fiber/">5G-internet eller fiber</a>.</p>
 
   {sammenlign}
 
   <h2>Sådan tester du rigtigt</h2>
   <ol class="trin">
     <li><strong>Brug kabel, hvis du kan</strong>
-    Sæt computeren direkte i routeren. Så måler du forbindelsen og ikke wifi'en.</li>
+    Sæt computeren direkte i routeren. Så måler du forbindelsen og ikke wi-fi'et.</li>
     <li><strong>Luk andre ting ned</strong>
     Streaming og opdateringer på andre enheder trækker fra resultatet.</li>
     <li><strong>Test flere gange</strong>
     Klokken 8 og klokken 20 kan give vidt forskellige resultater, især på coax og 5G.</li>
-    <li><strong>Test mobilen uden wifi</strong>
-    Vil du måle mobilforbindelsen, så slå wifi fra og sæt flueben i Spar data.</li>
+    <li><strong>Test mobilen uden wi-fi</strong>
+    Vil du måle mobilforbindelsen, så slå wi-fi fra og sæt flueben i Spar data.</li>
   </ol>
 
-  <h2>Er det wifi eller forbindelsen?</h2>
-  <p>Er hastigheden god ved routeren men dårlig i andre rum, er det wifi og ikke abonnementet.
+  <h2>Er det wi-fi eller forbindelsen?</h2>
+  <p>Er hastigheden god ved routeren men dårlig i andre rum, er det wi-fi og ikke abonnementet.
   Så hjælper en ny router eller mesh mere end et dyrere abonnement — se
   <a href="/guides/internetforstaerker/">internetforstærker, mesh eller ny router</a>. Er den
   dårlig overalt, så se <a href="/guides/langsomt-internet/">derfor er dit internet langsomt</a>.</p>
@@ -6135,7 +6274,7 @@ def byg_speedtest():
 </section>
 """
     return skriv(sti, shell(
-        sti=sti, titel="Hastighedstest — test din internethastighed (download, upload, ping)",
+        sti=sti, titel="Hastighedstest: test download, upload og ping på dit internet",
         beskrivelse=("Gratis internet speedtest: mål download, upload og ping på fiber, kabel, 5G og "
                      "mobil på 15 sekunder, og se hvad hastigheden koster."),
         opdateret=OPDATERET,
@@ -6165,8 +6304,8 @@ def byg_udbyderoversigt():
 
     faq = [
         {"sp": "Hvor mange mobilselskaber er der i Danmark?",
-         "sv": f"Vi har gennemgået {D['antal_gennemgaaet']} selskaber, og {D['antal_udbydere']} af dem har "
-               f"i alt {D['antal']} abonnementer med pris i vores sammenligning. Der findes flere på markedet, "
+         "sv": (f"Vi har gennemgået {D['antal_gennemgaaet']} selskaber, som har " if D['antal_gennemgaaet'] == D['antal_udbydere'] else f"Vi har gennemgået {D['antal_gennemgaaet']} selskaber, og {D['antal_udbydere']} af dem har ")
+               + f"i alt {D['antal']} abonnementer med pris i vores sammenligning. Der findes flere på markedet, "
                "blandt andre 3, Telenor og Norlys, som vi ikke har mobilpriser fra."},
         {"sp": "Hvilket mobilselskab er billigst?",
          "sv": f"{UMAP[billigste_u['udbyder']]['navn']} har det billigste abonnement i vores "
@@ -6378,13 +6517,13 @@ def byg_udbyder(u):
                      "Netværksaftaler bliver løbende genforhandlet og kan skifte, og derfor "
                      f"angiver vi ikke et net her uden at have verificeret det. Tjek den "
                      f"aktuelle netværksangivelse på {e(u['navn'])}s egen side, hvis dækning "
-                     "er afgørende for dit valg — det er den vigtigste enkeltoplysning om "
+                     "afgør dit valg — det er den vigtigste enkeltoplysning om "
                      "enhver udbyder, fordi den bestemmer, hvor godt din telefon virker.")
     else:
         netafsnit = (f"{e(u['navn'])} kører på <strong>{e(u['netvaerk'])}</strong>. Det er den "
                      "vigtigste enkeltoplysning om enhver dansk udbyder, fordi den bestemmer, "
                      "hvor godt din telefon virker — ikke hvad du betaler. Der findes kun tre "
-                     "mobilnetværk i Danmark, og alle andre selskaber lejer sig ind hos en af dem.")
+                     "mobilnetværk i Danmark, og alle andre selskaber lejer sig ind på et af dem.")
 
     tabel = ""
     if egne:
@@ -6649,12 +6788,12 @@ GUIDER = [
     ("/guides/god-internethastighed/", "Hvad er en god internethastighed?",
      "100, 500 eller 1000 Mbit? Se hvad jeres husstand faktisk har brug for.",
      "god-internethastighed", "Familie i stuen bruger tv, tablets og computer på samme internet", "Internet", 6),
-    ("/guides/5g-internet-eller-fiber/", "5G internet eller fiber?",
+    ("/guides/5g-internet-eller-fiber/", "5G-internet eller fiber?",
      "Forskellen på hastighed, stabilitet, upload og pris side om side.",
      "5g-internet-eller-fiber", "Par i en stue med fiberboks på væggen og 5G-router på sofabordet", "Internet", 6),
     ("/guides/internetforstaerker/", "Internetforstærker: extender, mesh eller ny router?",
-     "Test først, om det er wifi eller forbindelsen. Så vælger du rigtigt.",
-     "internetforstaerker", "Kvinde i lænestol sætter en mesh-enhed op med mobilen", "Wifi", 6),
+     "Test først, om det er wi-fi eller forbindelsen. Så vælger du rigtigt.",
+     "internetforstaerker", "Kvinde i lænestol sætter en mesh-enhed op med mobilen", "Wi-fi", 6),
     ("/guides/internet-i-sommerhus/", "Internet i sommerhus og campingvogn",
      "5G, hotspot eller fiber — og hvem der lader dig tage routeren med.",
      "internet-i-sommerhus", "Par i et sommerhus med router på bordet og campingvogn uden for vinduet", "Internet", 6),
@@ -6664,7 +6803,7 @@ GUIDER = [
     ("/guides/dataforbrug-husstand/", "Hvor meget data bruger en husstand?",
      "524,8 GB om måneden i gennemsnit. Er 1000 GB nok til jer?",
      "dataforbrug-husstand", "Kvinde streamer på bærbar computer i sofaen med routeren i vindueskarmen", "Data", 5),
-    ("/guides/coax-internet/", "Hvad er coax internet?",
+    ("/guides/coax-internet/", "Hvad er coax-internet?",
      "Kabel-internet gennem antennestikket: hastighed, upload og pris.",
      "coax-internet", "Kvinde arbejder ved spisebordet med kabel fra et kabelmodem i antennestikket", "Internet", 5),
     ("/guides/internet-uden-binding/", "Internet uden binding",
@@ -6772,7 +6911,7 @@ GUIDER = [
      "barnets-foerste-mobil", "Mor og datter kigger på pigens første mobil", "Familie", 7),
     ("/guides/ping-og-svartid/", "Internet til gaming: ping og svartid",
      "Hvilket internet er bedst til gaming? Svartiden afgør mere end hastigheden.",
-     "ping-og-svartid", "Ung mand spiller online spil på computer", "Gaming", 6),
+     "ping-og-svartid", "Ung mand spiller onlinespil på computer", "Gaming", 6),
 ]
 
 
@@ -6927,7 +7066,7 @@ def tabel_ping():
         ("Kabel-internet (coax)", "10–20 ms", "God", "Kan svinge om aftenen"),
         ("5G", "10–40 ms", "Brugbar", "Svinger med masten og belastningen"),
         ("4G", "35–60 ms", "Mærkbar", "Til turbaserede spil, ikke skydespil"),
-        ("Satellit (geostationær)", "500–700 ms", "Uegnet", "Fysisk afstand kan ikke omgås. Lavbane-satellit ligger markant lavere"),
+        ("Satellit (geostationær)", "500–700 ms", "Uegnet", "Fysisk afstand kan ikke omgås. Lavbane-satellit ligger meget lavere"),
     ]
     raekker = "".join(
         f'<tr><td><strong>{e(t)}</strong></td><td class="tal">{e(p)}</td>'
@@ -6952,7 +7091,7 @@ def tabel_flyttetjek():
         ("5-6 uger før", "Opsig den gamle forbindelse",
          "Senest opsigelsesvarslet plus en uge før flytningen, så du ikke betaler for to."),
         ("4 uger før", "Bestil forbindelsen til den nye adresse",
-         "Kræver installation, kan der gå 2-6 uger. Vælg opstart på flyttedagen."),
+         "Kræver den installation, kan der gå 2-6 uger. Vælg opstart på flyttedagen."),
         ("1 uge før", "Bestil eller planlæg teknikerbesøg",
          "Ved fiber og coax skal der ofte en tekniker forbi."),
         ("Flyttedagen", "Tag routeren med — eller lad den blive",
@@ -7054,7 +7193,7 @@ daglige vane bliver til over tredive dage.</p>
 <h2>Hvor meget data bruger en time med de mest brugte tjenester?</h2>
 <h3>Netflix, HBO Max og Viaplay</h3>
 <p>Omkring 3 GB i timen i HD. Skifter du til standardkvalitet, falder det til 0,7 GB — en
-firedel. Alle tre tjenester har indstillingen under datasparefunktionen i appen. Vælger du
+fjerdedel. Alle tre tjenester har indstillingen under datasparefunktionen i appen. Vælger du
 4K, ryger det op på 7 GB, og på en telefonskærm er der ingen synlig gevinst.</p>
 <h3>YouTube</h3>
 <p>Afhænger helt af opløsningen. 480p bruger 0,3 GB i timen, 720p omkring 0,9 GB og 1080p
@@ -7069,7 +7208,7 @@ helt lille abonnement.</p>
 5 GB om måneden. Downloader du dine playlister over wi-fi, bliver forbruget nul.</p>
 <h3>Teams, Zoom og FaceTime</h3>
 <p>1,2 GB i timen med video. Slår du kameraet fra, falder det til under 0,1 GB. Det er
-den enkeltste besparelse på listen, hvis du har mange møder på farten.</p>
+den enkleste besparelse på listen, hvis du har mange møder på farten.</p>
 
 <h2>Fem indstillinger der halverer dit forbrug</h2>
 <ol class="nummerliste">
@@ -7088,7 +7227,7 @@ den enkeltste besparelse på listen, hvis du har mange møder på farten.</p>
 <h2>Hvad bruger mest data på iPhone og Android?</h2>
 <p>Der er ingen reel forskel mellem de to styresystemer på selve forbruget — det er
 apperne, der bruger data, ikke telefonen. Forskellen ligger i, hvor du finder tallene.</p>
-<p>På iPhone: Indstillinger → Mobilnet. Rul ned, og du ser forbruget pr. app. Bemærk, at
+<p>På iPhone: Indstillinger → Mobildata. Rul ned, og du ser forbruget pr. app. Bemærk, at
 tælleren ikke nulstilles automatisk ved månedsskift — du skal selv nulstille den.</p>
 <p>På Android: Indstillinger → Netværk og internet → Dataforbrug. Her nulstilles tælleren
 typisk automatisk ved din faktureringsdato.</p>
@@ -7132,7 +7271,7 @@ til <a href="/guides/hvor-meget-data/">hvor meget data du har brug for</a>.</p>
         f"""<section class="sektion baand-smal artikel">
 <div class="udtag"><p><strong>Kort svar:</strong> Mobilt bredbånd fungerer godt til en
 til to personer, der streamer og browser. Det er den forkerte løsning til en husstand med
-hjemmearbejde, online spil eller flere samtidige streams i myldretiden.</p></div>
+hjemmearbejde, onlinespil eller flere samtidige streams i myldretiden.</p></div>
 
 <h2>Hvad mobilt bredbånd er — og ikke er</h2>
 <p>Mobilt bredbånd er en router, der modtager internet via mobilnettet i stedet for via et
@@ -7224,8 +7363,8 @@ for dig.</p>
 </section>""",
         [{"sp": "Kan mobilt bredbånd erstatte fiber?",
           "sv": "For en til to personer med almindeligt forbrug, ja. Til hjemmearbejde "
-                "med videomøder, online spil eller flere samtidige streams i myldretiden "
-                "er en fast forbindelse markant bedre."},
+                "med videomøder, onlinespil eller flere samtidige streams i myldretiden "
+                "er en fast forbindelse klart bedre."},
          {"sp": "Hvor hurtigt er mobilt bredbånd?",
           "sv": f"Typisk 50-300 Mbit/s ned i praksis, og 5G-tilbuddene i vores sammenligning lover {_5g_op()} op. Hastigheden svinger "
                 "med afstanden til masten og belastningen i området."},
@@ -7262,9 +7401,11 @@ bruge.</p>
 
 <h2>Fri tale dækker ikke udlandet</h2>
 <p>Det er den hyppigste misforståelse. "Fri tale" betyder fri tale til danske numre. Nogle
-selskaber inkluderer også EU-lande, men uden for EU koster hvert minut ekstra — også når
-abonnementet hedder ubegrænset.</p>
-<p>Reglen er let at huske: EU er gratis, resten koster.</p>
+selskaber inkluderer også opkald til EU-lande, men det er ikke en regel. Til et andet EU-land
+må et minut højst koste 0,19 euro plus moms
+(<a href="https://europa.eu/youreurope/citizens/consumers/internet-telecoms/telecommunication-services/faq/index_da.htm" rel="noopener" target="_blank">Your Europe</a>). Uden for EU er der intet loft.</p>
+<p>Forveksl det ikke med roaming: når du selv er i et EU-land, bruger du din tale som derhjemme.
+Sidder du i Danmark og ringer til et udenlandsk nummer, gælder dit selskabs udlandstakst.</p>
 
 <h2>Priser efter område</h2>
 {tabel_udlandstakster()}
@@ -7279,7 +7420,7 @@ for at fakturere småbeløb.</p>
 <p>Uden for EU findes der ingen regulering. Dit selskab betaler en afgift til
 modtagerlandets selskab, og den afgift varierer voldsomt — fra få øre til flere kroner i
 minuttet. Det er forklaringen på, at Afrika er dyrere end USA, selvom afstanden ikke er
-det afgørende.</p>
+det, der afgør prisen.</p>
 
 <h2>Fem billigere måder at ringe til udlandet</h2>
 <ol class="nummerliste">
@@ -7301,7 +7442,7 @@ det afgørende.</p>
 </ol>
 
 <h2>Hvad koster det at sende sms til udlandet?</h2>
-<p>Sms til EU-lande indgår i fri sms hos stort set alle danske selskaber. Uden for EU
+<p>Sms fra Danmark til et andet EU-land er omfattet af et EU-prisloft, men er ikke altid med i fri sms. Uden for EU
 koster en sms typisk mellem 0,50 og 2,50 kr. Mms er dyrere — ofte 3-5 kr.</p>
 <p>Skal du sende billeder eller længere beskeder, er WhatsApp, Messenger eller Signal
 gratis over wi-fi og koster nærmest ingenting over mobildata.</p>
@@ -7338,11 +7479,13 @@ det rigtige. Se <a href="/billigste-mobilabonnement/">alle abonnementer sammenli
 og læs vilkårene for udland hos de selskaber, der ligger øverst.</p>
 </section>""",
         [{"sp": "Er det gratis at ringe til EU-lande fra Danmark?",
-          "sv": "Ja, hos stort set alle danske selskaber indgår opkald til EU-lande, "
-                "Norge og Island i fri tale til samme takst som danske numre."},
+          "sv": "Ikke nødvendigvis. Nogle abonnementer har opkald til EU-lande med i fri tale, andre "
+                "tager en minutpris. EU har sat et loft på 0,19 euro pr. minut plus moms for opkald "
+                "fra dit hjemland til et andet EU-land."},
          {"sp": "Dækker fri tale opkald til udlandet?",
-          "sv": "Kun til EU-lande. Uden for EU koster hvert minut ekstra, også når "
-                "abonnementet hedder fri tale eller ubegrænset."},
+          "sv": "Som udgangspunkt nej. Fri tale gælder danske numre. Nogle abonnementer har EU-lande "
+                "med, og uden for EU koster hvert minut ekstra, også når abonnementet hedder fri tale "
+                "eller ubegrænset."},
          {"sp": "Hvad koster det at ringe til Storbritannien?",
           "sv": "Typisk 1-3 kr. i minuttet. Storbritannien er ikke længere omfattet af "
                 "EU-reglerne efter brexit."},
@@ -7406,7 +7549,7 @@ hvad opgaverne faktisk kræver — og der er 4G rigeligt til det meste.</p>
 
 <h2>Hvor hurtigt er 5G i Danmark?</h2>
 <p>I praksis mellem 100 og 600 Mbit/s afhængigt af afstanden til masten og belastningen.
-4G leverer typisk 30-80 Mbit/s. Begge dele svinger markant: samme telefon på samme adresse
+4G leverer typisk 30-80 Mbit/s. Begge dele svinger meget: samme telefon på samme adresse
 kan måle vidt forskelligt morgen og aften.</p>
 <p>Vil du vide, hvad du faktisk får, kan du måle det med vores
 <a href="/speedtest/">hastighedstest</a>. Mål flere gange på forskellige tidspunkter —
@@ -7435,7 +7578,7 @@ selskaber kun har 5G på deres største abonnementer — det billigste hos et se
 nødvendigvis et med 5G.</p>
 
 <h2>Dækning betyder mere end teknologien</h2>
-<p>Alle fire net havde adgang til 5G på over 99 % af Teknologisk Instituts 700 målesteder i
+<p>Alle fire selskaber i testen havde adgang til 5G på over 99 % af Teknologisk Instituts 700 målesteder i
 foråret 2026 (målingen er bestilt af TDC NET). Men adgang er ikke det samme som høj hastighed:
 den hurtigste 5G kræver de høje frekvenser, som især findes i byerne, og indendørs og på landet
 falder hastigheden ofte til 4G-niveau. Bor du et sted med svag 5G, betaler du for en
@@ -7621,7 +7764,7 @@ def bb_tabel_teknologi():
         ("Hastighed ned", "300–1000 Mbit/s", "300–1000 Mbit/s", "50–1000 Mbit/s",
          "Fiber og coax er jævnbyrdige"),
         ("Hastighed op", "300–1000 Mbit/s", "50–100 Mbit/s", "40–200 Mbit/s",
-         "Her adskiller fiber sig markant"),
+         "Her skiller fiber sig tydeligt ud"),
         ("Svartid", "2–10 ms", "10–20 ms", "10–40 ms",
          "Mærkes ved spil, ikke ved streaming"),
         ("Stabilitet i myldretid", "Konstant", "Deles i kvarteret", "Deles på masten",
@@ -7629,7 +7772,7 @@ def bb_tabel_teknologi():
         ("Installation", "Gravearbejde", "Tekniker eller selvmontering", "Sæt stikket i",
          "5G er klar samme dag"),
         ("Kan flyttes med", "Nej", "Nej", "Ja",
-         "Afgørende for lejebolig og sommerhus"),
+         "Vigtigt i lejebolig og sommerhus"),
         ("Dataloft", "Nej", "Nej", "Ofte ja", "Tjek vilkårene ved 5G"),
     ]
     raekker = "".join(
@@ -7787,7 +7930,7 @@ def bb_raekke(a, *, billigst=False, gnsnit_aar=None):
         advarsler.append(f'Prisen stiger til {kr(a["pris"])} kr. efter '
                          f'{a["intro_mdr"]} måneder.')
     if a["op"] < a["ned"] / 4:
-        advarsler.append("Uploadhastigheden er markant lavere end download. "
+        advarsler.append("Uploadhastigheden er meget lavere end download. "
                          "Det mærkes ved videomøder og upload af filer.")
     advarhtml = ('<ul class="pk-advar">'
                  + "".join(f"<li>{t}</li>" for t in advarsler) + "</ul>") if advarsler else ""
@@ -7884,14 +8027,14 @@ def bb_raekke(a, *, billigst=False, gnsnit_aar=None):
 
 # Samme fire målgrupper, men set fra hver teknologi. Uden det her ville de fire
 # sider få enslydende afsnit og begynde at konkurrere indbyrdes.
-BB_HVAD = {"fiber": "fibernet", "5g": "5G internet",
-           "coax": "kabel-internet", "4g": "4G internet"}
+BB_HVAD = {"fiber": "fibernet", "5g": "5G-internet",
+           "coax": "kabel-internet", "4g": "4G-internet"}
 
 BB_VINKEL = {
     "fiber": {
         "billigst": "Fiber har den mindste prisspredning af de tre teknologier, fordi "
                     "alle leverer nogenlunde det samme produkt. Det gør oprettelsen og "
-                    "tilbudsperiodens længde til de afgørende forskelle — ikke "
+                    "tilbudsperiodens længde til de vigtigste forskelle — ikke "
                     "hastigheden.",
         "familie": "Fiber deler kapaciteten med langt færre end coax og 5G, og nettet har "
                    "typisk masser af luft. Streamer hele kvarteret klokken 20, mærker du det "
@@ -8382,7 +8525,7 @@ def bb_tabel_pr_selskab(udvalg, hvad):
                  else f'{kr(a["pris"])} kr. fast')
         rk += f"""<tr>
   <td class="tal">{i}</td>
-  <td>{_bb_logo(a)}<br><span class="tabel-under">{e(TEKNOLOGI_KORT.get(a['teknologi'], a['teknologi']))} · {_bb_fart(a)}{f' · <a href="{BB_UDB_STI}{a["udbyder"]}/">om {e(a["udbyder_navn"])} internet</a>'}</span></td>
+  <td>{_bb_logo(a)}<br><span class="tabel-under">{e(TEKNOLOGI_KORT.get(a['teknologi'], a['teknologi']))} · {_bb_fart(a)}{f' · <a href="{BB_UDB_STI}{a["udbyder"]}/">om {e(_inet(a["udbyder_navn"]))}</a>'}</span></td>
   <td class="tal">{start}</td>
   <td class="tal">{kr(a['pris'])} kr.</td>
   <td class="tal">{kr(bb_total(a, 6))} kr.</td>
@@ -8459,7 +8602,7 @@ er stærkest på din adresse.</caption>
 
 BB_EKSTRA = {
     "fiber": """
-<h2>1000 Mbit internet (1000/1000): billigste pris</h2>
+<h2>1000 Mbit-internet (1000/1000): billigste pris</h2>
 <p>På fiber er 1000/1000 Mbit/s standard hos de fleste selskaber, og kampagnerne ligger
 ofte netop på det højeste trin. Derfor kan 1000 Mbit/s være billigere end 100 Mbit/s det
 første halve år. Se hastighedstabellen ovenfor, og sæt en påmindelse til den måned,
@@ -8475,7 +8618,7 @@ graver og installerer, og det kan tage flere uger.</p>
 <p>Fiberkablet ejes af et netselskab, mens du køber selve internetforbindelsen hos et
 internetselskab. De største netselskaber er
 <a href="https://via.ritzau.dk/pressemeddelelse/14473053/danmarks-storste-fibernet-skifter-navn-til-sinal?lang=da" rel="nofollow noopener" target="_blank">Sinal</a>
-(Norlys' fibernet, der hed Norlys Fibernet indtil 30. juni 2025 og efter købet af EWII Fibernet
+(Norlys' fibernet, der hed Norlys Fibernet indtil 30. juni 2025 og efter købet af Ewii Fibernet
 dækker over én million adresser), TDC NET (fiber og coax til over 1,5 millioner adresser) og
 Fibia. Flere net er åbne for andre selskaber, så du kan ofte vælge mellem flere
 internetselskaber i det samme kabel.</p>
@@ -8503,12 +8646,12 @@ stærkest hos dig, og vælg derefter det billigste selskab på det net.</p>
 og alle master i Mastedatabasen, som myndighederne driver.</p>
 [[NETMAALING]]
 
-<h2>5G router til internet: lån frem for køb</h2>
+<h2>5G-router til internet: lån frem for køb</h2>
 <p>Næsten alle selskaber låner dig en 5G-router, så længe du er kunde. En tilsvarende
 router koster typisk 1.500–2.000 kr. at købe. Routeren skal returneres ved opsigelse —
 ellers bliver den opkrævet. Placer den i et vindue mod masten, ikke i et skab.</p>
 
-<h2>Ubegrænset 5G internet: fri data eller dataloft?</h2>
+<h2>Ubegrænset 5G-internet: fri data eller dataloft?</h2>
 <p>Skal 5G erstatte fast internet, bør abonnementet være uden dataloft. Et gennemsnitligt
 fast bredbånd bruger 525 GB om måneden. Tjek vilkårene hos selskabet, før du bestiller.</p>""",
     "coax": """
@@ -8533,12 +8676,12 @@ inden for sit område.</p>
 <h2>DOCSIS 3.1 giver gigabit-hastighed i kablet</h2>
 <p>Hastigheden i et kabelnet afhænger af den standard, nettet kører med. Med DOCSIS 3.1 kan
 coax levere gigabit-hastigheder, og TDC NET sælger gigabit i sit coaxnet. Hvad
-coax er, og hvordan det virker, står i <a href="/guides/coax-internet/">hvad er coax internet</a>. TDC var i 2016 blandt de første i Europa til at tage
+coax er, og hvordan det virker, står i <a href="/guides/coax-internet/">hvad er coax-internet</a>. TDC var i 2016 blandt de første i Europa til at tage
 standarden i brug i sit kabelnet, og Stofa valgte udstyr til DOCSIS 3.1 i 2017. Står der
 1000 Mbit/s i tabellen, kører din adresse på et opgraderet net.</p>
 
 <h2>Upload er forskellen på coax og fiber</h2>
-<p>Download på coax er på højde med fiber, men upload er typisk markant lavere. Arbejder
+<p>Download på coax er på højde med fiber, men upload er typisk meget lavere. Arbejder
 du hjemmefra med videomøder eller uploader store filer, så tjek uploadtallet i tabellen.
 Streamer du mest, mærker du ikke forskellen.</p>""",
 }
@@ -8548,9 +8691,9 @@ BB_SEO = {
               "titel": "Billigste fibernet: priser fra {q} kr./md. – {n} tilbud",
               "besk": "Billigste fibernet i {m} {a}: {n} tilbud fra {s} selskaber sorteret efter "
                       "reel pris det første år. Fra {q} kr./md. i snit, startpris {p} kr. Se pris pr. hastighed."},
-    "5g": {"kw": "5G internet", "h1": "Billigste 5G internet",
-           "titel": "Billigste 5G internet: priser fra {q} kr./md. – {n} tilbud",
-           "besk": "Billigste 5G internet i {m} {a}: {n} tilbud fra {s} selskaber med net, "
+    "5g": {"kw": "5G-internet", "h1": "Billigste 5G-internet",
+           "titel": "Billigste 5G-internet: priser fra {q} kr./md. – {n} tilbud",
+           "besk": "Billigste 5G-internet i {m} {a}: {n} tilbud fra {s} selskaber med net, "
                    "hastighed og reel årspris. Fra {q} kr./md. i snit, startpris {p} kr."},
     "coax": {"kw": "kabel-internet", "h1": "Billigste kabel-internet",
              "titel": "Billigste kabel-internet: priser fra {q} kr./md.",
@@ -8571,8 +8714,8 @@ def bb_guides(aktuel=""):
         ("/guides/mobilt-bredbaand/", "Mobilt bredbånd som alternativ til fast internet"),
         ("/guides/mobilabonnement-eller-bredbaand/", "Mobilabonnement med hotspot eller bredbånd?"),
         ("/guides/god-internethastighed/", "Hvad er en god internethastighed?"),
-        ("/guides/5g-internet-eller-fiber/", "5G internet eller fiber?"),
-        ("/guides/coax-internet/", "Coax internet: sådan virker kabel-tv-nettet"),
+        ("/guides/5g-internet-eller-fiber/", "5G-internet eller fiber?"),
+        ("/guides/coax-internet/", "Coax-internet: sådan virker kabel-tv-nettet"),
         ("/guides/internet-uden-binding/", "Internet uden binding"),
         ("/guides/opsig-internet/", "Sådan opsiger du internet"),
         ("/guides/internetforstaerker/", "Internetforstærker: extender, mesh eller ny router?"),
@@ -8952,6 +9095,8 @@ def byg_bysider():
 
         def _pp(noegle):
             d = (t[noegle] / n - dk[noegle] / dk["n"]) * 100 if dk else 0
+            if abs(d) < 0.05:
+                return "på niveau med landstallet"
             return (f"{abs(d):.1f}".replace(".", ",") + " procentpoint "
                     + ("over" if d > 0 else "under") + " landstallet")
         by_saerpraeg = (
@@ -9039,7 +9184,7 @@ tilbud målt på snitprisen det første år inkl. oprettelse (pr. {e(OPDATERET)}
 <tbody>{tek_rk}</tbody></table></div>
 <p>{"Fiber dækker de fleste adresser i " + e(by) + ", så for de fleste er fiber det oplagte valg: samme hastighed begge veje og lav svartid." if fiber_pct >= 80 else "Fiber dækker ikke hele " + e(by) + ", så kabel-internet og 5G er vigtige alternativer."}
 Se priser pr. teknologi på <a href="/bredbaand/fibernet/">fibernet</a>,
-<a href="/bredbaand/kabel-internet/">kabel-internet</a> og <a href="/bredbaand/5g/">5G internet</a>.</p>
+<a href="/bredbaand/kabel-internet/">kabel-internet</a> og <a href="/bredbaand/5g/">5G-internet</a>.</p>
 
 <h2 id="landet">{e(by)} sammenlignet med hele landet</h2>
 <p>{e(by)} ligger nummer {plads} af de {len(alle_byer)} største byer målt på fiberdækning.</p>
@@ -9206,8 +9351,8 @@ def _spaend(v, enhed=""):
 
 
 def _tek_lille(t):
-    """Teknologinavne midt i en sætning: 'fiber og 5G internet', aldrig '5g'."""
-    return re.sub(r"\b5g\b", "5G", re.sub(r"\bdsl\b", "DSL", t.lower()))
+    """Teknologinavne midt i en sætning: 'fiber og 5G-internet', aldrig '5g'."""
+    return re.sub(r"\b([45])g\b", r"\1G", re.sub(r"\bdsl\b", "DSL", t.lower()))
 
 
 def _opr_saetning(v):
@@ -9280,7 +9425,7 @@ def ip_beregnere():
 <p class="tabel-under">Anbefalingen regner med
 cirka 10 Mbit/s pr. person, 15 Mbit/s pr. 4K-stream (Netflix' anbefaling) og 20 Mbit/s ekstra til
 videomøder, rundet op til næste hastighedstrin. Tallet pr. person er vores
-tommelfingerregel. Spil kræver lav svartid mere end høj hastighed, så til online spil foreslår vi
+tommelfingerregel. Spil kræver lav svartid mere end høj hastighed, så til onlinespil foreslår vi
 fiber eller kabel frem for mobilt internet.</p>"""
 
 
@@ -9569,7 +9714,7 @@ def ip_udvikling():
         v = [p["pris"] for p in maal["priser"].values() if tek is None or p.get("tek") == tek]
         return _ip_med(v) if v else None
     rækker = [(None, "Alle teknologier"), ("fiber", "Fibernet"), ("coax", "Kabel-internet"),
-              ("5g", "5G internet")]
+              ("5g", "5G-internet")]
     if len(m) >= 2 and m[0]["dato"] != m[-1]["dato"]:
         foer, nu = m[0], m[-1]
         d1 = dansk_dato(date.fromisoformat(foer["dato"]))
@@ -9659,7 +9804,7 @@ def byg_internet_priser():
 
     # ---------------------------------------------------------------- nøglefund
     fund = []
-    tekdele = [f"{TEK_NAVN.get(t, t).lower() if t != '5g' else '5G internet'} {kr(tmed(t))} kr."
+    tekdele = [f"{TEK_NAVN.get(t, t).lower() if t != '5g' else '5G-internet'} {kr(tmed(t))} kr."
                for t in ("fiber", "5g", "coax") if tek.get(t)]
     if tekdele:
         _t = _og_liste(tekdele)
@@ -9703,12 +9848,12 @@ fibernet</a>.</p>"""
     if tek.get("5g"):
         k = tek["5g"]
         loft = len([a for a in k if bb_data_gb(a)])
-        tek_sek += f"""<h3 id="5g">Hvad koster 5G internet?</h3>
-<p>5G internet koster typisk {kr(tmed('5g'))} kr. om måneden i snit det første år, og normalprisen
+        tek_sek += f"""<h3 id="5g">Hvad koster 5G-internet?</h3>
+<p>5G-internet koster typisk {kr(tmed('5g'))} kr. om måneden i snit det første år, og normalprisen
 er i median {kr(_ip_med([a['pris'] for a in k]))} kr. De {len(k)} tilbud ligger fra
 {kr(min(_ip_aar(a) for a in k))} til {kr(max(_ip_aar(a) for a in k))} kr. om måneden.{f" {loft} af dem har et dataloft, som står i abonnementets navn." if loft else ""}
 Hastigheden er en maksimal hastighed, som afhænger af dækningen hos dig. Se
-<a href="/bredbaand/5g/">billigste 5G internet</a>.</p>"""
+<a href="/bredbaand/5g/">billigste 5G-internet</a>.</p>"""
     if tek.get("coax"):
         k = tek["coax"]
         tek_sek += f"""<h3 id="kabel">Hvad koster kabel-internet (coax)?</h3>
@@ -9756,7 +9901,7 @@ sorterer efter prisen over 12 måneder</a>.</p>"""
             if k:
                 dele.append(f"{kr(_ip_med([_ip_aar(a) for a in k]))} kr. {etiket} ({_ip_n(k)})")
         b = min(t1000_fri or t1000, key=bb_aarspris)
-        t1000_sek = f"""<h3 id="1000-mbit">Hvad koster 1000 Mbit internet?</h3>
+        t1000_sek = f"""<h3 id="1000-mbit">Hvad koster 1000 Mbit-internet?</h3>
 <p>1000 Mbit/s koster i median {kr(_ip_med([_ip_aar(a) for a in t1000]))} kr. om måneden i snit det
 første år, når vi regner på de {len(t1000)} tilbud med mindst 1000 Mbit/s download.{(" Fordelt på teknologi er medianen " + _og_liste(dele) + ".") if dele else ""}
 Det billigste uden oplyst dataloft er {e(navn(b))} til {kr(_ip_aar(b))} kr. På fiber og kabel er 1000 Mbit/s
@@ -9801,10 +9946,10 @@ er i median {kr(med_norm)} kr. om måneden.</p>
 {ip_figur_teknologi()}
 {ip_tabel_teknologi()}
 <p>Der er {kr(max(tmed(t) for t in tek) - min(tmed(t) for t in tek))} kr. om måneden mellem den billigste og den dyreste teknologi målt på
-medianen. Det afgørende er, hvad der er gravet ned hos dig, for du kan kun vælge mellem de net, der
+medianen. Det vigtigste er, hvad der er gravet ned hos dig, for du kan kun vælge mellem de net, der
 når din adresse. Forskellene er forklaret i
-<a href="/guides/5g-internet-eller-fiber/">5G internet eller fiber</a> og
-<a href="/guides/coax-internet/">hvad er coax internet</a>.</p>
+<a href="/guides/5g-internet-eller-fiber/">5G-internet eller fiber</a> og
+<a href="/guides/coax-internet/">hvad er coax-internet</a>.</p>
 {tek_sek}
 
 <h2 id="tre-tal">Tilbudspris, normalpris og snit år 1: sådan læser du en internetpris</h2>
@@ -9861,7 +10006,7 @@ afhænger af, hvordan du bestiller og betaler, og om du sender routeren retur.</
   <a href="/guides/opsig-internet/">sådan opsiger du internet</a>.</li>
   <li><strong>Installation af fiber:</strong> er der ikke fiber i huset endnu, kan netejeren tage
   betaling for at grave det ind. Det er en engangsudgift ud over abonnementet.</li>
-  <li><strong>Bedre wifi:</strong> rækker routeren ikke til hele huset, er det en ekstra udgift. Se
+  <li><strong>Bedre wi-fi:</strong> rækker routeren ikke til hele huset, er det en ekstra udgift. Se
   <a href="/guides/internetforstaerker/">extender, mesh eller ny router</a>.</li>
 </ul>
 
@@ -9881,7 +10026,7 @@ før du bestiller.</p>
 8,2 % på kobber i andet halvår 2024, viser Digitaliseringsstyrelsens Telestatistik. Medio 2024
 havde 36,4 % af abonnementerne mindst 1 Gbit/s download. Kobbernettet er ved at blive lukket, og TDC NET
 lukker efter planen de sidste forbindelser i 2029. Har du DSL i dag, kan det betale sig at se på
-fiber, kabel eller <a href="/bredbaand/5g/">5G internet</a>.</p>
+fiber, kabel eller <a href="/bredbaand/5g/">5G-internet</a>.</p>
 
 <h2 id="udvikling">Stiger eller falder internetpriserne?</h2>
 {ip_udvikling()}
@@ -9972,8 +10117,8 @@ Internet priser, {e(hentet)}.</em> Flere datasæt ligger under <a href="/aabne-d
          "sv": (f"Fibernet koster i median {kr(tmed('fiber'))} kr. om måneden i snit det første år. Det "
                 f"billigste fibertilbud koster {kr(min(_ip_aar(a) for a in tek['fiber']))} kr.")
                if tek.get("fiber") else "Se billigste fibernet for de aktuelle priser."},
-        {"sp": "Er 5G internet billigere end fiber?",
-         "sv": (f"5G internet koster i median {kr(tmed('5g'))} kr. om måneden i snit det første år, og "
+        {"sp": "Er 5G-internet billigere end fiber?",
+         "sv": (f"5G-internet koster i median {kr(tmed('5g'))} kr. om måneden i snit det første år, og "
                 f"fibernet koster {kr(tmed('fiber'))} kr. Flere af de billigste 5G-abonnementer har et "
                 f"dataloft, og hastigheden afhænger af dækningen på adressen.")
                if tek.get("5g") and tek.get("fiber") else "Se priserne pr. teknologi i tabellen på siden."},
@@ -10033,7 +10178,7 @@ Internet priser, {e(hentet)}.</em> Flere datasæt ligger under <a href="/aabne-d
                                       f"første år for {n} internetabonnementer fra {selskaber} danske "
                                       f"selskaber, hentet fra selskabernes produktfeeds {hentet}."),
                       "url": DOMAENE + sti,
-                      "keywords": ["internetpriser", "bredbåndspriser", "fibernet", "5G internet",
+                      "keywords": ["internetpriser", "bredbåndspriser", "fibernet", "5G-internet",
                                    "kabel-internet", "Danmark"],
                       "creator": {"@id": DOMAENE + "/#organisation"},
                       "publisher": {"@id": DOMAENE + "/#organisation"},
@@ -10073,6 +10218,10 @@ def _inet(navn):
     return navn if navn.lower().endswith("internet") else f"{navn} internet"
 
 
+def _inet_gen(navn):
+    return navn if navn.lower().endswith("internet") else f"{_gen(navn)} internet"
+
+
 def _bb_udb_link(slug, navn):
     return f'<a href="{BB_UDB_STI}{slug}/">{e(_inet(navn))}</a>'
 
@@ -10080,7 +10229,7 @@ def _bb_udb_link(slug, navn):
 def bb_tabel_udbyder_produkter(k):
     rk = ""
     for a in sorted(k, key=bb_aarspris):
-        rk += f"""<tr><td><strong>{e(a['navn'])}</strong><br><span class="tabel-under">{e(TEK_NAVN.get(a['teknologi'], a['teknologi']))}{(' · ' + e(a['net'])) if a.get('net') else ''}</span></td>
+        rk += f"""<tr><td><strong>{e(a['navn'])}</strong><br><span class="tabel-under">{e(TEK_NAVN.get(a['teknologi'], a['teknologi']))}{(' · ' + e({'Yousee': 'YouSee', 'TDC': 'TDC NET'}.get(a['net'], a['net']))) if a.get('net') else ''}</span></td>
 <td class="tal">{kr(a['ned'])}/{kr(a['op'])} Mbit/s</td>
 <td class="tal">{kr(bb_start(a))} kr.{('<br><span class="tabel-under">i ' + str(a['intro_mdr']) + ' mdr.</span>') if a.get('intro_pris') else ''}</td>
 <td class="tal">{kr(a['pris'])} kr.</td>
@@ -10186,7 +10335,7 @@ målt på snitprisen det første år. Forskellen er til medianen for teknologien
                      f"fra første måned. Forskellen mellem år 1 og år 2 er kun engangsbeløbet ved oprettelsen.")
     aar_tabel = f"""<p>{aar_tekst}</p>
 <div class="tabelramme"><table class="datatabel">
-<caption>Hvad {e(_gen(navn))} internet koster i alt det første år (inklusive oprettelse og oplyst fragt), det andet
+<caption>Hvad {e(_inet_gen(navn))} koster i alt det første år (inklusive oprettelse og oplyst fragt), det andet
 år på normalpris og over to år. Priser hentet {e(bb_dato())}.</caption>
 <thead><tr><th scope="col">Abonnement</th><th scope="col">År 1 i alt</th><th scope="col">År 2 i alt</th>
 <th scope="col">Forskel</th><th scope="col">24 mdr. i alt</th></tr></thead><tbody>{aar_rk}</tbody></table></div>"""
@@ -10230,13 +10379,13 @@ egen prisliste</a> {TJEKKET}. Gebyrerne er ikke regnet med i snitprisen, bortset
         links.append(f'{e(_gen(navn))} mobilabonnementer står på <a href="/udbydere/{slug}/">{e(navn)} mobilabonnement</a>.')
     if slug in BB_OPSIG_ANKER:
         links.append(f'Skal du opsige, så se <a href="/guides/opsig-internet/#{BB_OPSIG_ANKER[slug]}">opsigelse af '
-                     f'{e(navn)} internet</a>.')
+                     f'{e(_inet(navn))}</a>.')
     if (any(u["slug"] == slug for u in UDBYDERE) and os.path.exists(os.path.join(ROD, "driftsstatus"))
             and f"/driftsstatus/{slug}/" not in NOINDEX):
         links.append(f'Driftsstatus for {e(_gen(navn))} mobilnet står på <a href="/driftsstatus/{slug}/">{e(navn)} driftsstatus</a>.')
 
     krop = bb_liste(k, titel=(f"{_inet(navn)}: alle {len(k)} abonnementer" if len(k) > 1 else f"{_inet(navn)}: abonnementet"),
-                    undertitel=f"{_antal_ab(len(k))} fra {navn} på {_tek_lille(_og(tek))}, sorteret efter "
+                    undertitel=f"{_antal_ab(len(k))} fra {navn} på {_tek_lille(_og(tek))}{", sorteret efter " if len(k) > 1 else ", med "}"
                                f"hvad de koster det første år.") + f"""
 <section class="sektion baand-smal artikel">
 {gennemgangslinje(OPDATERET, fakta=f"{_antal_ab(len(k))} hentet fra {_gen(navn)} datafeed")}
@@ -10245,7 +10394,7 @@ vores sammenligning på {e(_tek_lille(_og(tek)))} med {fspaend} download. Normal
 {spaend} om måneden, og det billigste er {e(b['navn'])} til {kr(_ip_aar(b))} kr. om måneden i snit
 det første år. Det er {ift} medianen for alle tilbud i vores sammenligning på {kr(marked)} kr.</p></div>
 
-<h2 id="priser">{e(navn)} internet priser</h2>
+<h2 id="priser">Priser på {e(_inet(navn))}</h2>
 {bb_tabel_udbyder_produkter(k)}
 <p>Startprisen gælder i kampagneperioden. Normalprisen er det, du betaler bagefter. Vi sammenligner
 på snitprisen over det første år, fordi den tager både kampagne, normalpris og oprettelse med.</p>
@@ -10254,7 +10403,7 @@ på snitprisen over det første år, fordi den tager både kampagne, normalpris 
 {plads_tabel}
 {marked_tabel}
 
-<h2 id="aar-2">Hvad koster {e(navn)} internet efter det første år?</h2>
+<h2 id="aar-2">Hvad koster {e(_inet(navn))} efter det første år?</h2>
 {aar_tabel}
 
 <h2 id="vilkaar">Vilkår hos {e(navn)}: binding, oprettelse og upload</h2>
@@ -10269,7 +10418,7 @@ baseret på {kr(t[1])} anmeldelser (aflæst {BB_TP_HENTET}).{" Profilen dækker 
 
 <h2 id="binding">Kan {e(navn)} levere hos dig?</h2>
 <p>Det net, der ligger på din adresse, afgør, om {e(navn)} kan levere. Skriv din adresse øverst på
-siden, og bekræft hos {e(navn)}, før du bestiller. Hvilken hastighed, der passer til jer, står i
+siden, og bekræft hos {e(navn)}, før du bestiller. Hvilken hastighed der passer til jer, står i
 <a href="/guides/god-internethastighed/">hvad er en god internethastighed</a>. {" ".join(links)}</p>
 
 <h2 id="alternativer">Alternativer til {e(navn)}</h2>
@@ -10283,15 +10432,15 @@ hvis du bestiller via et link, men det ændrer ikke rækkefølgen. Læs mere om
 {forfatterboks()}
 </section>"""
     faq = [
-        {"sp": f"Hvad koster {navn} internet?",
-         "sv": f"{navn} internet koster fra {kr(min(bb_start(a) for a in k))} kr. om måneden i startpris "
+        {"sp": f"Hvad koster {_inet(navn)}?",
+         "sv": f"{_inet(navn)} koster fra {kr(min(bb_start(a) for a in k))} kr. om måneden i startpris "
                f"og {spaend} i normalpris. Det billigste koster {kr(_ip_aar(b))} kr. om måneden i snit "
                f"det første år."},
-        {"sp": f"Hvilke hastigheder har {navn} internet?",
+        {"sp": f"Hvilke hastigheder har {_inet(navn)}?",
          "sv": f"{fspaend} download i vores sammenligning, på {_tek_lille(_og(tek))}."},
-        {"sp": f"Har {navn} internet binding?",
+        {"sp": f"Har {_inet(navn)} binding?",
          "sv": f"{_alle(uden, len(k))} For private må binding højst være seks måneder."},
-        {"sp": f"Er {navn} internet billigt?",
+        {"sp": f"Er {_inet(navn)} billigt?",
          "sv": f"{_gen(navn)} billigste koster {kr(_ip_aar(b))} kr. om måneden i snit det første år, mod en "
                f"median på {kr(marked)} kr. for alle tilbud i vores sammenligning."},
     ]
@@ -10305,12 +10454,12 @@ hvis du bestiller via et link, men det ændrer ikke rækkefølgen. Læs mere om
                      f"Se alle {_gen(navn)} internetabonnementer med normalpris og pris det første år — og "
                      f"tjek, om {navn} kan levere på din adresse.", k),
         efter_hero="", krumme=[("/", "Forside"), ("/bredbaand/", "Bredbånd"),
-                               (BB_UDB_STI, "Internetudbydere"), (None, f"{navn} internet")],
-        indhold=krop + faqblok(faq, f"Spørgsmål om {navn} internet"), toc=False,
+                               (BB_UDB_STI, "Internetudbydere"), (None, f"{_inet(navn)}")],
+        indhold=krop + faqblok(faq, f"Spørgsmål om {_inet(navn)}"), toc=False,
         jsonld=[graf(ORG, PERSON, WEBSITE,
                      krummeld([("/", "Forside"), ("/bredbaand/", "Bredbånd"),
-                               (BB_UDB_STI, "Internetudbydere"), (sti, f"{navn} internet")]),
-                     faqld(faq), bb_listeld(k, f"{navn} internet"))],
+                               (BB_UDB_STI, "Internetudbydere"), (sti, f"{_inet(navn)}")]),
+                     faqld(faq), bb_listeld(k, f"{_inet(navn)}"))],
     ), prioritet="0.7", hyppighed="daily")
 
 
@@ -10336,7 +10485,7 @@ def byg_bb_guidehub():
         return
     titel = "Guides til internet og bredbånd"
     besk = (f"{len(alle)} guides om internet til hjemmet: fiber, kabel eller 5G, hvilken hastighed I har brug "
-            "for, langsomt wifi, flytning og opsigelse.")
+            "for, langsomt wi-fi, flytning og opsigelse.")
     krumme = [("/", "Forside"), ("/bredbaand/", "Bredbånd"), (None, "Guides til internet")]
     krop = f"""
 <section class="sektion baand behov">
@@ -10376,7 +10525,7 @@ def byg_bb_udbydere():
         tek = ", ".join(sorted({TEK_NAVN.get(a["teknologi"], a["teknologi"]) for a in k}))
         fart = sorted(a["ned"] for a in k)
         norm = sorted(a["pris"] for a in k)
-        rk += f"""<tr><td><a href="{BB_UDB_STI}{slug}/"><strong>{e(k[0]['udbyder_navn'])} internet</strong></a><br><span class="tabel-under">{e(tek)}</span></td>
+        rk += f"""<tr><td><a href="{BB_UDB_STI}{slug}/"><strong>{e(_inet(k[0]['udbyder_navn']))}</strong></a><br><span class="tabel-under">{e(tek)}</span></td>
 <td class="tal">{len(k)}</td><td class="tal">{_spaend(fart, " Mbit/s")}</td>
 <td class="tal">{_spaend(norm, " kr.")}</td>
 <td class="tal"><strong>{kr(min(_ip_aar(a) for a in k))} kr.</strong></td>
@@ -10468,8 +10617,8 @@ selskaber der leverer på netop din adresse, så bekræft altid hos selskabet, f
 <h2 id="hvor-hurtigt">Hvor hurtigt internet kan jeg få?</h2>
 <p>Det afhænger af, hvad der er gravet ned. Fiber giver op til 1000 Mbit/s eller mere begge veje,
 kabel-tv giver høj download men lavere upload, og 5G afhænger af afstanden til masten. Forskellene
-står i <a href="/guides/5g-internet-eller-fiber/">5G internet eller fiber</a> og
-<a href="/guides/coax-internet/">hvad er coax internet</a>.</p>
+står i <a href="/guides/5g-internet-eller-fiber/">5G-internet eller fiber</a> og
+<a href="/guides/coax-internet/">hvad er coax-internet</a>.</p>
 
 <h2 id="billigste">Billigste internet på din adresse</h2>
 <p>Når du har skrevet adressen, filtrerer vi listen, så du kun ser tilbud, der kan leveres med den
@@ -10694,8 +10843,8 @@ ikke har adgang til priser for. Læs mere om
                "giver 1000 begge veje."},
         {"sp": "Kan 5G-bredbånd erstatte fiber?",
          "sv": "For en til to personer med almindeligt forbrug, ja. Til hjemmearbejde "
-               "med videomøder, online spil eller flere samtidige streams er en fast "
-               "forbindelse markant bedre."},
+               "med videomøder, onlinespil eller flere samtidige streams er en fast "
+               "forbindelse klart bedre."},
         {"sp": "Hvorfor sorterer I ikke efter månedsprisen?",
          "sv": "Fordi næsten alle abonnementer har en tilbudspris de første tre til "
                "seks måneder. Flere tilbud har samme startpris, men lander på vidt "
@@ -10776,17 +10925,17 @@ samtidige enheder, ikke ved almindelig streaming.</p>
 <p>Til gengæld koster forskellen ofte under 50 kr. om måneden, og fiberabonnementer
 i den lave ende har tit dårligere upload. Det er dét, du skal kigge på.</p>""",
         "5g": """
-<h2>Hvad er 5G internet? Trådløst internet uden kabler</h2>
-<p>Der er ingen gravearbejde, ingen tekniker og ingen ventetid. Routeren kommer
+<h2>Hvad er 5G-internet? Trådløst internet uden kabler</h2>
+<p>Der er intet gravearbejde, ingen tekniker og ingen ventetid. Routeren kommer
 med posten, du sætter den i stikkontakten, og så virker den. Det er den
-afgørende forskel fra fiber og coax.</p>
+store forskel fra fiber og coax.</p>
 <p>Det gør 5G til det oplagte valg i tre situationer: lejebolig med kort horisont,
 sommerhus, og som overgangsløsning mens du venter på fiber.</p>
 
-<h2>5G internet hastighed: hvad kan du forvente?</h2>
+<h2>Hastighed på 5G-internet: hvad kan du forvente?</h2>
 <p>5G deler kapacitet med alle andre på masten. Om aftenen, når hele kvarteret
 streamer, falder hastigheden. Det mærkes sjældent ved video, men det mærkes ved
-videomøder og online spil.</p>
+videomøder og onlinespil.</p>
 <p>Tjek dækningen på din adresse først. Er der kun 4G, får du 4G-hastighed uanset
 hvilken router du køber. Se <a href="/daekningskort/">vores dækningstjek</a>.</p>
 
@@ -10804,7 +10953,7 @@ dem: coax giver typisk 100 Mbit/s op mod fibers 1000.</p>
 
 <h2>Hvornår betyder upload noget?</h2>
 <p>Ved videomøder, hvor det afgør om andre kan se og høre dig. Ved backup til
-skyen. Ved at lægge video op. Og ved online spil, hvor både upload og svartid
+skyen. Ved at lægge video op. Og ved onlinespil, hvor både upload og svartid
 tæller.</p>
 <p>Streamer du mest og arbejder du ikke hjemmefra, mærker du aldrig forskellen —
 og så er coax ofte billigere end fiber til samme downloadhastighed.</p>
@@ -10883,7 +11032,7 @@ meget.</p>
     f'<li><a href="/bredbaand/{s}/">{e(n)}</a> — {e(b)}</li>'
     for k, n, s, b in TEK_SIDER if k != noegle)}
   <li><a href="/bredbaand/">Alle bredbåndsabonnementer samlet</a></li>
-  <li><a href="/guides/5g-internet-eller-fiber/">Guide: 5G internet eller fiber?</a></li>
+  <li><a href="/guides/5g-internet-eller-fiber/">Guide: 5G-internet eller fiber?</a></li>
 </ul>
 
 {bb_guides()}
@@ -10919,17 +11068,17 @@ hele markedet. Læs mere om <a href="/metode/">vores metode</a>.</p>
                 else "5G afhænger af dækningen på adressen. Start med vores "
                      "dækningstjek og bekræft hos selskabet.")},
     ] + {
-        "5g": [{"sp": "Hvad er 5G internet?",
-                "sv": "5G internet er trådløst internet til hjemmet via mobilnettet. Du får en router, "
+        "5g": [{"sp": "Hvad er 5G-internet?",
+                "sv": "5G-internet er trådløst internet til hjemmet via mobilnettet. Du får en router, "
                       "der sættes i stikkontakten, og der skal ikke graves eller komme en tekniker. "
-                      "Om det kan erstatte fiber, gennemgår vi i guiden 5G internet eller fiber."},
+                      "Om det kan erstatte fiber, gennemgår vi i guiden 5G-internet eller fiber."},
                ],
         "fiber": [{"sp": "Hvad er fiber internet?",
                    "sv": "Fiber internet er bredbånd gennem glasfiber helt ind i boligen. Det giver ofte "
                          "samme hastighed op og ned og lav svartid."}],
-        "coax": [{"sp": "Hvad er coax internet?",
-                  "sv": "Coax internet, også kaldet kabel-internet, kører gennem kabel-tv-nettet og "
-                        "tilsluttes antennestikket i væggen. Hele forklaringen står i guiden om coax internet."}],
+        "coax": [{"sp": "Hvad er coax-internet?",
+                  "sv": "Coax-internet, også kaldet kabel-internet, kører gennem kabel-tv-nettet og "
+                        "tilsluttes antennestikket i væggen. Hele forklaringen står i guiden om coax-internet."}],
     }.get(noegle, [])
 
     skriv(f"/bredbaand/{sti}/", shell(
@@ -11024,7 +11173,7 @@ Tabellen viser, hvor mange af hvert selskabs abonnementer der understøtter det.
   <li><strong>Rejser uden roamingregning.</strong> Til lande uden for EU kan du
   købe et lokalt eSIM for få hundrede kroner og beholde dit danske nummer aktivt
   til opkald og sms.</li>
-  <li><strong>Billigt data plus billig tale.</strong> Har du fundet et abonnement
+  <li><strong>Billig data plus billig tale.</strong> Har du fundet et abonnement
   med meget data og et andet med god udlandstale, kan du bruge begge samtidig.</li>
   <li><strong>Overgang ved selskabsskifte.</strong> Du kan aktivere det nye
   abonnement på eSIM, teste dækningen i en uge og først derefter flytte dit
@@ -11107,7 +11256,7 @@ gang.</p>
 <p>Ja, så længe begge er rigtige mobilabonnementer. MitID og banker sender sms til
 det nummer, du har registreret hos dem — det er uafhængigt af, om nummeret sidder
 på et fysisk kort eller et eSIM.</p>
-<p>Det, der ikke virker, er nummre fra internetbaserede apps. De kan ikke modtage
+<p>Det, der ikke virker, er numre fra internetbaserede apps. De kan ikke modtage
 den type sms, og de kan ikke bruges til at oprette MitID.</p>
 
 <h2>To numre på en gammel telefon</h2>
@@ -11160,7 +11309,7 @@ abonnement.</p>
         f"{len([a for a in ABON if a['pris'] > 0])} mobilabonnementer og "
         f"{len(BB)} bredbåndsprodukter, opdateret to gange i døgnet.",
         f"""<section class="sektion baand-smal artikel">
-<div class="udtag"><p><strong>Kort fortalt:</strong> Vi henter priserne fra
+<div class="udtag"><p><strong>Kort svar:</strong> Vi henter priserne fra
 udbydernes egne datafeeds to gange i døgnet og regner på dem. Her er, hvad tallene
 viser om det danske marked lige nu — og du må gerne citere dem.</p></div>
 
@@ -11185,7 +11334,7 @@ mobilabonnementer</a>, hvor du kan filtrere på datamængde.</p>
 <p>Bemærk, at bredbåndspriserne er regnet over hele det første år, hvor
 tilbudspris, normalpris og oprettelse indgår. De enkelte tal står i oversigten over
 <a href="/internet-priser/">internetpriser lige nu</a>. Sammenligner man kun på
-tilbudsprisen, ser markedet markant billigere ud, end det er.</p>
+tilbudsprisen, ser markedet meget billigere ud, end det er.</p>
 
 <h2>Hvor meget data bruger danskerne?</h2>
 <p>Det gennemsnitlige forbrug på et dansk mobilabonnement ligger omkring 20
@@ -11213,7 +11362,7 @@ tabellerne og har samlet forskellene i vores gennemgang af
 
 <h2>Prisspredningen er det største fund</h2>
 <p>Forskellen mellem det billigste og det dyreste mobilabonnement på markedet er
-markant større, end de fleste tror. Og forskellen mellem to abonnementer med
+meget større, end de fleste tror. Og forskellen mellem to abonnementer med
 samme datamængde er ofte hundreder af kroner om året.</p>
 <p>Det skyldes tre ting, som alle er svære at gennemskue i markedsføringen:</p>
 <ol class="nummerliste">
@@ -11446,7 +11595,7 @@ kabel og wi-fi, og mellem stuen og soveværelset.</p>
 måling siger ikke meget.</p>
 
 <h2>Hvornår skal du kontakte udbyderen?</h2>
-<p>Får du markant mindre end det, du betaler for, målt med kabel direkte i
+<p>Får du klart mindre end det, du betaler for, målt med kabel direkte i
 routeren, er det udbyderens problem — ikke dit.</p>
 <p>Sådan gør du det målbart:</p>
 <ol class="nummerliste">
@@ -11480,7 +11629,7 @@ direkte i routeren med kabel og mål tre gange.</p>
 <ul class="pilliste">
   <li><strong>Får du den lovede hastighed med kabel:</strong> forbindelsen er i
   orden. Problemet er wi-fi, placering eller udstyr.</li>
-  <li><strong>Får du markant mindre med kabel:</strong> det er udbyderen eller
+  <li><strong>Får du klart mindre med kabel:</strong> det er udbyderen eller
   linjen ind i huset. Kontakt selskabet med dine målinger.</li>
   <li><strong>Svinger det voldsomt mellem målingerne:</strong> forbindelsen er
   ustabil. Det er også en fejl, selskabet skal se på.</li>
@@ -11563,7 +11712,7 @@ hos selskabet, før du regner på noget. Kan dit nuværende selskab ikke levere,
 bindingsperiode uden gebyr — men du skal selv bede om det og få det skriftligt.</p>
 <p>Er der ikke fiber på den nye adresse, er 5G det oplagte alternativ: ingen
 installation, klar samme dag, og routeren kan flyttes med igen næste gang. Se
-<a href="/bredbaand/5g/">5G internet sammenlignet</a>.</p>
+<a href="/bredbaand/5g/">5G-internet sammenlignet</a>.</p>
 
 <h2>Fire fejl der koster penge</h2>
 <ol class="nummerliste">
@@ -11620,7 +11769,7 @@ Tjek det, før du bestiller noget — du kan ende med at betale for to
 forbindelser.</p>
 <p>Er det inkluderede internet for langsomt eller upålideligt, er 5G det oplagte
 supplement: ingen installation, ingen binding hos flere selskaber, og routeren
-flytter med igen. Se <a href="/bredbaand/5g/">5G internet sammenlignet</a>.</p>
+flytter med igen. Se <a href="/bredbaand/5g/">5G-internet sammenlignet</a>.</p>
 
 <h2>Flytter du til udlandet?</h2>
 <p>Så skal begge dele opsiges. Danske mobilabonnementer kan ikke bruges permanent
@@ -11685,11 +11834,11 @@ tyndere end i byerne. Tjek to ting, før du beslutter noget:</p>
   <li><strong>Adressetjek hos flere selskaber.</strong> De leverer ikke de samme
   steder, og en adresse uden fiber hos ét selskab kan have det hos et andet.</li>
   <li><strong>Mobildækning på adressen, ikke i området.</strong> Et sommerhus med
-  tykke mure eller lavt til taget kan have markant dårligere signal end vejen
+  tykke mure eller lavt til taget kan have meget dårligere signal end vejen
   udenfor.</li>
 </ol>
 <p>Er der hverken fiber eller coax, er 5G reelt eneste mulighed. Se
-<a href="/bredbaand/5g/">5G internet sammenlignet</a> og tjek dækningen i
+<a href="/bredbaand/5g/">5G-internet sammenlignet</a> og tjek dækningen i
 <a href="/daekningskort/">dækningstjekket</a>.</p>
 
 <h2>Tjekliste til flyttedagen</h2>
@@ -11718,7 +11867,7 @@ tyndere end i byerne. Tjek to ting, før du beslutter noget:</p>
           "sv": "Fra få dage til seks uger afhængigt af teknologi og adresse. 5G er "
                 "klar samme dag, fiber kan kræve gravearbejde."}],
         [("/bredbaand/", "Alle bredbåndsabonnementer"),
-         ("/bredbaand/5g/", "5G internet — klar samme dag"),
+         ("/bredbaand/5g/", "5G-internet — klar samme dag"),
          ("/daekningskort/", "Tjek dækningen på den nye adresse")],
         billede="flyt-internettet",
         altbillede="Flyttekasser og en router i en tom stue")
@@ -11758,7 +11907,7 @@ ingenting, men i et skydespil svarer 30 ms til omkring to billeder på en 60 Hz-
 som modstanderen ser, før du gør.</p>
 
 <h2>Jitter er værre end høj ping</h2>
-<p>Jitter er udsving i svartiden. En stabil ping på 40 ms er markant bedre end en,
+<p>Jitter er udsving i svartiden. En stabil ping på 40 ms er klart bedre end en,
 der svinger mellem 15 og 90 — for spillet kan kompensere for en fast forsinkelse,
 men ikke for en, der ændrer sig.</p>
 <p>Det er derfor, 5G kan føles værre end tallene antyder. Gennemsnittet ser fint
@@ -11804,7 +11953,7 @@ fin ud i en tom test, men stiger dramatisk, så snart nogen downloader noget.
 Nyere routere har indstillinger, der begrænser det.</p>
 <h3>Skærmens forsinkelse</h3>
 <p>Din skærm og din controller lægger også millisekunder til. En skærm på 60 Hz
-viser et nyt billede hver 16. millisekund, mens en på 144 Hz gør det hver 7. Det er
+viser et nyt billede hvert 16. millisekund, mens en på 144 Hz gør det hvert 7. Det er
 en forsinkelse, der ligger oven i pingen, og som ingen internetforbindelse kan
 fjerne.</p>
 
@@ -11860,7 +12009,7 @@ opdateringer til natten.</p>
   <li><strong>Modstanderens forbindelse.</strong> Har han 200 ms, opleves det ofte
   som om han teleporterer — uanset hvor god din egen er.</li>
   <li><strong>Din skærms opdateringsfrekvens.</strong> En skærm på 60 Hz viser et
-  nyt billede hver 16. millisekund. Det er en forsinkelse, der ligger oven i
+  nyt billede hvert 16. millisekund. Det er en forsinkelse, der ligger oven i
   pingen.</li>
 </ul>
 
@@ -11881,7 +12030,7 @@ svartiden. Indstillingen hedder ofte "eco" eller "power saving".</p>
 
 <h2>Hvad med mobilt spil?</h2>
 <p>Spiller du på telefonen over 4G eller 5G, gælder de samme regler. 5G giver
-markant bedre svartid end 4G, og forskellen er mærkbar i realtidsspil.</p>
+klart bedre svartid end 4G, og du mærker forskellen i realtidsspil.</p>
 <p>Er mobilspil vigtigt for dig, er det en af de få situationer, hvor 5G i
 mobilabonnementet reelt gør en forskel. Vi har regnet på, hvad det koster ekstra,
 i guiden <a href="/guides/er-5g-pengene-vaerd/">er 5G pengene værd?</a></p>
@@ -11898,7 +12047,7 @@ i guiden <a href="/guides/er-5g-pengene-vaerd/">er 5G pengene værd?</a></p>
                 "langt mere. 100-300 Mbit/s på fiber er et godt udgangspunkt — det er svartiden, "
                 "ikke hastigheden, der afgør oplevelsen i spillet."},
          {"sp": "Er fiber bedre end 5G til gaming?",
-          "sv": "Ja, markant. Fiber ligger på 2-10 millisekunder mod 5G's 10-40, og "
+          "sv": "Ja, klart. Fiber ligger på 2-10 millisekunder mod 5G's 10-40, og "
                 "fiber har langt mindre udsving i svartiden."},
          {"sp": "Hvad er jitter?",
           "sv": "Udsving i svartiden. En stabil ping på 40 ms er bedre end en, der "
@@ -11911,7 +12060,7 @@ i guiden <a href="/guides/er-5g-pengene-vaerd/">er 5G pengene værd?</a></p>
          ("/speedtest/", "Mål din hastighed og ping"),
          ("/guides/er-5g-pengene-vaerd/", "Er 5G pengene værd?")],
         billede="ping-og-svartid",
-        altbillede="Ung mand spiller online spil på computer")
+        altbillede="Ung mand spiller onlinespil på computer")
 
 
 def telemobil_score(a):
@@ -12081,7 +12230,7 @@ def byg_score():
     krumme = [("/", "Forside"), (None, "Telemobil-scoren")]
     krop = f"""<section class="sektion baand-smal artikel">
 {gennemgangslinje(OPDATERET, fakta="Beregnes automatisk på alle abonnementer to gange i døgnet")}
-<div class="udtag"><p><strong>Kort fortalt:</strong> Telemobil-scoren er et tal fra
+<div class="udtag"><p><strong>Kort svar:</strong> Telemobil-scoren er et tal fra
 0 til 100, der samler pris, pris pr. GB, vilkår, kundetilfredshed og gennemsigtighed i ét. Den
 beregnes maskinelt på alle {len([a for a in ABON if a["pris"] > 0])} abonnementer og
 kan ikke påvirkes af udbyderne.</p></div>
@@ -12215,11 +12364,11 @@ DRIFT_NET = {
     "yousee": "TDC NET",
     "telmore": "TDC NET",
     "eesy": "TDC NET",
-    "cbb-mobil": "Telenor",
-    "greentel": "Telenor",
-    "duka": "Telenor",
-    "lebara": "Telenor",
-    "lyca-mobile": "Telenor",
+    "cbb-mobil": "TN-Network",
+    "greentel": "TN-Network",
+    "duka": "TN-Network",
+    "lebara": "TN-Network",
+    "lyca-mobile": "TN-Network",
     "oister": "3",
     "flexii": "3",
 }
@@ -12375,7 +12524,7 @@ def byg_driftsstatus():
 
     krop = f"""<section class="sektion baand-smal artikel">
 {gennemgangslinje(OPDATERET, fakta="Links til selskabernes officielle driftsinfo")}
-<div class="udtag"><p><strong>Virker mobilen ikke?</strong> Prøv først at slå
+<div class="udtag"><p><strong>Kort svar:</strong> Virker mobilen ikke? Prøv først at slå
 flytilstand til og fra. Løser det ikke problemet, så gå ind på dit selskabs egen
 side og find Driftsinfo under Kundeservice eller Hjælp — det er den eneste kilde,
 der er opdateret i realtid.</p></div>
@@ -12517,10 +12666,10 @@ def symptomtabel(navn):
          "Slå flytilstand til og fra. Hjælper det ikke, genstart telefonen."),
         ("Kun én bjælke, men ingen data", "Registreret på nettet uden dataforbindelse",
          "Tjek om du har brugt din datamængde. Slå mobildata fra og til."),
-        ("Opkald virker, data gør ikke", "Datastop eller opbrugt forbrug",
+        ("Opkald virker, data gør det ikke", "Datastop eller opbrugt forbrug",
          "Tjek forbruget i selskabets app. Nogle spærrer i stedet for at "
          "sætte hastigheden ned."),
-        ("Data virker, opkald gør ikke", "VoLTE-indstilling eller spærring",
+        ("Data virker, opkald gør det ikke", "VoLTE-indstilling eller spærring",
          "Tjek at opkald over 4G er slået til i indstillingerne."),
         ("Kun problemer ét bestemt sted", "Dækning, ikke drift",
          "Det løses ikke ved at vente. Tjek adressen i dækningstjekket."),
@@ -12559,14 +12708,13 @@ def byg_driftsstatus_selskab(u):
     andre = ""
     if samme_net:
         andre = (f"<p>{e(navn)} kører på {e(net)}. Det gør "
-                 f"{e(', '.join(samme_net[:-1]))}"
-                 f"{' og ' + e(samme_net[-1]) if len(samme_net) > 1 else ''} også. "
+                 f"{e(_og_liste(samme_net))} også. "
                  f"Er der nedbrud på nettet, er alle ramt samtidig — og så er det "
                  f"ikke {e(navn)}, der er problemet.</p>")
 
     krop = f"""<section class="sektion baand-smal artikel">
 {gennemgangslinje(OPDATERET, fakta=f"Link til {_gen(navn)} officielle driftsinfo")}
-<div class="udtag"><p><strong>Virker {e(navn)} ikke?</strong> Slå flytilstand til og
+<div class="udtag"><p><strong>Kort svar:</strong> Virker {e(navn)} ikke? Slå flytilstand til og
 fra igen — det løser den hyppigste årsag. Hjælper det ikke, så find Driftsinfo på
 <a href="{e(url)}" rel="nofollow noopener" target="_blank">{e(navn)}s hjemmeside</a>
 under Kundeservice eller Hjælp. Det er den eneste kilde opdateret i realtid.</p></div>
@@ -12582,7 +12730,7 @@ og sæt det i igen. Virker det stadig ikke, så gennemgå
 <h2>{e(navn)} kører på {e(net)}</h2>
 {andre}
 <p>Det er derfor værd at spørge en nabo eller kollega med et andet selskab på samme
-net. Har de samme problem, er det nettet. Har de ikke, er det {e(navn)} eller din
+net. Har de samme problem, er det nettet. Har de ikke det, er det {e(navn)} eller din
 egen telefon.</p>
 <p>Se hvilke selskaber der kører på hvilket net i vores oversigt over
 <a href="/netvaerk/">de tre danske mobilnet</a>.</p>
@@ -12600,7 +12748,7 @@ egen telefon.</p>
 <h2>Hvor melder du fejlen?</h2>
 <p>Er problemet ikke løst efter listen ovenfor, og står der intet under
 {e(navn)}s driftsinfo, så kontakt dem direkte. Oplys adresse, tidspunkt og hvad der konkret ikke
-virker — opkald, sms eller data. Det gør fejlsøgningen markant hurtigere.</p>
+virker — opkald, sms eller data. Så går fejlsøgningen meget hurtigere.</p>
 <p>Kontaktoplysninger står på <a href="/udbydere/{u['slug']}/">vores side om
 {e(navn)}</a>.</p>
 
@@ -12632,7 +12780,7 @@ du beholder dit nummer, når du skifter.</p>
                f"slå flytilstand til og fra."},
         {"sp": f"Hvilket net kører {navn} på?",
          "sv": f"{navn} kører på {net}."
-               + (f" Det gør {', '.join(samme_net)} også, så de er ramt samtidig ved "
+               + (f" Det gør {_og_liste(samme_net)} også, så de er ramt samtidig ved "
                   f"nedbrud på nettet." if samme_net else "")},
         {"sp": f"Hvorfor virker {navn} ikke hos mig, men hos andre?",
          "sv": "Så er det sandsynligvis din telefon eller dit simkort. Genstart "
@@ -12723,7 +12871,7 @@ def byg_anmeldelser():
 
     krop = f"""<section class="sektion baand-smal artikel">
 {gennemgangslinje(OPDATERET, fakta=f"Vilkår for {len(med_data)} selskaber fra deres egne sider")}
-<div class="udtag"><p><strong>Kort fortalt:</strong> Jeg har gennemgået
+<div class="udtag"><p><strong>Kort svar:</strong> Jeg har gennemgået
 {len(med_data)} danske mobilselskaber på pris, vilkår, netværk og
 kundetilfredshed. Bedst bedømt på Trustpilot er
 {e(tp[0]["navn"]) if tp else "—"}
@@ -12840,7 +12988,7 @@ def tabel_lydbog_selskaber():
             continue
         lyd = [a for a in egne
                if any(k in t.lower() for t in a.get("streaming", [])
-                      for k in ("lydbog", "podimo", "mofibo", "podcast"))]
+                      for k in ("lydbog", "lydbøger", "podimo", "mofibo", "podcast"))]
         if lyd:
             med_lyd += 1
             b = min(lyd, key=lambda a: a["pris"])
@@ -12882,7 +13030,7 @@ def tabel_lydbog_selskaber():
 # ============================================================ LYDBOG
 def byg_lydbog():
     med = [a for a in ABON if a["pris"] > 0
-           and any("lydbog" in t.lower() or "podimo" in t.lower()
+           and any("lydbog" in t.lower() or "lydbøger" in t.lower() or "podimo" in t.lower()
                    or "mofibo" in t.lower() for t in a.get("streaming", []))]
     krumme = [("/", "Forside"), (None, "Med lydbog")]
     fra = min((a["pris"] for a in med), default=0)
@@ -12931,7 +13079,7 @@ ligger i pakken, ikke i dækningen.</p>
 <h2>Hvor lidt fylder en lydbog?</h2>
 {tabel_lyd_dataforbrug()}
 <p>En time lydbog fylder 0,03 gigabyte. Lytter du en time hver dag hele måneden,
-bruger du under ét gigabyte. Selv et af de mindste abonnementer på markedet rækker
+bruger du under én gigabyte. Selv et af de mindste abonnementer på markedet rækker
 til det med god margin.</p>
 <p>Til sammenligning fylder en time video i HD tre gigabyte — hundrede gange så
 meget. Se hele opgørelsen i vores oversigt over
@@ -12982,7 +13130,7 @@ sparer flere hundrede kroner om året i forhold til en stor pakke.</p>
     faq = [
         {"sp": "Hvor meget data bruger en lydbog?",
          "sv": "Cirka 0,03 gigabyte i timen. Lytter du en time hver dag hele "
-               "måneden, bruger du under ét gigabyte."},
+               "måneden, bruger du under én gigabyte."},
         {"sp": "Kan jeg lytte til lydbøger uden at bruge data?",
          "sv": "Ja. Alle de store tjenester kan hente bøger ned over wi-fi. Gør du "
                "det, bruger du ingen mobildata overhovedet."},
@@ -13069,8 +13217,8 @@ def _prisaendring_svar():
     start = dansk_dato(date.fromisoformat(med[0]["dato"]))
     op = len([x for x in aendr if x["til"] > x["fra"]])
     ned = len(aendr) - op
-    return (f"Siden {start} har vi registreret {len(aendr)} prisændring{'' if len(aendr) == 1 else 'er'} på enkelte abonnementer "
-            f"({ned} {'fald' if ned != 1 else 'fald'} og {op} stigning{'' if op == 1 else 'er'}). Vi henter priserne to gange i døgnet, og hver ændring står "
+    return (f"Siden {start} har vi registreret {len(aendr)} prisændring{'' if len(aendr) == 1 else 'er på enkelte abonnementer'} "
+            f"({ned or 'ingen'} fald og {op or 'ingen'} stigning{'' if op == 1 else 'er'}). Vi henter priserne to gange i døgnet, og hver ændring står "
             "i vores offentlige prisarkiv.")
 
 def _prisarkiv_data():
@@ -13186,7 +13334,7 @@ def byg_prisarkiv():
                     "Vi gemmer priserne på alle mobilabonnementer dagligt og viser hver "
                     "ændring med dato. Arkivet fyldes automatisk.",
                     "Prisarkiv", "Prisarkiv", """<section class="sektion baand-smal artikel">
-<div class="udtag"><p><strong>Kort fortalt:</strong> Vi gemmer priserne på alle abonnementer
+<div class="udtag"><p><strong>Kort svar:</strong> Vi gemmer priserne på alle abonnementer
 i vores sammenligning to gange i døgnet. Prisarkivet viser hver enkelt prisændring med dato,
 så snart vi har mere end én måling. Kig forbi igen i morgen.</p></div>
 <p>Indtil da kan du se <a href="/prisudvikling/">prisudviklingen</a> og de aktuelle priser
@@ -13213,7 +13361,7 @@ under <a href="/billigste-mobilabonnement/">billigste mobilabonnement</a>.</p>
 
     krop = f"""<section class="sektion baand-smal artikel">
 {gennemgangslinje(OPDATERET, fakta=f"{kr(maalinger)} prismålinger gemt siden {dansk_dato(date.fromisoformat(med[0]['dato']))}")}
-<div class="udtag"><p><strong>Kort fortalt:</strong> Vi har gemt
+<div class="udtag"><p><strong>Kort svar:</strong> Vi har gemt
 {kr(maalinger)} prismålinger siden {e(dansk_dato(date.fromisoformat(med[0]['dato'])))} og registreret
 {kr(len(aendringer))} prisændring{'' if len(aendringer) == 1 else 'er'}. Alle tal på denne side er målt, ikke
 anslået, og du må gerne bruge dem.</p></div>
@@ -13352,7 +13500,7 @@ def byg_guideoversigt():
                        len(sorteret))
 
 
-_INTERNET_MAERKER = {"Bredbånd", "Internet", "Wifi", "Hotspot", "Gaming", "Flytning"}
+_INTERNET_MAERKER = {"Bredbånd", "Internet", "Wi-fi", "Hotspot", "Gaming", "Flytning"}
 
 
 def _alle_guides_efter_emne():
@@ -13438,8 +13586,8 @@ def _byg_guideside(udvalg, nu, i_alt, i_alt_guides):
   <tr><td>Vide om mobilen kan erstatte bredbånd</td><td><a href="/guides/mobilabonnement-eller-bredbaand/">Mobil eller bredbånd?</a></td></tr>
   <tr><td>Have abonnement på trods af RKI</td><td><a href="/guides/mobilabonnement-trods-rki/">Mobilabonnement trods RKI</a></td></tr>
   <tr><td>Vælge hastighed til internet derhjemme</td><td><a href="/guides/god-internethastighed/">Hvad er en god internethastighed?</a></td></tr>
-  <tr><td>Vælge mellem 5G og fiber</td><td><a href="/guides/5g-internet-eller-fiber/">5G internet eller fiber</a></td></tr>
-  <tr><td>Få bedre wifi i hele huset</td><td><a href="/guides/internetforstaerker/">Internetforstærker, mesh eller ny router</a></td></tr>
+  <tr><td>Vælge mellem 5G og fiber</td><td><a href="/guides/5g-internet-eller-fiber/">5G-internet eller fiber</a></td></tr>
+  <tr><td>Få bedre wi-fi i hele huset</td><td><a href="/guides/internetforstaerker/">Internetforstærker, mesh eller ny router</a></td></tr>
   <tr><td>Opsige eller flytte internettet</td><td><a href="/guides/opsig-internet/">Sådan opsiger du internet</a></td></tr>
   </tbody>
   </table>
@@ -13447,7 +13595,7 @@ def _byg_guideside(udvalg, nu, i_alt, i_alt_guides):
   {_alle_guides_efter_emne() if nu == 1 else ""}
 
   <h2>Rækkefølgen vi anbefaler</h2>
-  <p>Skal du vælge nyt mobilabonnement, er der en rækkefølge, der gør beslutningen markant
+  <p>Skal du vælge nyt mobilabonnement, er der en rækkefølge, der gør beslutningen meget
   nemmere. De fleste starter med at kigge på priser, og det er præcis omvendt af, hvad der
   virker.</p>
   <ol class="trin">
@@ -13589,7 +13737,7 @@ def _kurve(maalinger, noegle="median", bredde=760, hoejde=260):
     første, sidste = maalinger[0]["dato"], maalinger[-1]["dato"]
     return f"""<figure class="prisudvikling">
   <svg viewBox="0 0 {bredde} {hoejde}" role="img" width="100%"
-    aria-label="Kurve over medianprisen pr. datastørrelse fra {e(første)} til {e(sidste)}">
+    aria-label="Kurve over medianprisen pr. datastørrelse fra {e(dansk_dato(date.fromisoformat(første)))} til {e(dansk_dato(date.fromisoformat(sidste)))}">
     {gitter}{linjer}
     <text x="{pad_v}" y="{hoejde - 10}" font-size="10" fill="#5C6489">{e(_dd(første))}</text>
     <text x="{bredde - pad_h}" y="{hoejde - 10}" text-anchor="end" font-size="10"
@@ -13620,7 +13768,7 @@ def _udviklingstabel(maalinger):
         raekker += (f'<tr><td><strong>{e(navn)}</strong></td><td>{kr(a)} kr.</td>'
                     f'<td>{kr(b)} kr.</td><td>{retning}</td></tr>')
     return f"""<h2 id="udvikling">Sådan har medianprisen flyttet sig</h2>
-<p>Fra {e(først["dato"])} til {e(sidst["dato"])}. Vi sammenligner medianprisen,
+<p>Fra {e(dansk_dato(date.fromisoformat(først["dato"])))} til {e(dansk_dato(date.fromisoformat(sidst["dato"])))}. Vi sammenligner medianprisen,
 fordi den ikke påvirkes af, at enkelte dyre abonnementer kommer til eller falder
 fra i mellemtiden.</p>
 <table><thead><tr><th>Datamængde</th><th>{e(_dd(først["dato"]))}</th>
@@ -13871,7 +14019,10 @@ def byg_kampagner():
     krumme = [("/", "Forside"), (None, "Kampagner")]
 
     if gaver:
-        gavedel = f"""<h2 id="gaver">Kampagner med gave eller hardware</h2>
+        gavedel = f"""<div class="udtag"><p><strong>Kort svar:</strong> Lige nu har vi {len(gaver)} kampagne{"r" if len(gaver) != 1 else ""} med gave eller hardware
+på listen, og {len(intro)} abonnement{"er" if len(intro) != 1 else ""} sælges med intropris{f", fra {kr(intro[0]['intro_pris'])} kr. om måneden" if intro else ""}.
+Sammenlign på mindsteprisen, ikke på gaven.</p></div>
+<h2 id="gaver">Kampagner med gave eller hardware</h2>
 <p>Ved hver kampagne står <strong>mindsteprisen</strong>: det samlede beløb, du
 betaler i hele bindingsperioden, når abonnement, udbetaling og oprettelse lægges
 sammen. Det er det eneste tal, der kan sammenlignes på tværs af tilbud.</p>
@@ -13881,9 +14032,9 @@ sammen. Det er det eneste tal, der kan sammenlignes på tværs af tilbud.</p>
 <p>Vi har en side pr. selskab med deres aktuelle tilbud, en vurdering af
 selskabet bag kampagnen, og deres abonnementer med intropris.</p>
 <ul class="trin">{"".join(
-    f'<li><a href="/kampagner/{s}/"><strong>{e(UMAP[s]["navn"])} kampagne</strong></a>'
+    f'<li><a href="/kampagner/{s}/"><strong>{e(UMAP[s]["navn"])}-kampagne</strong></a>'
     f' {len([k for k in gaver if k["udbyder"] == s])} aktuelle tilbud på '
-    f'{e(netlabel(UMAP[s]))}</li>'
+    f'{e(netlabel(UMAP[s]).replace("Nettet fra 3", "nettet fra 3"))}</li>'
     for s in KAMPAGNE_UDBYDERE)}</ul>
 
 {f'''<h2 id="efter-produkt">Kampagner efter produkt</h2>
@@ -14288,10 +14439,10 @@ def byg_kampagne_udbyder(u, kampagner):
         n_ = n_.replace(" med aktiv støjreduktion", " ANC")
         if n_ and n_ not in _prod and "gavekort" not in n_.lower():
             _prod.append(n_)
-    titel = f"{u['navn']} kampagne"
+    titel = f"{u['navn']}-kampagne"
     _prod = [p_ for p_ in _prod if not (p_.endswith(" ANC") and p_[:-4] in _prod)]
     for i in range(len(_prod), 0, -1):
-        forslag = f"{u['navn']} kampagne: {', '.join(_prod[:i])}"
+        forslag = f"{u['navn']}-kampagne: {', '.join(_prod[:i])}"
         if len(forslag) <= 44:
             titel = forslag
             break
@@ -14324,10 +14475,10 @@ udbyderen, ikke kun på gaven.</p>
 
     if kampagner:
         kortdel = f"""<h2 id="tilbud">Kampagner hos {e(u['navn'])} lige nu</h2>
-<p>{len(kampagner)} aktuelle kampagne{"r" if len(kampagner) != 1 else ""}.
-Ved hver står mindsteprisen — det samlede beløb over hele bindingsperioden,
-inklusive udbetaling og oprettelse. Den billigste lige nu er
-{e(billigst_mp["produkt"])} til {kr(mindstepris(billigst_mp))} kr. i alt.</p>
+<div class="udtag"><p><strong>Kort svar:</strong> {e(u['navn'])} har {len(kampagner)} aktuelle kampagne{"r" if len(kampagner) != 1 else ""}.
+Den billigste lige nu er {e(billigst_mp["produkt"])} til {kr(mindstepris(billigst_mp))} kr. i alt.</p></div>
+<p>Ved hver står mindsteprisen: det samlede beløb over hele bindingsperioden,
+inklusive udbetaling og oprettelse.</p>
 <div class="kampagner">{"".join(kampagnekort(k) for k in kampagner)}</div>"""
     else:
         kortdel = f"""<h2 id="tilbud">Kampagner hos {e(u['navn'])}</h2>
@@ -14350,7 +14501,7 @@ det til {kr(g) if g is not None else "—"} kr./md.</p>
         introdel = ""
 
     andre = "".join(
-        f'<li><a href="/kampagner/{s}/">{e(UMAP[s]["navn"])} kampagne</a></li>'
+        f'<li><a href="/kampagner/{s}/">{e(UMAP[s]["navn"])}-kampagne</a></li>'
         for s in sorted(KAMPAGNE_UDBYDERE) if s != u["slug"])
     andre_html = (f'<h2>Kampagner hos andre selskaber</h2><ul class="trin">{andre}</ul>'
                   if andre else "")
@@ -14386,7 +14537,7 @@ det til {kr(g) if g is not None else "—"} kr./md.</p>
                 f"Ikke med gave lige nu. Vi lægger kampagner op, når vi har "
                 f"kontrolleret vilkårene, så listen kan ændre sig.")},
         {"sp": f"Hvilket net kører {u['navn']} på?",
-         "sv": f"{u['navn']} bruger {netlabel(u)}. Dækningen er den samme som hos "
+         "sv": f"{u['navn']} bruger {netlabel(u).replace("Nettet fra 3", "nettet fra 3")}. Dækningen er den samme som hos "
                f"andre selskaber på samme net, så den afhænger af din adresse — "
                f"ikke af hvilket selskab du vælger."},
         {"sp": "Hvad er mindsteprisen på en kampagne?",
@@ -14420,10 +14571,10 @@ def byg_kampagne_kategori(noegle, kampagner):
     selskaber = sorted({UMAP[k["udbyder"]]["navn"] for k in kampagner})
     if kampagner:
         kortdel = f"""<h2 id="tilbud">Aktuelle tilbud med {e(d["soeg"])}</h2>
-<p>{len(kampagner)} kampagne{"r" if len(kampagner) != 1 else ""} fra
-{e(", ".join(selskaber))}. Laveste mindstepris er
+<div class="udtag"><p><strong>Kort svar:</strong> {len(kampagner)} kampagne{"r" if len(kampagner) != 1 else ""} fra
+{e(_og_liste(selskaber))}. Laveste mindstepris er
 {kr(mindstepris(billigst_mp))} kr. over {billigst_mp.get("binding") or 1}
-måneder for {e(billigst_mp["produkt"])}.</p>
+måneder for {e(billigst_mp["produkt"])}.</p></div>
 <div class="kampagner">{"".join(kampagnekort(k) for k in kampagner)}</div>"""
     else:
         kortdel = ""
@@ -14449,7 +14600,8 @@ måneder for {e(billigst_mp["produkt"])}.</p>
 </section>"""
 
     return skriv(sti, shell(
-        sti=sti, titel=f"{d['h1']} ({OPDATERET})", beskrivelse=besk,
+        sti=sti, titel=(f"{d['h1']} ({OPDATERET})" if len(f"{d['h1']} ({OPDATERET})") <= 62
+                        else f"{d['h1']} ({MAANEDER[IDAG.month - 1]} {IDAG.year})"), beskrivelse=besk,
         hero=hero_side("Kampagne", d["h1"], besk,
                        '<a href="#tilbud" class="knap knap-primaer">Se tilbuddene</a>'),
         efter_hero="", krumme=krumme, indhold=brod + faqblok(d["faq"]), toc=False,
@@ -14701,7 +14853,7 @@ Doktrin: Priser sorteres efter pris, ikke efter provision
         ("/internet-priser/", "Internet priser", "Alle internettilbud: fiber, kabel og 5G med pris det første år"),
         ("/bredbaand/", "Billigste bredbånd", "Bredbånd sorteret efter pris det første år"),
         ("/bredbaand/fibernet/", "Fibernet", "Fibertilbud og dækning"),
-        ("/bredbaand/5g/", "5G internet", "5G-bredbånd til hjemmet"),
+        ("/bredbaand/5g/", "5G-internet", "5G-bredbånd til hjemmet"),
         ("/bredbaand/kabel-internet/", "Kabel-internet", "Coax via antennestikket"),
         ("/bredbaand/adressetjek/", "Adressetjek", "Hvilke hastigheder kan leveres på en adresse (Bredbåndskortlægningen)"),
         ("/bredbaand/udbydere/", "Internetudbydere", "Alle internetudbydere i sammenligningen"),
@@ -14865,7 +15017,7 @@ def byg_404():
                  hero=hero_side("404", "Vi kunne ikke finde siden", "Men vi kan finde et billigt abonnement til dig."),
                  indhold=krop)
     with open(os.path.join(ROD, "404.html"), "w", encoding="utf-8") as f:
-        f.write(_ret_ampersand(_pak_tabeller(html)).replace(
+        f.write(_uden_tankestreg(_ret_ampersand(_pak_tabeller(html))).replace(
             '<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">',
             '<meta name="robots" content="noindex,follow">', 1)
             .replace('<link rel="canonical" href="https://telemobil.dk/404.html">\n', '', 1)
@@ -15351,7 +15503,7 @@ prisarkivet.</p>
     brod = f"""<section class="sektion baand-smal artikel">
 <div class="udtag"><p><strong>Kort svar:</strong> De bedste Black Friday-tilbud på
 mobilabonnement står i tabellen herunder, regnet om til reel pris over 12 måneder. Black
-Friday {aar} er {e(_kort_dato(bf))}, men teleselskaberne kører typisk kampagner hele
+Friday {aar} {"var" if IDAG > bf else "er"} {e(_kort_dato(bf))}, men teleselskaberne kører typisk kampagner hele
 Black Week og ofte hele november. {e(status)} Lige nu har {antal_kamp} abonnementer en kampagnepris.
 Sammenlign altid på prisen over 12 måneder — ikke på det store tal i
 annoncen.</p></div>
@@ -15363,7 +15515,7 @@ datafeeds, så listen skifter automatisk, når Black Week-priserne går i luften
 {kamp_blok}
 
 <h2>Billigste abonnement i hver størrelse under Black Friday</h2>
-<p>Kampagnetabellen viser rabatterne. Denne viser det, der i sidste ende betyder noget:
+<p>Kampagnetabellen viser rabatterne. Denne viser det, der faktisk betyder noget:
 hvilket abonnement er billigst over et helt år i den størrelse, du har brug for — med
 eller uden kampagne.</p>
 {_bf_kategoritabel()}
@@ -15467,7 +15619,7 @@ uden binding</a>, så du kan skifte, når kampagnen slutter.</p>
 
     faq = [
         {"sp": f"Hvornår er Black Friday {aar}?",
-         "sv": f"Black Friday {aar} er {_kort_dato(bf)}. Black Week løber typisk fra "
+         "sv": f"Black Friday {aar} {'var' if IDAG > bf else 'er'} {_kort_dato(bf)}. Black Week løber typisk fra "
                f"mandag {dansk_dato(bf - _td(days=4))} til Cyber Monday "
                f"{dansk_dato(cm)}, og flere teleselskaber kører tilbud hele november."},
         {"sp": "Er Black Friday et godt tidspunkt at købe mobilabonnement?",
@@ -15511,7 +15663,7 @@ def tabel_mistet_spaerring():
         ("Find og lås telefonen", "Find (iPhone) eller Find Hub (Android) fra en anden "
          "enhed", "Straks", "Låser skærmen og viser dit nummer. På iPhone sættes "
          "Apple Pay samtidig på pause."),
-        ("Spær simkortet", "Dit teleselskab — app, Mit side eller telefon",
+        ("Spær simkortet", "Dit teleselskab — app, Min side eller telefon",
          "Inden for en time", "Et simkort i fremmede hænder modtager dine sms'er, også "
          "koder fra bank og MitID."),
         ("Spær MitID-appen", "mitid.dk (også uden login) eller MitID Support",
@@ -15520,7 +15672,7 @@ def tabel_mistet_spaerring():
          "Samme dag", "Kun nødvendigt, hvis kortet lå i coveret, eller du har mistanke "
          "om misbrug."),
         ("Skift adgangskoder", "Mail, Apple-ID eller Google-konto og sociale medier",
-         "Samme dag", "Mailen er nøglen til alt andet — den kan nulstille resten."),
+         "Samme dag", "Mailen giver adgang til alt andet — den kan nulstille resten."),
         ("Anmeld til politiet", "politi.dk — anmeld tyveri af genstande",
          "Inden for et døgn", "Kræves af forsikringen. Hav IMEI-nummeret klar."),
     ]
@@ -15600,7 +15752,7 @@ tyveriet til politiet med telefonens IMEI-nummer, hvis du vil have forsikringen 
 dække. Dit nummer mister du ikke — du får et nyt simkort med samme nummer.</p></div>
 
 <p>Det er et af de øjeblikke, hvor rækkefølgen betyder mere end noget andet. En
-telefon i dag er ikke bare en telefon. Den er nøglen til din bank, dit MitID og din
+telefon i dag er ikke bare en telefon. Den giver adgang til din bank, dit MitID og din
 mail, og det er de adgange, der skal lukkes først — ikke selve telefonen.</p>
 
 <h2 id="foerste-kvarter">Mistet telefon: det første kvarter trin for trin</h2>
@@ -15611,7 +15763,7 @@ mail, og det er de adgange, der skal lukkes først — ikke selve telefonen.</p>
   Find. Telefonen låses, Apple Pay sættes på pause, og du
   kan skrive et nummer på skærmen, så en ærlig finder kan ringe.</li>
   <li><strong>Spær simkortet.</strong> Ring til dit teleselskab, eller brug deres app
-  eller Mit side fra en anden enhed. Spær simkortet — ikke nummeret. Så kan du bagefter
+  eller Min side fra en anden enhed. Spær simkortet — ikke nummeret. Så kan du bagefter
   få et nyt kort med samme nummer.</li>
   <li><strong>Spær MitID-appen.</strong> Det kan gøres på mitid.dk uden at logge ind,
   eller ved at ringe til MitID Support på 33 98 00 10. Det er ikke nok at slette appen
@@ -15624,7 +15776,7 @@ mail, og det er de adgange, der skal lukkes først — ikke selve telefonen.</p>
 </ol>
 
 <div class="advarsel"><p><strong>Lå MitID-appen på den stjålne telefon?</strong> Så kan
-du ikke logge ind med app. Brug din kodeviser, en MitID-app på en tablet, spærringen
+du ikke logge ind med appen. Brug din kodeviser, en MitID-app på en tablet, spærringen
 uden login på mitid.dk eller ring til MitID Support. Har du mistanke om, at nogen har
 brugt dit MitID, skal du spærre hele dit MitID midlertidigt — ikke kun appen.</p></div>
 
@@ -15699,7 +15851,7 @@ meget.</p>
 
 <h2>Hvad dækker forsikringen?</h2>
 <p>De fleste har mobilen dækket gennem indboforsikringen, men kun i bestemte situationer.
-Den afgørende forskel er, om telefonen er stjålet eller bare er væk.</p>
+Det vigtigste er, om telefonen er stjålet eller bare er væk.</p>
 {tabel_mistet_forsikring()}
 <p>Forsikringen kræver næsten altid en politianmeldelse, før den udbetaler, og
 erstatningen afhænger af telefonens alder og din selvrisiko. Er telefonen et par år
@@ -15816,21 +15968,21 @@ KONTEKST_LINKS = {
         'opsige internet</a> varsel og returfrister hos de største selskaber. Vil du kunne flytte frit '
         'næste gang, så se <a href="/guides/internet-uden-binding/">internet uden binding</a>.',
     "/guides/ping-og-svartid/":
-        'Overvejer du 5G til spil, så læs <a href="/guides/5g-internet-eller-fiber/">5G internet eller '
+        'Overvejer du 5G til spil, så læs <a href="/guides/5g-internet-eller-fiber/">5G-internet eller '
         'fiber</a> — svartiden er den største forskel. Hvor meget hastighed I har brug for ud over det, '
         'står i <a href="/guides/god-internethastighed/">hvad er en god internethastighed</a>.',
     "/guides/mobilt-bredbaand/":
         'De aktuelle priser på 5G-internet til hjemmet står på <a href="/bredbaand/5g/">billigste '
         '5G-bredbånd</a>, og sammenligningen med fast internet i <a href="/guides/5g-internet-eller-fiber/">'
-        '5G internet eller fiber</a>.',
+        '5G-internet eller fiber</a>.',
     "/guides/mobilabonnement-eller-bredbaand/":
         'Skal du bare bruge mobilen som hotspot en gang imellem, viser <a href="/guides/del-internet-fra-mobil/">'
         'del internet fra mobilen</a>, hvordan du gør, og hvad det koster i data.',
     "/guides/er-5g-pengene-vaerd/":
         'Handler det om internet derhjemme og ikke om telefonen, så se <a href="/guides/5g-internet-eller-fiber/">'
-        '5G internet eller fiber</a>.',
+        '5G-internet eller fiber</a>.',
     "/guides/langsomt-internet/":
-        'Er internettet kun langsomt langt fra routeren, er det wifi og ikke abonnementet — se '
+        'Er internettet kun langsomt langt fra routeren, er det wi-fi og ikke abonnementet — se '
         '<a href="/guides/internetforstaerker/">internetforstærker, mesh eller ny router</a>. Er det '
         'langsomt overalt, så tjek <a href="/guides/god-internethastighed/">hvilken hastighed I reelt har brug for</a>.',
     "/guides/hvor-meget-data/":
@@ -16181,7 +16333,7 @@ selskabet. Hjælper det ikke, kan du som forbruger klage til Teleankenævnet.</p
 
 <h2>Fem ting, du skal have klar</h2>
 <ul class="pilliste">
-  <li><strong>Dit telefonnummer</strong> og hvem det står i navn på. Står det i en
+  <li><strong>Dit telefonnummer</strong>, og hvis navn det står i. Står det i en
   arbejdsgivers eller forælders navn, skal de give lov.</li>
   <li><strong>Simkortnummeret</strong> eller kundenummeret fra det gamle selskab.</li>
   <li><strong>Bindingens udløbsdato</strong>, så du ikke betaler dobbelt.</li>
@@ -16317,7 +16469,7 @@ gang med 12. Det er din besparelse om året.</p>
   <li><strong>Tjek binding.</strong> Står der en slutdato i aftalen, så skift efter den.
   {len([x for x in _betalte() if not x["binding"]])} af {len(_betalte())} abonnementer i vores
   sammenligning er uden binding.</li>
-  <li><strong>Sammenlign med 12-månedersprisen.</strong> Ikke med introprisen alene.</li>
+  <li><strong>Sammenlign med 12-måneders-prisen.</strong> Ikke med introprisen alene.</li>
   <li><strong>Spørg dit eget selskab.</strong> Nogle gange kan du skifte til et nyere
   abonnement hos samme selskab. Kan de ikke matche prisen, så tag nummeret med et andet sted
   hen. Det tager én arbejdsdag, se <a href="/guides/nummerflytning/">guiden til
@@ -16364,7 +16516,7 @@ gang med 12. Det er din besparelse om året.</p>
         brod, faq,
         [("/billigste-mobilabonnement/", "Billigste mobilabonnement"),
          ("/guides/prisstigning-mobilabonnement/", "Prisstigning på mobilabonnement"),
-         ("/12-maaneders-prisen/", "Sådan regner vi 12-månedersprisen"),
+         ("/12-maaneders-prisen/", "Sådan regner vi 12-måneders-prisen"),
          ("/guides/nummerflytning/", "Nummerflytning trin for trin")],
         billede="betaler-du-for-meget",
         altbillede="Mand ved køkkenbordet gennemgår sin mobilregning med en kop kaffe")
@@ -16553,7 +16705,7 @@ KILDER.update({
                       "Telenor kan opsige den gamle aftale via fuldmagt"),
     "yousee_sommerhus": ("YouSee — internet i sommerhuset", "https://yousee.dk/shop/internet-i-sommerhuset",
                          "Mobilt internet i hele Danmark og pause for 29 kr./md."),
-    "norlys_5g": ("Norlys — 5G internet", "https://shop.norlys.dk/internet/5g-internet/",
+    "norlys_5g": ("Norlys — 5G-internet", "https://shop.norlys.dk/internet/5g-internet/",
                   "Routeren må bruges i sommerhuset, kun i Danmark"),
     "hiper_sommerhus": ("Hiper — internet i sommerhus", "https://www.hiper.dk/hjaelp/bestilling-og-installation/bestilling/internet-i-sommerhus",
                         "Ingen sæsonpause; 5G kan tages med uden garanteret hastighed"),
@@ -16587,7 +16739,7 @@ KILDER.update({
                    "Målt download og ping hos fire 5G-udbydere"),
     "tdcnet_kobber": ("TDC NET — udfasning af kobbernettet", "https://tdcnet.com/infrastructure/copper-phase-out/",
                       "Kobbernettet lukkes, de sidste forbindelser i 2029"),
-    "bolius_sommerhus": ("Bolius — billig wifi til fjernstyring i sommerhuset",
+    "bolius_sommerhus": ("Bolius — billig wi-fi til fjernstyring i sommerhuset",
                          "https://www.bolius.dk/saadan-faar-du-billig-wi-fi-til-fjernstyring-af-maskiner-i-sommerhuset-98798",
                          "Datadelingskort, M2M-SIM og genstart efter strømsvigt"),
     "apple_instant": ("Apple — Instant Hotspot på Mac", "https://support.apple.com/guide/mac-help/mchl7403f0ee/mac",
@@ -16597,7 +16749,7 @@ KILDER.update({
     "hiper_vilkaar": ("Hiper — aftalevilkår for privatkunder", "https://hiper.dk/api/aftalevilkaar/privat.pdf",
                       "30 dages opsigelse og returnering af udstyr"),
     "ewii_vilkaar": ("EWII — abonnementsvilkår for internet via kabel-tv (12.03.2024)",
-                     "https://ewii.dk/globalassets/mediebibliotek/1.-privat/02.-internet/filer/ewii-bredband-abonnementsvilkar-for-internet-via-kabel-tv-privatkunder-12032024.pdf",
+                     "https://www.ewii.dk/globalassets/mediebibliotek/01.-privat/02.-internet/filer/publiseret---abonnementsvilkar-for-internet-via-kabel-tv.pdf",
                      "1 måneds opsigelse og pris for bortkommen router"),
     "teleanke_router": ("Teleankenævnet — kompensation for uberettiget opkrævning af router (06-07-2026)",
                         "https://www.lovguiden.dk/dokument/teleankenaevnet/06-07-2026-teleankenaevnet-kompensation-paa-200-kr-for-uberettiget-opkraevning-efter-rettidig-returnering-af-router",
@@ -16605,7 +16757,7 @@ KILDER.update({
     "taenk_mesh_test": ("Forbrugerrådet Tænk — test af mesh-netværk", "https://taenk.dk/test/mesh-netvaerk/mesh-netvaerk-bedst-test",
                         "37 mesh-systemer testet, prisspænd 700–12.000 kr."),
     "ps_remote": ("PlayStation — Remote Play", "https://www.playstation.com/en-us/support/games/playstation-remote-play-on-pc-and-mac/",
-                  "Mindst 5 Mbit/s, 15 Mbit/s for bedst ydelse"),
+                  "Mindst 5 Mbit/s, 15 Mbit/s for bedste ydelse"),
     "xbox_cloud": ("Xbox — Cloud Gaming", "https://news.xbox.com/en-us/2025/12/19/getting-started-with-xbox-cloud-gaming/",
                    "Mindst 20 Mbit/s"),
 })
@@ -16613,7 +16765,7 @@ KILDER.update({
 KILDER.update({
     "yousee_mesh": ("YouSee — internet", "https://yousee.dk/shop/internet", "Mesh-node 19 kr./md."),
     "norlys_fakta": ("Norlys — bredbåndsfakta", "https://norlys.dk/internet/bredbaandsfakta/", "WifiGaranti og hastigheder"),
-    "hiper_mesh": ("Hiper — wifi mesh", "https://www.hiper.dk/bredbaand/wifi-mesh", "Mesh fra 19 kr./md. pr. enhed"),
+    "hiper_mesh": ("Hiper — wi-fi mesh", "https://www.hiper.dk/bredbaand/wifi-mesh", "Mesh fra 19 kr./md. pr. enhed"),
 })
 
 
@@ -16787,9 +16939,9 @@ def byg_internet_i_sommerhus():
     fri = sorted([a for a in _betalte() if a["data_gb"] >= 9999], key=lambda a: gns12(a) or 9999)
     rk = [
         ("YouSee", "Mobilt internet med router", "Ja, i hele Danmark, ikke i udlandet", "Ja, 29 kr./md."),
-        ("Norlys", "5G internet", "Ja, kun i Danmark", "Ikke nævnt"),
+        ("Norlys", "5G-internet", "Ja, kun i Danmark", "Ikke nævnt"),
         ("Telenor", "5G til hjemmet", "Ja", "Ikke nævnt"),
-        ("Hiper", "5G internet", "Ja, men hastigheden garanteres ikke", "Nej, ingen sæsonpause"),
+        ("Hiper", "5G-internet", "Ja, men hastigheden garanteres ikke", "Nej, ingen sæsonpause"),
         ("3", "Mobilt internet med datapakke", "Ja", "Ikke nævnt"),
     ]
     raekker = "".join(f"<tr><td><strong>{e(a)}</strong></td><td>{e(b)}</td><td>{e(c)}</td><td>{e(d)}</td></tr>"
@@ -16803,7 +16955,7 @@ selskabernes egne sider {TJEKKET}.</caption>
     if g5 or fri:
         rk2 = ""
         if g5:
-            rk2 += (f'<tr><td><strong>5G internet med router</strong><br><span class="tabel-under">Fast i '
+            rk2 += (f'<tr><td><strong>5G-internet med router</strong><br><span class="tabel-under">Fast i '
                     f'sommerhuset hele året</span></td><td>{_bb_logo(g5[0])}<br><span class="tabel-under">'
                     f'{_bb_fart(g5[0])}</span></td><td class="tal"><strong>{kr(_ip_aar(g5[0]))} kr.</strong></td></tr>')
         if fri:
@@ -16824,7 +16976,7 @@ Digitaliseringsstyrelsen.</p></div>
 
 <p>Tjek dækningen først. 5G er kun så godt som masten tæt på sommerhuset, og ved kysten og i
 skoven kan der være langt imellem. Brug <a href="/daekningskort/">dækningstjekket</a>, og se
-derefter priserne på <a href="/bredbaand/5g/">5G internet sammenlignet</a>.</p>
+derefter priserne på <a href="/bredbaand/5g/">5G-internet sammenlignet</a>.</p>
 
 <h2 id="loesninger">Tre måder at få internet i sommerhuset</h2>
 <h3>5G-router: til sommerhus, du bruger meget</h3>
@@ -16848,7 +17000,7 @@ mobilselskab, om de tilbyder det, og hvor meget data du har til rådighed.</p>
 
 <h2 id="vinter">Internet om vinteren: varmepumpe, alarm og kamera</h2>
 <p>Skal du kun styre varmepumpen eller se et kamera, når huset står tomt, behøver du næsten ingen
-data. Bolius peger på et M2M-SIM-kort til omkring 30 kr. om måneden, hvor få hundrede MB rækker. Husk,
+data. Bolius peger på et M2M-simkort til omkring 30 kr. om måneden, hvor få hundrede MB rækker. Husk,
 at routeren skal kunne starte igen af sig selv efter et strømsvigt, ellers mister du forbindelsen,
 til du kommer derop.</p>
 
@@ -16910,12 +17062,12 @@ hvis I streamer.</p>
     byg_guide(sti, "Sommerhus", "Internet i sommerhus og campingvogn",
               "Internet i sommerhus og campingvogn: 5G eller hotspot?",
               "Sådan får du internet i sommerhus og campingvogn: 5G-router, hotspot eller fiber. "
-              "Se hvem der lader dig tage routeren med, hvem der har pause, og hvad det koster.",
+              "Se hvem der lader dig tage routeren med, og hvad det koster.",
               brod, faq,
-              [("/bredbaand/5g/", "5G internet sammenlignet"),
+              [("/bredbaand/5g/", "5G-internet sammenlignet"),
                ("/daekningskort/", "Dækningstjek"),
                ("/guides/del-internet-fra-mobil/", "Del internet fra mobilen"),
-               ("/guides/5g-internet-eller-fiber/", "5G internet eller fiber")],
+               ("/guides/5g-internet-eller-fiber/", "5G-internet eller fiber")],
               billede="internet-i-sommerhus",
               altbillede="Par i et sommerhus med router på bordet og campingvogn uden for vinduet")
 
@@ -16960,13 +17112,13 @@ hver aften og spiller online, kan ramme loftet. 1000 GB svarer til cirka {timer_
 og mobilt internet, datamængden betyder noget.</p></div>
 
 <p>Spørgsmålet er derfor mest relevant, hvis du overvejer at skifte fast internet ud med en
-5G-router. Se tilbuddene på <a href="/bredbaand/5g/">5G internet sammenlignet</a>, og tjek om de
+5G-router. Se tilbuddene på <a href="/bredbaand/5g/">5G-internet sammenlignet</a>, og tjek om de
 har dataloft{f" — det billigste koster lige nu {kr(_ip_aar(g5[0]))} kr. om måneden i snit" if g5 else ""}.</p>
 
 <h2 id="gennemsnit">Hvor mange GB internet bruger man om måneden?</h2>
 <p>Forbruget stiger hvert år. Fra andet halvår 2023 til andet halvår 2024 steg det gennemsnitlige
 forbrug på fast bredbånd med 13,6 % til 524,8 GB om måneden. Til sammenligning brugte et
-mobilabonnement 26,9 GB om måneden — det er wifi derhjemme, der tager de store mængder.</p>
+mobilabonnement 26,9 GB om måneden — det er wi-fi derhjemme, der tager de store mængder.</p>
 
 <h2 id="pr-time">Hvad bruger de enkelte ting?</h2>
 {tabel}
@@ -16995,7 +17147,7 @@ havde 331.805 danske 4G/5G-dataabonnementer et loft på mindst 1 TB, en stigning
 
 <h2 id="fast-eller-5g">Fast internet eller 5G?</h2>
 <p>Fiber, kabel og DSL har normalt intet dataloft. Ved 5G og mobilt internet er det datamængden, der afgør
-prisen. Se forskellene i <a href="/guides/5g-internet-eller-fiber/">5G internet eller fiber</a>,
+prisen. Se forskellene i <a href="/guides/5g-internet-eller-fiber/">5G-internet eller fiber</a>,
 og prisniveauet under <a href="/internet-priser/">internetpriser</a>. Skal du kun bruge data på
 mobilen, er det en anden regning — se <a href="/guides/hvor-meget-data/">hvor meget mobildata
 du har brug for</a>.</p>
@@ -17025,8 +17177,8 @@ du har brug for</a>.</p>
               "Et fast bredbåndsabonnement bruger i gennemsnit 524,8 GB om måneden. Se hvad streaming, "
               "videomøder og gaming bruger, og om 1000 GB er nok til jer.",
               brod, faq,
-              [("/bredbaand/5g/", "5G internet sammenlignet"),
-               ("/guides/5g-internet-eller-fiber/", "5G internet eller fiber"),
+              [("/bredbaand/5g/", "5G-internet sammenlignet"),
+               ("/guides/5g-internet-eller-fiber/", "5G-internet eller fiber"),
                ("/internet-priser/", "Internet priser"),
                ("/guides/hvor-meget-data/", "Hvor meget mobildata har jeg brug for?")],
               billede="dataforbrug-husstand",
@@ -17096,8 +17248,8 @@ def byg_5g_eller_fiber():
         return _ip_med([a["op"] for a in k])
 
     tabel = f"""<div class="tabelramme"><table class="datatabel">
-<caption>Fiber og 5G internet i vores sammenligning i dag. Priser er snit over det første år.</caption>
-<thead><tr><th scope="col"></th><th scope="col">Fiber</th><th scope="col">5G internet</th></tr></thead>
+<caption>Fiber og 5G-internet i vores sammenligning i dag. Priser er snit over det første år.</caption>
+<thead><tr><th scope="col"></th><th scope="col">Fiber</th><th scope="col">5G-internet</th></tr></thead>
 <tbody>
 {raekke("Tilbud i sammenligningen", len(f), len(g))}
 {raekke("Billigst, snit år 1", f"{kr(_ip_aar(fb))} kr.", f"{kr(_ip_aar(gb))} kr.")}
@@ -17114,7 +17266,7 @@ beregning ud fra kortlægningens adressedata.</p>"""
 
     brod = f"""<section class="sektion baand-smal artikel">
 <div class="udtag"><p><strong>Kort svar:</strong> Fiber er en fast forbindelse gennem glas i
-jorden: ofte samme hastighed op og ned, lav svartid og i praksis stabil om aftenen. 5G internet er en
+jorden: ofte samme hastighed op og ned, lav svartid og i praksis stabil om aftenen. 5G-internet er en
 router, der henter internettet fra den nærmeste mobilmast: ingen installation, klar samme dag,
 men hastigheden deles med alle andre på masten. Kan du få fiber, og er I flere i husstanden, er
 fiber det bedste valg. 5G er det rigtige, når fiber ikke findes, når du flytter tit, eller når
@@ -17123,12 +17275,12 @@ I kun er en eller to.</p></div>
 <p>Prisen afgør sjældent valget. I vores sammenligning koster det billigste med fiber
 {kr(_ip_aar(fb))} kr. om måneden i snit det første år og det billigste med 5G {kr(_ip_aar(gb))} kr.
 Se alle tilbud på <a href="/bredbaand/fibernet/">fibernet sammenlignet</a> og
-<a href="/bredbaand/5g/">5G internet sammenlignet</a>.</p>
+<a href="/bredbaand/5g/">5G-internet sammenlignet</a>.</p>
 
-<h2 id="forskel">Forskellen på 5G internet og fiber i én tabel</h2>
+<h2 id="forskel">Forskellen på 5G-internet og fiber i én tabel</h2>
 {tabel}
 
-<h2 id="er-5g-lige-saa-godt">Er 5G internet lige så godt som fiber?</h2>
+<h2 id="er-5g-lige-saa-godt">Er 5G-internet lige så godt som fiber?</h2>
 <p>På papiret kan de to give samme downloadhastighed. I praksis er der tre forskelle, der
 betyder noget i hverdagen:</p>
 <ul class="pilliste">
@@ -17144,7 +17296,7 @@ betyder noget i hverdagen:</p>
 <p>For en eller to personer, der streamer og surfer, er forskellen ofte ikke til at mærke.
 For en familie med hjemmearbejde og flere skærme er den det.</p>
 
-<h2 id="test">Hvad viser test af 5G internet i Danmark?</h2>
+<h2 id="test">Hvad viser test af 5G-internet i Danmark?</h2>
 <p>Computerworld testede i november 2025 5G-bredbånd fra fire udbydere i et hus i det nordlige
 København, målt med kabel til routeren:</p>
 <div class="tabelramme"><table class="datatabel">
@@ -17165,7 +17317,7 @@ dag, er fiber det oplagte valg, hvis det ligger på adressen. Ellers er 5G den h
 ny forbindelse, og <a href="/guides/coax-internet/">coax</a> gennem antennestikket er et tredje
 alternativ.</p>
 
-<h2 id="vaelg-5g">Vælg 5G internet, når</h2>
+<h2 id="vaelg-5g">Vælg 5G-internet, når</h2>
 <ul class="pilliste">
   <li><strong>Der ikke er fiber på adressen,</strong> eller fiberselskabet vil have betaling for
   at grave ind.</li>
@@ -17208,28 +17360,28 @@ priser</a>.</p>
 </section>"""
 
     faq = [
-        {"sp": "Hvad er forskellen på 5G internet og fibernet?",
+        {"sp": "Hvad er forskellen på 5G-internet og fibernet?",
          "sv": "Fiber er en fast forbindelse gennem glas i jorden med samme hastighed op og ned og lav "
-               "svartid. 5G internet er en router, der bruger mobilnettet: ingen installation, men "
+               "svartid. 5G-internet er en router, der bruger mobilnettet: ingen installation, men "
                "hastigheden deles med andre på masten og svinger mere."},
-        {"sp": "Er 5G internet lige så godt som fiber?",
+        {"sp": "Er 5G-internet lige så godt som fiber?",
          "sv": "Til streaming og surf for en eller to personer, ofte ja. Til hjemmearbejde, online "
                "spil og mange samtidige brugere er fiber bedre, fordi det er mere stabilt og har "
                "lavere svartid og højere upload."},
-        {"sp": "Hvad er billigst, 5G internet eller fiber?",
+        {"sp": "Hvad er billigst, 5G-internet eller fiber?",
          "sv": f"I vores sammenligning koster det billigste fibernet {kr(_ip_aar(fb))} kr. og det "
-               f"billigste 5G internet {kr(_ip_aar(gb))} kr. om måneden i snit det første år."},
-        {"sp": "Kan jeg tage 5G internet med i sommerhuset?",
+               f"billigste 5G-internet {kr(_ip_aar(gb))} kr. om måneden i snit det første år."},
+        {"sp": "Kan jeg tage 5G-internet med i sommerhuset?",
          "sv": "Teknisk ja, routeren virker overalt med dækning. Nogle 5G-bredbåndsabonnementer er "
                "dog knyttet til en bestemt adresse, så tjek vilkårene."},
     ]
-    byg_guide(sti, "5G eller fiber", "5G internet eller fiber: hvad er forskellen?",
-              "5G internet eller fiber? Forskellen forklaret med priser",
-              "Hvad er forskellen på 5G internet og fibernet? Se hastighed, stabilitet, upload, "
+    byg_guide(sti, "5G eller fiber", "5G-internet eller fiber: hvad er forskellen?",
+              "5G-internet eller fiber? Forskellen forklaret med priser",
+              "Hvad er forskellen på 5G-internet og fibernet? Se hastighed, stabilitet, upload, "
               "dækning og priser side om side, og hvornår hvad er det rigtige valg.",
               brod, faq,
               [("/bredbaand/fibernet/", "Fibernet sammenlignet"),
-               ("/bredbaand/5g/", "5G internet sammenlignet"),
+               ("/bredbaand/5g/", "5G-internet sammenlignet"),
                ("/internet-priser/", "Internet priser"),
                ("/guides/god-internethastighed/", "Hvad er en god internethastighed?")],
               billede="5g-internet-eller-fiber",
@@ -17255,7 +17407,7 @@ def byg_coax_internet():
                       "Alle coax-tilbud i vores sammenligning, billigst først. Bemærk forskellen "
                       "mellem hastigheden ned og op.")
     brod = f"""<section class="sektion baand-smal artikel">
-<div class="udtag"><p><strong>Kort svar:</strong> Coax internet er bredbånd gennem det samme
+<div class="udtag"><p><strong>Kort svar:</strong> Coax-internet er bredbånd gennem det samme
 kabel, som leverer kabel-tv, og du tilslutter det i antennestikket i væggen. Det kaldes også
 kabel-internet. Download kan være på højde med fiber, men upload er typisk lavere: i vores
 sammenligning er uploaden på coax {kr(cop)} Mbit/s i median{f", mod {kr(fop)} Mbit/s på fiber" if fop else ""}.
@@ -17267,7 +17419,7 @@ gravearbejde. Se priserne på <a href="/bredbaand/kabel-internet/">kabel-interne
 sammenlignet</a>, hvor det billigste lige nu er {_bb_kort(cb)} til {kr(_ip_aar(cb))} kr. om
 måneden i snit det første år.</p>
 
-<h2 id="saadan-virker-det">Sådan virker coax internet</h2>
+<h2 id="saadan-virker-det">Sådan virker coax-internet</h2>
 <p>Coax er et kobberkabel med en kerne og en skærm omkring, oprindeligt lavet til tv-signaler.
 Internettet sendes gennem kablet med standarden DOCSIS, og et kabelmodem i hjemmet oversætter
 signalet til internet. Modemet sættes i antennestikket, typisk i det udtag, der er mærket
@@ -17277,7 +17429,7 @@ nettet hos dig, afgør hvilke selskaber du kan vælge imellem.</p>
 <p>Kablet er fælles for et område. Det betyder, at husstandene i kvarteret deler kapaciteten,
 og at hastigheden kan falde lidt om aftenen, når mange er på samtidig.</p>
 
-<h2 id="hastighed">Hvor hurtigt er coax internet?</h2>
+<h2 id="hastighed">Hvor hurtigt er coax-internet?</h2>
 <p>Det hurtigste coax-abonnement i vores sammenligning giver {kr(cmax['ned'])}/{kr(cmax['op'])}
 Mbit/s. TDC NET oplyser, at deres coaxnet når over 1 million husstande med gigabit-hastigheder,
 og hos Norlys kræver de hurtigste coax-hastigheder et modem til DOCSIS 3.1. Downloadhastigheden er rigelig til streaming i 4K på flere skærme. Uploaden er den, du
@@ -17290,7 +17442,7 @@ skal kigge på, hvis du:</p>
 <p>Er det ikke dig, mærker du sjældent forskellen på coax og fiber.</p>
 {tabel}
 
-<h2 id="selskaber">Hvilke selskaber kan levere coax internet?</h2>
+<h2 id="selskaber">Hvilke selskaber kan levere coax-internet?</h2>
 <p>TDC NET ejer det største coaxnet, men sælger ikke selv internet. På TDC NET's kabelnet kan du
 blandt andre vælge Bolignet, DanskNet, EWII, Fastspeed, Hiper, ipnordic, Netnoerden, Norlys,
 Telenor, Waoo og YouSee. Andre kabelnet ejes af Norlys eller af lokale antenneforeninger, og så er
@@ -17317,7 +17469,7 @@ coax er billigere til den hastighed, du har brug for. Sammenlign
   <li>Bekræft hos selskabet, før du bestiller. Ejendommens kabelanlæg kan være begrænset.</li>
 </ol>
 
-<h2 id="pris">Hvad koster coax internet?</h2>
+<h2 id="pris">Hvad koster coax-internet?</h2>
 <p>Coax koster i median {kr(_ip_med([_ip_aar(a) for a in c]))} kr. om måneden i snit det første
 år i vores sammenligning, og det billigste er {_bb_kort(cb)} til {kr(_ip_aar(cb))} kr. Normalprisen,
 som du betaler efter en eventuel kampagne, er i median {kr(_ip_med([a["pris"] for a in c]))} kr.
@@ -17327,30 +17479,30 @@ står i forhold til fiber og 5G under <a href="/internet-priser/">internetpriser
 {_bb_kilder(["bbk", "tdcnet_coax", "norlys_kabel", "tdcnet_kobber", "telestat_2h24"])}
 </section>"""
     faq = [
-        {"sp": "Hvad er coax internet?",
-         "sv": "Coax internet er bredbånd gennem kabel-tv-nettet. Du tilslutter et kabelmodem i "
+        {"sp": "Hvad er coax-internet?",
+         "sv": "Coax-internet er bredbånd gennem kabel-tv-nettet. Du tilslutter et kabelmodem i "
                "antennestikket i væggen. Det kaldes også kabel-internet."},
         {"sp": "Er coax lige så hurtigt som fiber?",
          "sv": "Ned ofte ja, op nej. Coax har typisk meget lavere upload end fiber, og "
                "kapaciteten deles med naboerne."},
-        {"sp": "Hvor mange kan få coax internet?",
+        {"sp": "Hvor mange kan få coax-internet?",
          "sv": f"{_pct(BBK['kabel'])} af boliger og virksomheder i Danmark kan få bredbånd via "
                f"kabel-tv-nettet ifølge Digitaliseringsstyrelsens Bredbåndskortlægning {BBK['aar']}."},
         {"sp": "Bliver coax lukket ligesom kobbernettet?",
          "sv": "Det er kobbernettet (DSL), TDC NET lukker frem mod 2029. Coax er ikke omfattet af den plan, "
                "men enkelte coaxnet er gennem årene skiftet ud med fiber lokalt."},
-        {"sp": "Hvad koster coax internet?",
+        {"sp": "Hvad koster coax-internet?",
          "sv": f"Det billigste coax-abonnement i vores sammenligning koster {kr(_ip_aar(cb))} kr. om "
                f"måneden i snit det første år."},
     ]
-    byg_guide(sti, "Coax internet", "Hvad er coax internet?",
-              "Hvad er coax internet? Kabel-internet forklaret",
-              "Hvad er coax internet, hvor hurtigt er det, og hvordan ser du, om du kan få det? "
+    byg_guide(sti, "Coax-internet", "Hvad er coax-internet?",
+              "Hvad er coax-internet? Kabel-internet forklaret",
+              "Hvad er coax-internet, hvor hurtigt er det, og hvordan ser du, om du kan få det? "
               "Se forskellen til fiber og hvad kabel-internet koster.",
               brod, faq,
               [("/bredbaand/kabel-internet/", "Kabel-internet sammenlignet"),
                ("/bredbaand/fibernet/", "Fibernet sammenlignet"),
-               ("/guides/5g-internet-eller-fiber/", "5G internet eller fiber"),
+               ("/guides/5g-internet-eller-fiber/", "5G-internet eller fiber"),
                ("/internet-priser/", "Internet priser")],
               billede="coax-internet", altbillede="Kvinde arbejder ved spisebordet med kabel fra et kabelmodem i antennestikket")
 
@@ -17366,7 +17518,7 @@ def byg_internet_uden_binding():
     ub = min(uden, key=bb_aarspris)
     mb = min(med, key=bb_aarspris) if med else None
     pr_tek = []
-    for t, navn in [("fiber", "Fibernet"), ("coax", "Kabel-internet"), ("5g", "5G internet")]:
+    for t, navn in [("fiber", "Fibernet"), ("coax", "Kabel-internet"), ("5g", "5G-internet")]:
         k = [a for a in uden if a["teknologi"] == t]
         if k:
             pr_tek.append((navn, min(k, key=bb_aarspris), len(k)))
@@ -17433,15 +17585,15 @@ er simpelt: sammenlign hvad begge koster i de måneder, du regner med at beholde
 
 <h2 id="5g-uden-binding">Binding på 5G og mobilt bredbånd</h2>
 <p>5G er den nemmeste forbindelse at have uden binding, fordi der ingen installation er. Routeren
-sendes med posten og returneres, når du opsiger. Se <a href="/bredbaand/5g/">5G internet
+sendes med posten og returneres, når du opsiger. Se <a href="/bredbaand/5g/">5G-internet
 sammenlignet</a>, og tjek om abonnementet har dataloft. Har du allerede et mobilabonnement med
 fri data, kan du i en periode klare dig med at <a href="/guides/del-internet-fra-mobil/">dele
 internet fra mobilen</a>.</p>
 
 <h2 id="egen-router">5G uden binding med egen router og mobilabonnement</h2>
-{(lambda fri_, g5_: f"""<p>Et alternativ er at købe en 5G-router selv og sætte et SIM-kort fra et mobilabonnement med fri data
+{(lambda fri_, g5_: f"""<p>Et alternativ er at købe en 5G-router selv og sætte et simkort fra et mobilabonnement med fri data
 i. Det billigste mobilabonnement med fri data i vores sammenligning koster {kr(round(gns12(fri_)))} kr. om
-måneden i snit ({_hvem(fri_).split('<br>')[0]}), mod {kr(_ip_aar(g5_))} kr. for det billigste 5G internet med
+måneden i snit ({_hvem(fri_).split('<br>')[0]}), mod {kr(_ip_aar(g5_))} kr. for det billigste 5G-internet med
 router. Læg prisen på routeren oveni, og husk, at fri data på et mobilabonnement kan have andre vilkår
 for brug i en router end et rigtigt 5G-bredbåndsabonnement.</p>""" if fri_ and g5_ else "")(
     min([a for a in _betalte() if a["data_gb"] >= 9999], key=lambda a: gns12(a) or 9999, default=None),
@@ -17474,7 +17626,7 @@ hos de største selskaber i <a href="/guides/opsig-internet/">sådan opsiger du 
               [("/bredbaand/", "Billigste bredbånd"),
                ("/internet-priser/", "Internet priser"),
                ("/guides/opsig-internet/", "Sådan opsiger du internet"),
-               ("/bredbaand/5g/", "5G internet sammenlignet")],
+               ("/bredbaand/5g/", "5G-internet sammenlignet")],
               billede="internet-uden-binding", altbillede="Par ved køkkenbordet sammenligner internet uden binding på computer og mobil")
 
 
@@ -17490,21 +17642,21 @@ def byg_del_internet():
 <p>Deler du internet fra mobilen hver dag, er det værd at sammenligne med en rigtig 5G-router.
 Routeren har bedre antenner, dræner ikke telefonens batteri og kan forsyne flere enheder.</p>
 <div class="tabelramme"><table class="datatabel">
-<caption>Billigste mobilabonnement med fri data og billigste 5G internet i vores sammenligning,
+<caption>Billigste mobilabonnement med fri data og billigste 5G-internet i vores sammenligning,
 snit over 12 måneder.</caption>
 <thead><tr><th scope="col">Løsning</th><th scope="col">Billigst</th><th scope="col">Snit år 1</th></tr></thead>
 <tbody>
 <tr><td><strong>Mobil med fri data + hotspot</strong></td><td>{_hvem(fri[0])}</td>
 <td class="tal"><strong>{kr(round(gns12(fri[0])))} kr.</strong></td></tr>
-<tr><td><strong>5G internet med router</strong></td><td>{_bb_logo(g5[0])}<br><span class="tabel-under">{_bb_fart(g5[0])}</span></td>
+<tr><td><strong>5G-internet med router</strong></td><td>{_bb_logo(g5[0])}<br><span class="tabel-under">{_bb_fart(g5[0])}</span></td>
 <td class="tal"><strong>{kr(_ip_aar(g5[0]))} kr.</strong></td></tr>
 </tbody></table></div>
 <p>Hotspot er billigst, hvis du alligevel har fri data. Er I flere, eller bruger du det som fast
 forbindelse, er en router bedre. Se <a href="/mobilabonnement-med-fri-data/">mobilabonnementer med
-fri data</a> og <a href="/bredbaand/5g/">5G internet sammenlignet</a>.</p>"""
+fri data</a> og <a href="/bredbaand/5g/">5G-internet sammenlignet</a>.</p>"""
     brod = f"""<section class="sektion baand-smal artikel">
 <div class="udtag"><p><strong>Kort svar:</strong> Du deler internet fra mobilen til computeren
-ved at slå hotspot til på telefonen og vælge telefonens wifi-netværk på computeren. På iPhone
+ved at slå hotspot til på telefonen og vælge telefonens wi-fi-netværk på computeren. På iPhone
 hedder det Personligt hotspot under Indstillinger, på Android Hotspot og netdeling under
 Netværk og internet. Det bruger data fra dit mobilabonnement, så tjek din datamængde først.</p></div>
 
@@ -17516,8 +17668,8 @@ Som fast forbindelse bliver det hurtigt for lidt — se forskellen i
 <ol class="nummerliste">
   <li>Åbn <strong>Indstillinger</strong> og tryk på <strong>Personligt hotspot</strong>.</li>
   <li>Slå <strong>Tillad andre at deltage</strong> til.</li>
-  <li>Notér wifi-adgangskoden. Den skal være på mindst 8 tegn.</li>
-  <li>På computeren: vælg iPhonens navn på listen over wifi-netværk, og skriv adgangskoden.</li>
+  <li>Notér wi-fi-adgangskoden. Den skal være på mindst 8 tegn.</li>
+  <li>På computeren: vælg iPhonens navn på listen over wi-fi-netværk, og skriv adgangskoden.</li>
 </ol>
 <p>Står Personligt hotspot ikke i menuen, så kig under Mobilnetværk. Nogle abonnementer skal
 have funktionen slået til hos selskabet.</p>
@@ -17529,7 +17681,7 @@ Hold fingeren på knappen for at se indstillingerne. Ellers:</p>
   <li>Åbn <strong>Indstillinger</strong> og gå til <strong>Netværk og internet</strong>.</li>
   <li>Tryk på <strong>Hotspot og netdeling</strong> og derefter <strong>Wi-Fi-hotspot</strong>.</li>
   <li>Slå hotspot til, og se eller ret netværksnavn og adgangskode.</li>
-  <li>Forbind computeren til netværket som til et almindeligt wifi.</li>
+  <li>Forbind computeren til netværket som til et almindeligt wi-fi.</li>
 </ol>
 <p>Menuerne hedder lidt forskelligt fra producent til producent. Søg efter "hotspot" i
 indstillingerne, hvis du ikke kan finde det.</p>
@@ -17543,10 +17695,10 @@ indstillingerne, hvis du ikke kan finde det.</p>
 </ul>
 
 <h2 id="mac">Fra iPhone til Mac: Instant Hotspot</h2>
-<p>Har du både iPhone og Mac, kan Macen forbinde til telefonens hotspot direkte fra wifi-menuen uden
-adgangskode. Det kræver, at wifi og Bluetooth er slået til på begge, at enhederne er tæt på hinanden,
+<p>Har du både iPhone og Mac, kan Macen forbinde til telefonens hotspot direkte fra wi-fi-menuen uden
+adgangskode. Det kræver, at wi-fi og Bluetooth er slået til på begge, at enhederne er tæt på hinanden,
 og helst at de bruger samme Apple-konto. Instant Hotspot deler telefonens mobildata — ikke et
-wifi-netværk, telefonen selv er forbundet til.</p>
+wi-fi-netværk, telefonen selv er forbundet til.</p>
 
 <h2 id="virker-ikke">Hotspot virker ikke? Sådan løser du det</h2>
 <ul class="pilliste">
@@ -17588,7 +17740,7 @@ mobilselskabet kan begrænse deling eller tage betaling for den.</p>
     faq = [
         {"sp": "Hvordan deler man internet fra mobil til computer?",
          "sv": "Slå hotspot til på telefonen (Personligt hotspot på iPhone, Hotspot og netdeling "
-               "på Android), og forbind computeren til telefonens wifi-netværk med adgangskoden."},
+               "på Android), og forbind computeren til telefonens wi-fi-netværk med adgangskoden."},
         {"sp": "Koster det ekstra at dele internet fra mobilen?",
          "sv": "Det bruger data fra dit abonnement. Med fri data koster det typisk ikke ekstra i "
                "Danmark, men tjek abonnementets vilkår for hotspot og EU-data."},
@@ -17603,7 +17755,7 @@ mobilselskabet kan begrænse deling eller tage betaling for den.</p>
               brod, faq,
               [("/guides/mobilabonnement-eller-bredbaand/", "Mobilabonnement eller bredbånd?"),
                ("/mobilabonnement-med-fri-data/", "Mobilabonnement med fri data"),
-               ("/bredbaand/5g/", "5G internet sammenlignet"),
+               ("/bredbaand/5g/", "5G-internet sammenlignet"),
                ("/guides/hvor-meget-data/apps/", "Dataforbrug pr. app")],
               billede="del-internet-fra-mobil",
               altbillede="Kvinde på café med bærbar computer forbundet til mobilen med kabel")
@@ -17618,16 +17770,16 @@ def tabel_gaming(antal=5):
                          ("Ned/op", lambda a: f"{kr(a['ned'])}/{kr(a['op'])} Mbit/s", True),
                          _KOL_SNIT],
                      "De billigste fiberforbindelser i vores sammenligning — det bedste udgangspunkt "
-                     "for online spil på grund af lav svartid og høj upload.")
+                     "for onlinespil på grund af lav svartid og høj upload.")
 
 
 # ---------------------------------------------- INTERNETFORSTÆRKER
 
 def tabel_forstaerker():
     rk = [
-        ("Ny router", "Routeren er mere end 5–6 år gammel eller kun understøtter wifi 5",
+        ("Ny router", "Routeren er mere end 5–6 år gammel eller understøtter kun wi-fi 5",
          "Hele huset bliver bedre, hvis huset ikke er stort", "Hjælper ikke på et langt hus med mange vægge"),
-        ("Wifi-extender (repeater)", "Ét bestemt rum har dårligt signal",
+        ("Wi-fi-extender (repeater)", "Ét bestemt rum har dårligt signal",
          "Billig og nem at sætte op", "Kan halvere hastigheden, og du skifter netværk mellem rummene"),
         ("Mesh-system", "Stort hus, flere etager eller mange døde zoner",
          "Ét netværk i hele huset, enhederne skifter selv", "Dyrere, og enhederne skal stå inden for rækkevidde af hinanden"),
@@ -17648,7 +17800,7 @@ def tabel_forstaerker():
 def byg_internetforstaerker():
     sti = "/guides/internetforstaerker/"
     brod = f"""<section class="sektion baand-smal artikel">
-<div class="udtag"><p><strong>Kort svar:</strong> En internetforstærker forstærker wifi-signalet
+<div class="udtag"><p><strong>Kort svar:</strong> En internetforstærker forstærker wi-fi-signalet
 i huset, ikke selve internetforbindelsen. Er internettet langsomt lige ved siden af routeren,
 hjælper ingen forstærker, så er det abonnementet eller routeren, der er problemet. Er det kun
 langt fra routeren, det går galt, så vælg en extender til ét rum, et mesh-system til et stort hus
@@ -17658,7 +17810,7 @@ eller et accesspoint med kabel, hvis du kan trække et.</p></div>
 <a href="/guides/langsomt-internet/">langsomt internet</a> tager årsagerne i den rækkefølge, de
 oftest er skyldige, og testen nedenfor tager to minutter.</p>
 
-<h2 id="test">Test først: er det wifi eller forbindelsen?</h2>
+<h2 id="test">Test først: er det wi-fi eller forbindelsen?</h2>
 <ol class="nummerliste">
   <li>Stil dig ved siden af routeren, og kør en <a href="/speedtest/">hastighedstest</a>.</li>
   <li>Gå ind i det rum, hvor internettet er dårligt, og kør testen igen.</li>
@@ -17667,28 +17819,28 @@ oftest er skyldige, og testen nedenfor tager to minutter.</p>
 <ul class="pilliste">
   <li><strong>Langsomt begge steder:</strong> en forstærker hjælper ikke. Genstart routeren,
   tjek for driftsforstyrrelser, og overvej om abonnementet er for lille.</li>
-  <li><strong>Hurtigt ved routeren, langsomt i rummet:</strong> det er wifi-dækningen. Så er en
+  <li><strong>Hurtigt ved routeren, langsomt i rummet:</strong> det er wi-fi-dækningen. Så er en
   forstærker den rigtige løsning.</li>
 </ul>
 
 <h2 id="loesninger">Extender, mesh eller ny router?</h2>
 {tabel_forstaerker()}
 
-<h3>Wifi-extender: til ét rum</h3>
+<h3>Wi-fi-extender: til ét rum</h3>
 <p>En extender sættes i en stikkontakt cirka midt mellem routeren og det rum, der mangler
-signal. Den modtager wifi og sender det videre. Den skal stå et sted, hvor signalet fra routeren
+signal. Den modtager wi-fi og sender det videre. Den skal stå et sted, hvor signalet fra routeren
 stadig er godt, ellers forstærker den bare et dårligt signal. Den billigste type sender på samme
 frekvens, som den modtager på, og kan derfor næsten halvere hastigheden.</p>
 
 <h3>Mesh: til hele huset</h3>
-<p>Et mesh-system består af to eller flere enheder, der tilsammen laver ét wifi-netværk. Din
+<p>Et mesh-system består af to eller flere enheder, der tilsammen laver ét wi-fi-netværk. Din
 telefon skifter automatisk til den nærmeste enhed, når du går rundt. Det er den bedste løsning i
 huse med flere etager, kælder eller mange vægge. Nogle internetselskaber tilbyder mesh-enheder som
 tilkøb, så spørg dit eget, før du køber selv.</p>
 
 <h3>Ny router: når den gamle er problemet</h3>
-<p>Er routeren fra selskabet mange år gammel, kan den mangle de nyeste wifi-standarder. Nyere
-standarder som wifi 6 og wifi 7 håndterer mange enheder på én gang langt bedre. Spørg dit
+<p>Er routeren fra selskabet mange år gammel, kan den mangle de nyeste wi-fi-standarder. Nyere
+standarder som wi-fi 6 og wi-fi 7 håndterer mange enheder på én gang langt bedre. Spørg dit
 selskab, om de kan sende en nyere router, før du køber en selv.</p>
 
 <h3>Powerline og accesspoint</h3>
@@ -17697,14 +17849,14 @@ dårligt hvis stikkontakterne ligger på forskellige faser i elinstallationen. K
 netværkskabel til det fjerne rum, er et accesspoint i enden af kablet den hurtigste og mest
 stabile løsning.</p>
 
-<h2 id="pris">Hvad koster en wifi-forstærker og et mesh-system?</h2>
+<h2 id="pris">Hvad koster en wi-fi-forstærker og et mesh-system?</h2>
 <p>En simpel extender koster få hundrede kroner. Mesh-systemer er dyrere: Forbrugerrådet Tænk har
 testet 37 mesh-systemer til mellem 700 og 12.000 kr., og det dyreste vandt ikke. Køb efter husets
 størrelse og antal etager, ikke efter prisen.</p>
 
 <h2 id="vaelg">Sådan vælger du den rigtige forstærker</h2>
 <ul class="pilliste">
-  <li><strong>Wifi-standard:</strong> vælg mindst wifi 6, gerne samme standard som routeren.</li>
+  <li><strong>Wi-fi-standard:</strong> vælg mindst wi-fi 6, gerne samme standard som routeren.</li>
   <li><strong>Samme system som routeren:</strong> understøtter routeren EasyMesh eller producentens eget
   mesh, kan en enhed fra samme familie indgå i samme netværk.</li>
   <li><strong>Netværksstik:</strong> en LAN-port på forstærkeren gør det muligt at forbinde tv eller
@@ -17713,7 +17865,7 @@ størrelse og antal etager, ikke efter prisen.</p>
   hastigheden ikke halveres.</li>
 </ul>
 
-<h2 id="kanal">Skift wifi-kanal, før du køber</h2>
+<h2 id="kanal">Skift wi-fi-kanal, før du køber</h2>
 <p>I lejligheder med mange naboer forstyrrer netværkene hinanden. Log ind på routeren, og vælg en
 anden kanal, eller lad routeren vælge automatisk. Det koster ingenting og hjælper ofte mere end
 en forstærker.</p>
@@ -17722,7 +17874,7 @@ en forstærker.</p>
 <p>Før du køber selv, så tjek hvad dit selskab tilbyder. Kontrolleret {TJEKKET}:</p>
 <ul class="pilliste">
   <li><strong>YouSee:</strong> mesh-node for 19 kr. om måneden pr. enhed.</li>
-  <li><strong>Norlys:</strong> WifiGaranti med op til fire ekstra wifi-enheder uden beregning i
+  <li><strong>Norlys:</strong> WifiGaranti med op til fire ekstra wi-fi-enheder uden beregning i
   boliger op til 250 m².</li>
   <li><strong>Hiper:</strong> mesh fra 19 kr. om måneden pr. enhed, op til tre enheder, kun til
   Hiper fiber.</li>
@@ -17732,7 +17884,7 @@ en forstærker.</p>
 <h2 id="frekvens">2,4 eller 5 GHz?</h2>
 <p>Routeren sender på flere frekvenser. 2,4 GHz når længst og kommer bedst gennem vægge, mens
 5 GHz er hurtigere men har kortere rækkevidde. Hiper bruger som tommelfingerregel cirka 10 meter på
-2,4 GHz og cirka 5 meter på 5 GHz gennem et almindeligt hjem. Nyere udstyr med wifi 6E og wifi 7
+2,4 GHz og cirka 5 meter på 5 GHz gennem et almindeligt hjem. Nyere udstyr med wi-fi 6E og wi-fi 7
 kan også bruge 6 GHz-båndet. Ligger enhederne langt fra routeren, er det 2,4 GHz, der holder
 forbindelsen.</p>
 
@@ -17752,18 +17904,18 @@ i <a href="/guides/god-internethastighed/">hvad er en god internethastighed</a>.
 </section>"""
     faq = [
         {"sp": "Virker en internetforstærker?",
-         "sv": "Ja, hvis problemet er wifi-dækningen langt fra routeren. Er internettet langsomt "
+         "sv": "Ja, hvis problemet er wi-fi-dækningen langt fra routeren. Er internettet langsomt "
                "lige ved routeren, hjælper en forstærker ikke."},
         {"sp": "Hvad er forskellen på en extender og en repeater?",
-         "sv": "Det er det samme. Begge modtager wifi-signalet og sender det videre."},
+         "sv": "Det er det samme. Begge modtager wi-fi-signalet og sender det videre."},
         {"sp": "Hvad er bedst, extender eller mesh?",
          "sv": "En extender er nok til ét rum med dårligt signal. Til et stort hus eller flere "
                "etager er mesh bedre, fordi det laver ét netværk i hele huset."},
-        {"sp": "Hvor skal en wifi-forstærker placeres?",
+        {"sp": "Hvor skal en wi-fi-forstærker placeres?",
          "sv": "Cirka midt mellem routeren og det rum, der mangler signal, et sted hvor signalet fra "
                "routeren stadig er godt."},
-        {"sp": "Hvad er en internet booster?",
-         "sv": "Det samme som en wifi-extender eller repeater: en boks, der modtager wifi-signalet og "
+        {"sp": "Hvad er en internetbooster?",
+         "sv": "Det samme som en wi-fi-extender eller repeater: en boks, der modtager wi-fi-signalet og "
                "sender det videre til de rum, routeren ikke når."},
         {"sp": "Hvordan forstærker jeg internetsignalet?",
          "sv": "Flyt routeren først, centralt og højt. Hjælper det ikke, så vælg en extender til ét "
@@ -17774,8 +17926,8 @@ i <a href="/guides/god-internethastighed/">hvad er en god internethastighed</a>.
     ]
     byg_guide(sti, "Internetforstærker", "Internetforstærker: extender, mesh eller ny router?",
               "Internet forstærker: extender, mesh eller ny router?",
-              "Dårligt wifi i nogle rum? Se om du skal vælge en internetforstærker, et mesh-system, "
-              "powerline eller en ny router — og test først, om problemet er wifi eller forbindelsen.",
+              "Dårligt wi-fi i nogle rum? Se om du skal vælge en internetforstærker, et mesh-system, "
+              "powerline eller en ny router — og test først, om problemet er wi-fi eller forbindelsen.",
               brod, faq,
               [("/guides/langsomt-internet/", "Langsomt internet? Find årsagen"),
                ("/guides/god-internethastighed/", "Hvad er en god internethastighed?"),
@@ -17824,7 +17976,7 @@ def tabel_hastighed_husstand():
                       f"<td class=\"tal\">{e(c)}</td></tr>" for a, b, c in rk)
     return f"""<div class="tabelramme"><table class="datatabel">
 <caption>Vores anbefaling af hastighed pr. husstand. Der er luft til, at flere bruger internettet
-på samme tid, og til at wifi sjældent leverer hele hastigheden.</caption>
+på samme tid, og til at wi-fi sjældent leverer hele hastigheden.</caption>
 <thead><tr><th scope="col">Husstand</th><th scope="col">Download</th><th scope="col">Upload</th></tr></thead>
 <tbody>{raekker}</tbody></table></div>"""
 
@@ -17848,9 +18000,9 @@ filtrere på hastighed, og læs videre for at finde det rigtige niveau til jer.<
 
 <h2 id="pr-husstand">Hvor hurtigt internet har jeg brug for?</h2>
 {tabel_hastighed_husstand()}
-<p>Tabellen regner med, at flere bruger internettet samtidig, og at wifi i praksis giver mindre
+<p>Tabellen regner med, at flere bruger internettet samtidig, og at wi-fi i praksis giver mindre
 end den hastighed, du betaler for. Får du ikke hastigheden ud i alle rum, er det sjældent
-abonnementet, der er for lille, men wifi-dækningen. Se
+abonnementet, der er for lille, men wi-fi-dækningen. Se
 <a href="/guides/internetforstaerker/">internetforstærker: extender, mesh eller ny router</a>.</p>
 
 <h2 id="aktiviteter">Hvad kræver de enkelte ting?</h2>
@@ -17883,7 +18035,7 @@ Digitaliseringsstyrelsens Bredbåndskortlægning {BBK['aar']}.</p>
 <h2 id="hurtigste">Hvad er det hurtigste internet i Danmark?</h2>
 <p>Fiber er den hurtigste forbindelse. Det hurtigste abonnement i vores sammenligning giver
 {kr(max(a["ned"] for a in BB))} Mbit/s, og enkelte selskaber sælger i dag op til 2500 Mbit/s på
-udvalgte fiberadresser. Til almindelig brug mærker du sjældent forskel over 1000 Mbit/s — wifi og
+udvalgte fiberadresser. Til almindelig brug mærker du sjældent forskel over 1000 Mbit/s — wi-fi og
 din egen computer bliver flaskehalsen før forbindelsen.</p>
 
 <h2 id="pris">Hvad koster mere hastighed?</h2>
@@ -17896,8 +18048,8 @@ forbindelser. Hele prisniveauet med kr. pr. 100 Mbit/s står på
 <p>Download er det tal, alle kigger på. Upload afgør, om andre kan se og høre dig på et
 videomøde, og hvor lang tid det tager at sende billeder og filer. Fiber giver ofte samme
 hastighed begge veje, mens coax og 5G har lavere upload. Se forskellen i
-<a href="/guides/5g-internet-eller-fiber/">5G internet eller fiber</a> og
-<a href="/guides/coax-internet/">hvad er coax internet</a>.</p>
+<a href="/guides/5g-internet-eller-fiber/">5G-internet eller fiber</a> og
+<a href="/guides/coax-internet/">hvad er coax-internet</a>.</p>
 
 <h2 id="andre">Hvilken hastighed har andre danskere?</h2>
 <p>I andet halvår 2024 havde 36,4 % af de faste bredbåndsabonnementer i Danmark mindst 1 Gbit/s, og
@@ -17915,7 +18067,7 @@ blevet almindeligt, men langt fra nødvendigt for alle.</p>
 
 <h2 id="maal">Mål din egen hastighed</h2>
 <p>Kør en <a href="/speedtest/">hastighedstest</a> med en computer, der er forbundet med kabel
-til routeren. Så måler du forbindelsen og ikke wifi. Måler du via wifi, er et resultat på
+til routeren. Så måler du forbindelsen og ikke wi-fi. Måler du via wi-fi, er et resultat på
 halvdelen af det, du betaler for, ikke usædvanligt.</p>
 
 {kilder(["bbk", "netflix_hastighed", "teams_netvaerk", "telestat_2h24", "taenk_hastighed"])}
@@ -17940,7 +18092,7 @@ halvdelen af det, du betaler for, ikke usædvanligt.</p>
          "sv": "Sjældent til streaming. Det mærkes ved store downloads, upload af filer og mange "
                "enheder på én gang."},
         {"sp": "Hvorfor får jeg ikke den hastighed, jeg betaler for?",
-         "sv": "Oftest på grund af wifi. Test med kabel ved routeren. Er hastigheden fin der, er det "
+         "sv": "Oftest på grund af wi-fi. Test med kabel ved routeren. Er hastigheden fin der, er det "
                "wifi-dækningen, der skal forbedres."},
     ]
     byg_guide(sti, "Internethastighed", "Hvad er en god internethastighed? 100, 500 eller 1000 Mbit",
@@ -18074,7 +18226,7 @@ bestiller.</p>
 billigste abonnement på markedet med mindst samme mængde data og tale — uden nogen
 rabat. Priserne opdateres to gange i døgnet.</p>
 {eesy_tabel}
-<p>Vi har regnet rabatten af normalprisen. Tjek på Studiz, om den også gælder oveni en
+<p>Vi har regnet rabatten af normalprisen. Tjek på Studiz, om den også gælder oven i en
 eventuel intropris, og om den kræver, at du genbekræfter din studiestatus hvert år.
 Rabatten bortfalder typisk, når du ikke længere er studerende.</p>
 
@@ -18111,7 +18263,7 @@ måneden.</p>
   skifte, når en intropris udløber. Se <a href="/mobilabonnement-uden-binding/">
   mobilabonnementer uden binding</a>.</li>
   <li><strong>Del et stort abonnement.</strong> Flere selskaber tilbyder datadeling eller
-  ekstra simkort, hvor I bor flere sammen.</li>
+  ekstra simkort, hvis I bor flere sammen.</li>
   <li><strong>Brug hotspot i stedet for mobilt bredbånd.</strong> Har du stort
   abonnement, kan det dække computeren til eksamen på en café.</li>
   <li><strong>Tjek dækningen, hvor du bor.</strong> Kollegier i betonbyggeri kan have svag
@@ -18257,7 +18409,7 @@ som regeringen nedsatte for at se på børn og unges trivsel, anbefalede i 2025,
 ikke får egen smartphone eller tablet, før de er 13 år. Samme år indgik partierne bag
 folkeskolen en aftale om mobilfri skole og fritidstilbud.</p>
 {tabel_barn_alder()}
-<p>Aldersgrænserne er vejledende. Det afgørende er, om barnet har brug for at kunne
+<p>Aldersgrænserne er vejledende. Det vigtigste er, om barnet har brug for at kunne
 ringe — og at du vælger den mindst mulige telefon, der dækker behovet.</p>
 
 <h2>Knaptelefon, smartwatch eller smartphone?</h2>
@@ -18659,7 +18811,7 @@ def udbyder_prisudvikling(u):
                 else f"{navn_} gik fra {kr(fra_)} til {kr(til_)} kr.")
     sr = (f"Graf over {u['navn']}s priser fra {start_txt} til i dag. "
           f"{_udv('Billigste abonnement', round(mins[0]), round(mins[-1]))} "
-          f"{_udv('Den typiske pris', round(meds[0]), round(meds[-1]))[:-1]} om måneden.")
+          f"{_udv('Den typiske pris', round(meds[0]), round(meds[-1]))} om måneden.")
 
     return f"""
   <h2 id="prisudvikling">Sådan har {navn}s priser udviklet sig</h2>
@@ -18869,7 +19021,7 @@ def metode_krop():
         m = []
     start = dansk_dato(date.fromisoformat(m[0]["dato"])) if m else OPDATERET
     return f"""<section class="sektion baand-smal artikel">
-<div class="udtag"><p><strong>Kort fortalt:</strong> Priserne hentes automatisk fra
+<div class="udtag"><p><strong>Kort svar:</strong> Priserne hentes automatisk fra
 selskabernes produktfeeds via Adtraction to gange i døgnet. Vi regner hvert abonnement om
 til snitprisen det første år, gemmer alle priser dag for dag og sorterer efter pris — ikke
 efter hvad vi tjener. Kun selskaber med en aftale via Adtraction har priser i tabellerne.
@@ -19034,13 +19186,13 @@ def byg_aabne_data():
 <td>Alle {len(BB)} internettilbud med teknologi, hastighed, normalpris, kampagnepris og snitpris det første år</td>
 <td>I dag</td></tr>""" if BB else "")
     brod = f"""<section class="sektion baand-smal artikel">
-<div class="udtag"><p><strong>Kort fortalt:</strong> Du må frit bruge vores prisdata —
+<div class="udtag"><p><strong>Kort svar:</strong> Du må frit bruge vores prisdata —
 i artikler, opgaver, analyser og på egne sider — så længe du angiver Telemobil som kilde
 med et link til telemobil.dk. Filerne opdateres to gange i døgnet.</p></div>
 
 <h2>Datasæt</h2>
 <div class="tabelramme"><table class="datatabel">
-<caption>Download som CSV (UTF-8, komma-separeret) — eller Excel-udgaven, der åbner direkte i dansk Excel. Opdateret {OPDATERET}.</caption>
+<caption>Download som CSV (UTF-8, kommasepareret) — eller Excel-udgaven, der åbner direkte i dansk Excel. Opdateret {OPDATERET}.</caption>
 <thead><tr><th scope="col">Fil</th><th scope="col">Indhold</th><th scope="col">Periode</th></tr></thead>
 <tbody>
 <tr><td><a href="/aabne-data/mobilabonnementer.csv" download><strong>mobilabonnementer.csv</strong></a><br>
@@ -19773,7 +19925,7 @@ def byg_mobilpriser():
 <thead><tr><th scope="col">Teknologi</th><th scope="col">Abonnementer</th><th scope="col">Billigst</th><th scope="col">Snit pr. md.</th></tr></thead>
 <tbody>{rk_b}</tbody></table></div>"""
     brod = f"""<section class="sektion baand-smal artikel">
-<div class="udtag"><p><strong>Pr. {e(OPDATERET)}:</strong> Vi sammenligner {len(N['alle'])}
+<div class="udtag"><p><strong>Kort svar pr. {e(OPDATERET)}:</strong> Vi sammenligner {len(N['alle'])}
 mobilabonnementer fra {N['selskaber']} selskaber med aktuelle priser. Det billigste koster
 {kr(round(gns12(b0)))} kr. om måneden i snit over 12 måneder ({e(u0['navn'])},
 {e(skabelon._kortnavn(b0, u0))}). Den typiske normalpris er {kr(round(N['median']))} kr. om
@@ -19873,18 +20025,18 @@ Prisændringer fra selskaberne er ikke rettelser — dem finder du i <a href="/p
 # vi ikke kunnet finde grænsen i dets offentlige vilkår.
 # ======================================================================
 FAIR_USE = [
-    {"udbyder": "flexii", "graense": "2 TB", "efter": "Hastigheden sættes ned til 128 Kbit/s resten af måneden",
+    {"udbyder": "flexii", "graense": "2 TB", "efter": "Hastigheden sættes ned til 128 kbit/s resten af måneden",
      "kilde": "Flexii: produktsiden og abonnementsvilkår (version 1.17)",
      "url": "https://www.flexii.dk/fri-tale-fri-data"},
     {"udbyder": "oister", "graense": "2 TB", "efter": "Ikke oplyst på produktsiden",
      "kilde": "Oister: produktsiden for Fri tale / Fri GB",
      "url": "https://www.oister.dk/mobilabonnement/oister-mobil-fri-tale-fri-gb/"},
-    {"udbyder": "telmore", "graense": "1.000 GB", "efter": "Hastigheden sættes ned til 128 Kbit/s",
+    {"udbyder": "telmore", "graense": "1.000 GB", "efter": "Hastigheden sættes ned til 128 kbit/s",
      "kilde": "Telmore: tillægsvilkår for pakke-abonnement og produktsiden",
      "url": "https://www.telmore.dk/mobilabonnement/mobilabonnement-med-fri-tale"},
     {"udbyder": "yousee", "graense": "1.000 GB", "efter": "Hastigheden sættes ned til 1 Mbit/s",
      "kilde": "YouSee: tillægsvilkår for mobilabonnementer",
-     "url": "https://yousee.dk/shop/mobilabonnement/YouSee-Mobil-Fri-Data"},
+     "url": "https://yousee.dk/shop/mobilabonnement/yousee-mobil-fri-data"},
 ]
 FAIR_USE_KONTROLLERET = "2026-10-01"
 
@@ -19904,7 +20056,7 @@ def tabel_fair_use():
     return f"""<h2 id="fair-use">Er fri data ubegrænset? Fair use-grænserne</h2>
 <p class="citat-fakta">Fri data i Danmark har en månedlig fair use-grænse hos de selskaber, vi har
 kontrolleret: 2 TB hos Flexii og Oister og 1.000 GB hos Telmore og YouSee. Når grænsen nås, sættes
-hastigheden ned — hos Telmore og Flexii til 128 Kbit/s og hos YouSee til 1 Mbit/s. Kontrolleret i
+hastigheden ned — hos Telmore og Flexii til 128 kbit/s og hos YouSee til 1 Mbit/s. Kontrolleret i
 selskabernes egne vilkår {e(dansk_dato(date.fromisoformat(FAIR_USE_KONTROLLERET)))}.</p>
 <div class="tabelramme"><table class="datatabel">
 <caption>Fair use-grænser på fri data, kontrolleret i selskabernes egne vilkår og produktsider.</caption>
@@ -20317,7 +20469,7 @@ ORDBOG_PRIS = [
 ORDBOG_NET = [
     ("Fiber (FTTH)", "Bredbånd via glasfiber helt ind i boligen. Samme hastighed op og ned og lavest svartid.", "/bredbaand/fibernet/"),
     ("Kabel-tv (coax)", "Bredbånd gennem antennestikket. Hurtig download, men typisk lavere upload end fiber.", "/bredbaand/kabel-internet/"),
-    ("5G-internet", "Bredbånd via mobilnettet med en router i stikkontakten. Ingen gravearbejde eller tekniker.", "/bredbaand/5g/"),
+    ("5G-internet", "Bredbånd via mobilnettet med en router i stikkontakten. Intet gravearbejde eller tekniker.", "/bredbaand/5g/"),
     ("xDSL", "Bredbånd via den gamle kobbertelefonledning. Langsommere og under udfasning.", None),
     ("Netejer", "Selskabet, der ejer kablerne i jorden. Det afgør, hvilke udbydere der kan levere på din adresse.", None),
     ("Ping (svartid)", "Hvor lang tid et signal er om at nå frem og tilbage, målt i millisekunder. Vigtigt for spil og videomøder.", "/guides/ping-og-svartid/"),
@@ -20402,7 +20554,7 @@ def main():
         "er studerende og flytter ofte.",
         unge,
         """<h2>Hvad skal unge kigge efter?</h2>
-<p>Studerende har et forbrugsmønster, der adskiller sig markant fra gennemsnittet. Du er
+<p>Studerende bruger mobilen meget anderledes end gennemsnittet. Du er
 meget på farten, du har sjældent stabilt wi-fi mellem forelæsninger, og du streamer mere
 musik og video end de fleste. Samtidig flytter du ofte, og din økonomi kan ændre sig fra
 semester til semester.</p>
@@ -20412,7 +20564,7 @@ semester til semester.</p>
 Det lyder af meget, men prisspringet fra 15 til 50 GB er ofte kun 20-30 kr. om måneden.
 Til gengæld fjerner det bekymringen om at løbe tør midt i eksamensperioden.</li>
 <li><strong>Ingen binding</strong>
-Du ved ikke, hvor du bor om et år, eller hvad din økonomi ser ud til. Binding er en
+Du ved ikke, hvor du bor om et år, eller hvordan din økonomi ser ud. Binding er en
 unødvendig risiko, når langt de fleste danske abonnementer alligevel er uden.</li>
 <li><strong>Ingen telefon på afbetaling sammen med abonnementet</strong>
 Det er den dyreste fælde for unge. Køb telefonen for sig og abonnementet for sig — så kan
@@ -20464,7 +20616,7 @@ fremgår af vilkårene. Det er ikke det samme som "opsigelse fra dag til dag" �
 næsten altid et varsel — men det er en verden til forskel fra seks måneders binding.</p>
 <p>På det danske marked er abonnementer uden binding blevet normen, og det er godt nyt for
 forbrugerne. Det betyder, at der sjældent er nogen grund til at acceptere binding, med
-mindre du får noget markant til gengæld.</p>
+mindre du får en tydelig fordel til gengæld.</p>
 <h2>Hvad siger loven om binding?</h2>
 <p>Som privatkunde kan du højst bindes i 6 måneder til et mobilabonnement. Det står i
 § 7 i <a href="https://www.retsinformation.dk/eli/lta/2023/566" rel="nofollow noopener" target="_blank">bekendtgørelse
@@ -20785,7 +20937,7 @@ adresse i <a href="/daekningskort/">dækningstjekket</a>, og se forskellen melle
 
 <h2 id="internet-derhjemme">5G som internet derhjemme</h2>
 <p>Vil du bruge 5G som internet i hjemmet i stedet for på telefonen, er et 5G-bredbånd med router
-som regel billigere og mere stabilt end telefonens hotspot. Se <a href="/bredbaand/5g/">5G internet til
+som regel billigere og mere stabilt end telefonens hotspot. Se <a href="/bredbaand/5g/">5G-internet til
 hjemmet</a>.</p>
 </section>"""
         byg_kategori(
@@ -20807,14 +20959,14 @@ hjemmet</a>.</p>
                  "sv": "En telefon, der understøtter 5G, et abonnement med 5G og 5G-dækning, der hvor du er. "
                        "Mangler én af de tre, kører telefonen på 4G."},
                 {"sp": "Er 5G hurtigere end 4G?",
-                 "sv": "Ja, typisk markant, især i byerne. Men til beskeder, musik og video i HD mærker de fleste "
+                 "sv": "Ja, typisk meget hurtigere, især i byerne. Men til beskeder, musik og video i HD mærker de fleste "
                        "ikke forskel. 5G betyder mest ved hotspot og store downloads."},
                 {"sp": "Kan jeg bruge 5G i udlandet?",
                  "sv": "Det afhænger af selskabet og landet. Mange giver 5G i EU, men tjek selskabets "
                        "roamingvilkår, før du rejser."},
             ],
             links=[("/guides/er-5g-pengene-vaerd/", "Er 5G pengene værd?"),
-                   ("/bredbaand/5g/", "5G internet til hjemmet"),
+                   ("/bredbaand/5g/", "5G-internet til hjemmet"),
                    ("/netvaerk/", "De tre danske mobilnet"),
                    ("/billigste-mobilabonnement/", "Billigste mobilabonnement")])
 
@@ -21508,7 +21660,7 @@ hjemmet</a>.</p>
                    "uden simkort — telefonen bruger det net, der er stærkest."},
             {"sp": "Skal jeg vælge en seniortelefon?",
              "sv": "Ofte ja. Telefoner med store taster, høj lyd og nødopkaldsknap er billigere end en "
-                   "smartphone og markant lettere at bruge. Køb den kontant og uden binding."},
+                   "smartphone og meget lettere at bruge. Køb den kontant og uden binding."},
         ],
         links=[("/taletidskort/", "Taletidskort — ingen regning kan overraske"),
                ("/mobilabonnement-uden-data/", "Abonnement uden data"),
@@ -21720,7 +21872,7 @@ hjemmet</a>.</p>
               "hvornår den betyder noget for dit valg af abonnement.",
               """<section class="sektion baand-smal artikel">
 <div class="udtag"><p><strong>Kort svar:</strong> Danmark har tre mobilnetværk — TDC NET,
-TN-Network (ejet af Telenor og Norlys) og 3. Alle andre selskaber lejer sig ind hos en af dem.
+TN-Network (ejet af Telenor og Norlys) og 3. Alle andre selskaber lejer sig ind på et af dem.
 TDC NET har klaret sig bedst i Teknologisk Instituts målinger, som TDC NET selv bestiller, og
 forskellen mærkes mest på landet. Bor du i en større by, kan du i praksis vælge frit — tjek
 netejernes dækningskort for din adresse.</p></div>
@@ -21761,11 +21913,11 @@ medier, streaming, navigation — mærker de fleste ikke stor forskel fra et vel
 4G-net. 5G er værd at prioritere, hvis du henter meget store filer, bruger telefonen som
 hotspot til arbejde, eller bor et sted med overbelastet 4G. Overvejer du 5G som erstatning for
 bredbåndet derhjemme, har vi sammenlignet de to i
-<a href="/guides/5g-internet-eller-fiber/">5G internet eller fiber</a>.</p>
+<a href="/guides/5g-internet-eller-fiber/">5G-internet eller fiber</a>.</p>
 <p>Vær opmærksom på, at 5G ikke automatisk er inkluderet i alle abonnementer, og at
 dækningen stadig er mest udbygget i byerne.</p>
 
-<div class="tip"><h3>Fortrydelsesret er din sikkerhedsnet</h3>
+<div class="tip"><h3>Fortrydelsesretten er dit sikkerhedsnet</h3>
 <p>Køber du abonnementet online, har du som udgangspunkt fortrydelsesret efter
 forbrugeraftaleloven. Test dækningen grundigt de første dage — hjemme, på arbejde og i
 kælderen — mens du stadig kan fortryde.</p></div>
@@ -21869,7 +22021,7 @@ have data i udlandet, og det kræver ingen udskiftning af kort.</p>
     # Navngiven metode — vores signaturtal
     tolv_krop = f"""<section class="sektion baand-smal artikel">
   <div class="udtag">
-  <p><strong>Kort fortalt:</strong> 12-måneders-prisen er den reelle månedspris, når
+  <p><strong>Kort svar:</strong> 12-måneders-prisen er den reelle månedspris, når
   intropris, normalpris og oprettelsesgebyr regnes sammen over et år. Det er tallet, vi
   sorterer efter — ikke den intropris, udbyderne markedsfører.</p>
   </div>
@@ -21885,9 +22037,9 @@ have data i udlandet, og det kræver ingen udskiftning af kort.</p>
   derefter 200 kr. i ti — altså 176 kr. i gennemsnit.</p>
 
   <h2>Hvorfor ikke bare vise månedsprisen?</h2>
-  <p>Fordi den næsten aldrig er den pris, du betaler. To ud af fem abonnementer på det
-  danske marked sælges på en intropris, der gælder to til seks måneder. Et abonnement til
-  49 kr., der stiger til 149 kr. i måned tre, koster i virkeligheden 129 kr. i gennemsnit
+  <p>Fordi den næsten aldrig er den pris, du betaler. {statistik()['andel_intro']} % af abonnementerne
+  i vores sammenligning sælges på en intropris. Et abonnement til
+  49 kr., der stiger til 149 kr. i måned tre, koster i virkeligheden 132 kr. i gennemsnit
   over året.</p>
   <p>Sorterer man efter månedsprisen, ligger de aggressive introtilbud øverst — også når de
   er dyrere end alternativerne over et helt år. Det er ikke en fejl i tabellen. Det er en
@@ -22014,7 +22166,7 @@ have data i udlandet, og det kræver ingen udskiftning af kort.</p>
   får fat i dit kort, sætte det i en anden telefon og modtage dine sms'er — herunder koder
   fra bank og MitID.</p>
   <p>Ændr PIN-koden på iPhone under Indstillinger → Mobil → SIM-PIN, og på Android typisk under
-  Indstillinger → Sikkerhed → SIM-kortlås. Vælg noget, du husker, men som ikke er din
+  Indstillinger → Sikkerhed → simkortlås. Vælg noget, du husker, men som ikke er din
   fødselsdato.</p>
 
   <h2>Slipper du for det med eSIM?</h2>
@@ -22277,6 +22429,17 @@ have data i udlandet, og det kræver ingen udskiftning af kort.</p>
     byg_ekstrafiler()
     byg_favicon()
     byg_htaccess()
+    # Tekstfilerne skal følge samme regel som siderne: ingen lange tankestreger.
+    for _f in ("llms.txt", "robots.txt", "humans.txt", os.path.join(".well-known", "security.txt")):
+        _p = os.path.join(ROD, _f)
+        if os.path.exists(_p):
+            with open(_p, encoding="utf-8") as _fh:
+                _t = _fh.read()
+            _n = re.sub(r"(?m)^(#+ [^\n]*?) \u2014 ", r"\1: ", _t)
+            _n = _n.replace(" \u2014 ", ", ").replace("\u2014", "–")
+            if _n != _t:
+                with open(_p, "w", encoding="utf-8") as _fh:
+                    _fh.write(_n)
 
     print(f"Byggede {len(SIDER)} sider.")
     if fjernet:

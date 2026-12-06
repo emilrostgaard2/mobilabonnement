@@ -97,7 +97,7 @@ En registrering slettes, når gælden er betalt, og senest efter en periode fast
 reglerne for kreditoplysningsbureauer. Har du betalt, så følg op på, at sletningen er sket
 — den sker ikke altid automatisk.</li>
 <li><strong>Vent hvis du er tæt på sletning</strong>
-Er du få uger fra at blive slettet, står du markant stærkere ved at vente med at søge end
+Er du få uger fra at blive slettet, står du meget stærkere ved at vente med at søge end
 ved at samle afslag.</li>
 </ol>
 
@@ -273,11 +273,11 @@ tre, før det er en god idé.</p>
 <ol class="trin">
 <li><strong>Er dækningen god hos dig?</strong>
 Mobilnettet svinger med afstand til masten, bygningens mure og hvor mange der er på nettet
-samtidig. Bredbånd via kabel gør ikke. Tjek dækningen først —
+samtidig. Bredbånd via kabel gør det ikke. Tjek dækningen først —
 <a href="/daekningskort/">se hvordan</a>.</li>
 <li><strong>Er I få om forbindelsen?</strong>
 En person, der streamer og browser, klarer sig fint. En husstand med fire personer, hvor to
-er på videomøde og to streamer, gør ikke.</li>
+er på videomøde og to streamer, gør det ikke.</li>
 <li><strong>Har du fri data eller en meget stor pakke?</strong>
 Et hjem uden fastnet bruger let 150-300 GB om måneden. Med et abonnement på 50 GB løber du
 tør midt i måneden.</li>
@@ -489,7 +489,7 @@ den ikke mindre dyr, men det ændrer, hvad du kan gøre ved den.</p>
 
 <ul>
 <li><strong>Du skal varsles.</strong> Væsentlige ændringer til ugunst for dig skal varsles
-inden ikrafttræden. Varslet kommer typisk på sms eller e-mail — tjek dit spamfilter.</li>
+inden ikrafttræden. Varslet kommer typisk på sms eller mail — tjek dit spamfilter.</li>
 <li><strong>Du kan opsige.</strong> Er ændringen til ugunst, kan du som udgangspunkt opsige
 aftalen i forbindelse med ændringen, også hvis du ellers ville have et varsel.</li>
 <li><strong>Binding gælder stadig for hardware.</strong> Har du telefon på afbetaling, skal

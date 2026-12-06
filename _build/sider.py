@@ -57,7 +57,7 @@ prissættes forskelligt.</p>
 <h2>Fri tale mod timepakker — hvornår kan det betale sig?</h2>
 
 <p>Nogle af de allerbilligste abonnementer på markedet har ikke fri tale, men en
-timepakke: 3 timer, 5 timer eller lignende. De er markant billigere, og for en del
+timepakke: 3 timer, 5 timer eller lignende. De er meget billigere, og for en del
 brugere er de reelt et bedre køb. Spørgsmålet er, hvor meget du faktisk taler.</p>
 
 <p>Tre timers taletid svarer til cirka seks minutter om dagen. Det lyder af lidt, men for
@@ -75,7 +75,7 @@ almindelige brugere.</p>
 </tbody>
 </table>
 
-<p>Vores generelle anbefaling er fri tale, med mindre du er sikker på, at du taler meget
+<p>Vores generelle anbefaling er fri tale, medmindre du er sikker på, at du taler meget
 lidt. Grunden er marginalprisen: forskellen mellem en timepakke og fri tale er sjældent
 mere end 10–20 kr. om måneden, mens overforbrug på en timepakke kan koste det mangedobbelte
 på en enkelt regning. Du køber ikke minutter for de 20 kr. — du køber, at du aldrig skal
@@ -107,7 +107,7 @@ danske abonnement på samme vilkår, som hvis du var hjemme. Det gælder også f
 kan ringe til danske numre fra Spanien uden ekstra betaling.</p>
 
 <p>Der er to forbehold. For det første har de fleste abonnementer et loft på, hvor meget
-<em>data</em> du kan bruge i EU, selvom tale er fri. For det andet gælder reglerne
+<em>data</em> du kan bruge i EU, selvom tale er fri. For det andet gælder reglerne kun
 midlertidigt ophold — bor du permanent i et andet EU-land og bruger et dansk abonnement
 hele året, kan udbyderen efter en periode opkræve tillæg. Det rammer stort set kun
 udlandsdanskere, men det er værd at vide.</p>
@@ -160,7 +160,7 @@ at ringe til udlandet</a>.</p>
 
 <h3>Kampagneprisen der udløber</h3>
 <p>Det er markedets mest udbredte konstruktion: en lav pris i tre eller seks måneder,
-hvorefter den stiger markant. Et abonnement til 39 kr., der bliver til 99 kr. i måned
+hvorefter den stiger kraftigt. Et abonnement til 39 kr., der bliver til 99 kr. i måned
 syv, koster i gennemsnit 69 kr. over et år. Det er ikke nødvendigvis en dårlig aftale,
 men det er en anden aftale end den, der står i annoncen. Regn altid tolv måneder ud.</p>
 
@@ -260,7 +260,7 @@ beskrivelse, der ligner dig mest.</p>
 <h2>Er dyrere abonnementer bedre?</h2>
 
 <p>Ikke på selve mobilforbindelsen. Det er det vigtigste at forstå om mobilmarkedet:
-der findes kun tre mobilnetværk i Danmark, og alle selskaber lejer sig ind hos en af dem.
+der findes kun tre mobilnetværk i Danmark, og alle selskaber lejer sig ind på et af dem.
 Et abonnement til 49 kr. og et til 299 kr. kan køre på præcis de samme master med præcis
 den samme hastighed.</p>
 
@@ -360,7 +360,7 @@ intuitivt burde være det.</p>
 
 <p>Årsagen er, at konkurrencen i Danmark foregår på dataabonnementer. Der er dusinvis af
 selskaber, der slås om kunder med 5–20 GB, og priserne er presset helt i bund. De rene
-taleprodukter er derimod en lille niche uden reelt priskrig, og derfor følger prisen ikke
+taleprodukter er derimod en lille niche uden reel priskrig, og derfor følger prisen ikke
 med ned.</p>
 
 <p>I praksis betyder det, at du ofte kan få et abonnement med fri tale <em>og</em> 5 GB

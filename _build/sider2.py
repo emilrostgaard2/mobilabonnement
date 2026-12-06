@@ -311,7 +311,7 @@ abonnement, også hvis taletiden er brugt op.</li>
 <ol class="trin">
 <li><strong>Vælg abonnement uden binding</strong>
 Taletid eller lille datapakke, afhængigt af alder.</li>
-<li><strong>Bestil i din egen NemID/MitID</strong>
+<li><strong>Bestil med dit eget MitID</strong>
 Abonnementet skal stå i en voksens navn.</li>
 <li><strong>Slå datastop og spærringer til med det samme</strong>
 Datastop, spærring for overtakserede numre, dataroaming fra.</li>
@@ -353,7 +353,7 @@ kommer ind i telefonen, og i hvad det gør muligt bagefter.</p>
 <thead><tr><th></th><th>eSIM</th><th>Fysisk simkort</th></tr></thead>
 <tbody>
 <tr><td><strong>Klar til brug</strong></td><td>Få minutter efter bestilling</td><td>1–3 hverdage med posten</td></tr>
-<tr><td><strong>Flere numre</strong></td><td>Flere profiler på samme telefon</td><td>Kun ét kort ad gangen (eller to i dual-sim)</td></tr>
+<tr><td><strong>Flere numre</strong></td><td>Flere profiler på samme telefon</td><td>Kun ét kort ad gangen (eller to i dual-SIM)</td></tr>
 <tr><td><strong>Skift af telefon</strong></td><td>Kræver overførsel eller ny kode</td><td>Flyt kortet fysisk</td></tr>
 <tr><td><strong>Kan blive væk</strong></td><td>Nej</td><td>Ja</td></tr>
 <tr><td><strong>Understøttelse</strong></td><td>Telefoner fra de senere år</td><td>Stort set alle telefoner</td></tr>
@@ -462,7 +462,7 @@ Det er den samme fremgangsmåde som ved et fysisk kort.</p>
 <h2>Koster eSIM ekstra?</h2>
 
 <p>Hos hovedparten af de danske udbydere er eSIM gratis, og prisen på abonnementet er
-nøjagtig den samme, uanset om du vælger eSIM eller fysisk kort. Enkelte tager et mindre
+nøjagtig den samme med eSIM og med fysisk kort. Enkelte tager et mindre
 gebyr for at udstede en ny profil, hvis du får brug for det flere gange — for eksempel ved
 telefonskift. Tjek vilkårene, hvis du regner med at skifte telefon ofte.</p>
 

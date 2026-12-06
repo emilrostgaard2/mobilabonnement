@@ -1,3 +1,4 @@
+import html as _html
 import re
 # -*- coding: utf-8 -*-
 """Skabelonlag for telemobil.dk — HTML-shell, navigation og genbrugelige komponenter."""
@@ -94,7 +95,7 @@ MENU = [
 BREDBAAND_MENU = [
     ("/bredbaand/", "Billigste bredbånd"),
     ("/bredbaand/fibernet/", "Billigste fibernet"),
-    ("/bredbaand/5g/", "Billigste 5G internet"),
+    ("/bredbaand/5g/", "Billigste 5G-internet"),
     ("/bredbaand/kabel-internet/", "Kabel-internet"),
     ("/internet-priser/", "Internet priser"),
     ("/bredbaand/udbydere/", "Internetudbydere"),
@@ -275,7 +276,7 @@ def indholdsfortegnelse(html, minimum=4):
 
     def tag(m):
         attrs, indre = m.group(1) or "", m.group(2)
-        t = re.sub(r"<[^>]+>", "", indre).strip()
+        t = _html.unescape(re.sub(r"<[^>]+>", "", indre)).strip()
         t = re.sub(r"\s+", " ", t)
         if not t or 'class="fb-titel"' in attrs or "sr-only" in attrs:
             return m.group(0)
@@ -531,7 +532,7 @@ def shell(*, sti, titel, beskrivelse, indhold, jsonld=None, krumme=None,
 
 # Ankertekster i footeren med det, folk søger på
 FOD_BB_NAVNE = {"/bredbaand/fibernet/": "Billigste fibernet",
-                "/bredbaand/5g/": "Billigste 5G internet",
+                "/bredbaand/5g/": "Billigste 5G-internet",
                 "/bredbaand/kabel-internet/": "Billigste kabel-internet"}
 
 
@@ -977,7 +978,7 @@ def prisrække(a, u, billigst_pr_gb=False, gnsnit_aar=None, dyn=None,
         ekstra.append("streaming")
 
     tag = ("Taletid" if a["data_gb"] == 0
-           else "5G internet" if a.get("femg") else "4G internet")
+           else "5G-internet" if a.get("femg") else "4G-internet")
     panel_id = f'd-{e(a["id"])}'
     klasse = " fremhaev" if billigst_pr_gb else ""
     logo_w = round(u.get("logo_w", 240) * 40 / u.get("logo_h", 96))

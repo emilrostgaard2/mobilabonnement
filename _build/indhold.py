@@ -55,13 +55,13 @@ den rækkefølge, vi anbefaler at gøre det i.</p>
 På iPhone: Indstillinger → Mobildata. På Android: Indstillinger → Netværk og internet →
 Dataforbrug. Kig på de <em>seneste tre måneder</em>, ikke den seneste uge, og notér det
 højeste tal. Læg 20 procent til som buffer. Det er dit reelle behov, og for de fleste
-danskere er tallet markant lavere, end de tror.</li>
+danskere er tallet meget lavere, end de tror.</li>
 
 <li><strong>Tjek dækningen på din adresse</strong>
 Alle tre netværksejere har dækningskort på deres hjemmesider. Tjek din bopæl, din
 arbejdsplads og din pendlerrute. Bor du centralt i en større by, kan du reelt vælge frit.
 Bor du på landet, i et sommerhusområde eller ved kysten, kan forskellen mellem nettene
-være afgørende, og så bør dækning veje tungere end de 30 kr., du kan spare.</li>
+være stor, og så bør dækning veje tungere end de 30 kr., du kan spare.</li>
 
 <li><strong>Sammenlign på pris pr. GB — ikke på månedspris</strong>
 Et abonnement til 79 kr. med 5 GB koster 15,80 kr. pr. GB. Et abonnement til 129 kr. med
@@ -84,13 +84,13 @@ aftale lukkes automatisk.</li>
 <p>Slå datastop til i din udbyders app, så snart abonnementet er oprettet. Uden datastop
 kan overforbrug koste flere hundrede kroner på en enkelt regning, særligt hvis telefonen
 bruges som hotspot. Med datastop kan regningen ganske enkelt ikke løbe løbsk. Det tager
-under et minut at aktivere, og mange glemmer den.</p>
+under et minut at aktivere, og mange glemmer det.</p>
 </div>
 
 <h2>De tre netværk — og hvorfor de afgør, hvad du bør betale</h2>
 
 <p>Der findes kun tre mobilnetværk i Danmark: TDC NET, TN-Network (Telenor og Norlys) og 3. Alle andre selskaber
-lejer sig ind hos en af dem. Det betyder, at et discountselskab bruger de samme master som
+lejer sig ind på et af dem. Det betyder, at et discountselskab bruger de samme master som
 et premiumselskab, og at spørgsmålet aldrig er, om nettet er "rigtigt" — kun hvilket net
 udbyderen lejer sig ind på, og på hvilke vilkår.</p>
 
@@ -113,7 +113,7 @@ Står der ikke noget om det i vilkårene, kan du regne med fuld hastighed.</p>
 <div class="advarsel">
 <p><strong>Vær opmærksom:</strong> Netværksaftaler ændrer sig. Et selskab kan skifte fra ét
 net til et andet, og det sker uden større opmærksomhed. Tjek altid netværksangivelsen på
-udbyderens egen side, hvis dækning er afgørende for dig — vores oplysninger opdateres
+udbyderens egen side, hvis dækning er det vigtigste for dig — vores oplysninger opdateres
 løbende, men udbyderen er altid den primære kilde.</p>
 </div>
 
@@ -637,7 +637,7 @@ TJENER_PENGE = """
 <section class="sektion baand-smal artikel">
 
 <div class="udtag">
-<p><strong>Kort fortalt:</strong> Telemobil er gratis for dig at bruge. Vi tjener penge på
+<p><strong>Kort svar:</strong> Telemobil er gratis for dig at bruge. Vi tjener penge på
 provision, når du bestiller et abonnement via et af vores links. Det koster dig ikke mere.
 Provisionen afgør, hvilke selskaber der har priser i tabellerne, men ikke rækkefølgen eller
 hvad vi skriver om dem.</p>

@@ -158,7 +158,7 @@ def taletid(post):
         return "fri"
     t = post.get("hoursIncludedDK")
     if t:
-        return f"{tal(t)} timer"
+        return f"{tal(t)} time" if str(tal(t)) == "1" else f"{tal(t)} timer"
     return "fri"
 
 
