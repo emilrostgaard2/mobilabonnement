@@ -14930,6 +14930,29 @@ def byg_favicon():
         json.dump(manifest, f, ensure_ascii=False, indent=2)
 
 
+# Sider, der ikke længere bygges. Uploaden sletter ikke filer på serveren, så uden
+# en 301 bliver den gamle udgave liggende som en forældet side. Reglen skrives kun,
+# så længe siden ikke bygges: kommer den tilbage, forsvinder omdirigeringen igen.
+UDGAAEDE_SIDER = {
+    "/guides/opsig-mobilabonnement/3/": "/guides/opsig-mobilabonnement/",
+    "/guides/opsig-mobilabonnement/cbb-mobil/": "/guides/opsig-mobilabonnement/",
+    "/guides/opsig-mobilabonnement/telmore/": "/guides/opsig-mobilabonnement/",
+    "/mobilabonnement-med-podimo/": "/mobilabonnement-med-lydbog/",
+    "/mobilabonnement-med-prime-video/": "/mobilabonnement-med-streaming/",
+    "/mobilabonnement-med-skyshowtime/": "/mobilabonnement-med-streaming/",
+}
+
+
+def _udgaaede_regler():
+    bygget = {x[0] for x in SIDER}
+    ud = []
+    for fra, til in UDGAAEDE_SIDER.items():
+        if fra in bygget or til not in bygget:
+            continue
+        ud.append(f"  RewriteRule ^{re.escape(fra.strip('/')).replace(chr(92) + '-', '-')}/?$ https://telemobil.dk{til} [R=301,L]")
+    return "\n".join(ud)
+
+
 def byg_htaccess():
     txt = """# telemobil.dk
 Options -Indexes
@@ -14943,6 +14966,7 @@ ErrorDocument 404 /404.html
   # RewriteRule frem for "Redirect": mod_alias inde i en mod_rewrite-blok
   # blev ikke udført på serveren (siden gav 404).
   RewriteRule ^mobilabonnement-uden-kreditvurdering/?$ https://telemobil.dk/guides/mobilabonnement-uden-kreditvurdering/ [R=301,L]
+[[UDGAAEDE]]
   # CSV-filerne er flyttet fra /assets/data/ til /aabne-data/
   RewriteRule ^assets/data/([a-z0-9-]+[.]csv)$ https://telemobil.dk/aabne-data/$1 [R=301,L]
   # /side/index.html -> /side/ (undgår dobbelt indhold)
@@ -14999,7 +15023,7 @@ ErrorDocument 404 /404.html
 </IfModule>
 """
     with open(os.path.join(ROD, ".htaccess"), "w", encoding="utf-8") as f:
-        f.write(txt)
+        f.write(txt.replace("[[UDGAAEDE]]\n", (_udgaaede_regler() + "\n") if _udgaaede_regler() else ""))
 
 
 def byg_404():
