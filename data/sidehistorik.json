@@ -31,22 +31,22 @@
  },
  "/bredbaand/": {
   "dato": "2026-12-06",
-  "hash": "75b7d469fdab1540",
+  "hash": "d123f0079b6c6cb2",
   "v": 1
  },
  "/bredbaand/5g/": {
-  "dato": "2026-12-05",
-  "hash": "292675ef82373a4b",
+  "dato": "2026-12-06",
+  "hash": "93aed2ff194f6d26",
   "v": 1
  },
  "/bredbaand/adressetjek/": {
-  "dato": "2026-12-05",
-  "hash": "2acfc5556049032a",
+  "dato": "2026-12-06",
+  "hash": "9d141e0cace42ce2",
   "v": 1
  },
  "/bredbaand/fibernet/": {
   "dato": "2026-12-06",
-  "hash": "b30ebd29a5d6a800",
+  "hash": "e8b55c1842450fae",
   "v": 1
  },
  "/bredbaand/guides/": {
@@ -55,8 +55,8 @@
   "v": 1
  },
  "/bredbaand/kabel-internet/": {
-  "dato": "2026-12-05",
-  "hash": "16ed8c3b0cc69c68",
+  "dato": "2026-12-06",
+  "hash": "51ef1480856b3292",
   "v": 1
  },
  "/bredbaand/udbydere/": {
@@ -65,18 +65,18 @@
   "v": 1
  },
  "/bredbaand/udbydere/3-internet/": {
-  "dato": "2026-12-05",
-  "hash": "d4258e31fd10b993",
+  "dato": "2026-12-06",
+  "hash": "06f40fd96bdcb848",
   "v": 1
  },
  "/bredbaand/udbydere/bornfiber/": {
-  "dato": "2026-12-05",
-  "hash": "ec106abdea3a38f3",
+  "dato": "2026-12-06",
+  "hash": "1563cc89e732b390",
   "v": 1
  },
  "/bredbaand/udbydere/callme/": {
-  "dato": "2026-12-05",
-  "hash": "04c6b2e6020eb956",
+  "dato": "2026-12-06",
+  "hash": "8a517f3d7d493764",
   "v": 1
  },
  "/bredbaand/udbydere/cbb/": {
@@ -85,43 +85,43 @@
   "v": 1
  },
  "/bredbaand/udbydere/duka/": {
-  "dato": "2026-12-05",
-  "hash": "7ecc29e00b125b45",
+  "dato": "2026-12-06",
+  "hash": "fd8329ecb9282f8c",
   "v": 1
  },
  "/bredbaand/udbydere/eesy/": {
-  "dato": "2026-12-05",
-  "hash": "6820f3a798cfeb01",
+  "dato": "2026-12-06",
+  "hash": "5c400d74ce67df5e",
   "v": 1
  },
  "/bredbaand/udbydere/ewii/": {
-  "dato": "2026-12-05",
-  "hash": "368b8ae0f21db27b",
+  "dato": "2026-12-06",
+  "hash": "5e7450da7a014426",
   "v": 1
  },
  "/bredbaand/udbydere/hiper/": {
-  "dato": "2026-12-05",
-  "hash": "b189a2f3bf595cda",
+  "dato": "2026-12-06",
+  "hash": "4bf24c40c2e3e39a",
   "v": 1
  },
  "/bredbaand/udbydere/norlys/": {
-  "dato": "2026-12-05",
-  "hash": "ab7e8d6cd31d01c7",
+  "dato": "2026-12-06",
+  "hash": "3a3e817d974ed811",
   "v": 1
  },
  "/bredbaand/udbydere/oister/": {
-  "dato": "2026-12-05",
-  "hash": "80e94c1cfd203c10",
+  "dato": "2026-12-06",
+  "hash": "698daa174f1ceba8",
   "v": 1
  },
  "/bredbaand/udbydere/telmore/": {
-  "dato": "2026-12-05",
-  "hash": "d513742983bea16f",
+  "dato": "2026-12-06",
+  "hash": "2e6148ee2e62f1fa",
   "v": 1
  },
  "/bredbaand/udbydere/yousee/": {
-  "dato": "2026-12-05",
-  "hash": "0488f21578859894",
+  "dato": "2026-12-06",
+  "hash": "3950be44f1eac451",
   "v": 1
  },
  "/cookiepolitik/": {
@@ -865,7 +865,7 @@
  },
  "/udbydere/cbb-mobil/": {
   "dato": "2026-12-06",
-  "hash": "4ba3d8dbcc3002a7",
+  "hash": "0481c1a289640754",
   "v": 1
  },
  "/udbydere/cbb-mobil/alternativer/": {
@@ -925,7 +925,7 @@
  },
  "/udbydere/lyca-mobile/": {
   "dato": "2026-12-06",
-  "hash": "dcb93082b6d9b037",
+  "hash": "9ca9471ad03c1289",
   "v": 1
  },
  "/udbydere/lyca-mobile/alternativer/": {
@@ -935,7 +935,7 @@
  },
  "/udbydere/oister/": {
   "dato": "2026-12-06",
-  "hash": "2830887c5815a64f",
+  "hash": "facd89bab6695bf9",
   "v": 1
  },
  "/udbydere/oister/alternativer/": {
@@ -945,7 +945,7 @@
  },
  "/udbydere/telmore/": {
   "dato": "2026-12-06",
-  "hash": "2d65f56a2ee78a92",
+  "hash": "d8a756e98278a637",
   "v": 1
  },
  "/udbydere/telmore/alternativer/": {
@@ -955,7 +955,7 @@
  },
  "/udbydere/yousee/": {
   "dato": "2026-12-06",
-  "hash": "a1415e4ef943a76b",
+  "hash": "b06626a6580f1de9",
   "v": 1
  },
  "/udbydere/yousee/alternativer/": {
