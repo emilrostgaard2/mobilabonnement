@@ -486,6 +486,7 @@ def shell(*, sti, titel, beskrivelse, indhold, jsonld=None, krumme=None,
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{e(titel)}">
 <meta name="twitter:description" content="{e(beskrivelse)}">
+<meta name="twitter:image" content="{DOMAENE}{og_billede[0] if og_billede else '/assets/img/telemobil-social.png'}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -626,6 +627,9 @@ def fod(opdateret):
           <li><a href="/guides/">Alle guides</a></li>
           <li><a href="/daekningskort/">Dækningstjek</a></li>
           <li><a href="/speedtest/">Hastighedstest</a></li>
+          <li><a href="/prisberegner/">Prisberegner</a></li>
+          <li><a href="/driftsstatus/">Driftsstatus</a></li>
+          <li><a href="/kampagner/">Kampagner</a></li>
           <li><a href="/netvaerk/">Mobilnetværk</a></li>
           <li><a href="/hvem-ringer-til-mig/">Hvem ringer til mig?</a></li>
           <li><a href="/landekoder/">Landekoder</a></li>

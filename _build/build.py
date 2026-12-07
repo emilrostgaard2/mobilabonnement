@@ -1508,7 +1508,7 @@ def _hero_foto(navn):
         return ""
     return (f'<img class="hf-bg" src="/assets/img/sider/{navn}-1280.webp" '
             f'srcset="/assets/img/sider/{navn}-640.webp 640w, /assets/img/sider/{navn}-1280.webp 1280w" '
-            f'sizes="100vw" alt="" fetchpriority="high" decoding="async"><span class="hf-tone" aria-hidden="true"></span>')
+            f'sizes="100vw" width="1280" height="698" alt="" fetchpriority="high" decoding="async"><span class="hf-tone" aria-hidden="true"></span>')
 
 
 def hero_kort(etiket, h1, led, udvalg, *, billede=None, links=None, efter_score=False):
