@@ -22264,6 +22264,10 @@ have data i udlandet, og det kræver ingen udskiftning af kort.</p>
   Telemobil er bygget, som den er.</p>
 
   <h2>Hvorfor jeg startede Telemobil</h2>
+  <p>Det begyndte, da jeg flyttede hjemmefra og selv skulle betale regningerne. Mobil og internet
+  var to af de faste udgifter, hvor jeg hurtigt kunne se, at der var penge at spare ved at regne efter.</p>
+  <p>I dag har jeg selv internet fra Hiper, fordi jeg synes, det er godt internet til prisen, og
+  mobilabonnement hos Telmore. Begge er med i sammenligningen på lige fod med de andre selskaber.</p>
   <p>Mobilmarkedet er fyldt med intropriser, der ser billige ud i tre måneder og dyre ud i ni.
   De fleste sammenligninger viser det store tal fra annoncen. Jeg ville lave en, der viser,
   hvad abonnementet faktisk koster over et år, og som husker priserne fra dag til dag, så

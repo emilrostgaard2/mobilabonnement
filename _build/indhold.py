@@ -586,10 +586,17 @@ står øverst. Derfor har jeg bygget Telemobil, så det ikke kan lade sig gøre:
 sorteres efter pris, og min provision står oplyst på
 <a href="/saadan-tjener-vi-penge/">siden om forretningsmodellen</a>.</p>
 
-<p>Mobilabonnementer og internet interesserer mig, fordi det er to regninger, næsten alle
-betaler hver måned, og som de færreste har regnet efter. Jeg følger priserne dagligt, og det
-er mine egne tal, du ser i tabellerne og på <a href="/mobilpriser/">siden med nøgletal</a>.
-Flere aviser har brugt dem, og dem kan du se nederst på siden.</p>
+<p>Interessen begyndte, da jeg flyttede hjemmefra og selv skulle betale regningerne. Mobil og
+internet var to af de faste udgifter, hvor jeg hurtigt kunne se, at der var penge at spare ved
+at regne efter. Det er stadig udgangspunktet for Telemobil.</p>
+
+<p>Selv har jeg internet fra Hiper, fordi jeg synes, det er godt internet til prisen, og
+mobilabonnement hos Telmore. Begge selskaber er med i min sammenligning, og jeg kan få
+provision fra dem ligesom fra de andre. De får ingen fordel af, at jeg selv er kunde.</p>
+
+<p>Jeg følger priserne dagligt, og det er mine egne tal, du ser i tabellerne og på
+<a href="/mobilpriser/">siden med nøgletal</a>. Flere aviser har brugt dem, og dem kan du se
+nederst på siden.</p>
 
 <p>Læs mere om <a href="/om/emil-rostgaard/">min baggrund</a>, eller find mig på
 <a href="https://www.linkedin.com/in/emil-rostgaard-702809195/" rel="me noopener"
