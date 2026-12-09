@@ -474,7 +474,7 @@
     svarboks.hidden = false;
 
     if (!top.length) {
-      svarboks.innerHTML = '<p>Vi fandt ingen match. <button type="button" class="knap knap-linje knap-lille" data-igen>Prøv igen</button></p>';
+      svarboks.innerHTML = '<p>Jeg fandt ingen match. <button type="button" class="knap knap-linje knap-lille" data-igen>Prøv igen</button></p>';
     } else {
       var maal = gbBehov();
       var html = '<div class="quiz-tael">Dit match</div><h3>' +
@@ -602,7 +602,7 @@
 
     if (!fund) {
       svar.className = "opslag-svar advar";
-      svar.innerHTML = "<h3>Landekoden er ikke i vores oversigt</h3><p>Vi dækker de mest " +
+      svar.innerHTML = "<h3>Landekoden er ikke i min oversigt</h3><p>Jeg dækker de mest " +
         "brugte landekoder. Kender du ingen i udlandet, så ring ikke tilbage, det koster " +
         "ikke noget at modtage opkaldet, kun at besvare det.</p>";
       return;
@@ -619,7 +619,7 @@
       svar.className = "opslag-svar neutral";
       svar.innerHTML = "<h3>" + (fund.flag || "") + " " + fund.navn + "</h3>" +
         "<p>Nummeret kommer fra <strong>" + fund.navn + "</strong> (+" + fund.kode + "). " +
-        "Vi har ikke markeret denne landekode som hyppig i svindelopkald.</p>" +
+        "Jeg har ikke markeret denne landekode som hyppig i svindelopkald.</p>" +
         "<p>Husk at det er gratis at modtage opkaldet. Ringer du tilbage til et udenlandsk " +
         "nummer, betaler du selv taksten, og nummervisning kan forfalskes.</p>";
     }
@@ -984,7 +984,7 @@
           }).join("") +
         '</div>' +
         '<p class="rf-note">Priserne er den pris, du starter på. Tallet i parentes er ' +
-        'gennemsnittet over 12 måneder. Annoncelinks: vi kan modtage provision.</p>';
+        'gennemsnittet over 12 måneder. Annoncelinks: jeg kan modtage provision.</p>';
     }
 
     html += '<div class="rf-bund">' +
@@ -1420,12 +1420,12 @@
       var h = '<div class="pb-tal"><div><b>' + kr(ialt) + ' kr.</b><span>første år i alt</span></div><div><b>' + kr(snit) +
         ' kr.</b><span>pr. md. i snit</span></div><div><b>' + kr(pris * 12) + " kr.</b><span>pr. år fra år to</span></div></div>";
       if (!pulje.length) {
-        h += "<p>Vi har ingen abonnementer med så meget data at sammenligne med.</p>";
+        h += "<p>Jeg har ingen abonnementer med så meget data at sammenligne med.</p>";
       } else if (!billigere.length) {
-        h += "<p><strong>Tilbuddet er billigere det første år end alle " + pulje.length + " abonnementer</strong> i vores sammenligning" +
+        h += "<p><strong>Tilbuddet er billigere det første år end alle " + pulje.length + " abonnementer</strong> i min sammenligning" +
           (gb ? " med mindst " + kr(gb) + " GB" : "") + ".</p>";
       } else {
-        h += "<p><strong>" + billigere.length + " af " + pulje.length + " abonnementer</strong> i vores sammenligning" +
+        h += "<p><strong>" + billigere.length + " af " + pulje.length + " abonnementer</strong> i min sammenligning" +
           (gb ? " med mindst " + kr(gb) + " GB" : "") + " er billigere det første år. De tre billigste:</p><ul class=\"pb-liste\">" +
           billigere.slice(0, 3).map(forslag).join("") + "</ul>";
       }
@@ -1447,7 +1447,7 @@
         .sort(function (x, y) { return x.s - y.s; });
       var h;
       if (!pulje.length) {
-        h = "<p>Vi har ingen abonnementer med den datamængde på det net i sammenligningen.</p>";
+        h = "<p>Jeg har ingen abonnementer med den datamængde på det net i sammenligningen.</p>";
       } else {
         var bedst = pulje[0], spar = pris * 12 - bedst.y;
         if (spar > 0) {

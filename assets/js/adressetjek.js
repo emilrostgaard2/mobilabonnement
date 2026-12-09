@@ -95,7 +95,7 @@
       ud.sort(function (a, b) { return a.vej.length - b.vej.length || naturlig(a.vej, b.vej); });
       if (!ud.length) {
         vis([]);
-        res.innerHTML = '<div class="adr-kort" data-adr-tom><p>Vi fandt ingen vej, der starter med »' + esc(del) +
+        res.innerHTML = '<div class="adr-kort" data-adr-tom><p>Jeg fandt ingen vej, der starter med »' + esc(del) +
           '«. Tjek stavningen, eller skriv vejnavnet uden husnummer.</p></div>';
         res.hidden = false;
         return;
