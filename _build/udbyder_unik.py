@@ -31,7 +31,7 @@ UNIK = {
              "abonnement til 69 kr. hele vejen koster 69 kr. Prisen er den samme — men den "
              "ene kræver, at du husker at genforhandle, og den anden gør det ikke. For de fleste "
              "danskere er det forskellen mellem at spare pengene og at tro, man sparede dem.</p>"
-             "<p>Vores anbefaling er derfor, at du sammenligner CBB på normalpris mod andres "
+             "<p>Min anbefaling er derfor, at du sammenligner CBB på normalpris mod andres "
              "normalpris, ikke mod deres kampagnepris. Gør du det, ligger CBB konkurrencedygtigt "
              "i næsten alle datakategorier.</p>"),
             ("CBB-appen og datastop",
@@ -60,7 +60,7 @@ UNIK = {
                      "er det mest finmaskede i landet, og forskellen mærkes særligt i "
                      "landdistrikter, sommerhusområder, langs jernbanen og indendørs i ældre "
                      "bygninger. I byerne er forskellen til de to andre net lille."),
-        "skift_note": ("YouSee har fysiske butikker, og det er den ene situation, hvor vi "
+        "skift_note": ("YouSee har fysiske butikker, og det er den ene situation, hvor jeg "
                        "anbefaler at skifte i en butik frem for online: er du utryg ved "
                        "simkort og opsætning, kan du få hjælp på stedet. Bemærk dog, at "
                        "fortrydelsesretten fungerer forskelligt ved køb i butik og online."),
@@ -115,7 +115,7 @@ UNIK = {
              "du 89 kr. for mobilen og 130 kr. for to tjenester, er din reelle udgift 219 kr. "
              "Og så er Telmore til 199 kr. pludselig en besparelse.</p>"
              "<p>Vender du regnestykket om og kun bruger én af de inkluderede tjenester, "
-             "betaler du klart over. Det er derfor, vi anbefaler at lave udregningen på "
+             "betaler du klart over. Det er derfor, jeg anbefaler at lave udregningen på "
              "papir før bestilling — ikke efter. Tag kun de tjenester med, du reelt ser, og "
              "husk at trække fra, hvis du deler et abonnement med din husstand i forvejen.</p>"),
             ("Pakkens indhold kan ændre sig — sæt en påmindelse",
@@ -149,7 +149,7 @@ UNIK = {
         "sektioner": [
             ("Tjek dækningen før du bestiller — det er ikke en formalitet",
              "<p>Ved de fleste udbydere er dækningstjek et godt råd. Ved Oister er det "
-             "nødvendigt, og det er den ene ting, vi vil have dig til at gøre, før du "
+             "nødvendigt, og det er den ene ting, jeg vil have dig til at gøre, før du "
              "bestiller.</p>"
              "<p>3's net er bygget med en anden prioritering end TDC NET: fokus på kapacitet "
              "og hastighed der, hvor der er mange mennesker, frem for maksimal geografisk "
@@ -167,7 +167,7 @@ UNIK = {
              "omkring 20 GB og opefter. Det gør Oister til et af de mest interessante valg "
              "netop for dem, der bruger meget data.</p>"
              "<p>Regnet i pris pr. gigabyte er de store Oister-abonnementer typisk blandt de "
-             "laveste i vores sammenligning. Bruger du 30-50 GB om måneden — altså streamer video "
+             "laveste i min sammenligning. Bruger du 30-50 GB om måneden — altså streamer video "
              "på farten, bruger telefonen som hotspot til en laptop, eller har børn på "
              "abonnementet — er det her, du skal kigge først.</p>"
              "<p>Modsat gælder, at hvis du kun bruger 5 GB, findes der billigere veje til det "
@@ -224,7 +224,7 @@ UNIK = {
         "h2_sammenlign": "Greentel mod de øvrige danske discountselskaber",
         "h2_skift": "Sådan skifter du til Greentel",
         "net_note": ("Greentel er en MVNO — et selskab uden eget mobilnet, der lejer kapacitet "
-                     "hos en af de tre danske netværksejere. Vi angiver ikke et net her uden "
+                     "hos en af de tre danske netværksejere. Jeg angiver ikke et net her uden "
                      "at have verificeret det, fordi MVNO-aftaler bliver genforhandlet. Tjek "
                      "den aktuelle angivelse hos Greentel, hvis dækning er det vigtigste for dig."),
         "skift_note": ("Hos en lille udbyder som Greentel er kundeservice digital og "
@@ -241,11 +241,11 @@ UNIK = {
              "nummer, du bare vil holde i live, betaler du reelt ingenting i de måneder, hvor "
              "den ikke bruges.</p>"
              "<p>Regnestykket vender omkring 100 minutter om måneden. Derover bliver et "
-             "almindeligt abonnement med fri tale billigere. Se vores gennemgang af "
+             "almindeligt abonnement med fri tale billigere. Se min gennemgang af "
              "<a href=\"/mobilabonnement-uden-data/\">abonnementer uden data</a> for den "
              "fulde udregning.</p>"),
             ("Hvad du opgiver ved at vælge en lille udbyder",
-             "<p>Vi mener, det er mere nyttigt at være konkret om, hvad du <em>ikke</em> får, "
+             "<p>Jeg mener, det er mere nyttigt at være konkret om, hvad du <em>ikke</em> får, "
              "end at gentage at prisen er lav. Hos et lille dansk discountselskab opgiver du "
              "typisk fire ting.</p>"
              "<p>Der er ingen fysisk butik, du kan gå ind i. Kundeservice er digital og "
@@ -265,7 +265,7 @@ UNIK = {
         "h2_sammenlign": "Duka mod de øvrige enkle abonnementer",
         "h2_skift": "Sådan skifter du til Duka",
         "net_note": ("Duka er en MVNO uden eget mobilnet og lejer kapacitet hos en af de tre "
-                     "danske netværksejere. Vi angiver ikke et net uden at have verificeret "
+                     "danske netværksejere. Jeg angiver ikke et net uden at have verificeret "
                      "det. Tjek den aktuelle netværksangivelse hos Duka, hvis dækning vejer "
                      "tungt i dit valg."),
         "skift_note": ("Duka markedsfører abonnementer uden binding og uden oprettelsesgebyr. "
@@ -282,7 +282,7 @@ UNIK = {
              "Europa, eller har du sommerhus eller familie i et andet EU-land, er det en reel "
              "og målbar fordel, som ikke fremgår af en almindelig pristabel med månedspriser.</p>"
              "<p>Sammenlign derfor ikke kun på pris og datamængde, men også på EU-kolonnen i "
-             "vores tabeller. For en rejsende kan et abonnement, der er ti kroner dyrere om "
+             "mine tabeller. For en rejsende kan et abonnement, der er ti kroner dyrere om "
              "måneden, være det klart billigere valg over et år.</p>"),
             ("Et kort udvalg er en fordel, ikke en mangel",
              "<p>Duka har bevidst en stram produktpalette, og det er værd at forsvare som et "
@@ -323,7 +323,7 @@ UNIK = {
              "at du selv skal huske at fylde op. Bruger du telefonen dagligt, er et "
              "abonnement næsten altid billigere. Bruger du den sjældent, er taletid svær at slå.</p>"),
             ("Sammenlign ikke på antal minutter alene",
-             "<p>Det er den fejl, vi ser oftest, når folk vælger abonnement til "
+             "<p>Det er den fejl, jeg ser oftest, når folk vælger abonnement til "
              "udlandsopkald. Antallet af inkluderede minutter er det tal, der står med store "
              "bogstaver, og det er også det mindst informative.</p>"
              "<p>Det, der afgør, om abonnementet er godt for dig, er hvilke lande der er "
@@ -343,7 +343,7 @@ UNIK = {
         "h2_sammenlign": "eesy mod de øvrige digitale udbydere",
         "h2_skift": "Sådan opretter du dig hos eesy",
         "net_note": ("eesy er en MVNO uden eget mobilnet og lejer kapacitet hos en af de tre "
-                     "danske netværksejere. Vi angiver ikke et net uden at have verificeret "
+                     "danske netværksejere. Jeg angiver ikke et net uden at have verificeret "
                      "det. Tjek eesys egen side for den aktuelle angivelse."),
         "skift_note": ("Hos en rent digital udbyder foregår alt i app og selvbetjening. Vælg "
                        "eSIM, hvis din telefon understøtter det — så kan du være oppe at køre "
@@ -371,7 +371,7 @@ UNIK = {
              "friktion, der får en god beslutning til at blive udskudt, og udskudte "
              "beslutninger koster i gennemsnit danskerne flere hundrede kroner om året.</p>"
              "<p>Tjek at din telefon understøtter eSIM, før du bestiller — de fleste modeller "
-             "fra de senere år gør. Se vores <a href=\"/guides/esim/\">guide til eSIM</a> for "
+             "fra de senere år gør. Se min <a href=\"/guides/esim/\">guide til eSIM</a> for "
              "fremgangsmåden trin for trin.</p>"),
         ],
     },
@@ -382,7 +382,7 @@ UNIK = {
         "h2_sammenlign": "Flexii mod færdige pakker fra andre udbydere",
         "h2_skift": "Sådan sætter du dit Flexii-abonnement sammen",
         "net_note": ("Flexii er en MVNO uden eget mobilnet og lejer kapacitet hos en af de tre "
-                     "danske netværksejere. Vi angiver ikke et net uden at have verificeret "
+                     "danske netværksejere. Jeg angiver ikke et net uden at have verificeret "
                      "det. Tjek Flexiis egen side for den aktuelle angivelse."),
         "skift_note": ("Fordi du selv sammensætter abonnementet, er det værd at bruge fem "
                        "minutter på at finde dit faktiske forbrug først. Ellers ender du "
@@ -401,13 +401,13 @@ UNIK = {
              "billigere.</p>"
              "<p>Den disciplinerede fremgangsmåde er at finde dit faktiske forbrug de seneste "
              "tre måneder i telefonens indstillinger, lægge tyve procent til, og vælge "
-             "derefter. Se <a href=\"/guides/hvor-meget-data/\">vores guide</a> til hvordan du "
+             "derefter. Se <a href=\"/guides/hvor-meget-data/\">min guide</a> til hvordan du "
              "finder tallet.</p>"),
             ("Derfor er Flexii svær at sammenligne i en pristabel",
-             "<p>Det er værd at være åben om en begrænsning ved vores egne tabeller: Flexii "
+             "<p>Det er værd at være åben om en begrænsning ved mine egne tabeller: Flexii "
              "har ikke én pris. Fordi du selv sammensætter abonnementet, findes der ikke et "
-             "fast produkt, vi kan stille op ved siden af en færdig pakke fra en anden udbyder.</p>"
-             "<p>De priser, vi viser for Flexii, tager derfor udgangspunkt i en typisk "
+             "fast produkt, jeg kan stille op ved siden af en færdig pakke fra en anden udbyder.</p>"
+             "<p>De priser, jeg viser for Flexii, tager derfor udgangspunkt i en typisk "
              "sammensætning med fri tale og den angivne datamængde. Din egen konfiguration kan "
              "blive både billigere og dyrere, afhængigt af hvad du vælger til og fra.</p>"
              "<p>Brug tallene som et udgangspunkt for at vurdere, om Flexii ligger i det "

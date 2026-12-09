@@ -14,7 +14,7 @@ def hvad_koster(D, S, t):
 <p><strong>Kort svar:</strong> Et mobilabonnement i Danmark koster i gennemsnit
 <strong>{S['gns']} kr. om måneden</strong> regnet over 12 måneder. Medianprisen er
 {S['median']} kr., og spændet går fra {S['min']} til {S['maks']} kr. Tallene er beregnet på
-de {S['antal']} abonnementer, vi følger — ikke på skøn.</p>
+de {S['antal']} abonnementer, jeg følger — ikke på skøn.</p>
 </div>
 
 <h2>Gennemsnitsprisen på et mobilabonnement</h2>
@@ -23,9 +23,9 @@ de {S['antal']} abonnementer, vi følger — ikke på skøn.</p>
 sandt, men ubrugeligt. Du skal ikke bruge yderpunkterne — du skal bruge midten, og du skal
 vide, hvor bredt der er spredt omkring den.</p>
 
-<p>Derfor regner vi det ud. Alle tal på denne side er beregnet på vores egne prisdata, som
+<p>Derfor regner jeg det ud. Alle tal på denne side er beregnet på mine egne prisdata, som
 opdateres to gange dagligt, og de bruger <a href="/12-maaneders-prisen/">12-måneders-prisen</a>
-frem for introprisen. Det er en vigtig forskel, som vi vender tilbage til.</p>
+frem for introprisen. Det er en vigtig forskel, som jeg vender tilbage til.</p>
 
 {t['statistiktabel']}
 
@@ -44,13 +44,13 @@ tjekke, om du får noget for pengene, du reelt bruger.
 
 <h2>Det tal, der overrasker: {S['andel_intro']} % sælges på intropris</h2>
 
-<p>Af de {S['antal']} abonnementer, vi følger, er <strong>{S['antal_intro']}</strong> solgt
+<p>Af de {S['antal']} abonnementer, jeg følger, er <strong>{S['antal_intro']}</strong> solgt
 med en kampagnepris — altså {S['andel_intro']} %. Kun {S['antal_fast']} har fast pris fra
 dag ét.</p>
 
 <p>Introperioden varer i gennemsnit <strong>{S['gns_intro_mdr']} måneder</strong>. Når den
 udløber, stiger prisen med i snit <strong>{S['gns_stigning']} kr. om måneden</strong>. Den
-største enkeltstigning i vores data er {S['maks_stigning']} kr.</p>
+største enkeltstigning i mine data er {S['maks_stigning']} kr.</p>
 
 <p>Det er derfor, gennemsnitsprisen på {S['gns']} kr. er højere end den pris, du ser
 annonceret. Markedsføringen viser introprisen. Regningen viser normalprisen på
@@ -60,7 +60,7 @@ annonceret. Markedsføringen viser introprisen. Regningen viser normalprisen på
 <p><strong>Regn altid på 12 måneder.</strong> Et abonnement til 44 kr. i 3 måneder og 89 kr.
 derefter koster 78 kr. i gennemsnit over året — ikke 44. Sammenligner du én udbyders
 intropris med en andens normalpris, sammenligner du to forskellige ting.
-<a href="/12-maaneders-prisen/">Se formlen vi bruger</a>.</p>
+<a href="/12-maaneders-prisen/">Se formlen jeg bruger</a>.</p>
 </div>
 
 <h2>Hvad du får for pengene</h2>
@@ -105,7 +105,7 @@ først. <a href="/guides/mobilabonnement-i-udlandet/">Læs om roaming og EU-regl
 
 <p>Bemærk hvor lille springet er mellem kategorierne. Fra almindelig bruger til
 storforbruger fordobles prisen sjældent, mens datamængden femdobles. Det er hovedgrunden
-til, at vi anbefaler ét trin over dit målte forbrug — prisen for at ramme for lavt er
+til, at jeg anbefaler ét trin over dit målte forbrug — prisen for at ramme for lavt er
 højere end prisen for at ramme lidt for højt.</p>
 
 <h2>Hvad koster det over et år og over tre?</h2>
@@ -146,7 +146,7 @@ Streaming, musik og forsikring lægges oveni. Bruger du dem ikke, betaler du for
 
 <h2>Betaler danskerne for meget?</h2>
 
-<p>Vores data siger ja for manges vedkommende, og af én bestemt grund: intropriser der
+<p>Mine data siger ja for manges vedkommende, og af én bestemt grund: intropriser der
 udløber uden at nogen reagerer.</p>
 
 <p>Med {S['andel_intro']} % af markedet på kampagnepris og en gennemsnitlig stigning på
@@ -167,18 +167,18 @@ beholde dig. <a href="/guides/prisstigning-mobilabonnement/">Læs mere om dine
 rettigheder</a>.</p>
 </div>
 
-<h2>Sådan har vi regnet</h2>
+<h2>Sådan har jeg regnet</h2>
 
-<p>Tallene på denne side er beregnet på {S['antal']} abonnementer fra de udbydere, vi har
-datafeed fra. Vi bruger 12-måneders-prisen, altså intropris ganget med introperioden plus
+<p>Tallene på denne side er beregnet på {S['antal']} abonnementer fra de udbydere, jeg har
+datafeed fra. Jeg bruger 12-måneders-prisen, altså intropris ganget med introperioden plus
 normalpris for de resterende måneder, plus eventuelt oprettelsesgebyr, divideret med tolv.</p>
 
 <p>Gennemsnittet er det aritmetiske gennemsnit af alle abonnementer, ikke vægtet efter
-salgstal — vi kender ikke udbydernes salgsfordeling og foregiver ikke andet. Medianen er
+salgstal — jeg kender ikke udbydernes salgsfordeling og foregiver ikke andet. Medianen er
 derfor ofte det mere retvisende tal for "hvad koster et typisk abonnement".</p>
 
 <p>Tallene opdateres automatisk, hver gang priserne ændrer sig. Se
-<a href="/metode/">hele vores metode</a>.</p>
+<a href="/metode/">hele min metode</a>.</p>
 </section>
 """
 
@@ -225,7 +225,7 @@ opslag på kort tid kan i sig selv tælle imod dig hos den næste udbyder.</p>
 ingen grund for udbyderen til at tjekke noget som helst.</p>
 
 <p>Prisen pr. gigabyte er højere end på et abonnement, men forskellen bliver mindre, hvis du
-køber datapakker frem for at betale løbende takst. Se vores gennemgang af
+køber datapakker frem for at betale løbende takst. Se min gennemgang af
 <a href="/taletidskort/">taletidskort og hvornår de betaler sig</a>.</p>
 
 <div class="tip">
@@ -247,7 +247,7 @@ en reel mulighed, mange ikke kender.</p>
 <h2>Hvad kigger udbyderen på?</h2>
 
 <ul>
-<li><strong>Registrering som dårlig betaler.</strong> Det tungeste enkeltpunkt. Se vores
+<li><strong>Registrering som dårlig betaler.</strong> Det tungeste enkeltpunkt. Se min
 gennemgang af <a href="/guides/mobilabonnement-trods-rki/">mobilabonnement trods RKI</a>.</li>
 <li><strong>Antal nylige opslag.</strong> Mange ansøgninger på kort tid ser ud som
 økonomisk pres.</li>
@@ -271,7 +271,7 @@ liste, risikerer du en række afslag, hvor hvert eneste efterlader et spor.</p>
 stå som aftalepart. Taletid er derimod muligt, fordi der ikke er nogen kredit involveret —
 og det er samtidig den tryggeste løsning, fordi regningen ikke kan løbe løbsk.</p>
 
-<p>Se vores side om <a href="/mobilabonnement-til-boern/">mobilabonnement til børn</a> for
+<p>Se min side om <a href="/mobilabonnement-til-boern/">mobilabonnement til børn</a> for
 de indstillinger, der forhindrer overraskelser.</p>
 
 <h2>Dine rettigheder</h2>
@@ -313,7 +313,7 @@ fleste tilfælde vinder de separate abonnementer.</p>
 <div class="tip">
 <h3>Et eksempel</h3>
 <p>To voksne med mindst 30 GB og to børn med 5-10 GB. Vælger du de billigste separate
-abonnementer i vores sammenligning, koster det {D['familie_sum']} kr. samlet om måneden i snit
+abonnementer i min sammenligning, koster det {D['familie_sum']} kr. samlet om måneden i snit
 det første år (pr. {D['opdateret']}). Læg det ved siden af jeres nuværende regning — især hvis
 I har en familiepakke hos et af de dyrere selskaber. Dækningen afhænger af nettet, ikke af prisen:
 alle selskaber kører på et af landets tre mobilnet.</p>
@@ -444,7 +444,7 @@ Der kan komme en afsluttende opgørelse med forbrug fra den sidste periode.</li>
 
 <ul>
 <li><strong>Restbinding.</strong> Er du bundet, skal de resterende måneder typisk betales.
-Blandt de abonnementer, vi følger, er {D['antal_uden_binding']} ud af {D['antal']} helt uden
+Blandt de abonnementer, jeg følger, er {D['antal_uden_binding']} ud af {D['antal']} helt uden
 binding. <a href="/mobilabonnement-uden-binding/">Se dem her</a>.</li>
 <li><strong>Restgæld på telefon.</strong> Hardware er en separat aftale, der ikke ophører,
 fordi abonnementet gør.</li>
@@ -570,7 +570,7 @@ behovet ændrer sig.</p>
 fri telefon efter gældende regler. Beløbet fastsættes årligt, og det er et område, hvor
 reglerne har ændret sig flere gange.</p>
 
-<p>Vi giver ikke skatterådgivning, og du bør tjekke de aktuelle satser hos Skattestyrelsen
+<p>Jeg giver ikke skatterådgivning, og du bør tjekke de aktuelle satser hos Skattestyrelsen
 eller din revisor, før du beslutter, hvordan telefonen skal håndteres. Fejl her koster
 typisk mere end forskellen mellem to abonnementer.</p>
 
@@ -588,7 +588,7 @@ Vurdér hvad en times nedetid koster dig. Er det mere end prisforskellen om mån
 erhverv billigt.</li>
 </ol>
 
-<p>Vores sammenligning dækker privatmarkedet, og priserne på siden er inklusive moms. Vil du
+<p>Min sammenligning dækker privatmarkedet, og priserne på siden er inklusive moms. Vil du
 se, hvad et tilsvarende privatabonnement koster, så start på
 <a href="/billigste-mobilabonnement/">billigste mobilabonnement</a>.</p>
 </section>

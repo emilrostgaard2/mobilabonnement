@@ -75,7 +75,7 @@ almindelige brugere.</p>
 </tbody>
 </table>
 
-<p>Vores generelle anbefaling er fri tale, medmindre du er sikker på, at du taler meget
+<p>Min generelle anbefaling er fri tale, medmindre du er sikker på, at du taler meget
 lidt. Grunden er marginalprisen: forskellen mellem en timepakke og fri tale er sjældent
 mere end 10–20 kr. om måneden, mens overforbrug på en timepakke kan koste det mangedobbelte
 på en enkelt regning. Du køber ikke minutter for de 20 kr. — du køber, at du aldrig skal
@@ -136,7 +136,7 @@ opkaldet går til et dyrt betalingsnummer. Slå det op i
 
 <h3>Ringer du fast til udlandet?</h3>
 <p>Så er fri tale ikke løsningen — det er en udlandspakke eller et opkald over
-internettet. Vi har samlet takster pr. område i guiden til
+internettet. Jeg har samlet takster pr. område i guiden til
 <a href="/guides/mobilabonnement-i-udlandet/ringe-til-udlandet/">hvad det koster
 at ringe til udlandet</a>.</p>
 
@@ -174,7 +174,7 @@ Har du en måned med en uventet post på regningen, er det næsten altid her, de
 
 <h3>Data der ikke passer</h3>
 <p>Fri tale er nemt. Data er det, folk vælger forkert. Vælg efter dit faktiske forbrug de
-seneste tre måneder — se vores guide til <a href="/guides/hvor-meget-data/">hvor meget
+seneste tre måneder — se min guide til <a href="/guides/hvor-meget-data/">hvor meget
 data du har brug for</a>.</p>
 
 <h2>Sådan skifter du til et abonnement med fri tale</h2>
@@ -185,7 +185,7 @@ hverdage, og afbrydelsen varer sjældent mere end nogle minutter.</p>
 
 <p>Det eneste, du skal undersøge før bestilling, er om du har binding eller restgæld på en
 telefon købt på afbetaling. Restgælden følger ikke med til det nye selskab og skal typisk
-indfries. Se hele fremgangsmåden i vores guide til
+indfries. Se hele fremgangsmåden i min guide til
 <a href="/guides/skift-mobilselskab/">at skifte mobilselskab</a>.</p>
 
 </section>
@@ -211,11 +211,11 @@ oftest det bedste valg, selvom det koster mere.</p>
 vægter. En pendler i Vestjylland og en studerende på Nørrebro kan begge have ret i, at de
 har markedets bedste abonnement — og det er to helt forskellige produkter.</p>
 
-<p>Det, vi kan gøre, er at gøre kriterierne eksplicitte, så du selv kan se, hvor du lander.
-Vi vurderer abonnementer på fem parametre og siger klart, hvor meget hvert af dem vejer.</p>
+<p>Det, jeg kan gøre, er at gøre kriterierne eksplicitte, så du selv kan se, hvor du lander.
+Jeg vurderer abonnementer på fem parametre og siger klart, hvor meget hvert af dem vejer.</p>
 
 <table>
-<thead><tr><th>Parameter</th><th>Vægt</th><th>Hvad vi ser på</th></tr></thead>
+<thead><tr><th>Parameter</th><th>Vægt</th><th>Hvad jeg ser på</th></tr></thead>
 <tbody>
 <tr><td><strong>Pris pr. GB</strong></td><td>Høj</td><td>Månedspris divideret med data. Gør abonnementer af forskellig størrelse sammenlignelige.</td></tr>
 <tr><td><strong>Vilkår</strong></td><td>Høj</td><td>Binding, oprettelse, opsigelsesvarsel og om prisen stiger efter en kampagneperiode.</td></tr>
@@ -225,10 +225,10 @@ Vi vurderer abonnementer på fem parametre og siger klart, hvor meget hvert af d
 </tbody>
 </table>
 
-<p>Bemærk hvad der <em>ikke</em> er på listen. Vi vægter ikke streamingtjenester som en
+<p>Bemærk hvad der <em>ikke</em> er på listen. Jeg vægter ikke streamingtjenester som en
 generel fordel, fordi de kun er penge værd, hvis de erstatter noget, du allerede betaler
-for. Og vi laver ikke egne hastighedsmålinger, fordi netværksejerne og de uafhængige
-måleinstitutter har adgang til datamængder, vi ikke kan matche.</p>
+for. Og jeg laver ikke egne hastighedsmålinger, fordi netværksejerne og de uafhængige
+måleinstitutter har adgang til datamængder, jeg ikke kan matche.</p>
 
 <h2>Bedste abonnement efter hvem du er</h2>
 
@@ -327,7 +327,7 @@ def uden_data(D, t):
 <p><strong>Kort svar:</strong> {(f"Mobilabonnement uden data findes stadig, men udvalget er lille. "
 f"Priserne starter omkring {kr(D['pris_udendata'])} kr. om måneden for et abonnement med taletid og sms.")
 if D.get('pris_udendata') else
-"Der er ingen abonnementer helt uden data i vores sammenligning lige nu. Et lille dataabonnement "
+"Der er ingen abonnementer helt uden data i min sammenligning lige nu. Et lille dataabonnement "
 "koster ofte det samme, og du kan slå mobildata fra i telefonen."} Alternativt findes forbrugsafregnede abonnementer, hvor du
 betaler 0 kr. i fast pris og kun for de minutter og sms'er, du faktisk bruger. For mange
 er et lille dataabonnement dog reelt billigere end et rent taleabonnement.</p>
@@ -354,7 +354,7 @@ danske marked i dag:</p>
 
 <h2>Den ubehagelige sandhed: det er sjældent billigst</h2>
 
-<p>Her adskiller vi os fra en del andre sider, og vi mener, det er vigtigt at sige rent
+<p>Her adskiller jeg mig fra en del andre sider, og jeg mener, det er vigtigt at sige rent
 ud. Et abonnement uden data er ofte <em>ikke</em> den billigste løsning, selvom det
 intuitivt burde være det.</p>
 
@@ -380,7 +380,7 @@ et marked med rigtig konkurrence.</p>
 <h2>Hvornår giver det alligevel mening?</h2>
 
 <p>Der er fire situationer, hvor et rent taleabonnement eller et forbrugsafregnet
-abonnement er det rigtige valg, og hvor vi anbefaler det uden forbehold.</p>
+abonnement er det rigtige valg, og hvor jeg anbefaler det uden forbehold.</p>
 
 <ul>
 <li><strong>Telefon nummer to.</strong> En arbejdstelefon, en sommerhustelefon eller en
@@ -389,7 +389,7 @@ i fast pris ofte den billigste løsning overhovedet, fordi du kun betaler i de m
 telefonen faktisk bruges.</li>
 <li><strong>Barnets første telefon.</strong> Ingen data betyder ingen sociale medier og
 ingen YouTube uden for hjemmets wi-fi. For mange forældre er det ikke en begrænsning — det
-er hele pointen. Se vores side om
+er hele pointen. Se min side om
 <a href="/mobilabonnement-til-boern/">mobilabonnement til børn</a>.</li>
 <li><strong>Bevidst mindre skærmtid.</strong> Nogle vælger det aktivt for at bryde vanen
 med at tjekke telefonen konstant. Uden mobildata bliver telefonen igen et

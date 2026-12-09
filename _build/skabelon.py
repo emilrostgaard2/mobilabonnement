@@ -87,7 +87,7 @@ MENU = [
     ("/billigste-mobilabonnement/", "Billigste mobilabonnement"),
     ("/bedste-mobilabonnement/", "Bedste mobilabonnement"),
     ("/guides/", "Guides"),
-    ("/om-os/", "Om os"),
+    ("/om-os/", "Om Telemobil"),
 ]
 
 
@@ -173,7 +173,7 @@ def hist_linje(aid, pris_nu):
 
 # Uden en versionsnøgle ville browsere holde fast i den gamle CSS og JS i et år,
 # fordi .htaccess sætter Cache-Control: immutable. Nøglen skifter, når filen gør.
-# Skrifterne ligger på vores egen server. Google Fonts sendte hver besøgendes
+# Skrifterne ligger på min egen server. Google Fonts sendte hver besøgendes
 # IP-adresse til Google (GDPR) og kostede to ekstra forbindelser.
 SKRIFTER = "@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/fonts/bricolage-grotesque.woff2) format('woff2-variations'),url(/assets/fonts/bricolage-grotesque.woff2) format('woff2')}@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/inter-variabel.woff2) format('woff2-variations'),url(/assets/fonts/inter-variabel.woff2) format('woff2')}"
 
@@ -313,7 +313,7 @@ def laesetid(html):
     return max(1, round(len(tekst.split()) / 200))
 
 
-# Logobåndet siger "vi sammenligner priser fra". Det giver mening på sider med
+# Logobåndet siger "jeg sammenligner priser fra". Det giver mening på sider med
 # en prissammenligning. På en guide, et værktøj eller en side om os selv er det
 # bare støj mellem overskriften og indholdet.
 UDEN_LOGOBAAND = (
@@ -345,7 +345,7 @@ def _logoer_i_hero(hero, efter_hero):
 
 def kort_beskrivelse(t, maks=158):
     """Meta description over ~160 tegn bliver klippet af Google midt i en sætning.
-    Vi klipper selv ved sidste hele sætning, der kan være der."""
+    Jeg klipper selv ved sidste hele sætning, der kan være der."""
     t = " ".join(t.split())
     if len(t) <= maks:
         return t
@@ -558,7 +558,7 @@ def cvrlinje():
     """CVR i footeren, med link til det officielle register.
 
     Et registreret selskab bag sitet er et af de få tillidssignaler, en læser
-    selv kan efterprøve. Vi linker til Virk frem for en aggregator, fordi det
+    selv kan efterprøve. Jeg linker til Virk frem for en aggregator, fordi det
     er kilden."""
     if not FIRMA.get("cvr"):
         return ""
@@ -581,7 +581,7 @@ def fod(opdateret):
           <span class="logo-maerke" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           <span class="logo-tekst">Tele<em>mobil</em></span>
         </a>
-        <p>Dansk sammenligning af mobilabonnementer og internet. Vi beregner
+        <p>Dansk sammenligning af mobilabonnementer og internet. Jeg beregner
         <a href="/12-maaneders-prisen/">12-måneders-prisen</a> — den reelle pris, når
         intropris, normalpris og oprettelse regnes sammen.</p>
         <p class="fod-adresse">
@@ -643,12 +643,12 @@ def fod(opdateret):
       <div>
         <div class="fodtitel">Om Telemobil</div>
         <ul>
-          <li><a href="/om-os/">Om os</a></li>
+          <li><a href="/om-os/">Om Telemobil og mig</a></li>
           <li><a href="/om/emil-rostgaard/">{e(FORFATTER['navn'])}</a></li>
-          <li><a href="/metode/">Vores metode</a></li>
+          <li><a href="/metode/">Min metode</a></li>
           <li><a href="/telemobil-score/">Telemobil-scoren</a></li>
           <li><a href="/anmeldelser/">Anmeldelser af selskaber</a></li>
-          <li><a href="/saadan-tjener-vi-penge/">Sådan tjener vi penge</a></li>
+          <li><a href="/saadan-tjener-vi-penge/">Sådan tjener Telemobil penge</a></li>
           <li><a href="/kontakt/">Kontakt</a></li>
           <li><a href="/presse/">Presse</a></li>
           <li><a href="/mobilpriser/">Mobilpriser i tal</a></li>
@@ -668,7 +668,7 @@ def fod(opdateret):
       </span>
     </div>
     <p class="fod-provision">Telemobil modtager provision fra udvalgte udbydere, når du
-    bestiller via vores links. Det påvirker ikke sorteringen i vores tabeller, som altid
+    bestiller via mine links. Det påvirker ikke sorteringen i mine tabeller, som altid
     er efter pris.</p>
   </div>
 </footer>"""
@@ -678,13 +678,13 @@ def fod(opdateret):
 
 def afsloering(kort=False):
     if kort:
-        return ('<p class="afsloering"><strong>Sådan tjener vi penge:</strong> Telemobil '
-                'modtager provision, når du bestiller via vores links. Det påvirker ikke '
+        return ('<p class="afsloering"><strong>Sådan tjener Telemobil penge:</strong> Telemobil '
+                'modtager provision, når du bestiller via mine links. Det påvirker ikke '
                 'rækkefølgen i tabellerne, som sorteres efter den metode, der står over tabellen — aldrig efter provision. '
                 '<a href="/saadan-tjener-vi-penge/">Læs mere</a>.</p>')
     return ('<p class="afsloering"><strong>Annoncørinformation:</strong> Telemobil er gratis at '
-            'bruge. Vi modtager provision fra udvalgte udbydere, når du klikker videre og '
-            'bestiller. Det koster dig ikke ekstra, og det ændrer ikke sorteringen i vores '
+            'bruge. Jeg modtager provision fra udvalgte udbydere, når du klikker videre og '
+            'bestiller. Det koster dig ikke ekstra, og det ændrer ikke sorteringen i mine '
             'tabeller, som aldrig sker efter provision. Udbydere kan ikke betale sig til en bedre '
             'placering eller en bedre omtale. <a href="/saadan-tjener-vi-penge/">Se hele '
             'forretningsmodellen</a>.</p>')
@@ -810,12 +810,12 @@ def _netgruppe(u):
 def stjerner(u, *, kompakt=False):
     """Anmeldelsesscore som fem stjerner, hvor den delvise stjerne fyldes med CSS.
 
-    Vi bruger ikke halvstjerne-tegn — de findes ikke i alle skrifttyper og
+    Jeg bruger ikke halvstjerne-tegn — de findes ikke i alle skrifttyper og
     falder tilbage til noget tilfældigt. I stedet lægges fem fyldte stjerner
     oven på fem tomme og klippes til den rigtige bredde.
 
     Trustpilot må gerne nævnes ved navn som kilde. Det, man ikke må, er at
-    bruge deres logo eller grønne stjerne — derfor vores egne."""
+    bruge deres logo eller grønne stjerne — derfor mine egne."""
     tp = (u.get("trustpilot") or {})
     score, antal, hentet = tp.get("score"), tp.get("antal"), tp.get("hentet")
     if not score:
@@ -1026,7 +1026,7 @@ def prisrække(a, u, billigst_pr_gb=False, gnsnit_aar=None, dyn=None,
       <label class="pk-sml"><input type="checkbox" class="sml-boks" value="{e(a['id'])}"> Sammenlign</label>
       <small class="pk-kilde">{_kildetekst(a, u)}</small>
       <span class="pk-formel" title="Sådan er gennemsnittet beregnet">{formel}</span>
-      <a href="/udbydere/{u['slug']}/">Læs vores gennemgang af {e(u['navn'])}</a>
+      <a href="/udbydere/{u['slug']}/">Læs min gennemgang af {e(u['navn'])}</a>
     </div>
   </div>
 </article>"""
@@ -1170,15 +1170,15 @@ def pristabel(abonnementer, udbydere_map, *, titel, undertitel, filtre=True,
     <p class="opdateret-stribe">
       <span class="op-prik" aria-hidden="true"></span>
       <span><strong>Opdateret {e(opdateret)}</strong> · {"Listen viser " if not filtre or sorter is None else ""}{len(abonnementer)} {"abonnement" if len(abonnementer) == 1 else "abonnementer"}
-      fra {_selskaber(len({a.get("udbyder") for a in abonnementer}))} med prisaftale via Adtraction · <a href="/metode/#rangering">Sådan rangerer vi</a></span>
+      fra {_selskaber(len({a.get("udbyder") for a in abonnementer}))} med prisaftale via Adtraction · <a href="/metode/#rangering">Sådan rangerer jeg</a></span>
     </p>
   </div>
   {filterhtml}
   <div class="listeramme afslør">
-    <p class="liste-afsloering"><strong>Annonce:</strong> Knapperne er reklamelinks. Vi får provision,
+    <p class="liste-afsloering"><strong>Annonce:</strong> Knapperne er reklamelinks. Jeg får provision,
     når du bestiller via dem. Kun selskaber med en aftale har priser her. Det koster ikke ekstra og
     påvirker aldrig rækkefølgen.
-    <a href="/saadan-tjener-vi-penge/">Sådan tjener vi penge</a></p>
+    <a href="/saadan-tjener-vi-penge/">Sådan tjener Telemobil penge</a></p>
     <div class="planliste">{kort}</div>
     <p class="pk-tom" data-tom hidden>Ingen abonnementer matcher filtrene.
       <button type="button" class="knap knap-linje knap-lille" data-nulstil>Nulstil filtre</button></p>

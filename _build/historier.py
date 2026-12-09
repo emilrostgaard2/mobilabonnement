@@ -54,8 +54,8 @@ wi-fi det meste af tiden, og var ret tilfreds med mig selv.</p>
 Jeg løb tør omkring den 20. i måneden og købte ekstra data tre måneder i træk. De
 tre måneder kostede mig mere, end et abonnement med 30 GB ville have gjort hele
 året.</p>
-<p>Det er derfor, vi konsekvent anbefaler ét trin over dit målte forbrug. Ikke fordi
-vi tjener mere på det — men fordi springet i pris mellem kategorierne er så lille, og
+<p>Det er derfor, jeg konsekvent anbefaler ét trin over dit målte forbrug. Ikke fordi
+jeg tjener mere på det — men fordi springet i pris mellem kategorierne er så lille, og
 prisen for at ramme forkert er så stor.</p>
 """,
     },
@@ -66,7 +66,7 @@ prisen for at ramme forkert er så stor.</p>
         "tekst": """
 <p>Min svoger spurgte mig sidste år, om han skulle skifte til fri data. Han var
 overbevist om, at han brugte enormt meget, fordi han altid streamer musik i bilen.</p>
-<p>Vi slog det op i hans telefon sammen. Han lå på 22 GB om måneden. Musik fylder
+<p>Jeg slog det op i hans telefon sammen. Han lå på 22 GB om måneden. Musik fylder
 næsten ingenting — det er video, der koster. Han havde betalt for fri data i to år
 og aldrig været i nærheden af at have brug for det.</p>
 <p>Han flyttede ned til 50 GB og sparer nu omkring 100 kr. om måneden. Det er den

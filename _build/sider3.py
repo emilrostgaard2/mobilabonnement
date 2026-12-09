@@ -58,7 +58,7 @@ skal du sammenligne mod den andel, ikke mod den fulde pris.</li>
 sværere at værdisætte, fordi de ikke kan købes separat på samme måde som de store
 internationale tjenester.</p>
 
-<p>Vores holdning er, at du skal vurdere dem efter, om du reelt vil bruge dem — ikke efter
+<p>Min holdning er, at du skal vurdere dem efter, om du reelt vil bruge dem — ikke efter
 hvad de siges at være værd. Har du et musikbibliotek, playlister og lyttehistorik hos en
 anden tjeneste, er værdien af at skifte tæt på nul, uanset prisskiltet. Starter du fra
 bunden, kan det være et fint tilbud.</p>
@@ -70,7 +70,7 @@ abonnementer, og for pendlere er de ofte den mest brugte del af pakken.</p>
 
 <p>Lydbøger er værd at fremhæve, fordi de er dyre at købe separat sammenlignet med musik.
 Lytter du til lydbøger regelmæssigt, er det den enkelttjeneste, hvor et bundle oftest kan
-betale sig. Se hvilke abonnementer der inkluderer hvad på vores
+betale sig. Se hvilke abonnementer der inkluderer hvad på min
 <a href="/mobilabonnement-med-streaming/tjenester/">oversigt over streamingtjenester</a>.</p>
 
 <h2>Musiktjenesterne stillet op mod hinanden</h2>
@@ -131,7 +131,7 @@ def aeldre(D, t):
 
 <div class="udtag">
 <p><strong>Kort svar:</strong> Til en ældre bruger betyder to ting mere end prisen:
-telefonisk kundeservice og en regning uden overraskelser. Derfor viser vi kun selskaber,
+telefonisk kundeservice og en regning uden overraskelser. Derfor viser jeg kun selskaber,
 man kan ringe til, og her starter priserne ved {kr(D['pris_aeldre'])} kr. om måneden. Nogle af
 de billigste selskaber har kun chat og mail — det er præcis dét, der skaber problemer, når
 noget driller.</p>
@@ -139,7 +139,7 @@ noget driller.</p>
 
 <h2>Derfor er billigst ikke bedst her</h2>
 
-<p>På resten af dette site anbefaler vi konsekvent at gå efter laveste pris, når dækningen
+<p>På resten af dette site anbefaler jeg konsekvent at gå efter laveste pris, når dækningen
 er i orden. Den anbefaling holder ikke for alle brugere, og her er hvorfor.</p>
 
 <p>Discountudbydere er billige, fordi de har skåret kundeservice, butikker og telefonisk
@@ -205,7 +205,7 @@ billigere end en almindelig smartphone og meget lettere at bruge.</p>
 
 <p>Køb telefonen for sig og abonnementet for sig. Køber du dem samlet på afbetaling, binder
 du dig typisk i 24 eller 36 måneder, og så kan du ikke skifte, hvis behovet ændrer sig.
-Se <a href="/mobilabonnement-med-telefon/">vores gennemgang af telefon på afbetaling</a>.</p>
+Se <a href="/mobilabonnement-med-telefon/">min gennemgang af telefon på afbetaling</a>.</p>
 
 <div class="advarsel">
 <p><strong>Nødopkald virker altid.</strong> 112 kan ringes uanset abonnement, uanset om
@@ -220,7 +220,7 @@ nummerflytningen, og det gamle abonnement lukkes automatisk. Det eneste praktisk
 skifte simkortet på den aftalte dag — eller aktivere et eSIM, hvis telefonen er ny nok.</p>
 
 <p>Sæt en halv time af, gør det sammen, og gem den nye udbyders telefonnummer i telefonen
-med det samme. Se hele fremgangsmåden i vores guide til
+med det samme. Se hele fremgangsmåden i min guide til
 <a href="/guides/skift-mobilselskab/">at skifte mobilselskab</a>.</p>
 </section>
 """
@@ -274,7 +274,7 @@ priserne falder.</p>
 du mister muligheden for at reagere på markedet.</p>
 
 <p>Mobilpriser falder år for år, og de bedste tilbud går til nye kunder. Er du bundet i to
-år, kan du ikke tage imod dem. Vores erfaring med markedet er, at prisen på et tilsvarende
+år, kan du ikke tage imod dem. Min erfaring med markedet er, at prisen på et tilsvarende
 abonnement typisk falder mærkbart i løbet af en toårig periode — og den besparelse går din
 næse forbi.</p>
 
@@ -283,7 +283,7 @@ løber afbetalingen videre. Restgælden forsvinder ikke, fordi telefonen gør.</
 
 <h2>Hvornår kan det så betale sig?</h2>
 
-<p>Der er to situationer, hvor et samlet køb giver mening, og de er værd at nævne, fordi vi
+<p>Der er to situationer, hvor et samlet køb giver mening, og de er værd at nævne, fordi jeg
 ikke mener, svaret altid er nej.</p>
 
 <ul>
@@ -357,7 +357,7 @@ slår til.</p>
 
 <ul>
 <li><strong>Barnets første telefon.</strong> Ingen regning kan komme bag på jer, og barnet
-lærer at forholde sig til et forbrug, der er synligt. Se vores side om
+lærer at forholde sig til et forbrug, der er synligt. Se min side om
 <a href="/mobilabonnement-til-boern/">mobilabonnement til børn</a>.</li>
 <li><strong>Telefon nummer to.</strong> En telefon i bilen, i sommerhuset eller i skuffen
 til nødstilfælde. Du betaler kun, når den bruges.</li>
@@ -430,7 +430,7 @@ BLACK_FRIDAY = """
 <p><strong>Kort svar:</strong> Black Friday er sjældent den bedste tid at købe
 mobilabonnement. Markedet kører intropriser hele året, og november-tilbuddene er som regel
 den samme mekanik med en anden overskrift. Det, der derimod bliver meget billigere, er
-telefoner. Vores råd: køb telefonen på Black Friday og abonnementet, når du har brug for
+telefoner. Mit råd: køb telefonen på Black Friday og abonnementet, når du har brug for
 det.</p>
 </div>
 
@@ -443,7 +443,7 @@ introprisen kører i forvejen året rundt.</p>
 <p>Det betyder, at et Black Friday-tilbud på mobilabonnement typisk er det samme som et
 tilbud i marts: lav pris i to til seks måneder, derefter normalprisen. Overskriften er
 anderledes, mekanikken er den samme. Sammenlign derfor altid på gennemsnitsprisen over
-tolv måneder — det er kolonnen, vi viser i alle vores tabeller.</p>
+tolv måneder — det er kolonnen, jeg viser i alle mine tabeller.</p>
 
 <div class="tip">
 <h3>Sådan tjekker du om et Black Friday-tilbud er ægte</h3>
@@ -467,7 +467,7 @@ Det er reelle penge, men det er sjældent mere end et par hundrede kroner.</li>
 
 <ol class="trin">
 <li><strong>Find dit dataforbrug nu</strong>
-Så du ikke træffer beslutningen på en fredag under tidspres. Se vores
+Så du ikke træffer beslutningen på en fredag under tidspres. Se min
 <a href="/guides/hvor-meget-data/">guide til dataforbrug</a>.</li>
 <li><strong>Notér hvad du betaler i dag</strong>
 Både månedspris og hvornår en eventuel intropris udløber. Uden det tal kan du ikke vurdere
@@ -480,16 +480,16 @@ Det er her, folk laver de dyre fejl. En pakke med telefon og abonnement på 36 m
 binding er ikke et tilbud — det er et lån.</li>
 </ol>
 
-<h2>Hvad vi gør i november</h2>
+<h2>Hvad jeg gør i november</h2>
 
-<p>Vi opdaterer vores sammenligning som resten af året og markerer de tilbud, der reelt
-ligger under markedsprisen målt på gennemsnittet over tolv måneder. Vi laver ikke en
-separat liste med "Black Friday-tilbud", fordi det ville betyde, at vi fremhævede noget på
+<p>Jeg opdaterer min sammenligning som resten af året og markerer de tilbud, der reelt
+ligger under markedsprisen målt på gennemsnittet over tolv måneder. Jeg laver ikke en
+separat liste med "Black Friday-tilbud", fordi det ville betyde, at jeg fremhævede noget på
 grund af datoen frem for prisen.</p>
 
 <p>Se den løbende sammenligning på
 <a href="/billigste-mobilabonnement/">billigste mobilabonnement</a>, og brug
-<a href="/bedste-mobilabonnement/">vores kriterier</a>, hvis du er i tvivl om, hvad der er
+<a href="/bedste-mobilabonnement/">mine kriterier</a>, hvis du er i tvivl om, hvad der er
 et godt køb for netop dig.</p>
 </section>
 """

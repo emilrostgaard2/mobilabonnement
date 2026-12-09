@@ -51,7 +51,7 @@ udrettet papirclips virker lige så godt.</li>
 Kortet har et afskåret hjørne, der passer med bakken. Det kan kun ligge én vej.</li>
 <li><strong>Tænd og indtast PIN</strong>
 Koden fulgte med kortet. Har du glemt den, skal du bruge PUK — se
-<a href="/pin-og-puk-kode/">vores guide</a>.</li>
+<a href="/pin-og-puk-kode/">min guide</a>.</li>
 <li><strong>Tjek at der er signal</strong>
 Kommer der ikke signal inden for et par minutter, så genstart. Hjælper det ikke, kan
 APN-indstillingerne mangle — se afsnittet nedenfor.</li>
@@ -89,7 +89,7 @@ eller en bil. Tjek to ting: om det deler datapuljen eller har sin egen, og om de
 månedligt gebyr. Deler det puljen, er det den samme datamængde, der nu skal dække flere
 enheder.</p>
 
-<p>Se hvordan det spiller ind i en husstand på vores side om
+<p>Se hvordan det spiller ind i en husstand på min side om
 <a href="/mobilabonnement-til-familie/">mobilabonnement til familien</a>.</p>
 </section>
 """
@@ -182,7 +182,7 @@ hvilket ofte er en indstilling, man selv har lavet med god grund. Slå den til, 
 EU, hvor det er dækket af dit abonnement.</p>
 
 <p>Uden for EU bør du derimod lade den være slået fra, medmindre du kender taksten. Se
-<a href="/guides/mobilabonnement-i-udlandet/">vores guide til mobil i udlandet</a>.</p>
+<a href="/guides/mobilabonnement-i-udlandet/">min guide til mobil i udlandet</a>.</p>
 
 <h2>Hvornår skal du kontakte udbyderen?</h2>
 
@@ -241,7 +241,7 @@ ekstra.</li>
 </ul>
 
 <p>Datastop gør spørgsmålet irrelevant, fordi forbindelsen aldrig kan udløse et køb. Det er
-derfor, vi anbefaler det uanset udbyder — også hvis du er sikker på, at din udbyder
+derfor, jeg anbefaler det uanset udbyder — også hvis du er sikker på, at din udbyder
 throttler frem for at købe.</p>
 
 <div class="advarsel">
@@ -273,7 +273,7 @@ nødvendigvis samtidig med din regningsperiode. Udbyderens app er den præcise k
 fra start. Køber du ekstra tre måneder i træk, har du typisk betalt mere, end et abonnement
 et trin højere ville have kostet hele året.</p>
 
-<p>Det er hovedgrunden til, at vi anbefaler ét trin over dit målte forbrug: springet mellem
+<p>Det er hovedgrunden til, at jeg anbefaler ét trin over dit målte forbrug: springet mellem
 kategorierne er 20-40 kr. om måneden, mens prisen for at ramme forkert er langt højere.</p>
 
 <h2>Tjek regningen én gang om året</h2>
@@ -282,7 +282,7 @@ kategorierne er 20-40 kr. om måneden, mens prisen for at ramme forkert er langt
 er en intropris udløbet uden at du opdagede det, og betaler du for tillægsydelser, du ikke
 bruger?</p>
 
-<p>Med {D['antal_uden_binding']} ud af {D['antal']} abonnementer uden binding i vores
+<p>Med {D['antal_uden_binding']} ud af {D['antal']} abonnementer uden binding i min
 sammenligning kan du reagere med det samme, hvis svaret ikke er tilfredsstillende.
 <a href="/billigste-mobilabonnement/">Se hvad markedet koster i dag</a>.</p>
 

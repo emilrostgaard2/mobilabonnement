@@ -23,7 +23,7 @@ def billigste_brodtekst(d):
 selskaber, der lejer sig ind på deres master. Resultatet er, at prisen for det samme produkt varierer voldsomt afhængigt
 af, hvilket brand der står på regningen — ikke af hvilken kvalitet du får.</p>
 
-<p>For at give et realistisk billede har vi delt markedet op i fire prisniveauer. Har du
+<p>For at give et realistisk billede har jeg delt markedet op i fire prisniveauer. Har du
 haft det samme abonnement i flere år uden at skifte, er det værd at tjekke, hvilket niveau
 du betaler for — og hvilket du har brug for.</p>
 
@@ -48,7 +48,7 @@ adgang til TDC NET — ikke bedre mobilnet i sig selv.</p>
 <p>Det billigste abonnement på markedet er sjældent det billigste abonnement <em>for dig</em>.
 Vælger du for lidt data, betaler du for overforbrug eller står uden internet den 27. i
 måneden. Vælger du for meget, betaler du hver måned for gigabyte, du aldrig rører. Her er
-den rækkefølge, vi anbefaler at gøre det i.</p>
+den rækkefølge, jeg anbefaler at gøre det i.</p>
 
 <ol class="trin">
 <li><strong>Find dit faktiske dataforbrug</strong>
@@ -66,7 +66,7 @@ være stor, og så bør dækning veje tungere end de 30 kr., du kan spare.</li>
 <li><strong>Sammenlign på pris pr. GB — ikke på månedspris</strong>
 Et abonnement til 79 kr. med 5 GB koster 15,80 kr. pr. GB. Et abonnement til 129 kr. med
 50 GB koster 2,58 kr. pr. GB. Det dyreste abonnement er altså seks gange billigere pr.
-gigabyte. Vores tabeller viser tallet direkte, så du kan sortere efter det.</li>
+gigabyte. Mine tabeller viser tallet direkte, så du kan sortere efter det.</li>
 
 <li><strong>Læs det med småt om kampagneprisen</strong>
 Rigtig mange lave priser gælder i seks måneder, hvorefter prisen stiger. Det er ikke
@@ -113,14 +113,14 @@ Står der ikke noget om det i vilkårene, kan du regne med fuld hastighed.</p>
 <div class="advarsel">
 <p><strong>Vær opmærksom:</strong> Netværksaftaler ændrer sig. Et selskab kan skifte fra ét
 net til et andet, og det sker uden større opmærksomhed. Tjek altid netværksangivelsen på
-udbyderens egen side, hvis dækning er det vigtigste for dig — vores oplysninger opdateres
+udbyderens egen side, hvis dækning er det vigtigste for dig — mine oplysninger opdateres
 løbende, men udbyderen er altid den primære kilde.</p>
 </div>
 
 <h2>Billigst efter hvor meget data du bruger</h2>
 
-<p>Nedenfor har vi delt markedet op efter, hvad folk rent faktisk søger efter. Tallene er
-de laveste, vi har fundet i hver kategori på tværs af alle udbydere i vores sammenligning.</p>
+<p>Nedenfor har jeg delt markedet op efter, hvad folk rent faktisk søger efter. Tallene er
+de laveste, jeg har fundet i hver kategori på tværs af alle udbydere i min sammenligning.</p>
 
 <table>
 <thead><tr><th>Behov</th><th>Datamængde</th><th>Billigste pris fundet</th><th>Hvem passer det til</th></tr></thead>
@@ -134,7 +134,7 @@ de laveste, vi har fundet i hver kategori på tværs af alle udbydere i vores sa
 
 <p>Læg mærke til springet mellem kategorierne. Fra den mindste til den mellemste kategori
 er prisforskellen typisk 20–30 kr. om måneden, mens datamængden tredobles. Det er
-grunden til, at vi sjældent anbefaler det allermindste abonnement til andre end dem, der
+grunden til, at jeg sjældent anbefaler det allermindste abonnement til andre end dem, der
 virkelig kun bruger telefonen til opkald. For en tyver mere får du så meget mere plads, at
 risikoen for overforbrug forsvinder helt.</p>
 
@@ -150,7 +150,7 @@ alligevel skifter igen efter et halvt år.</p>
 <h3>Prisstigning efter kampagne</h3>
 <p>Det er den dyreste fælde på markedet. Et abonnement, der annonceres til 49 kr., kan
 koste 149 kr. fra måned syv. Over tolv måneder betaler du så i gennemsnit 99 kr. — ikke 49.
-Vores tabeller viser normalprisen, hvor den findes, men tjek altid vilkårene på
+Mine tabeller viser normalprisen, hvor den findes, men tjek altid vilkårene på
 udbyderens side før bestilling.</p>
 
 <h3>Overforbrug af data</h3>
@@ -236,30 +236,30 @@ selskab og bed om at få oplyst restgæld og bindingsperiode, før du bestiller 
 tager fem minutter og forhindrer en ubehagelig slutregning.</p>
 </div>
 
-<h2>Vores metode</h2>
+<h2>Min metode</h2>
 
-<p>Vi mener, at en sammenligningsside kun er noget værd, hvis man kan se, hvordan tallene
-er fremkommet. Derfor lægger vi metoden åbent frem.</p>
+<p>Jeg mener, at en sammenligningsside kun er noget værd, hvis man kan se, hvordan tallene
+er fremkommet. Derfor lægger jeg metoden åbent frem.</p>
 
 <ul>
 <li><strong>Datagrundlag.</strong> Priserne hentes automatisk fra udbydernes egne datafeeds
-to gange i døgnet. Vilkår som fair use og kundeservice kontrollerer vi selv på selskabernes
-sider. Vi regner på hele året, så både intropris og normalpris tæller med.</li>
+to gange i døgnet. Vilkår som fair use og kundeservice kontrollerer jeg selv på selskabernes
+sider. Jeg regner på hele året, så både intropris og normalpris tæller med.</li>
 <li><strong>Sortering.</strong> Alle tabeller sorteres som udgangspunkt efter laveste
 månedspris. Provision påvirker ikke rækkefølgen, og udbydere kan ikke købe sig til en
 placering.</li>
 <li><strong>Pris pr. GB</strong> beregnes som månedspris divideret med inkluderet
 datamængde. Abonnementer med fri data indgår ikke i den beregning, da tallet ikke er
 meningsfuldt.</li>
-<li><strong>Hvad vi ikke gør.</strong> Vi tester ikke hastigheder selv. Til dækning og
-hastighed henviser vi til netværksejernes egne dækningskort og til uafhængige målinger,
-fordi de bygger på langt større datamængder, end vi kan producere.</li>
-<li><strong>Fejl.</strong> Finder du en pris, der ikke stemmer, så skriv til os. Vi retter
+<li><strong>Hvad jeg ikke gør.</strong> Jeg tester ikke hastigheder selv. Til dækning og
+hastighed henviser jeg til netværksejernes egne dækningskort og til uafhængige målinger,
+fordi de bygger på langt større datamængder, end jeg kan producere.</li>
+<li><strong>Fejl.</strong> Finder du en pris, der ikke stemmer, så skriv til mig. Jeg retter
 og noterer datoen.</li>
 </ul>
 
-<p>Læs mere om <a href="/metode/">metoden bag vores anbefalinger</a> og om
-<a href="/saadan-tjener-vi-penge/">hvordan vi tjener penge</a>.</p>
+<p>Læs mere om <a href="/metode/">metoden bag mine anbefalinger</a> og om
+<a href="/saadan-tjener-vi-penge/">hvordan jeg tjener penge</a>.</p>
 
 </section>
 """
@@ -288,7 +288,7 @@ produkt, folk køber af tryghed frem for behov. Langt de fleste danskere bruger 
 data og bruger 25 GB, betaler du typisk 70–100 kr. om måneden for ingenting — knap
 1.000 kr. om året.</p>
 
-<p>Der er dog fire situationer, hvor fri data reelt er det rigtige valg, og hvor vi
+<p>Der er dog fire situationer, hvor fri data reelt er det rigtige valg, og hvor jeg
 anbefaler det uden forbehold:</p>
 
 <ul>
@@ -331,7 +331,7 @@ internetforbindelse, så vælg fri data.</p>
 
 <h2>Fri data mod stort abonnement — hvad kan bedst betale sig?</h2>
 
-<p>Lad os regne på det med konkrete tal fra vores sammenligning. Et abonnement med fri
+<p>Lad os regne på det med konkrete tal fra min sammenligning. Et abonnement med fri
 data koster fra {kr(d['pris_fri'])} kr. Et abonnement med 100 GB koster fra
 {kr(d['pris_stor'])} kr. Forskellen er {kr(max(0, d['pris_fri'] - d['pris_stor']))} kr. om
 måneden, altså {kr(max(0, d['pris_fri'] - d['pris_stor']) * 12)} kr. om året.</p>
@@ -479,7 +479,7 @@ igennem.</li>
 
 <h2>Hvornår bør du skifte?</h2>
 
-<p>Vores anbefaling er at kigge på abonnementet en gang om året — sæt en påmindelse samme
+<p>Min anbefaling er at kigge på abonnementet en gang om året — sæt en påmindelse samme
 dag hvert år. Tjek tre ting: hvad du betaler, hvad du reelt bruger, og hvad tilsvarende
 abonnementer koster i dag. I langt de fleste tilfælde kan der spares penge, enten ved at
 skifte selskab eller ved at flytte ned i datamængde hos det, du allerede har.</p>
@@ -521,18 +521,18 @@ billede. Tag det højeste af de tre og læg 20 procent til.</p>
 <tr><td>Under 4 GB</td><td>5–10 GB</td><td>Marginalprisen for at gå op er så lav, at bufferen er gratis tryghed</td></tr>
 <tr><td>4–12 GB</td><td>15–20 GB</td><td>Plads til en travl måned uden at skulle tænke over det</td></tr>
 <tr><td>12–25 GB</td><td>30–50 GB</td><td>Prisspringet er lille, og du undgår overforbrug helt</td></tr>
-<tr><td>25 GB–[[FRI_BEV]] GB</td><td>100 GB eller mere med loft</td><td>Her er pris pr. GB typisk lavest i vores sammenligning</td></tr>
+<tr><td>25 GB–[[FRI_BEV]] GB</td><td>100 GB eller mere med loft</td><td>Her er pris pr. GB typisk lavest i min sammenligning</td></tr>
 <tr><td>Over [[FRI_BEV]] GB</td><td>Fri data</td><td>Over den grænse er fri data billigere end et abonnement med loft (beregnet på dagens priser)</td></tr>
 </tbody>
 </table>
 
-<p>Mønsteret er værd at lægge mærke til: vi anbefaler næsten altid ét trin højere end dit
+<p>Mønsteret er værd at lægge mærke til: jeg anbefaler næsten altid ét trin højere end dit
 målte forbrug. Det skyldes prisstrukturen på det danske marked, hvor springet mellem
 kategorier ofte kun er 20–30 kr., mens datamængden fordobles eller tredobles. Den ekstra
 tyver køber dig fuldstændig frihed fra at tænke over sagen — og det er sjældent en dårlig
 handel.</p>
 
-<p class="krydslink">Vil du se, hvor mange gigabyte de enkelte apps bruger i timen, har vi
+<p class="krydslink">Vil du se, hvor mange gigabyte de enkelte apps bruger i timen, har jeg
 tallene for Netflix, TikTok, Spotify og resten i
 <a href="/guides/hvor-meget-data/apps/">oversigten over dataforbrug pr. app</a>.</p>
 
@@ -564,46 +564,76 @@ Kortapps kan gemme hele områder lokalt. Praktisk på rejser og gratis i data.</
 OM_OS = """
 <section class="sektion baand-smal artikel">
 
+<h2>Hvem jeg er</h2>
+
+<div class="forfatter-top">
+  <img src="/assets/img/emil-rostgaard.webp" width="150" height="150" alt="Emil Rostgaard"
+       class="forfatter-foto" loading="lazy">
+  <div>
+    <p class="led" style="margin-top:0">Jeg hedder Emil Rostgaard, og Telemobil er mit projekt.
+    Der er ingen redaktion og ingen salgsafdeling bag siden. Jeg har bygget den, skrevet metoden
+    og læser selv selskabernes vilkår. Når der står "jeg" på Telemobil, er det mig.</p>
+  </div>
+</div>
+
+<p>Jeg har arbejdet med sammenligningssider siden 2018 og har i flere år arbejdet professionelt
+med søgemaskineoptimering og affiliate-markedsføring. Jeg står bag flere danske prisportaler
+inden for forbrugerøkonomi, og Telemobil er den, jeg bruger mest tid på.</p>
+
+<p>Den baggrund er både min styrke og min interessekonflikt. Jeg ved, hvordan en
+sammenligningsside tjener penge, og hvor let det er at lade provisionen bestemme, hvad der
+står øverst. Derfor har jeg bygget Telemobil, så det ikke kan lade sig gøre: tabellerne
+sorteres efter pris, og min provision står oplyst på
+<a href="/saadan-tjener-vi-penge/">siden om forretningsmodellen</a>.</p>
+
+<p>Mobilabonnementer og internet interesserer mig, fordi det er to regninger, næsten alle
+betaler hver måned, og som de færreste har regnet efter. Jeg følger priserne dagligt, og det
+er mine egne tal, du ser i tabellerne og på <a href="/mobilpriser/">siden med nøgletal</a>.
+Flere aviser har brugt dem, og dem kan du se nederst på siden.</p>
+
+<p>Læs mere om <a href="/om/emil-rostgaard/">min baggrund</a>, eller find mig på
+<a href="https://www.linkedin.com/in/emil-rostgaard-702809195/" rel="me noopener"
+target="_blank">LinkedIn</a>.</p>
+
 <h2>Hvorfor Telemobil findes</h2>
 
-<p>Det danske mobilmarked har omkring tredive selskaber og flere hundrede abonnementer.
-De sælger stort set det samme — data, tale og sms på et af tre netværk — til priser, der
-varierer med flere hundrede procent. Det er ikke et marked, der er svært at gennemskue,
+<p>Teleselskaberne sælger stort set det samme — data, tale og sms på et af tre netværk — til
+priser, der ligger langt fra hinanden. Det er ikke et marked, der er svært at gennemskue,
 fordi produktet er kompliceret. Det er svært at gennemskue, fordi det er indrettet sådan.</p>
 
-<p>Telemobil er bygget for at gøre det simpelt igen. Vi samler priserne, regner dem om til
-tal, der kan sammenlignes, og skriver ærligt om, hvad forskellene reelt betyder. Vi tror
+<p>Telemobil er bygget for at gøre det simpelt igen. Jeg samler priserne, regner dem om til
+tal, der kan sammenlignes, og skriver ærligt om, hvad forskellene reelt betyder. Jeg tror
 på, at en god sammenligningsside skal kunne fortælle dig, at du ikke behøver det dyre
-produkt — også når vi tjener mere på det dyre.</p>
+produkt — også når jeg tjener mere på det dyre.</p>
 
-<p>Vi sammenligner både mobilabonnementer og internet til hjemmet. Fiber, kabel og 5G-internet
+<p>Jeg sammenligner både mobilabonnementer og internet til hjemmet. Fiber, kabel og 5G-internet
 regnes efter samme metode som mobil: tilbudspris, normalpris, oprettelse og fragt lagt sammen over
 det første år. Se <a href="/bredbaand/">billigste bredbånd</a> og
 <a href="/internet-priser/">hvad internet koster lige nu</a>.</p>
 
-<h2>Sådan arbejder vi</h2>
+<h2>Sådan arbejder jeg</h2>
 
 <ul>
-<li><strong>Vi henter priser fra kilden.</strong> Alle priser hentes automatisk fra udbydernes
+<li><strong>Jeg henter priser fra kilden.</strong> Alle priser hentes automatisk fra udbydernes
 egne datafeeds to gange i døgnet, og hver prisændring gemmes med dato i prisarkivet.</li>
-<li><strong>Vi sorterer efter pris — altid.</strong> Provision påvirker ikke rækkefølgen.
+<li><strong>Jeg sorterer efter pris — altid.</strong> Provision påvirker ikke rækkefølgen.
 Ingen udbyder kan købe sig til en placering eller en anbefaling.</li>
-<li><strong>Vi skriver også ulemperne.</strong> Hver udbyderomtale indeholder en liste over,
-hvad der taler imod. Findes der ingen ulemper, har vi ikke kigget godt nok efter.</li>
-<li><strong>Vi daterer alt.</strong> Priser ændrer sig. Derfor står opdateringsdatoen
+<li><strong>Jeg skriver også ulemperne.</strong> Hver udbyderomtale indeholder en liste over,
+hvad der taler imod. Findes der ingen ulemper, har jeg ikke kigget godt nok efter.</li>
+<li><strong>Jeg daterer alt.</strong> Priser ændrer sig. Derfor står opdateringsdatoen
 øverst på hver side, så du selv kan vurdere, hvor friske tallene er.</li>
-<li><strong>Vi retter fejl offentligt.</strong> Finder du en forkert pris eller oplysning,
-retter vi den og noterer datoen.</li>
+<li><strong>Jeg retter fejl offentligt.</strong> Finder du en forkert pris eller oplysning,
+retter jeg den og noterer datoen.</li>
 </ul>
 
-<h2>Det vi ikke gør</h2>
+<h2>Det jeg ikke gør</h2>
 
-<p>Vi måler ikke selv dækning eller hastighed ude i landet. Netværksejerne og de uafhængige
-måleinstitutter har adgang til datamængder, vi ikke kan matche, og vi mener, det ville være
+<p>Jeg måler ikke selv dækning eller hastighed ude i landet. Netværksejerne og de uafhængige
+måleinstitutter har adgang til datamængder, jeg ikke kan matche, og jeg mener, det ville være
 uredeligt at foregive andet. Dækningen på din adresse kommer fra Digitaliseringsstyrelsens
-Bredbåndskortlægning, og vores hastighedstest måler kun din egen forbindelse.</p>
+Bredbåndskortlægning, og min hastighedstest måler kun din egen forbindelse.</p>
 
-<p>Vi sælger heller ikke dine oplysninger, og vi kræver ikke, at du opretter en bruger for
+<p>Jeg sælger heller ikke dine oplysninger, og jeg kræver ikke, at du opretter en bruger for
 at se priser. Der er ingen formular mellem dig og tallene.</p>
 
 <h2>Hvem står bag Telemobil</h2>
@@ -614,20 +644,19 @@ med adresse i Aarhus. Du kan slå selskabet op i
 target="_blank">Det Centrale Virksomhedsregister</a> og se stiftelsesdato,
 branchekode og ansvarlig ledelse.</p>
 
-<p>Vi skriver det, fordi det kan efterprøves. Der findes mange
+<p>Jeg skriver det, fordi det kan efterprøves. Der findes mange
 sammenligningssider, hvor det ikke fremgår, hvem der ejer dem, eller om der
 overhovedet står et registreret selskab bag. Det bør du kunne kontrollere, før
 du bruger tal fra et site til at træffe en beslutning om din egen økonomi.</p>
 
-<p>Redaktionelt ansvar ligger hos Emil Rostgaard, som gennemgår udbydernes
-vilkår og fastlægger metoden bag sammenligningerne. Læs mere om
-<a href="/om/emil-rostgaard/">hvem han er</a> og
-<a href="/metode/">hvordan vi regner</a>.</p>
+<p>Emro Media er mit eget firma, og det redaktionelle ansvar er mit. Jeg gennemgår
+selskabernes vilkår og har fastlagt metoden bag sammenligningerne. Se
+<a href="/metode/">hvordan jeg regner</a>.</p>
 
 <h2>Kontakt og rettelser</h2>
 
 <p>Har du fundet en fejl, mangler du en udbyder i sammenligningen, eller vil du bare stille
-et spørgsmål, kan du skrive til os via <a href="/kontakt/">kontaktsiden</a>. Vi svarer på
+et spørgsmål, kan du skrive til mig via <a href="/kontakt/">kontaktsiden</a>. Jeg svarer på
 alle henvendelser om faktuelle fejl.</p>
 
 </section>
@@ -637,52 +666,52 @@ TJENER_PENGE = """
 <section class="sektion baand-smal artikel">
 
 <div class="udtag">
-<p><strong>Kort svar:</strong> Telemobil er gratis for dig at bruge. Vi tjener penge på
-provision, når du bestiller et abonnement via et af vores links. Det koster dig ikke mere.
+<p><strong>Kort svar:</strong> Telemobil er gratis for dig at bruge. Jeg tjener penge på
+provision, når du bestiller et abonnement via et af mine links. Det koster dig ikke mere.
 Provisionen afgør, hvilke selskaber der har priser i tabellerne, men ikke rækkefølgen eller
-hvad vi skriver om dem.</p>
+hvad jeg skriver om dem.</p>
 </div>
 
 <h2>Hvordan provisionen fungerer</h2>
 
 <p>Når du klikker på et link til en udbyder på Telemobil, registreres det, at du kom fra
-os. Bestiller du derefter et abonnement, modtager vi et beløb fra udbyderen. Klik alene
+os. Bestiller du derefter et abonnement, modtager jeg et beløb fra udbyderen. Klik alene
 udløser ingen provision. Beløbet betales af
 udbyderen som en del af deres markedsføringsbudget — det lægges ikke oven i din pris, og
 du betaler nøjagtig det samme, som hvis du var gået direkte til deres hjemmeside.</p>
 
 <h2>Hvad provisionen påvirker</h2>
 
-<p><strong>Hvem der er med.</strong> Priserne kommer automatisk fra selskaber, vi har en
+<p><strong>Hvem der er med.</strong> Priserne kommer automatisk fra selskaber, jeg har en
 aftale med gennem affiliatenetværket Adtraction. Derfor er ikke alle danske selskaber med,
 og sammenligningen dækker ikke hele markedet.</p>
-<p>Lige nu har vi en provisionsaftale med disse selskaber: [[PROVISION_SELSKABER]].</p>
+<p>Lige nu har jeg en provisionsaftale med disse selskaber: [[PROVISION_SELSKABER]].</p>
 
 <h2>Hvad provisionen ikke påvirker</h2>
 
 <ul>
 <li><strong>Rækkefølgen i tabellerne.</strong> Tabellerne sorteres efter den metode, der
 står over hver tabel — som regel snitprisen det første år. Provision indgår aldrig. Se
-<a href="/metode/#rangering">sådan rangerer vi</a>.</li>
-<li><strong>Hvad vi skriver.</strong> Ulemper står i vores omtaler, uanset om vi tjener på
+<a href="/metode/#rangering">sådan rangerer jeg</a>.</li>
+<li><strong>Hvad jeg skriver.</strong> Ulemper står i mine omtaler, uanset om jeg tjener på
 udbyderen. En udbyder kan ikke få en kritisk formulering fjernet.</li>
 </ul>
 
-<h2>Hvorfor vi fortæller det så tydeligt</h2>
+<h2>Hvorfor jeg fortæller det så tydeligt</h2>
 
-<p>Efter markedsføringsloven skal kommerciel påvirkning fremgå klart. Vi mener desuden, at
-det er en forudsætning for, at du kan bruge siden fornuftigt: du skal vide, hvad vores
-interesse er, så du selv kan vurdere vores anbefalinger. Derfor står afsløringen ved hver
+<p>Efter markedsføringsloven skal kommerciel påvirkning fremgå klart. Jeg mener desuden, at
+det er en forudsætning for, at du kan bruge siden fornuftigt: du skal vide, hvad min
+interesse er, så du selv kan vurdere mine anbefalinger. Derfor står afsløringen ved hver
 prisliste, før du ser priserne, og i bunden af alle sider — ikke gemt på en underside,
 ingen finder.</p>
 
-<h2>Vores interessekonflikt, sagt ligeud</h2>
+<h2>Min interessekonflikt, sagt ligeud</h2>
 
-<p>Der findes én reel interessekonflikt, og vi vil hellere skrive den frem end lade som om,
-den ikke findes: vi tjener typisk mere på dyre abonnementer end på billige. Vores svar på
-det er metoden — sortering efter snitpris, faste kriterier og en redaktionel linje, hvor vi
+<p>Der findes én reel interessekonflikt, og jeg vil hellere skrive den frem end lade som om,
+den ikke findes: jeg tjener typisk mere på dyre abonnementer end på billige. Mit svar på
+det er metoden — sortering efter snitpris, faste kriterier og en redaktionel linje, hvor jeg
 konsekvent skriver, at de fleste danskere ikke har brug for fri data. Du er velkommen til
-at holde os op på det.</p>
+at holde mig op på det.</p>
 
 </section>
 """
@@ -692,25 +721,25 @@ METODE = """
 
 <h2>Datagrundlag</h2>
 
-<p>Vores priser hentes automatisk fra udbydernes egne datafeeds to gange i døgnet, og
+<p>Mine priser hentes automatisk fra udbydernes egne datafeeds to gange i døgnet, og
 opdateringsdatoen fremgår øverst på hver side. Vilkår, der ikke står i feedet — fx fair use
-og kundeservice — kontrollerer vi selv på selskabernes sider og skriver datoen ved.</p>
+og kundeservice — kontrollerer jeg selv på selskabernes sider og skriver datoen ved.</p>
 
 <p>Halter et selskabs datafeed efter selskabets egen hjemmeside, for eksempel under en kort
-kampagne, lægger vi den aktuelle pris ind i hånden. Abonnementet er så mærket med «Pris aflæst
+kampagne, lægger jeg den aktuelle pris ind i hånden. Abonnementet er så mærket med «Pris aflæst
 på» efterfulgt af kilde og dato. Rettelsen falder væk af sig selv, når feedet er opdateret,
 eller kampagnen slutter.</p>
 
-<p>Hvor en udbyder markedsfører en tidsbegrænset kampagnepris, viser vi både kampagneprisen
+<p>Hvor en udbyder markedsfører en tidsbegrænset kampagnepris, viser jeg både kampagneprisen
 og normalprisen, når begge er oplyst. Er kampagneperioden kortere end tolv måneder,
-regner vi med normalprisen i vores sammenligninger, fordi det er den pris, du kommer til at
+regner jeg med normalprisen i mine sammenligninger, fordi det er den pris, du kommer til at
 betale i det meste af året.</p>
 
-<h2 id="internet">Sådan regner vi på internet</h2>
+<h2 id="internet">Sådan regner jeg på internet</h2>
 
 <p>Internet til hjemmet regnes efter samme princip som mobil: tilbudspris, normalpris og
 oprettelse lagt sammen over det første år. Fragt af router tæller med, når selskabet oplyser
-den. Hastigheden er den, selskabet oplyser, ikke en, vi har målt. Hvad der kan leveres på en
+den. Hastigheden er den, selskabet oplyser, ikke en, jeg har målt. Hvad der kan leveres på en
 adresse, kommer fra Digitaliseringsstyrelsens Bredbåndskortlægning. Se
 <a href="/bredbaand/">alle bredbåndstilbud</a>, eller
 <a href="/bredbaand/adressetjek/">tjek din egen adresse</a>.</p>
@@ -729,7 +758,7 @@ angives særskilt, hvor det afviger.</li>
 <h2>Vurderingskriterier</h2>
 
 <table>
-<thead><tr><th>Kriterium</th><th>Vægt</th><th>Hvordan vi vurderer</th></tr></thead>
+<thead><tr><th>Kriterium</th><th>Vægt</th><th>Hvordan jeg vurderer</th></tr></thead>
 <tbody>
 <tr><td>Pris</td><td>Høj</td><td>Månedspris og pris pr. GB sammenlignet med markedet</td></tr>
 <tr><td>Vilkår</td><td>Høj</td><td>Binding, oprettelse, opsigelsesvarsel, prisgaranti</td></tr>
@@ -741,14 +770,14 @@ angives særskilt, hvor det afviger.</li>
 
 <h2>Provision og redaktionelle principper</h2>
 
-<p>Udbydere har ingen indflydelse på vores indhold og ser det ikke før udgivelse.
+<p>Udbydere har ingen indflydelse på mit indhold og ser det ikke før udgivelse.
 Provisionsaftaler påvirker hverken sortering, vurdering eller ordvalg. Læs mere om
-<a href="/saadan-tjener-vi-penge/">vores forretningsmodel</a>.</p>
+<a href="/saadan-tjener-vi-penge/">min forretningsmodel</a>.</p>
 
 <h2>Rettelser</h2>
 
-<p>Vi retter faktuelle fejl hurtigst muligt og noterer datoen for rettelsen. Har du fundet
-en fejl, så <a href="/kontakt/">skriv til os</a>.</p>
+<p>Jeg retter faktuelle fejl hurtigst muligt og noterer datoen for rettelsen. Har du fundet
+en fejl, så <a href="/kontakt/">skriv til mig</a>.</p>
 
 </section>
 """

@@ -160,7 +160,7 @@ streamingabonnement med 20 GB er derfor i praksis et abonnement, du kun kan brug
 
 <p>Vælger du streaming, så vælg samtidig rigelig data — mindst 50 GB, og gerne fri data,
 hvis du ser meget på farten. Se
-<a href="/mobilabonnement-med-fri-data/">vores side om fri data</a> for prisniveauet.</p>
+<a href="/mobilabonnement-med-fri-data/">min side om fri data</a> for prisniveauet.</p>
 
 <div class="tip">
 <h3>Spar data på streaming</h3>
@@ -177,7 +177,7 @@ løbende måned plus varsel. Husk dog, at streamingen forsvinder samtidig med
 mobilabonnementet — så tegn de tjenester, du vil beholde, separat <em>før</em> du skifter,
 så du ikke står uden midt i en serie.</p>
 
-<p>Se den fulde fremgangsmåde i vores guide til
+<p>Se den fulde fremgangsmåde i min guide til
 <a href="/guides/skift-mobilselskab/">at skifte mobilselskab</a>.</p>
 
 </section>
@@ -236,7 +236,7 @@ kunne styre.</p>
 </tbody>
 </table>
 
-<p>Vores anbefaling til den yngste gruppe er taletid, fordi den fjerner risikoen helt. Til
+<p>Min anbefaling til den yngste gruppe er taletid, fordi den fjerner risikoen helt. Til
 mellemgruppen er et abonnement uden data en god mellemvej: barnet kan altid ringe og skrive
 til jer, men telefonen bliver ikke en underholdningsmaskine i skolegården. Fra teenagealderen
 er et lille dataabonnement med datastop som regel den mest realistiske løsning — og det er
@@ -277,7 +277,7 @@ rabattens størrelse.</p>
 <p>De fleste problemer med børns mobilforbrug er ikke tekniske. Aftal på forhånd, hvad
 telefonen må bruges til, hvornår den er slukket, og hvad der sker, hvis dataen er brugt
 den 20. i måneden. Datastop er den tekniske sikring — aftalen er den vigtige del. Står
-I foran beslutningen for første gang, så læs vores guide til
+I foran beslutningen for første gang, så læs min guide til
 <a href="/guides/barnets-foerste-mobil/">barnets første mobil</a> om alder, telefon og
 opsætning.</p>
 </div>

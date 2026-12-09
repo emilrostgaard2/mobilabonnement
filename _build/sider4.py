@@ -22,7 +22,7 @@ og bliver næsten altid afvist. Køb telefonen kontant eller brugt.</p>
 sider udgiver navne på udbydere, der angiveligt godkender kunder med RKI. Ingen dansk
 udbyder offentliggør sine kreditkriterier, de ændrer sig løbende, og vurderingen er
 individuel. En liste kan derfor sende dig ud i en række afslag, hvor hvert eneste opslag
-efterlader et spor. Vi navngiver ingen udbydere her — vi viser i stedet de veje, der
+efterlader et spor. Jeg navngiver ingen udbydere her — jeg viser i stedet de veje, der
 virker uanset selskab.</p>
 </div>
 
@@ -59,7 +59,7 @@ grund for udbyderen til at tjekke din historik. Det gør taletid til den eneste 
 i praksis altid er tilgængelig, uanset registrering.</p>
 
 <p>Prisen er højere pr. gigabyte end på et abonnement, men forskellen er mindre, end mange
-tror, hvis du køber datapakker frem for at betale løbende takst. Se vores gennemgang af
+tror, hvis du køber datapakker frem for at betale løbende takst. Se min gennemgang af
 <a href="/taletidskort/">taletidskort og hvornår de kan betale sig</a>.</p>
 
 <div class="tip">
@@ -108,7 +108,7 @@ nyhed er, at du slet ikke har brug for den.</p>
 
 <p>En brugt eller renoveret telefon fra et par år tilbage koster typisk halvdelen af en ny
 og fungerer fint til alt almindeligt brug. Køber du den kontant, undgår du både
-kreditvurderingen og en afbetaling, der løber 24-36 måneder. Se regnestykket i vores gennemgang
+kreditvurderingen og en afbetaling, der løber 24-36 måneder. Se regnestykket i min gennemgang
 af <a href="/mobilabonnement-med-telefon/">telefon på afbetaling</a>.</p>
 
 <h2>Dine rettigheder</h2>
@@ -141,7 +141,7 @@ def under100(D, t):
 
 <div class="udtag">
 <p><strong>Kort svar:</strong> Der findes {D['antal_u100']} mobilabonnementer under 100 kr.
-om måneden i vores sammenligning, og de starter ved {kr(D['min_pris'])} kr. Under 100 kr.
+om måneden i min sammenligning, og de starter ved {kr(D['min_pris'])} kr. Under 100 kr.
 får du typisk fri tale, fri sms og mellem 5 og 60 GB data uden binding. Det billigste
 abonnement med mobildata koster {kr(D['min_pris_data'])} kr. for
 {D['min_data_gb']} GB.</p>
@@ -173,7 +173,7 @@ kundeservice.</p>
 <div class="advarsel">
 <p><strong>Pas på introprisen.</strong> En stor del af abonnementerne under 100 kr. er
 kampagnepriser, der gælder i to til seks måneder. Derefter stiger de — nogle gange til
-det dobbelte. Vores tabel viser derfor <strong>gennemsnitsprisen over 12 måneder</strong>,
+det dobbelte. Min tabel viser derfor <strong>gennemsnitsprisen over 12 måneder</strong>,
 så du kan se, hvilke abonnementer der reelt er under hundrede kroner hele vejen, og hvilke
 der kun er det i starten.</p>
 </div>
@@ -217,7 +217,7 @@ almindeligt husholdningsbudget — og den tager under en time at gennemføre.</p
 </div>
 
 <p>Er nogen af punkterne i højre kolonne vigtige for dig, så betal de ekstra hundrede
-kroner. Er de ikke, betaler du for noget, du ikke bruger. Se vores gennemgang af
+kroner. Er de ikke, betaler du for noget, du ikke bruger. Se min gennemgang af
 <a href="/bedste-mobilabonnement/">hvad der gør et abonnement godt</a>.</p>
 
 <h2>Tre fælder i den billige ende</h2>
@@ -384,11 +384,11 @@ du er afsted.</p>
 
 <ul>
 <li><strong>Nogle abonnementer har slet ingen EU-data.</strong> Det gælder især i den
-billige ende. Vi markerer dem med "Ingen" i EU-kolonnen, så du kan se det, før du
+billige ende. Jeg markerer dem med "Ingen" i EU-kolonnen, så du kan se det, før du
 bestiller.</li>
 <li><strong>Loft på data.</strong> Din datamængde i EU er ofte lavere end i Danmark. Har du
 fri data herhjemme, kan du have 30 eller 50 GB i EU. Det er den enkeltoplysning, flest
-opdager for sent, og den står i EU-kolonnen i vores tabeller.</li>
+opdager for sent, og den står i EU-kolonnen i mine tabeller.</li>
 <li><strong>Midlertidigt ophold.</strong> Reglerne dækker rejser, ikke permanent brug i et
 andet land. Bor du reelt i udlandet og bruger et dansk abonnement hele året, kan udbyderen
 efter en periode opkræve tillæg.</li>
@@ -421,7 +421,7 @@ opkald og sms, mens data kører på en lokal pakke.
 </ol>
 
 <h2>Ringer du fast til udlandet fra Danmark?</h2>
-<p class="krydslink">Det er en anden situation end roaming, og priserne er andre. Vi har
+<p class="krydslink">Det er en anden situation end roaming, og priserne er andre. Jeg har
 samlet takster pr. område i guiden til
 <a href="/guides/mobilabonnement-i-udlandet/ringe-til-udlandet/">hvad det koster at ringe
 til udlandet</a>.</p>
@@ -433,7 +433,7 @@ bånd til et andet land.</p>
 <p>Når du sammenligner, så kig ikke på antallet af inkluderede minutter. Kig på tre ting:
 hvilke lande der er dækket, om dækningen gælder mobilnumre eller kun fastnet, og hvad
 minutter ud over pakken koster. To abonnementer med samme antal minutter kan være vidt
-forskellige produkter. Se <a href="/landekoder/">alle landekoder</a> og vores gennemgang af
+forskellige produkter. Se <a href="/landekoder/">alle landekoder</a> og min gennemgang af
 <a href="/mobilabonnement-med-fri-tale/">abonnementer med fri tale</a>.</p>
 
 <h2>Hvor meget data bruger du på ferien?</h2>
@@ -513,7 +513,7 @@ en ny kunde end at beholde dig.</p>
 <ol class="trin">
 <li><strong>Vælg fast pris frem for intropris</strong>
 Et abonnement til 79 kr. hele vejen er ofte billigere over et år end et til 39 kr. i tre
-måneder og 129 kr. derefter. Vores tabeller viser gennemsnittet over 12 måneder netop af
+måneder og 129 kr. derefter. Mine tabeller viser gennemsnittet over 12 måneder netop af
 den grund.</li>
 <li><strong>Sæt en påmindelse ved kampagnens udløb</strong>
 Skriv datoen i kalenderen samme dag, du bestiller. Det er det enkleste værn, der findes.</li>
