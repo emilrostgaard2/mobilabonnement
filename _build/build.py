@@ -226,7 +226,7 @@ def _vurderingsboks(v):
     return f"""
 <aside class="emils-vurdering">
   <img src="{skabelon.FORFATTER['billede']}" width="56" height="56" alt="{e(skabelon.FORFATTER['navn'])}" loading="lazy">
-  <div><h2>Min vurdering</h2>
+  <div><h2>{e(v.get('titel') or 'Min vurdering')}</h2>
   <p>{e(v['tekst'])}</p>
   <p class="ev-af"><a href="/om/emil-rostgaard/">{e(skabelon.FORFATTER['navn'])}</a>{(", " + e(vd)) if vd else ""}</p></div>
 </aside>
