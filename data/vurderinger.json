@@ -34,6 +34,16 @@
    "foer": "<h2 id=\"hvorfor-jeg-startede-telemobil\">",
    "tekst": "Årene med prisportaler har lært mig, at selskaberne konkurrerer på den pris, der står i annoncen, og ikke på den, du ender med at betale. Derfor er næsten alle tilbud bygget ens: lav pris i starten, fuld pris bagefter. Den, der regner på hele året, vinder næsten altid over den, der vælger det laveste tal.",
    "dato": "2026-11-24"
+  },
+  "/bredbaand/udbydere/hiper/": {
+   "titel": "Jeg er selv kunde",
+   "dato": "2026-12-10",
+   "tekst": "Jeg har selv internet fra Hiper og valgte det, fordi jeg synes, det er godt internet til prisen. Det giver ikke Hiper en bedre plads i mine tabeller. De er sorteret efter pris, og jeg kan få provision fra Hiper ligesom fra de andre selskaber."
+  },
+  "/udbydere/telmore/": {
+   "titel": "Jeg er selv kunde",
+   "dato": "2026-12-10",
+   "tekst": "Jeg har selv mobilabonnement hos Telmore. Det giver ikke Telmore en bedre plads i mine tabeller. De er sorteret efter pris, og jeg kan få provision fra Telmore ligesom fra de andre selskaber."
   }
  }
 }
