@@ -11,75 +11,39 @@ def fri_tale(D, t):
 
 <div class="udtag">
 <p><strong>Kort svar:</strong> Billigste mobilabonnement med fri tale koster
-{kr(D['pris_fritale'])} kr. om måneden. Fri tale dækker ubegrænsede opkald til danske
-mobil- og fastnetnumre, men <em>ikke</em> særnumre, udlandsopkald eller opkald til
-tjenester med tillægstakst. Næsten alle abonnementer over cirka 50 kr. har fri tale
-inkluderet, så i praksis handler valget om, hvor meget data du skal have ved siden af.</p>
+{kr(D['pris_fritale'])} kr. om måneden i normalpris. {D['ft_med']} af {D['ft_alle']} abonnementer i min
+sammenligning har fri tale, så valget handler mest om, hvor meget data du skal have ved siden af.
+Fri tale dækker opkald til danske mobil- og fastnetnumre, men <em>ikke</em> særnumre og opkald til
+udlandet.</p>
 </div>
 
-<h2>Hvad betyder fri tale egentlig?</h2>
+[[fritale_trin]]
 
-<p>Fri tale betyder ubegrænsede opkald fra Danmark til danske numre — både mobil og
-fastnet. Der er ingen minuttæller, og der er ingen ekstraregning, uanset hvor længe du
-taler. For langt de fleste danskere gør det spørgsmålet om taletid fuldstændig
-uinteressant, og det er en af de største forskelle på det danske marked i dag og for ti
-år siden, hvor minutpakker var normen.</p>
-
-<p>Der er dog fire ting, fri tale som regel <em>ikke</em> dækker, og de er værd at kende,
-fordi det er dem, der producerer overraskelser på regningen:</p>
-
-<table>
-<thead><tr><th>Ikke dækket</th><th>Hvad det er</th><th>Typisk pris</th></tr></thead>
-<tbody>
-<tr><td>Særnumre</td><td>Numre der starter med 90 og lignende servicenumre</td><td>Tillægstakst pr. minut</td></tr>
-<tr><td>Opkald til udlandet</td><td>Når du ringer fra Danmark til et udenlandsk nummer</td><td>Varierer voldsomt fra land til land</td></tr>
-<tr><td>Roaming uden for EU</td><td>Når du selv er uden for EU og ringer</td><td>Ofte meget høje minuttakster</td></tr>
-<tr><td>Indholdstjenester</td><td>Sms-afstemninger, donationer, parkeringsapps</td><td>Faktureres separat</td></tr>
-</tbody>
-</table>
-
-<p>Den vigtigste af dem er skellet mellem roaming og udlandsopkald, fordi de to ting
-konstant bliver blandet sammen. Roaming er, når <em>du</em> befinder dig i udlandet og
-bruger dit danske abonnement — og inden for EU er det reguleret, så det stort set virker
-som herhjemme. Udlandsopkald er, når du sidder i Danmark og ringer til et nummer i et
-andet land. Det er ikke reguleret, det er ikke inkluderet i fri tale, og priserne
-varierer med flere hundrede procent mellem selskaberne.</p>
-
-<div class="tip">
-<h3>Ringer du fast til udlandet?</h3>
-<p>Så skal du ikke lede efter fri tale — du skal lede efter et abonnement med
-inkluderede udlandsminutter til netop dit land. Specialiserede udbydere kan spare dig
-hundredvis af kroner om måneden i forhold til et almindeligt dansk abonnement med fri
-tale. Tjek altid, om landelisten dækker mobilnumre eller kun fastnet, da det ofte
-prissættes forskelligt.</p>
-</div>
+[[fritale_net]]
 
 <h2>Fri tale mod timepakker — hvornår kan det betale sig?</h2>
 
-<p>Nogle af de allerbilligste abonnementer på markedet har ikke fri tale, men en
-timepakke: 3 timer, 5 timer eller lignende. De er meget billigere, og for en del
-brugere er de reelt et bedre køb. Spørgsmålet er, hvor meget du faktisk taler.</p>
+<p>De allerbilligste abonnementer har ikke fri tale, men en timepakke med et fast antal
+timers taletid om måneden. De er billigere, og taler du kun lidt, er de et bedre køb.
+Spørgsmålet er, hvor meget du faktisk taler.</p>
 
-<p>Tre timers taletid svarer til cirka seks minutter om dagen. Det lyder af lidt, men for
-en person, der primært kommunikerer via beskeder og kun ringer ved behov, er det
-rigeligt. Fem timer svarer til ti minutter om dagen og dækker langt de fleste
-almindelige brugere.</p>
+<p>Fem timers taletid om måneden svarer til cirka ti minutter om dagen. Skriver du mest
+beskeder og ringer kun, når det er nødvendigt, er det rigeligt. Taler du dagligt med familie
+eller i arbejdstiden, er det ikke.</p>
 
 <table>
 <thead><tr><th>Du taler ca.</th><th>Vælg</th><th>Fordi</th></tr></thead>
 <tbody>
-<tr><td>Under 5 min./dag</td><td>Timepakke på 3 timer</td><td>Billigst, og du kommer ikke i nærheden af loftet</td></tr>
-<tr><td>5–10 min./dag</td><td>Timepakke på 5 timer eller fri tale</td><td>Prisforskellen er lille — vælg fri tale for ro i sindet</td></tr>
-<tr><td>Over 10 min./dag</td><td>Fri tale</td><td>Overforbrug på en timepakke koster hurtigt mere end forskellen</td></tr>
-<tr><td>Svinger meget</td><td>Fri tale</td><td>En enkelt lang samtale kan sprænge en timepakke</td></tr>
+<tr><td>Under 10 min./dag</td><td>Timepakke</td><td>Du holder dig under fem timer om måneden</td></tr>
+<tr><td>Over 10 min./dag</td><td>Fri tale</td><td>Du bruger mere end fem timer om måneden</td></tr>
+<tr><td>Svinger meget</td><td>Fri tale</td><td>En enkelt måned med lange samtaler kan sprænge en timepakke</td></tr>
 </tbody>
 </table>
 
-<p>Min generelle anbefaling er fri tale, medmindre du er sikker på, at du taler meget
-lidt. Grunden er marginalprisen: forskellen mellem en timepakke og fri tale er sjældent
-mere end 10–20 kr. om måneden, mens overforbrug på en timepakke kan koste det mangedobbelte
-på en enkelt regning. Du køber ikke minutter for de 20 kr. — du køber, at du aldrig skal
-tænke over det igen.</p>
+[[fritale_timepakker]]
+
+<p>Taler du mere, end pakken rækker til, betaler du for de ekstra minutter efter selskabets
+prisliste. Er du i tvivl om dit forbrug, så find tallet først. Det tager to minutter.</p>
 
 <h2>Sådan finder du ud af, hvor meget du taler</h2>
 
@@ -97,8 +61,8 @@ Her står det faktiske forbrug pr. afregningsperiode. Det er det tal, du skal br
 det matcher, hvordan du faktisk faktureres.</li>
 </ol>
 
-<p>Kig på tre måneder og tag den højeste. Ligger du under to timer om måneden, kan du
-roligt vælge en timepakke og spare pengene.</p>
+<p>Kig på tre måneder og tag den højeste. Ligger du klart under timepakkens loft i alle tre,
+kan du vælge timepakken og spare pengene.</p>
 
 <h2>Fri tale i EU — hvad gælder der?</h2>
 
@@ -140,53 +104,7 @@ internettet. Jeg har samlet takster pr. område i guiden til
 <a href="/guides/mobilabonnement-i-udlandet/ringe-til-udlandet/">hvad det koster
 at ringe til udlandet</a>.</p>
 
-<h2>Hvem har brug for fri tale — og hvem har ikke?</h2>
-
-<div class="kortgitter kg-2" style="margin:1.8rem 0">
-  <div class="kort">
-    <h3>Fri tale giver mening for dig der…</h3>
-    <p>Ringer dagligt i forbindelse med arbejde, har familie du taler længe med, bruger
-    telefonen frem for beskeder, eller bare ikke gider holde øje med en tæller. Også hvis
-    du er den i familien, alle ringer til.</p>
-  </div>
-  <div class="kort">
-    <h3>Du kan spare pengene hvis du…</h3>
-    <p>Primært skriver, bruger arbejdstelefon til arbejdsopkald, eller taler under to
-    timer om måneden. Så er en timepakke billigere, og forskellen er reel over et år.</p>
-  </div>
-</div>
-
-<h2>De typiske fælder ved billige abonnementer med fri tale</h2>
-
-<h3>Kampagneprisen der udløber</h3>
-<p>Det er markedets mest udbredte konstruktion: en lav pris i tre eller seks måneder,
-hvorefter den stiger kraftigt. Et abonnement til 39 kr., der bliver til 99 kr. i måned
-syv, koster i gennemsnit 69 kr. over et år. Det er ikke nødvendigvis en dårlig aftale,
-men det er en anden aftale end den, der står i annoncen. Regn altid tolv måneder ud.</p>
-
-<h3>Fri tale uden fri sms</h3>
-<p>Sjældent, men det findes. Tjek at både tale og sms er inkluderet, særligt på de
-allerbilligste abonnementer og på timepakker.</p>
-
-<h3>Særnumre og tjenester</h3>
-<p>Parkeringsapps, sms-donationer og servicenumre faktureres separat, uanset fri tale.
-Har du en måned med en uventet post på regningen, er det næsten altid her, den kommer fra.</p>
-
-<h3>Data der ikke passer</h3>
-<p>Fri tale er nemt. Data er det, folk vælger forkert. Vælg efter dit faktiske forbrug de
-seneste tre måneder — se min guide til <a href="/guides/hvor-meget-data/">hvor meget
-data du har brug for</a>.</p>
-
-<h2>Sådan skifter du til et abonnement med fri tale</h2>
-
-<p>Du bestiller hos den nye udbyder, oplyser dit nuværende nummer og krydser af, at du vil
-beholde det. Du skal ikke opsige noget selv. Nummeret flyttes typisk inden for 1–5
-hverdage, og afbrydelsen varer sjældent mere end nogle minutter.</p>
-
-<p>Det eneste, du skal undersøge før bestilling, er om du har binding eller restgæld på en
-telefon købt på afbetaling. Restgælden følger ikke med til det nye selskab og skal typisk
-indfries. Se hele fremgangsmåden i min guide til
-<a href="/guides/skift-mobilselskab/">at skifte mobilselskab</a>.</p>
+[[fritale_sms]]
 
 </section>
 """
@@ -212,50 +130,29 @@ vægter. En pendler i Vestjylland og en studerende på Nørrebro kan begge have 
 har markedets bedste abonnement — og det er to helt forskellige produkter.</p>
 
 <p>Det, jeg kan gøre, er at gøre kriterierne eksplicitte, så du selv kan se, hvor du lander.
-Jeg vurderer abonnementer på fem parametre og siger klart, hvor meget hvert af dem vejer.</p>
+Telemobil-scoren går fra 0 til 100 og er bygget af de parametre, der står i tabellen, med den vægt,
+der står ud for hver.</p>
 
-<table>
-<thead><tr><th>Parameter</th><th>Vægt</th><th>Hvad jeg ser på</th></tr></thead>
-<tbody>
-<tr><td><strong>Pris pr. GB</strong></td><td>Høj</td><td>Månedspris divideret med data. Gør abonnementer af forskellig størrelse sammenlignelige.</td></tr>
-<tr><td><strong>Vilkår</strong></td><td>Høj</td><td>Binding, oprettelse, opsigelsesvarsel og om prisen stiger efter en kampagneperiode.</td></tr>
-<tr><td><strong>Netværk</strong></td><td>Middel-høj</td><td>Hvilket af de tre danske net udbyderen kører på, og eventuelle hastighedsvilkår.</td></tr>
-<tr><td><strong>EU-data</strong></td><td>Middel</td><td>Hvor meget af datamængden du kan bruge på rejse i EU.</td></tr>
-<tr><td><strong>Gennemsigtighed</strong></td><td>Middel</td><td>Hvor let det er at finde de faktiske vilkår uden at grave.</td></tr>
-</tbody>
-</table>
+[[bedste_vaegte]]
 
-<p>Bemærk hvad der <em>ikke</em> er på listen. Jeg vægter ikke streamingtjenester som en
-generel fordel, fordi de kun er penge værd, hvis de erstatter noget, du allerede betaler
-for. Og jeg laver ikke egne hastighedsmålinger, fordi netværksejerne og de uafhængige
-måleinstitutter har adgang til datamængder, jeg ikke kan matche.</p>
+<p>Bemærk hvad der <em>ikke</em> er på listen. Mobilnettet indgår ikke i scoren, fordi det
+bedste net afhænger af din adresse. Derfor har landet og pendling deres egen række i tabellen
+nedenfor. Jeg laver heller ikke egne hastighedsmålinger. Til det henviser jeg til Teknologisk
+Instituts måling længere nede.</p>
 
 <h2>Bedste abonnement efter hvem du er</h2>
 
-<p>Den mest brugbare måde at svare på spørgsmålet er at dele brugerne op. Find den
-beskrivelse, der ligner dig mest.</p>
+<p>Den mest brugbare måde at svare på spørgsmålet er at dele brugerne op. Find det behov, der
+ligner dit mest. Hvert valg er fundet med en fast regel, som står under behovet.</p>
 
-<div class="kortgitter kg-3" style="margin:1.8rem 0">
-  <div class="kort"><h3>Bybo med almindeligt forbrug</h3>
-  <p>Alle tre net fungerer fint der, hvor du er. Vælg det billigste abonnement med
-  20–50 GB. Du får intet ud af at betale for premiumdækning.</p></div>
-  <div class="kort"><h3>Bor på landet eller ved kysten</h3>
-  <p>Her betaler netværket sig. Vælg det billigste abonnement, der kører på TDC NET,
-  frem for det billigste i alt. Forskellen mærkes i hverdagen.</p></div>
-  <div class="kort"><h3>Pendler</h3>
-  <p>Dækning i tog og bil svinger. TDC NET står historisk stærkest langs jernbanen.
-  Vælg mindst 50 GB, da du bruger data uden wi-fi hver dag.</p></div>
-  <div class="kort"><h3>Storforbruger uden fastnet</h3>
-  <p>Bruger du mobilen som hjemmets internet via hotspot, er fri data det rigtige. Se dog først, om
-  <a href="/guides/mobilabonnement-eller-bredbaand/">mobilabonnement eller bredbånd</a> er billigst for jer. Tjek
-  at hotspot er tilladt i vilkårene, og se på EU-loftet.</p></div>
-  <div class="kort"><h3>Let bruger og senior</h3>
-  <p>5–10 GB rækker langt. Til gengæld er telefonisk kundeservice ofte mere værd end de
-  40 kr., der kan spares hos en rent digital udbyder.</p></div>
-  <div class="kort"><h3>Familie med børn</h3>
-  <p>Fire separate discountabonnementer er ofte billigere end en familiepakke. Regn
-  efter. Datastop på børnenes numre betyder mere end prisen.</p></div>
-</div>
+[[bedste_efter_behov]]
+
+<p>Bor du på landet eller ved kysten, så brug rækken med TDC NET som udgangspunkt, og tjek
+dækningen på din adresse på <a href="/daekningskort/">dækningskortet</a>, før du bestiller. Er
+mobilen hjemmets internet, så se først, om
+<a href="/guides/mobilabonnement-eller-bredbaand/">mobilabonnement eller bredbånd</a> er billigst
+for jer. Skal flere i husstanden have abonnement, står regnestykket på siden om
+<a href="/mobilabonnement-til-familie/">mobilabonnement til familien</a>.</p>
 
 <h2>Er dyrere abonnementer bedre?</h2>
 
@@ -306,8 +203,8 @@ Telefonens indstillinger, seneste tre måneder, tag det højeste og læg 20 proc
 <li><strong>Afgør om netværket betyder noget for dig</strong>
 Tjek dækningskortet på din bopæl, arbejdsplads og pendlerrute. Er alle tre net grønne,
 kan du vælge frit efter pris.</li>
-<li><strong>Sortér efter pris pr. GB inden for din datakategori</strong>
-Ikke efter månedspris. Det er her, de fleste vælger forkert.</li>
+<li><strong>Sortér efter prisen over 12 måneder inden for din datakategori</strong>
+Ikke efter den viste pris. Et introtilbud på to måneder siger ikke, hvad året koster.</li>
 <li><strong>Tjek vilkårene på de to-tre bedste</strong>
 Er prisen en kampagnepris? Er der binding? Hvor meget EU-data følger med?</li>
 <li><strong>Bestil, og test i fortrydelsesperioden</strong>

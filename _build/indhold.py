@@ -17,32 +17,6 @@ def billigste_brodtekst(d):
 <p><strong>Kort svar:</strong> {d['kort_svar_billigste']}</p>
 </div>
 
-<h2>Hvad koster et mobilabonnement i Danmark i dag?</h2>
-
-<p>Det danske mobilmarked har hård konkurrence mellem tre netværksejere og et stort antal
-selskaber, der lejer sig ind på deres master. Resultatet er, at prisen for det samme produkt varierer voldsomt afhængigt
-af, hvilket brand der står på regningen — ikke af hvilken kvalitet du får.</p>
-
-<p>For at give et realistisk billede har jeg delt markedet op i fire prisniveauer. Har du
-haft det samme abonnement i flere år uden at skifte, er det værd at tjekke, hvilket niveau
-du betaler for — og hvilket du har brug for.</p>
-
-<table>
-<thead><tr><th>Niveau</th><th>Pris pr. md.</th><th>Typisk indhold</th><th>Passer til</th></tr></thead>
-<tbody>
-<tr><td><strong>Discount</strong></td><td>{kr(d['min_pris_data'])}–99 kr.</td><td>Fri tale og sms, 5–20 GB</td><td>Let bruger, wi-fi det meste af dagen</td></tr>
-<tr><td><strong>Mellem</strong></td><td>100–149 kr.</td><td>Fri tale og sms, 25–60 GB</td><td>Almindelig bruger med daglig pendling</td></tr>
-<tr><td><strong>Stor</strong></td><td>150–199 kr.</td><td>80–150 GB eller fri data</td><td>Streaming på farten, hotspot til laptop</td></tr>
-<tr><td><strong>Premium</strong></td><td>200–350 kr.</td><td>Fri data, streaming, bedste dækning</td><td>Landdistrikter, erhverv, samlet husstand</td></tr>
-</tbody>
-</table>
-
-<p>Den vigtigste erkendelse er, at niveauerne ikke afspejler kvalitetsforskelle i selve
-mobilforbindelsen. Et abonnement til {kr(d['min_pris_data'])} kr. og et til 300 kr. kan køre på
-nøjagtig det samme netværk, med den samme dækning, de samme master og den samme hastighed.
-Det, du betaler ekstra for i toppen, er tillægsydelser, kundeservice og i visse tilfælde
-adgang til TDC NET — ikke bedre mobilnet i sig selv.</p>
-
 <h2>Sådan finder du det billigste mobilabonnement, der passer til dig</h2>
 
 <p>Det billigste abonnement på markedet er sjældent det billigste abonnement <em>for dig</em>.
@@ -87,56 +61,14 @@ bruges som hotspot. Med datastop kan regningen ganske enkelt ikke løbe løbsk. 
 under et minut at aktivere, og mange glemmer det.</p>
 </div>
 
-<h2>De tre netværk — og hvorfor de afgør, hvad du bør betale</h2>
+<h2>Samme net, lavere pris</h2>
 
-<p>Der findes kun tre mobilnetværk i Danmark: TDC NET, TN-Network (Telenor og Norlys) og 3. Alle andre selskaber
-lejer sig ind på et af dem. Det betyder, at et discountselskab bruger de samme master som
-et premiumselskab, og at spørgsmålet aldrig er, om nettet er "rigtigt" — kun hvilket net
-udbyderen lejer sig ind på, og på hvilke vilkår.</p>
-
-<table>
-<thead><tr><th>Netværk</th><th>Styrke</th><th>Svaghed</th><th>Kendte brands på nettet</th></tr></thead>
-<tbody>
-<tr><td><strong>TDC NET</strong></td><td>Bedst i Teknologisk Instituts målinger (bestilt af TDC NET). Typisk stærkest i landdistrikter, sommerhusområder, tog og indendørs.</td><td>Brands på nettet ligger typisk højere i pris.</td><td>YouSee, Telmore</td></tr>
-<tr><td><strong>TN-Network (Telenor/Norlys)</strong></td><td>Bred dækning og stærk balance mellem pris og kvalitet.</td><td>Enkelte huller i tyndt befolkede områder.</td><td>CBB Mobil</td></tr>
-<tr><td><strong>3</strong></td><td>Høje hastigheder og stor kapacitet i byerne. Tidligt ude med 5G.</td><td>Mere varierende i landdistrikter og langs kysten.</td><td>Oister</td></tr>
-</tbody>
-</table>
-
-<p>Der er en detalje, som få sammenligningssider nævner, men som er værd at kende. Nogle
-aftaler mellem netværksejere og de selskaber, der lejer sig ind, indeholder begrænsninger
-— for eksempel et loft over hastigheden eller lavere prioritet, når nettet er belastet i
-myldretiden. Det er ikke svindel, og det mærkes sjældent i praksis for almindelig brug,
-men det er forklaringen på, at to abonnementer på "samme net" ikke altid opfører sig ens.
-Står der ikke noget om det i vilkårene, kan du regne med fuld hastighed.</p>
-
-<div class="advarsel">
-<p><strong>Vær opmærksom:</strong> Netværksaftaler ændrer sig. Et selskab kan skifte fra ét
-net til et andet, og det sker uden større opmærksomhed. Tjek altid netværksangivelsen på
-udbyderens egen side, hvis dækning er det vigtigste for dig — mine oplysninger opdateres
-løbende, men udbyderen er altid den primære kilde.</p>
-</div>
-
-<h2>Billigst efter hvor meget data du bruger</h2>
-
-<p>Nedenfor har jeg delt markedet op efter, hvad folk rent faktisk søger efter. Tallene er
-de laveste, jeg har fundet i hver kategori på tværs af alle udbydere i min sammenligning.</p>
-
-<table>
-<thead><tr><th>Behov</th><th>Datamængde</th><th>Billigste pris fundet</th><th>Hvem passer det til</th></tr></thead>
-<tbody>
-<tr><td>Minimal bruger</td><td>Op til 10 GB</td><td>fra {kr(d['pris_lille'])} kr.</td><td>Wi-fi hjemme og på arbejde, lidt musik i bilen</td></tr>
-<tr><td>Almindelig bruger</td><td>15–30 GB</td><td>fra {kr(d['pris_mellem'])} kr.</td><td>Sociale medier, podcasts, navigation, lidt video</td></tr>
-<tr><td>Storforbruger</td><td>50–100 GB</td><td>fra {kr(d['pris_stor'])} kr.</td><td>Video på farten, hotspot til laptop, pendling</td></tr>
-<tr><td>Ubegrænset</td><td>Fri data</td><td>fra {kr(d['pris_fri'])} kr.</td><td>Ingen wi-fi hjemme, streaming hele dagen, deling</td></tr>
-</tbody>
-</table>
-
-<p>Læg mærke til springet mellem kategorierne. Fra den mindste til den mellemste kategori
-er prisforskellen typisk 20–30 kr. om måneden, mens datamængden tredobles. Det er
-grunden til, at jeg sjældent anbefaler det allermindste abonnement til andre end dem, der
-virkelig kun bruger telefonen til opkald. For en tyver mere får du så meget mere plads, at
-risikoen for overforbrug forsvinder helt.</p>
+<p>Der er tre mobilnet i Danmark: TDC NET, TN-Network (Telenor og Norlys) og 3. Alle selskaber i
+sammenligningen bruger et af dem, så et billigt abonnement kan køre på de samme master som et dyrt.
+Derfor er første skridt at finde ud af, hvilke net der dækker hos dig, og så tage det billigste
+abonnement på et af dem. Hvilket selskab der bruger hvilket net, står under
+<a href="/netvaerk/">mobilnet i Danmark</a>, og dækningen på din adresse kan du slå op på
+<a href="/daekningskort/">dækningskortet</a>.</p>
 
 <h2>De skjulte omkostninger, folk overser</h2>
 
@@ -158,83 +90,13 @@ udbyderens side før bestilling.</p>
 blive dyrt overraskende hurtigt. Slå datastop til. Har du børn på abonnementet, er det ikke
 til diskussion.</p>
 
-<h3>Brug uden for EU</h3>
-<p>Inden for EU gælder roamingreglerne, og dit danske abonnement virker som herhjemme
-inden for de grænser, der står i vilkårene. Uden for EU — herunder Storbritannien, Schweiz,
-Tyrkiet og USA — gælder helt andre takster, og det er her, de virkelig store regninger
-opstår. Skal du rejse, så tjek altid taksterne for netop det land, og overvej at slå
-dataroaming fra og bruge et lokalt eSIM i stedet.</p>
+<h2>Når du har fundet det billigste</h2>
 
-<h2>Hvilket abonnement passer til din situation?</h2>
-
-<div class="kortgitter kg-2" style="margin:1.8rem 0">
-  <div class="kort">
-    <h3>Studerende</h3>
-    <p>Du er meget på farten, streamer musik og video, og har sjældent wi-fi mellem
-    forelæsninger. Gå efter 30–50 GB til under 130 kr. uden binding, så du kan skifte, når
-    du flytter. Undgå lange bindinger på telefonabonnement med afdrag.</p>
-  </div>
-  <div class="kort">
-    <h3>Familie med børn</h3>
-    <p>Flere abonnementer hos samme udbyder giver ofte rabat, men regn efter — fire
-    separate discountabonnementer er tit billigere end en familiepakke. Datastop på
-    børnenes numre er vigtigere end prisen.</p>
-  </div>
-  <div class="kort">
-    <h3>Pendler</h3>
-    <p>Du bruger telefonen i tog og bil dagligt, hvor dækningen svinger. Her betaler
-    netværket sig: TDC NET havde den højeste andel fejlfri oplevelse i Teknologisk
-    Instituts måling 2026, som også omfattede kørsel (målingen er bestilt af TDC NET).
-    Vælg 50 GB eller derover.</p>
-  </div>
-  <div class="kort">
-    <h3>Senior eller let bruger</h3>
-    <p>Ringer, sender sms, bruger lidt internet. 5–10 GB rækker langt. Til gengæld er
-    telefonisk kundeservice ofte mere værd end de 40 kr., der kan spares hos en rent
-    digital udbyder.</p>
-  </div>
-  <div class="kort">
-    <h3>Dig med familie i udlandet</h3>
-    <p>Ringer du fast til udlandet fra Danmark, er det ikke roaming — det er
-    udlandsopkald, og prisen varierer enormt. Specialiserede udbydere kan spare dig
-    hundredvis af kroner om måneden. Tjek at netop dit land og nummertype er med.</p>
-  </div>
-  <div class="kort">
-    <h3>Hjemmearbejdende uden fastnet</h3>
-    <p>Bruger du mobilen som hotspot til laptop, skal du op i fri data eller mindst 100 GB.
-    Regn med at et hotspot-tungt hjemmekontor sagtens kan bruge 150 GB om måneden. Så meget, at
-    <a href="/guides/mobilt-bredbaand/">mobilt bredbånd med egen router</a> er værd at regne på.</p>
-  </div>
-</div>
-
-<h2>Sådan skifter du mobilselskab — trin for trin</h2>
-
-<p>At skifte mobilselskab i Danmark er blandt de nemmeste forbrugerhandlinger, der findes.
-Det er lovmæssigt sikret, at du kan tage dit nummer med, og hele processen håndteres af den
-nye udbyder.</p>
-
-<ol class="trin">
-<li><strong>Bestil hos den nye udbyder</strong>
-Du oplyser dit nuværende mobilnummer og angiver, at du vil beholde det. Du skal ikke
-kontakte dit gamle selskab overhovedet.</li>
-<li><strong>Vent på simkort eller aktivér eSIM</strong>
-Fysisk simkort tager typisk 1–3 hverdage med posten. Vælger du eSIM, får du en kode med
-det samme og kan være i gang inden for få minutter.</li>
-<li><strong>Nummeret flyttes</strong>
-Flytningen sker normalt inden for få hverdage. Selve overgangen tager sjældent mere end
-nogle minutter, og du får typisk besked om, hvornår det sker.</li>
-<li><strong>Din gamle aftale lukkes automatisk</strong>
-Den gamle udbyder afslutter abonnementet, når nummeret er flyttet. Vær opmærksom på
-eventuel binding eller restgæld på en telefon, købt på afbetaling — det følger ikke med.</li>
-</ol>
-
-<div class="tip">
-<h3>Har du binding?</h3>
-<p>Har du købt telefon på afbetaling, hænger den ofte sammen med abonnementet. Du kan
-stadig skifte, men du skal typisk indfri restgælden på telefonen. Ring til dit nuværende
-selskab og bed om at få oplyst restgæld og bindingsperiode, før du bestiller nyt. Det
-tager fem minutter og forhindrer en ubehagelig slutregning.</p>
-</div>
+<p>Du skal ikke selv opsige dit gamle abonnement. Bestil hos det nye selskab, oplys dit nummer, så
+flytter de det for dig. Hele forløbet står i guiden til at
+<a href="/guides/skift-mobilselskab/">skifte mobilselskab</a>. Er det billigste ikke det rigtige for
+dig, fordi du har brug for et bestemt net, mere EU-data eller streaming, så se
+<a href="/bedste-mobilabonnement/">bedste mobilabonnement efter behov</a>.</p>
 
 <h2>Min metode</h2>
 
@@ -245,9 +107,9 @@ er fremkommet. Derfor lægger jeg metoden åbent frem.</p>
 <li><strong>Datagrundlag.</strong> Priserne hentes automatisk fra udbydernes egne datafeeds
 to gange i døgnet. Vilkår som fair use og kundeservice kontrollerer jeg selv på selskabernes
 sider. Jeg regner på hele året, så både intropris og normalpris tæller med.</li>
-<li><strong>Sortering.</strong> Alle tabeller sorteres som udgangspunkt efter laveste
-månedspris. Provision påvirker ikke rækkefølgen, og udbydere kan ikke købe sig til en
-placering.</li>
+<li><strong>Sortering.</strong> Prislisten sorteres efter prisen i snit over de første
+12 måneder, hvor intropris, normalpris og oprettelse er regnet med. Provision påvirker ikke
+rækkefølgen, og udbydere kan ikke købe sig til en placering.</li>
 <li><strong>Pris pr. GB</strong> beregnes som månedspris divideret med inkluderet
 datamængde. Abonnementer med fri data indgår ikke i den beregning, da tallet ikke er
 meningsfuldt.</li>
@@ -274,117 +136,49 @@ def fridata_brodtekst(d):
 <section class="sektion baand-smal artikel">
 
 <div class="udtag">
-<p><strong>Kort svar:</strong> Mobilabonnement med fri data koster fra
-{kr(d['pris_fri'])} kr. om måneden i Danmark. Men "fri data" er ikke altid helt frit —
-de fleste abonnementer har begrænsninger på brug i udlandet, og nogle har vilkår om
-rimeligt forbrug. For de fleste danskere er 50–100 GB både billigere og rigeligt.</p>
+<p><strong>Kort svar:</strong> {d['fri_kort_svar']}</p>
 </div>
 
-<h2>Har du overhovedet brug for fri data?</h2>
+[[tabel_fri_foerste_aar]]
 
-<p>Det korte svar er: sandsynligvis ikke. Fri data er markedets bedste eksempel på et
-produkt, folk køber af tryghed frem for behov. Langt de fleste danskere bruger under
-30 GB om måneden, og selv storforbrugere lander sjældent over 100 GB. Betaler du for fri
-data og bruger 25 GB, betaler du typisk 70–100 kr. om måneden for ingenting — knap
-1.000 kr. om året.</p>
+<h2>Fri data i Danmark, loft i EU</h2>
+<p>Fri data gælder kun i Danmark. Så snart du krydser grænsen, gælder det loft, der står i
+kolonnen EU-data i tabellen ovenfor. Tallet kommer fra selskabernes egne prisfeeds og er den
+mængde, du kan bruge i EU og EØS uden ekstra betaling.</p>
+<p>Rejser du flere gange om året, er EU-loftet lige så vigtigt som prisen. To abonnementer med
+fri data kan ligge tæt i pris og alligevel have vidt forskellig EU-data. Hvad der sker, når
+EU-data er brugt op, står i selskabets vilkår og ikke i mine data, så tjek det, før du rejser.
+Reglerne for roaming og for lande uden for EU står i
+<a href="/guides/mobilabonnement-i-udlandet/">guiden til mobilabonnement i udlandet</a>.</p>
 
-<p>Der er dog fire situationer, hvor fri data reelt er det rigtige valg, og hvor jeg
-anbefaler det uden forbehold:</p>
+[[fri_merpris]]
+
+<h2>Har du brug for fri data?</h2>
+
+<p>Tag dit højeste dataforbrug de seneste seks måneder, og læg 30 procent til. Er tallet
+under {d['fri_bev']} GB, findes der i dag et abonnement med fast datamængde, som er billigere end
+det billigste med fri data. Forbruget står i telefonens indstillinger under mobildata og i dit
+selskabs app.</p>
+
+<p>Fri data er det rigtige valg i fire situationer:</p>
 
 <ul>
-<li><strong>Du har ikke fastnetinternet.</strong> Bruger du mobilen som eneste
-internetforbindelse i hjemmet via hotspot, ryger forbruget hurtigt over 150 GB.</li>
-<li><strong>Du deler forbindelsen.</strong> Hotspot til laptop, tablet og eventuelt
-familiemedlemmer får forbruget til at eksplodere.</li>
-<li><strong>Du streamer video på farten dagligt.</strong> En time video i høj kvalitet
-kan koste flere gigabyte. Ser du to timer om dagen i toget, er 100 GB hurtigt brugt.</li>
-<li><strong>Dit forbrug svinger voldsomt.</strong> Har du måneder med 20 GB og måneder
-med 120 GB, er fri data ofte billigere end at betale for overforbrug i spidsmånederne.</li>
+<li><strong>Du har ikke fast internet derhjemme.</strong> Er mobilen husstandens eneste
+forbindelse, kommer du ikke uden om det.</li>
+<li><strong>Du deler forbindelsen hver dag.</strong> Hotspot til computer og tablet bruger langt
+mere data end telefonen selv.</li>
+<li><strong>Du ser video uden for wi-fi hver dag.</strong> Video er det eneste, der for alvor
+bruger data. Se tabellen længere nede.</li>
+<li><strong>Dit forbrug svinger meget.</strong> Har du måneder med lavt forbrug og måneder langt
+over din pakke, slipper du for at købe ekstra data.</li>
 </ul>
-
-<h2>Hvad "fri data" betyder i praksis</h2>
-
-<p>Der er tre ting, du skal læse efter i vilkårene, før du bestiller et abonnement med
-fri data. De er sjældent skjulte, men de står heller ikke med store bogstaver.</p>
-
-<table>
-<thead><tr><th>Begrænsning</th><th>Hvad det betyder</th><th>Hvornår det rammer dig</th></tr></thead>
-<tbody>
-<tr><td>Loft i EU</td><td>Fri data gælder i Danmark. I EU er der typisk et loft i gigabyte.</td><td>På ferie eller ved længere ophold i udlandet</td></tr>
-<tr><td>Rimeligt forbrug</td><td>Vilkår mod ekstremt eller erhvervsmæssigt forbrug.</td><td>Ved forbrug langt over det normale, fx flere hundrede GB</td></tr>
-<tr><td>Hastighed</td><td>Nogle abonnementer har hastighedsloft eller lavere prioritet i myldretid.</td><td>Ved streaming i høj opløsning på belastede tidspunkter</td></tr>
-</tbody>
-</table>
-
-<p>Bemærk især EU-loftet. Det er den begrænsning, flest støder ind i, fordi den rammer
-netop når man er på ferie og bruger telefonen til kort, oversættelse og billeder. Et
-abonnement med fri data i Danmark, men 30 GB i EU, er stadig et fremragende produkt — du
-skal bare vide det på forhånd.</p>
-
-<div class="tip">
-<h3>Regn det efter, før du vælger fri data</h3>
-<p>Tag dit højeste dataforbrug de seneste seks måneder. Læg 30 procent til. Er tallet
-under {d['fri_bev']} GB, findes der i dag et abonnement med fast datamængde, der er billigere
-end den billigste fri data. Er tallet over, eller er mobilen husstandens eneste
-internetforbindelse, så vælg fri data.</p>
-</div>
-
-<h2>Fri data mod stort abonnement — hvad kan bedst betale sig?</h2>
-
-<p>Lad os regne på det med konkrete tal fra min sammenligning. Et abonnement med fri
-data koster fra {kr(d['pris_fri'])} kr. Et abonnement med 100 GB koster fra
-{kr(d['pris_stor'])} kr. Forskellen er {kr(max(0, d['pris_fri'] - d['pris_stor']))} kr. om
-måneden, altså {kr(max(0, d['pris_fri'] - d['pris_stor']) * 12)} kr. om året.</p>
-
-<p>Spørgsmålet er derfor ikke, om fri data er dyrere — det er, om du overskrider 100 GB
-ofte nok til, at det kan betale sig. Overskrider du i to måneder om året, er det stort set
-altid billigere at have det store abonnement og acceptere en enkelt ekstra regning eller
-en periode med nedsat hastighed. Overskrider du hver måned, er fri data det rigtige.</p>
-
-<h2>Fri data i Danmark — men aldrig i udlandet</h2>
-<p>Det er den vigtigste forskel mellem abonnementerne, og den står sjældent
-tydeligt: fri data gælder kun i Danmark. Så snart du krydser grænsen, gælder et
-loft, og loftet svinger fra 20 til 50 GB mellem selskaberne.</p>
-
-[[tabel_fri_data_eu]]
-
-<p>Rejser du fast, er EU-loftet vigtigere end alt andet på siden. Læs mere om
-roaming og hvad der gælder uden for EU i
-<a href="/guides/mobilabonnement-i-udlandet/">guiden til mobilabonnement i
-udlandet</a>.</p>
-
-<h2>Fair use — hvad "ubegrænset" faktisk betyder</h2>
-<p>Stort set alle abonnementer med fri data indeholder en klausul om rimeligt
-forbrug. Den er lovlig, den står i vilkårene, og den bliver sjældent brugt — men
-den findes, og det er værd at vide hvorfor.</p>
-<p>Klausulen giver selskabet ret til at gribe ind ved forbrug, der ligger langt
-over det normale. I praksis rammer den to ting: brug af abonnementet som
-erstatning for bredbånd i en husstand, og videresalg eller deling med mange
-personer.</p>
-<h3>Det du skal kigge efter i vilkårene</h3>
-<ol class="nummerliste">
-  <li><strong>Er der et konkret loft nævnt?</strong> Nogle selskaber skriver et
-  tal — for eksempel 1.000 GB — hvorefter hastigheden sættes ned. Andre skriver
-  kun "rimeligt forbrug" uden tal.</li>
-  <li><strong>Hvad sker der, hvis grænsen nås?</strong> Nedsat hastighed er
-  almindeligt. Spærring eller opsigelse er sjældnere, men forekommer.</li>
-  <li><strong>Er hotspot tilladt?</strong> De fleste tillader det. Enkelte
-  begrænser det eller undtager det fra fri data.</li>
-  <li><strong>Er der en hastighedsbegrænsning fra start?</strong> Nogle
-  lavprisabonnementer med fri data har et loft på for eksempel 10 Mbit/s. Det er
-  rigeligt til video, men mærkbart ved store filer.</li>
-</ol>
-<p>Bruger du under 200 GB om måneden, kommer du aldrig i nærheden. Skal
-abonnementet erstatte fast internet i en husstand, er det derimod værd at læse
-vilkårene ord for ord — se
-<a href="/guides/mobilt-bredbaand/">guiden til mobilt bredbånd</a>.</p>
 
 [[gruppe_prisudvikling_fri]]
 
 <h2>Hvad bruger man egentlig data på?</h2>
 
 <p>Det er svært at vurdere sit behov uden at vide, hvad tingene koster. Her er
-tommelfingertal for typisk forbrug pr. time — de svinger med kvalitet og app, men giver
+tommelfingertal for typisk forbrug pr. time. De svinger med kvalitet og app, men giver
 et brugbart udgangspunkt.</p>
 
 <table>
@@ -399,15 +193,13 @@ et brugbart udgangspunkt.</p>
 </tbody>
 </table>
 
-<p>Det springende punkt er video. Alt andet end video er stort set gratis i den store
-sammenhæng. Er du i tvivl om, hvorvidt du har brug for fri data, handler spørgsmålet reelt
-kun om, hvor mange timers video du ser uden for wi-fi.</p>
+<p>Video afgør regnestykket. Resten fylder så lidt, at spørgsmålet om fri data reelt kun er,
+hvor mange timers video du ser uden for wi-fi.</p>
 
 <div class="advarsel">
 <p><strong>Et konkret sparetip:</strong> Slå automatisk afspilning af video fra i dine
-sociale medier, og sæt streamingtjenester til kun at hente i høj kvalitet på wi-fi. De to
-indstillinger halverer typisk dataforbruget og kan i praksis rykke dig ned i en billigere
-abonnementskategori.</p>
+sociale medier, og sæt streamingtjenester til kun at hente i høj kvalitet på wi-fi. Det sænker
+forbruget og kan rykke dig ned i en billigere abonnementskategori.</p>
 </div>
 
 </section>
