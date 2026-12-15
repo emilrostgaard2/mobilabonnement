@@ -4501,13 +4501,13 @@ def forside_internet():
 
 def byg_forside():
     sti = "/"
-    titel = med_maaned(f"Sammenlign mobilabonnementer — fra {D['min_normalpris']} kr./md.")
+    titel = f"Sammenlign mobilabonnementer fra {D['antal_udbydere']} danske selskaber"
     besk = (f"Sammenlign {D['antal']} mobilabonnementer fra {D['antal_udbydere']} udbydere. "
             f"Normalpris fra {D['min_normalpris']} kr./md. Jeg viser intropris, normalpris og snitpris over 12 mdr."
             )
     if BB:
-        besk = (f"Sammenlign {D['antal']} mobilabonnementer fra {D['antal_udbydere']} udbydere, fra "
-                f"{D['min_normalpris']} kr./md. Jeg regner på hele det første år. Sammenlign også internet og bredbånd.")
+        besk = (f"Sammenlign mobilabonnementer fra {D['antal_udbydere']} danske selskaber side om side. Se det billigste hos "
+                "hvert selskab regnet på hele det første år, og find det, der passer til dit forbrug.")
 
     faq = [
         {"sp": "Hvordan sammenligner jeg mobilabonnementer bedst?",
@@ -4715,8 +4715,8 @@ def byg_billigste():
 
 def byg_fridata():
     sti = "/mobilabonnement-med-fri-data/"
-    titel = med_maaned(f"Mobilabonnement med fri data{fra(D['pris_fri'], ' — fra ')}")
-    besk = (f"Alle {len(fri)} mobilabonnementer med fri data." + fra(D['pris_fri'], " Priser fra ") + " "
+    titel = med_maaned(f"Mobilabonnement med fri data: alle {len(fri)} sammenlignet")
+    besk = (f"Alle {len(fri)} mobilabonnementer med fri data fra {len({a['udbyder'] for a in fri})} selskaber. "
             "Se prisen for det første år, EU-data, fair use-grænser og hvad fri data koster ekstra.")
     krumme = [("/", "Forside"), (None, "Fri data")]
     # Kun abonnementer med fri data. De store pakker med fast datamængde står på
@@ -9265,17 +9265,17 @@ Streamer du mest, mærker du ikke forskellen.</p>""",
 
 BB_SEO = {
     "fiber": {"kw": "fibernet", "h1": "Billigste fibernet",
-              "titel": "Billigste fibernet: priser fra {q} kr./md. – {n} tilbud",
+              "titel": "Billigste fibernet: {n} tilbud fra {s} selskaber",
               "besk": "Billigste fibernet i {m} {a}: {n} tilbud fra {s} selskaber sorteret efter "
-                      "reel pris det første år. Fra {q} kr./md. i snit, startpris {p} kr. Se pris pr. hastighed."},
+                      "reel pris det første år. Se pris pr. hastighed og upload."},
     "5g": {"kw": "5G-internet", "h1": "Billigste 5G-internet",
-           "titel": "Billigste 5G-internet: priser fra {q} kr./md. – {n} tilbud",
+           "titel": "Billigste 5G-internet: {n} tilbud med net og hastighed",
            "besk": "Billigste 5G-internet i {m} {a}: {n} tilbud fra {s} selskaber med net, "
-                   "hastighed og reel årspris. Fra {q} kr./md. i snit, startpris {p} kr."},
+                   "hastighed og reel årspris. Se hvilket mobilnet hvert selskab bruger."},
     "coax": {"kw": "kabel-internet", "h1": "Billigste kabel-internet",
-             "titel": "Billigste kabel-internet: priser fra {q} kr./md.",
+             "titel": "Billigste kabel-internet: {n} tilbud via tv-stikket",
              "besk": "Billigste internet via kabel-tv-stik i {m} {a}: {n} coax-tilbud sorteret "
-                     "efter reel pris det første år. Fra {q} kr./md. i snit, startpris {p} kr."},
+                     "efter reel pris det første år. Se upload og forskellen til fiber."},
 }
 
 
@@ -10724,7 +10724,7 @@ Internet priser, {e(hentet)}.</em> Flere datasæt ligger under <a href="/aabne-d
                "og skift eller forhandl, når tilbuddet udløber."},
     ]
 
-    titel = f"Internet priser: fra {kr(min(aarv))} kr./md., typisk {kr(med_aar)} kr."
+    titel = "Internet priser: hvad koster internet om måneden?"
     beskrivelse = (f"Internet koster typisk {kr(med_aar)} kr./md. det første år og {kr(med_norm)} kr. "
                    f"derefter. Se priser på {n} abonnementer med fiber, kabel og 5G fra {selskaber} selskaber.")
     feed_iso = (BREDBAAND.get("hentet") or ISO)[:10]
@@ -13705,8 +13705,8 @@ sparer flere hundrede kroner om året i forhold til en stor pakke.</p>
 
     skriv("/mobilabonnement-med-lydbog/", shell(
         sti="/mobilabonnement-med-lydbog/",
-        titel=("Mobilabonnement med lydbog"
-               + (f" — fra {kr(fra)} kr./md." if med else " — sådan lytter du billigst")),
+        titel=("Mobilabonnement med lydbog: hvem har det inkluderet?" if med
+               else "Mobilabonnement med lydbog: sådan lytter du billigst"),
         beskrivelse="Lydbøger fylder 0,03 GB i timen — hundrede gange mindre end video. "
                     "Se hvilke abonnementer der har lydbog med, og hvor lidt data du "
                     "reelt har brug for.",
@@ -21181,7 +21181,7 @@ kategori. <a href="/guides/hvor-meget-data/">Se hele guiden til dataforbrug</a>.
     byg_niche(
         "/mobilabonnement-uden-binding/", "Uden binding",
         "Mobilabonnement uden binding",
-        f"Mobilabonnement uden binding — priser fra {min(a['pris'] for a in ubinding)} kr./md.",
+        "Mobilabonnement uden binding: regler, varsel og priser",
         "Se det billigste mobilabonnement uden binding i hver datastørrelse, hvad loven siger om binding, "
         "og hvor binding stadig findes. Skift, når du vil.",
         (f"{'Alle ' + str(len(ubinding)) if len(ubinding) == D['antal'] else str(len(ubinding)) + ' af ' + str(D['antal'])} "
@@ -21266,10 +21266,9 @@ den nye udbyder og oplys dit nummer — så håndterer de opsigelsen automatisk.
         foer_tabel=('<section class="sektion baand" style="padding-bottom:0"><p style="margin:0">Her står abonnementer med fri tale og en '
                     'fast datamængde. Vil du også have fri data, står de på siden om '
                     '<a href="/mobilabonnement-med-fri-data/">mobilabonnement med fri data</a>.</p></section>'),
-        titel=med_maaned(f"Mobilabonnement med fri tale{fra(D['pris_fritale'], ' — fra ')}"),
-        besk=("Sammenlign mobilabonnementer med fri tale."
-              + fra(D['pris_fritale'], " Priser fra ")
-              + " Se hvad fri tale dækker — og hvad det ikke gør."),
+        titel=med_maaned(f"Mobilabonnement med fri tale: {len(fritale)} sammenlignet"),
+        besk=(f"Sammenlign {len(fritale)} mobilabonnementer med fri tale. Se det billigste i hver datastørrelse "
+              "og på hvert mobilnet, og hvad fri tale ikke dækker."),
         intro=(f"Alle {len(fritale)} abonnementer her har ubegrænsede opkald til danske numre og en fast datamængde. "
                f"Normalprisen starter ved {D['pris_fritale']} kr. om måneden — introtilbud kan være lavere."),
         udvalg=fritale, tekstfunktion=lambda D_, t_: sider.fri_tale({**D_, **fritale_tal()}, t_),
@@ -21413,9 +21412,9 @@ den nye udbyder og oplys dit nummer — så håndterer de opsigelsen automatisk.
         forvalg={"ekstra": ["streaming"]},
         billede="med-streaming", spejlvend=False,
         h1="Mobilabonnement med streaming inkluderet",
-        titel=med_maaned(f"Mobilabonnement med streaming{fra(D['pris_streaming'])}"),
-        besk=("Sammenlign mobilabonnementer med streaming inkluderet." + fra(D['pris_streaming'], " Fra ", "") + " "
-              "kr./md. Se regnestykket, der afgør om det kan betale sig for dig."),
+        titel="Mobilabonnement med streaming: betaler det sig?",
+        besk=("Se hvilke mobilabonnementer der har streaming inkluderet, og regnestykket, der afgør, "
+              "om det er billigere end at tegne tjenesten selv."),
         intro=("Abonnementer hvor streamingtjenester indgår i prisen. Regn efter, hvad du "
                "betaler for de samme tjenester i dag."),
         udvalg=stream, tekstfunktion=sider2.streaming,
@@ -21455,7 +21454,7 @@ den nye udbyder og oplys dit nummer — så håndterer de opsigelsen automatisk.
         sti="/mobilabonnement-til-boern/", etiket="Til børn",
         billede="til-boern", spejlvend=True,
         h1="Mobilabonnement til børn",
-        titel=f"Mobilabonnement til børn — trygt{fra(D['pris_boern'], ' og fra ')}",
+        titel="Mobilabonnement til børn: datastop, spærringer og pris",
         besk=("Find et trygt mobilabonnement til dit barn. Se hvordan du sikrer mod store "
               "regninger med datastop, spærringer og det rigtige valg af abonnementstype."),
         intro=("Det billigste abonnement med højst 15 GB hos hvert selskab, så du kan vælge det selskab, "
@@ -21494,7 +21493,7 @@ den nye udbyder og oplys dit nummer — så håndterer de opsigelsen automatisk.
         forvalg={"ekstra": ["esim"]},
         billede="med-esim", spejlvend=False,
         h1="Mobilabonnement med eSIM",
-        titel=f"Mobilabonnement med eSIM — klar samme dag{fra(D['pris_esim'], ', fra ', ' kr.')}",
+        titel="Mobilabonnement med eSIM: klar samme dag uden simkort",
         besk=("Sammenlign mobilabonnementer med eSIM. Aktivér med en QR-kode og vær i gang "
               "på få minutter i stedet for at vente på et fysisk simkort."),
         intro=("Alle abonnementer her kan leveres som eSIM. Du får en QR-kode og kan være i "
@@ -21560,7 +21559,7 @@ hjemmet</a>.</p>
         byg_kategori(
             sti="/mobilabonnement-med-5g/", etiket="Med 5G",
             h1="Mobilabonnement med 5G",
-            titel=med_maaned(f"Mobilabonnement med 5G{fra(min(a['pris'] for a in femg_udvalg))}"),
+            titel="Mobilabonnement med 5G: hvem har det, og hvad koster det?",
             besk=(f"Sammenlign {len(femg_udvalg)} mobilabonnementer med 5G på pris og data. "
                   "Se om 5G koster ekstra, og hvornår du faktisk mærker forskellen."),
             intro="Alle abonnementer her har 5G inkluderet.",
@@ -21997,7 +21996,7 @@ hjemmet</a>.</p>
         sti="/mobilabonnement-under-100-kr/", etiket="Under 100 kr.",
         billede="under-100-kr", spejlvend=False,
         h1="Mobilabonnement under 100 kr. om måneden",
-        titel=f"Mobilabonnement under 100 kr. — {len(u100)} valg fra {D['min_normalpris']} kr.",
+        titel=f"Mobilabonnement under 100 kr.: alle {len(u100)} valg samlet",
         besk=(f"Se alle {len(u100)} mobilabonnementer under 100 kr./md. Sorteret efter den "
               "reelle pris over 12 måneder, så introtilbud ikke skjuler normalprisen."),
         intro=(f"{_antal_ab(len(u100))} under hundrede kroner. Sorteret efter gennemsnitspris "
@@ -22211,10 +22210,9 @@ hjemmet</a>.</p>
         sti="/mobilabonnement-med-musik/", etiket="Med musik",
         billede="med-musik", spejlvend=True,
         h1="Mobilabonnement med musik inkluderet",
-        titel=f"Mobilabonnement med musik{fra(D['pris_musik'])}",
-        besk=("Sammenlign mobilabonnementer med musik, podcast og lydbøger inkluderet."
-              + fra(D['pris_musik'], " Fra ", " kr./md.")
-              + " Musik fylder næsten ingen data."),
+        titel="Mobilabonnement med musik: hvilke har musik med?",
+        besk=("Se hvilke mobilabonnementer der har en musiktjeneste inkluderet, hvad tjenesten koster "
+              "alene, og hvor lidt data musik bruger."),
         intro=("Abonnementer med musik-, podcast- eller lydbogstjeneste. Lyd fylder langt "
                "mindre data end video, så du behøver ikke et stort abonnement."),
         udvalg=musikudvalg, tekstfunktion=sider3.musik,
@@ -22253,13 +22251,13 @@ hjemmet</a>.</p>
         sti="/mobilabonnement-til-aeldre/", etiket="Til ældre",
         billede="til-aeldre", spejlvend=False,
         h1="Mobilabonnement til ældre",
-        titel=f"Mobilabonnement til ældre — trygt{fra(D['pris_aeldre'], ' og fra ')}",
+        titel="Mobilabonnement til ældre: fri tale og hjælp på telefon",
         besk=("Find et trygt mobilabonnement til en ældre bruger. Jeg forklarer hvorfor "
               "billigst sjældent er bedst her, og hvordan du undgår overraskelser på regningen."),
         intro=("Abonnementer med fri tale og højst 30 GB fra selskaber med telefonisk kundeservice. "
                "Selskaber, man kun kan kontakte via chat eller mail, er ikke med her."),
         udvalg=aeldreudvalg, tekstfunktion=sider3.aeldre,
-        chips=[("Fra", f"{D['pris_aeldre']} kr."), ("112", "virker altid"), ("Uden", "binding")],
+        chips=[("Fra", f"{min(a['pris'] for a in aeldreudvalg)} kr." if aeldreudvalg else ""), ("112", "virker altid"), ("Uden", "binding")],
         tabeltitel="Fri tale, lidt data og kundeservice på telefon",
         ekstra_tabeller=[tabel_kundeservice_tlf(), tabel_pr_datamaengde(), fejllink(),
                          begrebslink(), vejviser("/mobilabonnement-til-aeldre/")],
