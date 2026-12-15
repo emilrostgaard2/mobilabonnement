@@ -586,7 +586,7 @@ står øverst. Derfor har jeg bygget Telemobil, så det ikke kan lade sig gøre:
 sorteres efter pris, og min provision står oplyst på
 <a href="/saadan-tjener-vi-penge/">siden om forretningsmodellen</a>.</p>
 
-<p>Interessen begyndte, da jeg flyttede hjemmefra og selv skulle betale regningerne. Mobil og
+<p>Interessen begyndte, da jeg som handelselev flyttede hjemmefra og selv skulle betale regningerne. Mobil og
 internet var to af de faste udgifter, hvor jeg hurtigt kunne se, at der var penge at spare ved
 at regne efter. Det er stadig udgangspunktet for Telemobil.</p>
 

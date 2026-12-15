@@ -264,6 +264,26 @@ def _med_omtale(krop):
     return krop[:i] + o + "\n" + krop[i:] if i >= 0 else krop + o
 
 
+def omtale_stribe():
+    """Kort linje til forsiden: hvilke medier der har brugt Telemobil som kilde.
+    Kun navne fra data/omtale.json, og kun som tekst, ikke mediernes logoer."""
+    if not OMTALE:
+        return ""
+    navne = []
+    for o in OMTALE:
+        if o["medie"] not in navne:
+            navne.append(o["medie"])
+    led = "".join(f'<span style="font-weight:700;font-size:1.05rem;color:var(--blaek,#14143a);white-space:nowrap">{e(n)}</span>'
+                  for n in navne)
+    return f"""<section class="sektion baand" style="padding-top:1.2rem;padding-bottom:1.2rem" aria-label="Omtale i medierne">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.6rem">
+    <span style="font-size:.9rem;color:#5b6178">Brugt som kilde af</span>
+    {led}
+    <a href="/om-os/#omtale" style="margin-left:auto;font-size:.9rem">Se artiklerne</a>
+  </div>
+</section>"""
+
+
 def omtale_sektion(h="h2"):
     if not OMTALE:
         return ""
@@ -3906,6 +3926,8 @@ def byg_forside():
                       "i snit det første år — intropris, normalpris og oprettelse regnet sammen. "
                       "Skift sortering eller filtrér på data, pris og net.",
            billigst_id=bedste_pr_gb['id'])}
+
+{omtale_stribe()}
 
 {mini_beregner()}
 
