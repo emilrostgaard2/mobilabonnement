@@ -1,7 +1,7 @@
 {
  "/": {
   "dato": "2026-12-15",
-  "hash": "29a0a7ec9856729a",
+  "hash": "0c481fbad1155904",
   "v": 1
  },
  "/12-maaneders-prisen/": {
@@ -36,7 +36,7 @@
  },
  "/bredbaand/5g/": {
   "dato": "2026-12-15",
-  "hash": "fec57b4ea42f70f8",
+  "hash": "0b6c6e120de5835c",
   "v": 1
  },
  "/bredbaand/adressetjek/": {
@@ -46,7 +46,7 @@
  },
  "/bredbaand/fibernet/": {
   "dato": "2026-12-15",
-  "hash": "b776b2c26daf9501",
+  "hash": "d8336512e8fe7223",
   "v": 1
  },
  "/bredbaand/guides/": {
@@ -56,7 +56,7 @@
  },
  "/bredbaand/kabel-internet/": {
   "dato": "2026-12-15",
-  "hash": "7f4ae6abf1643051",
+  "hash": "9a9b3c22894ea683",
   "v": 1
  },
  "/bredbaand/udbydere/": {
@@ -428,7 +428,7 @@
  },
  "/internet-priser/": {
   "dato": "2026-12-15",
-  "hash": "2e8def1b8964ad0f",
+  "hash": "d58b3a37f2b18cbc",
   "v": 1
  },
  "/internet-priser/aalborg/": {
@@ -553,7 +553,7 @@
  },
  "/mobilabonnement-med-5g/": {
   "dato": "2026-12-15",
-  "hash": "df4d26ac6e1f99a8",
+  "hash": "ff1453b606dfa8be",
   "v": 1
  },
  "/mobilabonnement-med-disney-plus/": {
@@ -563,17 +563,17 @@
  },
  "/mobilabonnement-med-esim/": {
   "dato": "2026-12-15",
-  "hash": "ec096106847aaf86",
+  "hash": "88821d38f84f26e5",
   "v": 1
  },
  "/mobilabonnement-med-fri-data/": {
   "dato": "2026-12-15",
-  "hash": "8be964089a0cd553",
+  "hash": "fae925c84c9a2952",
   "v": 1
  },
  "/mobilabonnement-med-fri-tale/": {
   "dato": "2026-12-15",
-  "hash": "07392966402167fe",
+  "hash": "baf61df09bc617ec",
   "v": 1
  },
  "/mobilabonnement-med-hbo-max/": {
@@ -583,12 +583,12 @@
  },
  "/mobilabonnement-med-lydbog/": {
   "dato": "2026-12-15",
-  "hash": "5074844b26fbe922",
+  "hash": "b9e18ac8b8a848bf",
   "v": 1
  },
  "/mobilabonnement-med-musik/": {
   "dato": "2026-12-15",
-  "hash": "aaf54fd093ec6b95",
+  "hash": "ed5310467fd0ec91",
   "v": 1
  },
  "/mobilabonnement-med-netflix/": {
@@ -610,7 +610,7 @@
  },
  "/mobilabonnement-med-streaming/": {
   "dato": "2026-12-15",
-  "hash": "b9e77ef4fd58f28a",
+  "hash": "423e8f986a714140",
   "v": 1
  },
  "/mobilabonnement-med-streaming/tjenester/": {
@@ -635,12 +635,12 @@
  },
  "/mobilabonnement-til-aeldre/": {
   "dato": "2026-12-15",
-  "hash": "c36b7cb4cc30cc83",
+  "hash": "cceb99d8c5b1b512",
   "v": 1
  },
  "/mobilabonnement-til-boern/": {
   "dato": "2026-12-15",
-  "hash": "e229735e9ac24228",
+  "hash": "0acc6be22cde7431",
   "v": 1
  },
  "/mobilabonnement-til-erhverv/": {
@@ -660,7 +660,7 @@
  },
  "/mobilabonnement-uden-binding/": {
   "dato": "2026-12-15",
-  "hash": "e914eb2805851498",
+  "hash": "33dfdbcb9e28f8cd",
   "v": 1
  },
  "/mobilabonnement-uden-data/": {
@@ -670,7 +670,7 @@
  },
  "/mobilabonnement-under-100-kr/": {
   "dato": "2026-12-15",
-  "hash": "7f33d6a9a860babd",
+  "hash": "065cfa4f4cfe0bcf",
   "v": 1
  },
  "/mobilabonnementer-black-friday/": {
@@ -690,12 +690,12 @@
  },
  "/netvaerk/3/": {
   "dato": "2026-12-15",
-  "hash": "d579e9e611497deb",
+  "hash": "ae7ca2a094271c67",
   "v": 1
  },
  "/netvaerk/tdc-net/": {
   "dato": "2026-12-15",
-  "hash": "3a51fb6aed76ab20",
+  "hash": "b3da35749b99904d",
   "v": 1
  },
  "/netvaerk/telenor/": {
@@ -770,7 +770,7 @@
  },
  "/sammenlign/cbb-mobil-vs-oister/": {
   "dato": "2026-12-15",
-  "hash": "fe3f32335190f1ed",
+  "hash": "7cb4ea5e1c28a5f6",
   "v": 1
  },
  "/sammenlign/cbb-mobil-vs-telmore/": {
@@ -800,7 +800,7 @@
  },
  "/sammenlign/eesy-vs-yousee/": {
   "dato": "2026-12-15",
-  "hash": "ff9965873d06dd44",
+  "hash": "2f00525e17a9319b",
   "v": 1
  },
  "/sammenlign/flexii-vs-greentel/": {
@@ -820,27 +820,27 @@
  },
  "/sammenlign/oister-vs-eesy/": {
   "dato": "2026-12-15",
-  "hash": "8e8431668fb6c0de",
+  "hash": "0e01296a60b7e9ab",
   "v": 1
  },
  "/sammenlign/oister-vs-flexii/": {
   "dato": "2026-12-15",
-  "hash": "1512df70d6af575b",
+  "hash": "fb09db4c3127ea63",
   "v": 1
  },
  "/sammenlign/oister-vs-greentel/": {
   "dato": "2026-12-15",
-  "hash": "60d9654e194df09d",
+  "hash": "2db95271e3f28c8c",
   "v": 1
  },
  "/sammenlign/telmore-vs-yousee/": {
   "dato": "2026-12-15",
-  "hash": "a461f8851901bc78",
+  "hash": "12483fbe2926d5e8",
   "v": 1
  },
  "/sammenlign/yousee-vs-oister/": {
   "dato": "2026-12-15",
-  "hash": "2df505885eb7ecda",
+  "hash": "2e03dbc86caeeeca",
   "v": 1
  },
  "/speedtest/": {
@@ -860,7 +860,7 @@
  },
  "/udbydere/": {
   "dato": "2026-12-15",
-  "hash": "3c4ff77025f73a25",
+  "hash": "383372dcde1e1278",
   "v": 1
  },
  "/udbydere/cbb-mobil/": {
@@ -935,7 +935,7 @@
  },
  "/udbydere/oister/": {
   "dato": "2026-12-15",
-  "hash": "df9f88d2f6552e48",
+  "hash": "3d0bd90f9bda45b6",
   "v": 1
  },
  "/udbydere/oister/alternativer/": {
@@ -955,7 +955,7 @@
  },
  "/udbydere/yousee/": {
   "dato": "2026-12-15",
-  "hash": "f11786a4e584016a",
+  "hash": "882a0a2d168c36a0",
   "v": 1
  },
  "/udbydere/yousee/alternativer/": {
