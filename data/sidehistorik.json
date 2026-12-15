@@ -1,7 +1,7 @@
 {
  "/": {
   "dato": "2026-12-15",
-  "hash": "3582f53694c4e24d",
+  "hash": "1bdbf789b637d188",
   "v": 1
  },
  "/12-maaneders-prisen/": {
@@ -21,12 +21,12 @@
  },
  "/bedste-mobilabonnement/": {
   "dato": "2026-12-15",
-  "hash": "0571570604fca407",
+  "hash": "a2119e284f971ae0",
   "v": 1
  },
  "/billigste-mobilabonnement/": {
   "dato": "2026-12-15",
-  "hash": "b06f3737c667aea2",
+  "hash": "9e1dc6cff057b6de",
   "v": 1
  },
  "/bredbaand/": {
@@ -568,12 +568,12 @@
  },
  "/mobilabonnement-med-fri-data/": {
   "dato": "2026-12-15",
-  "hash": "23973f4923bcf156",
+  "hash": "845c9c3b8d28808a",
   "v": 1
  },
  "/mobilabonnement-med-fri-tale/": {
   "dato": "2026-12-15",
-  "hash": "ea0fe2c7cc86ad53",
+  "hash": "c4a6e5353f95a16e",
   "v": 1
  },
  "/mobilabonnement-med-hbo-max/": {
@@ -660,7 +660,7 @@
  },
  "/mobilabonnement-uden-binding/": {
   "dato": "2026-12-15",
-  "hash": "2aceb3a93a2dedbb",
+  "hash": "a6f09a72ad84b8ba",
   "v": 1
  },
  "/mobilabonnement-uden-data/": {
