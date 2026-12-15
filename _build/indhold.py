@@ -28,8 +28,7 @@ den rækkefølge, jeg anbefaler at gøre det i.</p>
 <li><strong>Find dit faktiske dataforbrug</strong>
 På iPhone: Indstillinger → Mobildata. På Android: Indstillinger → Netværk og internet →
 Dataforbrug. Kig på de <em>seneste tre måneder</em>, ikke den seneste uge, og notér det
-højeste tal. Læg 20 procent til som buffer. Det er dit reelle behov, og for de fleste
-danskere er tallet meget lavere, end de tror.</li>
+højeste tal. Læg 20 procent til som buffer. Det er dit reelle behov.</li>
 
 <li><strong>Tjek dækningen på din adresse</strong>
 Alle tre netværksejere har dækningskort på deres hjemmesider. Tjek din bopæl, din
@@ -54,10 +53,8 @@ aftale lukkes automatisk.</li>
 
 <div class="tip">
 <h3>Det ene råd der sparer flest penge</h3>
-<p>Slå datastop til i din udbyders app, så snart abonnementet er oprettet. Uden datastop
-kan overforbrug koste flere hundrede kroner på en enkelt regning, særligt hvis telefonen
-bruges som hotspot. Med datastop kan regningen ganske enkelt ikke løbe løbsk. Det tager
-under et minut at aktivere, og mange glemmer det.</p>
+<p>Slå datastop til i din udbyders app, så snart abonnementet er oprettet. Så kan
+overforbrug ikke lægge noget oven i regningen, heller ikke når telefonen bruges som hotspot.</p>
 </div>
 
 <h2>Samme net, lavere pris</h2>
@@ -72,8 +69,8 @@ abonnement på et af dem. Hvilket selskab der bruger hvilket net, står under
 <h2>De skjulte omkostninger, folk overser</h2>
 
 <h3>Oprettelsesgebyr</h3>
-<p>De fleste danske selskaber er gået væk fra oprettelsesgebyr, men det findes stadig, og
-det kan løbe op i et par hundrede kroner. Et gebyr betyder ikke automatisk, at aftalen er
+<p>Et oprettelsesgebyr er regnet med i prisen over 12 måneder på hvert kort, når selskabet
+tager et. Et gebyr betyder ikke automatisk, at aftalen er
 dårlig — regn det ud over den periode, du forventer at blive: 199 kr. i oprettelse svarer
 til godt 16 kr. om måneden på et år, og det æder en billig pris hurtigt op, hvis du
 alligevel skifter igen efter et halvt år.</p>
@@ -85,9 +82,8 @@ De faktiske tal for hvert abonnement står i tabellen over vist pris mod pris ov
 længere oppe, og normalprisen står på hvert kort.</p>
 
 <h3>Overforbrug af data</h3>
-<p>Uden datastop koster ekstra data typisk et fast beløb pr. påbegyndt enhed, og det kan
-blive dyrt overraskende hurtigt. Slå datastop til. Har du børn på abonnementet, er det ikke
-til diskussion.</p>
+<p>Hvad ekstra data koster, står i selskabets prisliste. Slå datastop til, så spørgsmålet
+aldrig opstår. Har du børn på abonnementet, er det ikke til diskussion.</p>
 
 <h2>Når du har fundet det billigste</h2>
 

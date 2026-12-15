@@ -161,15 +161,15 @@ der findes kun tre mobilnetværk i Danmark, og alle selskaber lejer sig ind på 
 Et abonnement til 49 kr. og et til 299 kr. kan køre på præcis de samme master med præcis
 den samme hastighed.</p>
 
-<p>Det, du betaler ekstra for i den dyre ende, er fire ting: adgang til TDC NET, som har klaret
-sig bedst i målingerne, bemandet kundeservice og fysiske butikker, tillægsydelser som streaming eller
-forsikring, og i nogle tilfælde en prioritering af din trafik, når nettet er belastet.</p>
+<p>Det, du betaler ekstra for i den dyre ende, er tre ting: adgang til TDC NET, som har klaret
+sig bedst i målingerne, bemandet kundeservice og fysiske butikker og tillægsydelser som streaming eller
+forsikring.</p>
 
 <p>Om det er pengene værd afhænger fuldstændig af, om du bruger det. Bor du et sted, hvor
 alle tre net leverer fuld dækning, og har du aldrig ringet til kundeservice, betaler du et
 tillæg for noget, du ikke får glæde af. Bor du derimod et sted med svingende dækning,
-eller er du utryg ved selv at sætte et eSIM op, kan de ekstra 100 kr. om måneden være
-blandt de bedst brugte penge i dit budget.</p>
+eller er du utryg ved selv at sætte et eSIM op, kan merprisen være givet godt ud. Hvad den er i
+hver datastørrelse, står i tabellen over pris pr. net længere nede.</p>
 
 <div class="tip">
 <h3>Test det, mens du kan fortryde</h3>
@@ -182,9 +182,8 @@ billigere net kan bruges der, hvor du faktisk er.</p>
 <h2>Hvad med tests og anmeldelser?</h2>
 
 <p>Der findes målinger af de danske mobilnet, og de er værd at kende. Teknologisk
-Institut har gennem en årrække målt netkvalitet, og TDC NET har konsekvent klaret sig
-bedst i den type måling. Forbrugerrådet Tænk har lavet omfattende sammenligninger af
-abonnementer, om end de ikke opdateres løbende.</p>
+Institut måler netkvalitet for TDC NET, og resultaterne står i afsnittet om målingerne
+længere nede, med forbeholdet om, hvem der har bestilt dem.</p>
 
 <p>Brugeranmeldelser på for eksempel Trustpilot kan sige noget om kundeservice, men skal
 læses med forbehold. Folk skriver anmeldelser, når noget går galt eller går overraskende

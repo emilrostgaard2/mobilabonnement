@@ -1734,17 +1734,17 @@ SIDEBILLEDER = {
         "tekst": [
             "De to ting forveksles konstant. Ingen binding betyder, at du ikke har "
             "forpligtet dig til at blive et bestemt antal måneder. Opsigelsesvarslet er "
-            "noget andet: de fleste selskaber har et varsel på løbende måned "
-            "plus en måned, også når der ikke er binding.",
-            "I praksis betyder det, at du kan skifte når som helst, men at der går op "
-            "til to måneder, før det gamle abonnement stopper. Din nye udbyder klarer "
+            "noget andet: tiden fra du siger op, til abonnementet stopper. Det gælder "
+            "også, når der ikke er binding, og længden står i selskabets vilkår.",
+            "I praksis betyder det, at du kan skifte når som helst, men at det gamle "
+            "abonnement løber varslet ud. Din nye udbyder klarer "
             "selv opsigelsen, når du tager nummeret med.",
         ],
         "link": ("/guides/skift-mobilselskab/", "Sådan skifter du mobilselskab"),
     },
     "med-fri-data": {
         "alt": "Kvinde sidder i en have med sin telefon og en kop kaffe på bordet",
-        "h2": "De fleste betaler for fri data, de aldrig bruger",
+        "h2": "Gennemsnitsforbruget ligger langt under fri data",
         "tekst": [
             "Et gennemsnitligt dansk mobilabonnement brugte 26,9 GB om måneden i andet halvår 2024 "
             "(Digitaliseringsstyrelsens telestatistik). Fri data "
@@ -2217,7 +2217,7 @@ def tabel_fritale_undtagelser():
         ("Udenlandske betalingsnumre", "Nej", "Kendt svindelmønster — ring aldrig tilbage"),
         ("Opkald til udlandet fra udlandet", "Nej", "Roaming plus udlandstakst"),
         ("Sms til danske numre", "Som regel", "Fri sms hos de fleste. Se undtagelserne længere nede"),
-        ("Mms", "Som regel", "Enkelte selskaber tager 0,50-1,50 kr. pr. stk."),
+        ("Mms", "Som regel", "Tjek prislisten hos dit selskab, hvis du sender mange"),
         ("Opkald mens du er i EU", "Ja", "Roamingreglerne dækker det"),
     ]
     krop = "".join(
@@ -4738,8 +4738,9 @@ def byg_fridata():
                "hos YouSee, ifølge selskabernes egne vilkår. 128 kbit/s rækker kun til beskeder, mens 1 Mbit/s "
                "også kan bruges til mail og musik."},
         {"sp": "Kan jeg bruge fri data som hotspot?",
-         "sv": "Hos de fleste danske udbydere ja, men tjek vilkårene. Nogle abonnementer begrænser deling til "
-               "andre enheder, og hotspot til en laptop bruger langt mere data end telefonen selv."},
+         "sv": "Det afgør selskabets vilkår, så tjek dem, før du bestiller. Nogle abonnementer begrænser deling til "
+               "andre enheder. En computer på hotspot henter opdateringer og video i højere kvalitet og bruger derfor "
+               "mere data end telefonen."},
         *_faq_fri_ekstra(),
     ]
 
@@ -5259,9 +5260,8 @@ def byg_tjenesteside(tjeneste):
         kort_svar = (f"<p><strong>Kort svar:</strong> {len(planer)} mobilabonnementer fra "
                      f"{' og '.join(ub)} inkluderer {e(tjeneste)}. Billigst er {e(bt['navn'])} "
                      f"til {kr(gns12(bt))} kr. om måneden i gennemsnit over 12 måneder. "
-                     f"Merprisen mod et abonnement uden streaming er cirka "
-                     f"{kr(abs(merpris))} kr. om måneden.</p>")
-        hvem_afsnit = "Jeg viser deres aktuelle priser i tabellen ovenfor."
+                     f"Det er {kr(abs(merpris))} kr. mere om måneden end det billigste abonnement uden streaming.</p>")
+        hvem_afsnit = "Priserne står i tabellen øverst."
         ld = [listeld(planer, f"Mobilabonnementer med {tjeneste}")]
         pri = "0.75"
     else:
@@ -5275,14 +5275,9 @@ def byg_tjenesteside(tjeneste):
         tabel = ""
         kort_svar = (f"<p><strong>Kort svar:</strong> På det danske marked er det primært "
                      f"<strong>{e(hvem)}</strong>, der inkluderer {e(tjeneste)} i "
-                     "mobilabonnementet. Deres pakker med tjenesten indgår ikke i de prisdata, jeg henter, "
-                     "så jeg viser ikke priserne her — jeg vil hellere mangle et tal end vise et forkert. "
-                     f"Herunder ser du, hvad det koster at tegne {e(tjeneste)} selv ved siden "
-                     "af et billigt abonnement.</p>")
-        hvem_afsnit = ("Pakkerne indgår ikke i de prisdata, jeg henter, så jeg viser ikke priserne. Jeg "
-                       "kunne godt gengive tal fra deres hjemmesider, men jeg kan ikke garantere, "
-                       "at de er aktuelle — og forkerte priser er værre end ingen priser. Se "
-                       "dem hos udbyderen selv.")
+                     f"mobilabonnementet. Pakkerne med {e(tjeneste)} er ikke med i mit prisfeed, så siden "
+                     "har ingen prisliste.</p>")
+        hvem_afsnit = "Pakkerne er ikke med i mit prisfeed, så priserne skal ses hos udbyderen."
         ld = []
         pri = "0.6"
 
@@ -5292,22 +5287,6 @@ def byg_tjenesteside(tjeneste):
                 if planer else
                 f"På det danske marked er det primært {hvem}. Pakkerne indgår ikke i de prisdata, "
                 "jeg henter, så deres priser fremgår ikke af mine tabeller.")},
-        {"sp": f"Kan det betale sig at få {tjeneste} med i mobilabonnementet?",
-         "sv": f"Det afhænger af merprisen mod at købe {tjeneste} separat. Betaler du allerede "
-               "for tjenesten, er et bundle ofte billigere. Gør du ikke det, betaler du for noget, "
-               "du ikke bruger."},
-        {"sp": f"Hvad sker der med {tjeneste}, hvis jeg opsiger abonnementet?",
-         "sv": "Adgangen stopper sammen med mobilabonnementet. Din profil og historik ligger "
-               "hos tjenesten selv og overlever skiftet."},
-        {"sp": f"Hvor meget data bruger {tjeneste} på en måned?",
-         "sv": ("Video koster cirka 0,7-1 GB i timen i standardkvalitet og 2-3 GB i HD. Vælger "
-                "du et abonnement med video, bør du have mindst 50 GB." if video else
-                "Musik og lyd fylder 30-150 MB i timen — langt mindre end video. Selv et lille "
-                "abonnement rækker til flere hundrede timer.")},
-        {"sp": f"Er det billigere at tegne {tjeneste} selv?",
-         "sv": f"Ofte ja. Køber du {tjeneste} separat, kan du opsige den uden at røre dit "
-               f"mobilabonnement, og du beholder adgangen, hvis du skifter mobilselskab. "
-               f"Et bundle er bekvemt, men det binder to beslutninger sammen."},
     ]
 
     benchmark = ""
@@ -5329,12 +5308,8 @@ def byg_tjenesteside(tjeneste):
 
   <h2>Er {e(tjeneste)} i mobilabonnementet en god forretning?</h2>
   <p>{e(intro_tekst)}</p>
-  <p>Regnestykket er det samme uanset tjeneste: find den plan, du ellers ville have valgt,
-  og se hvad planen med {e(tjeneste)} koster ekstra om måneden. Er merprisen lavere end
-  tjenestens egen pris, sparer du penge. Er den højere, betaler du for at have det samlet
-  ét sted.</p>
-
-  {benchmark}
+  <p>Hvad {e(tjeneste)} koster alene, og hvordan du regner et bundle efter, står i
+  <a href="/mobilabonnement-med-streaming/">oversigten over mobilabonnementer med streaming</a>.</p>
 
   <h2>Det du særligt skal vide om {e(tjeneste)}</h2>
   <p>{e(TJENESTE_DYBDE.get(tjeneste, ("", ""))[0])}</p>
@@ -5342,41 +5317,16 @@ def byg_tjenesteside(tjeneste):
 
   <h2>Hvem tilbyder {e(tjeneste)} i Danmark?</h2>
   <p>På det danske marked er det primært <strong>{e(hvem)}</strong>, der har {e(tjeneste)}
-  med i mobilabonnementet. Pakkerne ændrer sig løbende, fordi de bygger på aftaler mellem
-  udbyderen og indholdsleverandøren — en tjeneste kan ryge ud, når en aftale udløber, uden
-  at prisen nødvendigvis falder tilsvarende.</p>
-  <p>{e(hvem_afsnit)}</p>
+  med i mobilabonnementet. {e(hvem_afsnit)}</p>
 
   <h2>Det du særligt skal vide, hvis du vælger {e(tjeneste)}</h2>
   <p>{TJENESTE_EGET.get(tjeneste, ("", ""))[0]}</p>
   <p>{TJENESTE_EGET.get(tjeneste, ("", ""))[1]}</p>
 
-  <h2>Alternativet: tegn tjenesten selv</h2>
-  <p>Det er ofte det rigtige valg. Køber du {e(tjeneste)} selv, kan du opsige den, når du er
-  færdig med en serie, uden at røre dit mobilabonnement — og du kan skifte mobilselskab uden
-  at miste adgangen.</p>
-  <p>Modellen med alt samlet ét sted er bekvem, men den binder to beslutninger sammen, der
-  ikke har noget med hinanden at gøre. Vil du have laveste pris på mobil og fri hånd med
-  streaming, så vælg et discountabonnement og tegn tjenesterne selv. Se
-  <a href="/billigste-mobilabonnement/">billigste mobilabonnement</a> eller
-  <a href="/mobilabonnement-under-100-kr/">abonnementer under 100 kr.</a></p>
-
-  <h2>Hvor meget data kræver {e(tjeneste)}?</h2>
-  <table>
-  <thead><tr><th>Kvalitet</th><th>Ca. forbrug pr. time</th><th>Rækker med 50 GB til</th></tr></thead>
-  <tbody>{datarows}</tbody>
-  </table>
-  <p>{e(datanote)} <a href="/guides/hvor-meget-data/">Se hvor meget data du har brug for</a>.</p>
-
   <h2>Andre tjenester</h2>
   <p class="tjenestelinks">{andre}</p>
-  <p>Se også <a href="/mobilabonnement-med-streaming/tjenester/">alle streamingtjenester</a>,
-  <a href="/billigste-mobilabonnement/">billigste mobilabonnement</a> og
-  <a href="/mobilabonnement-med-fri-data/">abonnementer med fri data</a>.</p>
-
-  <p class="kildenote">Kilder: udbydernes egne produktsider for hvem der tilbyder
-  {e(tjeneste)}, og streamingtjenestens egne oplysninger om dataforbrug. Jeg viser kun
-  priser for udbydere, jeg har datafeed fra. Se <a href="/metode/">min metode</a>.</p>
+  <p>Hvor meget data video og musik bruger, står i guiden
+  <a href="/guides/hvor-meget-data/">hvor meget data har jeg brug for</a>.</p>
 </section>
 
 <section class="sektion baand-smal">{forfatterboks()}{afsloering()}</section>
@@ -5595,9 +5545,6 @@ def byg_netvaerksside(n):
                "regnet som gennemsnit over 12 måneder inklusive intropris."},
         {"sp": f"Er {n['navn']} godt til mig?",
          "sv": n["hvem"]},
-        {"sp": "Hvordan tjekker jeg dækningen på min adresse?",
-         "sv": "Alle tre netværksejere har offentlige dækningskort. Tjek din bopæl, din "
-               "arbejdsplads og din pendlerrute — ikke kun ét sted."},
     ]
 
     krop = f"""
@@ -5834,10 +5781,6 @@ def byg_gb_side(slug, navn, lav, hoej, profil, beskrivelse):
          "sv": f"Det afhænger af udbyderen: nogle sætter hastigheden ned, andre spærrer, og andre "
                f"køber automatisk ekstra data på dine vegne. Netop i intervallet {navn} er det "
                f"værd at slå datastop til, så et overforbrug ikke kan udløse et køb."},
-        {"sp": "Kan jeg skifte til mere eller mindre data senere?",
-         "sv": f"Ja, hos de fleste udbydere kan du skifte datamængde fra måned til måned i deres "
-               f"app uden at skifte selskab. Rammer du loftet de fleste måneder, er det som regel "
-               f"billigere at gå et trin op end at købe ekstra data."},
     ]
 
     krop = f"""
@@ -6554,10 +6497,6 @@ def byg_daekningstjek():
          "sv": "Slå din adresse op på alle tre netværksejeres dækningskort. De bygger på operatørernes "
                "egne måledata og er den bedste offentligt tilgængelige kilde. Tjek både bopæl, "
                "arbejdsplads og din pendlerrute."},
-        {"sp": "Har billige mobilselskaber dårligere dækning?",
-         "sv": "Nej. Der findes kun tre mobilnet i Danmark, og alle selskaber lejer sig ind hos et af "
-               "dem. Et discountselskab på TDC NET har præcis samme dækning som et premiumselskab på "
-               "samme net."},
         {"sp": "Hvilket net har bedst dækning i Danmark?",
          "sv": "TDC NET har klaret sig bedst i Teknologisk Instituts målinger (bestilt af TDC NET) og står typisk stærkest i landdistrikter, "
                "sommerhusområder og indendørs. I byerne er forskellen mellem de tre lille."},
@@ -6956,10 +6895,6 @@ def byg_udbyderoversigt():
          "sv": f"{UMAP[billigste_u['udbyder']]['navn']} har det billigste abonnement i min "
                f"sammenligning til {kr(gns12(billigste_u))} kr. om måneden regnet over 12 måneder. "
                "Billigst i én kategori er dog ikke billigst i alle."},
-        {"sp": "Har billige mobilselskaber dårligere dækning?",
-         "sv": "Nej. Der findes kun tre mobilnet i Danmark, og alle selskaber lejer sig ind hos et "
-               "af dem. Et discountselskab på TDC NET har præcis samme dækning som et premiumselskab "
-               "på samme net."},
         {"sp": "Hvad er en MVNO?",
          "sv": "Et selskab uden eget mobilnet, der lejer kapacitet hos en netværksejer. De fleste "
                "danske mobilselskaber er MVNO'er. Din dækning bestemmes af det net, de lejer sig "
@@ -10577,7 +10512,7 @@ internetabonnementer i min sammenligning ligger mellem {kr(p25)} og {kr(p75)} kr
 Jeg har ikke testet forbindelserne selv, og selskaber uden prisfeed er ikke med.
 <a href="#metode">Sådan har jeg regnet</a>.</p>
 </div>
-<p class="ip-cta"><a class="knap knap-primaer" href="#top-10">Se de 10 billigste lige nu</a>
+<p class="ip-cta"><a class="knap knap-primaer" href="/bredbaand/">Se de billigste tilbud lige nu</a>
 <a class="knap knap-linje" href="/bredbaand/adressetjek/">Tjek hvad du kan få på din adresse</a></p>
 
 <h2 id="om-maaneden">Hvad koster internet om måneden?</h2>
@@ -10601,10 +10536,10 @@ selskaber. Jeg sorterer efter snitprisen det første år, fordi det er den, du f
 {ip_tabel_tre_tal()}
 {eks}
 
-<h2 id="top-10">De 10 billigste internetabonnementer lige nu</h2>
+<h2 id="billigste">Hvor står de billigste tilbud?</h2>
 <p>Det billigste internet lige nu er {e(navn(billigst))} til {kr(_ip_aar(billigst))} kr. om måneden i
-snit det første år.{e(loft_saetning)} Tabellen viser de ti laveste priser uanset teknologi.{f" {len(loft_top10)} af de ti har et dataloft, som står under abonnementets navn." if loft_top10 else ""}</p>
-{ip_tabel_top10()}
+snit det første år.{e(loft_saetning)} Denne side viser prisniveauet. Listen med alle {n} tilbud, sorteret efter pris,
+står på siden om billigste bredbånd.</p>
 <p><a class="knap knap-primaer" href="/bredbaand/">Se alle {n} tilbud: billigste bredbånd</a></p>
 
 {stig_sek}
@@ -10810,7 +10745,6 @@ Internet priser, {e(hentet)}.</em> Flere datasæt ligger under <a href="/aabne-d
                      krummeld([("/", "Forside"), ("/bredbaand/", "Bredbånd"),
                                (sti, "Internet priser")]),
                      faqld(faq),
-                     bb_listeld(rang[:10], "De 10 billigste internetabonnementer lige nu"),
                      artikelld(sti, "Internet priser: hvad koster internet om måneden?",
                                "Hvad internet koster i Danmark: median, spænd, pris pr. hastighed, "
                                "teknologi og udbyder, beregnet på alle tilbud i Telemobils sammenligning."),
@@ -11651,18 +11585,6 @@ forbindelse, der i praksis gør det samme. Se hvordan {e(seo["kw"])} ligger i fo
 andre typer under <a href="/internet-priser/">bredbåndspriser pr. teknologi</a>. {uden_binding} af {len(udvalg)} tilbud er uden
 binding, og den højeste hastighed er {kr(hurtigst['ned'])}/{kr(hurtigst['op'])} Mbit/s.</p>
 
-<h2>Sådan læser du tabellen</h2>
-<p>Prisen med stort er den, du betaler i kampagneperioden. Linjen under viser, hvad
-den stiger til bagefter, og hvad hele det første år koster.</p>
-<p>Fold detaljerne ud, og du får regnestykket: tilbudspris gange tilbudsmåneder,
-plus normalpris for resten af året, plus oprettelse. Et abonnement til 99 kr. i tre
-måneder og 299 kr. derefter lander på 249 kr. i snit — ikke på 99.</p>
-<p>"Mbit/s op" er den kolonne, folk overser. Ser du mest video, betyder kun
-downloadhastigheden noget. Arbejder du hjemmefra, betyder upload mindst lige så
-meget.</p>
-
-{bb_maalgrupper(udvalg, BB_HVAD.get(noegle, "bredbånd"), noegle)}
-
 <h2>Tjek adressen først</h2>
 <p>{navn} er kun en mulighed, hvis det findes på din adresse. Skriv din adresse i feltet
 øverst på siden, og bekræft altid hos selskabet, før du bestiller. Se også
@@ -11679,11 +11601,7 @@ meget.</p>
 
 {bb_guides()}
 
-<h2>Sådan har jeg gjort</h2>
-<p>Priserne hentes automatisk fra udbydernes egne datafeeds to gange i døgnet. Jeg
-regner på førsteårsprisen — tilbudspris, normalpris og oprettelse lagt sammen.
-Jeg viser kun produkter fra selskaber, jeg har datafeed fra, så listen dækker ikke
-hele markedet. Læs mere om <a href="/metode/">min metode</a>.</p>
+<p class="kildenote">Sådan regner jeg priserne, står i <a href="/metode/">min metode</a>.</p>
 
 {forfatterboks()}
 </section>"""
@@ -13589,10 +13507,6 @@ før du vælger efter pris alene.</p>
          "sv": "Delvist. Den dækker selskabets samlede forretning, ikke kun "
                "mobilabonnementer, og antallet af anmeldelser betyder mere end "
                "selve tallet."},
-        {"sp": "Har billige mobilselskaber dårligere dækning?",
-         "sv": "Nej. Danmark har tre fysiske mobilnet, og alle andre selskaber "
-               "lejer sig ind på et af dem. Et lille selskab kan køre på præcis "
-               "samme master som et stort."},
         {"sp": "Modtager I betaling for anmeldelserne?",
          "sv": "Jeg modtager provision, når nogen bestiller via mine links, men det "
                "påvirker hverken vurderingen eller rækkefølgen. Udbydere kan ikke "
@@ -13601,7 +13515,7 @@ før du vælger efter pris alene.</p>
 
     skriv("/anmeldelser/", shell(
         sti="/anmeldelser/",
-        titel=f"Anmeldelser af mobilselskaber — {len(med_data)} selskaber vurderet",
+        titel="Anmeldelser af mobilselskaber: Trustpilot og kundeloyalitet",
         beskrivelse=f"Anmeldelser af {len(med_data)} danske mobilselskaber vurderet på pris, vilkår, "
                     f"netværk og kundetilfredshed. Ingen betalt placering.",
         hero=hero_side("Anmeldelser", "Anmeldelser af mobilselskaber",
@@ -21278,9 +21192,8 @@ kategori. <a href="/guides/hvor-meget-data/">Se hele guiden til dataforbrug</a>.
         [a for a in _en_pr_trin() if not a.get("binding")],
         """<h2>Hvad betyder "uden binding" egentlig?</h2>
 <p>Uden binding betyder, at du ikke har forpligtet dig til at blive kunde i en bestemt
-periode. Du kan opsige, når du vil, typisk med løbende måned plus et kort varsel, der
-fremgår af vilkårene. Det er ikke det samme som "opsigelse fra dag til dag" — der er
-næsten altid et varsel — men det er en verden til forskel fra seks måneders binding.</p>
+periode. Du kan opsige, når du vil, med det varsel, der står i selskabets vilkår. Det er
+ikke det samme som opsigelse fra dag til dag, men det er noget helt andet end seks måneders binding.</p>
 <p>På det danske marked er abonnementer uden binding blevet normen, og det er godt nyt for
 forbrugerne. Det betyder, at der sjældent er nogen grund til at acceptere binding, med
 mindre du får en tydelig fordel til gengæld.</p>
@@ -21293,16 +21206,16 @@ nr. 566 af 24. maj 2023 om slutbrugerrettigheder på teleområdet</a>. Reglen g�
 <p>Tre begreber bliver ofte blandet sammen:</p>
 <ul>
 <li><strong>Binding</strong> er den periode, du ikke kan opsige abonnementet i (højst 6 måneder).</li>
-<li><strong>Opsigelsesvarsel</strong> er tiden fra du opsiger, til abonnementet stopper — typisk
-løbende måned plus op til en måned. Det gælder også abonnementer uden binding.</li>
+<li><strong>Opsigelsesvarsel</strong> er tiden fra du opsiger, til abonnementet stopper. Længden står
+i selskabets vilkår, og varslet gælder også abonnementer uden binding.</li>
 <li><strong>Mindstepris</strong> er det, abonnementet mindst koster i bindingsperioden inkl.
-oprettelse. Uden binding er mindsteprisen typisk én måneds betaling.</li>
+oprettelse. Den står ved prisen hos selskabet.</li>
 </ul>
 <h2>Hvornår er binding alligevel i orden?</h2>
 <p>Der findes ét scenarie, hvor binding kan give mening: når du køber telefon på afbetaling
 gennem udbyderen og får en reel rabat på hardwaren. Regn det efter — læg alle månedlige
 ydelser sammen over hele perioden og sammenlign med prisen på at købe telefonen kontant
-plus et billigt abonnement uden binding. I langt de fleste tilfælde vinder den frie løsning.</p>
+plus et billigt abonnement uden binding. Vælg kun bindingen, hvis det regnestykke falder ud til dens fordel.</p>
 <div class="advarsel"><p><strong>Vær opmærksom:</strong> Selvom abonnementet er uden binding,
 kan en telefon købt på afbetaling have sin egen aftale. Skifter du selskab, skal restgælden
 typisk indfries på én gang.</p></div>
@@ -21312,8 +21225,7 @@ den nye udbyder og oplys dit nummer — så håndterer de opsigelsen automatisk.
 <a href="/guides/skift-mobilselskab/">Se hele guiden til at skifte</a>.</p>""",
         [
             {"sp": "Kan jeg opsige et abonnement uden binding når som helst?",
-             "sv": "Ja, men der er normalt et opsigelsesvarsel på løbende måned plus en kort periode. Det fremgår "
-                   "af udbyderens vilkår."},
+             "sv": "Ja, men med det opsigelsesvarsel, der står i udbyderens vilkår."},
             {"sp": "Koster det noget at opsige?",
              "sv": "Nej, ikke ved abonnementer uden binding. Har du købt telefon på afbetaling, skal restgælden "
                    "dog typisk indfries."},
@@ -21325,7 +21237,7 @@ den nye udbyder og oplys dit nummer — så håndterer de opsigelsen automatisk.
                    "teleområdet. Reglen gælder også vilkår, der indirekte binder dig længere."},
             {"sp": "Hvad er forskellen på binding og opsigelsesvarsel?",
              "sv": "Binding er den periode, du slet ikke kan opsige i. Opsigelsesvarslet er tiden fra du opsiger, "
-                   "til abonnementet stopper — typisk løbende måned plus op til en måned — og det gælder også "
+                   "til abonnementet stopper. Længden står i selskabets vilkår, og det gælder også "
                    "abonnementer uden binding."},
             *((lambda m: [{"sp": "Kan jeg prøve et abonnement og sige op igen?",
                            "sv": f"Ja, når der ingen binding er. {len(m)} abonnementer uden binding har en intropris, og den "
@@ -21427,7 +21339,7 @@ den nye udbyder og oplys dit nummer — så håndterer de opsigelsen automatisk.
             {"sp": "Er dyre mobilabonnementer bedre end billige?",
              "sv": "Ikke på selve forbindelsen. Der findes kun tre mobilnet i Danmark, og alle selskaber lejer sig "
                    "ind hos en af dem. Du betaler ekstra for adgang til TDC NET, kundeservice og "
-                   "tillægsydelser — ikke for et bedre mobilnet."},
+                   "tillægsydelser. Selve nettet er det samme hos alle selskaber, der bruger det."},
             {"sp": "Hvilket mobilnet er bedst i Danmark?",
              "sv": "TDC NET har gennem en årrække klaret sig bedst i Teknologisk Instituts målinger af netkvalitet, "
                    "som TDC NET selv bestiller. I byerne er forskellen til TN-Network (Telenor/Norlys) og 3 dog lille i praksis. "
@@ -21462,11 +21374,16 @@ den nye udbyder og oplys dit nummer — så håndterer de opsigelsen automatisk.
               "Se også hvorfor et lille dataabonnement ofte er billigere."),
         intro=("Abonnementer med tale og sms, men uden mobildata. Bemærk at forbrugsafregnede "
                "abonnementer har 0 kr. i fast pris, men koster pr. minut."),
-        udvalg=udendata, tekstfunktion=sider.uden_data,
+        udvalg=udendata, tekstfunktion=sider.uden_data, sorter=("aar" if udendata else None),
         chips=([("Fra", f"{D['pris_udendata']} kr.")] if udendata else []) + [("Data", "0 GB"), ("Wi-fi", "virker stadig")],
-        tom=(smaa_alt, "Billigste alternativ: små abonnementer med data",
-             "Der er ingen abonnementer helt uden data i min sammenligning lige nu. Et lille "
-             "dataabonnement koster ofte det samme — slå bare mobildata fra i telefonen."),
+        # Ingen abonnementer er helt uden data. Siden viser de tre med mindst data, sorteret efter
+        # datamængde. Prislisten over små abonnementer bor på /mobilabonnement-1-10-gb/.
+        tom=(sorted([a for a in ABON if a["pris"] > 0 and 0 < a["data_gb"] <= 10],
+                    key=lambda a: (a["data_gb"], a["pris"]))[:3],
+             "De tre abonnementer med mindst data",
+             "Der er ingen abonnementer helt uden data i min sammenligning lige nu. Her er de tre med "
+             "mindst data, mindste først. Slå mobildata fra i telefonen, hvis du slet ikke vil bruge det. "
+             "Alle små abonnementer står på siden om <a href=\"/mobilabonnement-1-10-gb/\">1–10 GB</a>."),
         tabeltitel="Abonnementer uden mobildata",
         ekstra_tabeller=[tabel_pr_datamaengde(), fejllink(), begrebslink(), vejviser()],
         faq=[
@@ -21527,7 +21444,13 @@ den nye udbyder og oplys dit nummer — så håndterer de opsigelsen automatisk.
                ("/billigste-mobilabonnement/", "Billigste mobilabonnement"),
                ("/bedste-mobilabonnement/", "Bedste mobilabonnement")])
 
-    boernudvalg = sorted([a for a in ABON if a["data_gb"] <= 15], key=lambda a: a["pris"])
+    # Ét abonnement pr. selskab: forældre vælger ofte samme selskab, som de selv har.
+    boernudvalg = []
+    for _u in UDBYDERE:
+        _k = [a for a in ABON if a["udbyder"] == _u["slug"] and a["pris"] > 0 and 1 <= a["data_gb"] <= 15]
+        if _k:
+            boernudvalg.append(min(_k, key=lambda a: (a["pris"], -a["data_gb"])))
+    boernudvalg.sort(key=lambda a: a["pris"])
     byg_kategori(
         sti="/mobilabonnement-til-boern/", etiket="Til børn",
         billede="til-boern", spejlvend=True,
@@ -21535,11 +21458,11 @@ den nye udbyder og oplys dit nummer — så håndterer de opsigelsen automatisk.
         titel=f"Mobilabonnement til børn — trygt{fra(D['pris_boern'], ' og fra ')}",
         besk=("Find et trygt mobilabonnement til dit barn. Se hvordan du sikrer mod store "
               "regninger med datastop, spærringer og det rigtige valg af abonnementstype."),
-        intro=("Små abonnementer uden binding, der passer til en børnetelefon. Slå altid "
-               "datastop til, uanset hvilket du vælger."),
+        intro=("Det billigste abonnement med højst 15 GB hos hvert selskab, så du kan vælge det selskab, "
+               "resten af familien har. Slå altid datastop til, uanset hvilket du vælger."),
         udvalg=boernudvalg, tekstfunktion=sider2.boern,
         chips=[("Fra", f"{D['pris_boern']} kr."), ("Datastop", "anbefales"), ("Uden", "binding")],
-        tabeltitel="Små abonnementer der passer til børn",
+        tabeltitel="Billigste lille abonnement hos hvert selskab",
         ekstra_tabeller=[erfaring('boern'), tabel_pr_datamaengde(), fejllink(), begrebslink(), vejviser()],
         faq=[
             {"sp": "Hvilket mobilabonnement er bedst til børn?",
@@ -22322,9 +22245,10 @@ hjemmet</a>.</p>
                ("/guides/hvor-meget-data/", "Hvor meget data har du brug for?")])
 
     # Til ældre: kun selskaber, man kan ringe til. Det er sidens løfte.
-    aeldreudvalg = sorted([a for a in ABON if a["data_gb"] <= 15
+    # Fri tale, lidt data og et selskab, man kan ringe til.
+    aeldreudvalg = sorted([a for a in ABON if a["data_gb"] <= 30 and a.get("tale") == "fri" and a["pris"] > 0
                            and (UMAP[a["udbyder"]].get("kundeservice") or {}).get("tlf")],
-                          key=lambda a: gns12(a) or 9e9)
+                          key=lambda a: gns12(a) or 9e9)[:8]
     byg_kategori(
         sti="/mobilabonnement-til-aeldre/", etiket="Til ældre",
         billede="til-aeldre", spejlvend=False,
@@ -22332,11 +22256,11 @@ hjemmet</a>.</p>
         titel=f"Mobilabonnement til ældre — trygt{fra(D['pris_aeldre'], ' og fra ')}",
         besk=("Find et trygt mobilabonnement til en ældre bruger. Jeg forklarer hvorfor "
               "billigst sjældent er bedst her, og hvordan du undgår overraskelser på regningen."),
-        intro=("Små abonnementer fra selskaber med telefonisk kundeservice. Selskaber, man kun "
-               "kan kontakte via chat eller mail, er ikke med her."),
+        intro=("Abonnementer med fri tale og højst 30 GB fra selskaber med telefonisk kundeservice. "
+               "Selskaber, man kun kan kontakte via chat eller mail, er ikke med her."),
         udvalg=aeldreudvalg, tekstfunktion=sider3.aeldre,
         chips=[("Fra", f"{D['pris_aeldre']} kr."), ("112", "virker altid"), ("Uden", "binding")],
-        tabeltitel="Små abonnementer der passer til en let bruger",
+        tabeltitel="Fri tale, lidt data og kundeservice på telefon",
         ekstra_tabeller=[tabel_kundeservice_tlf(), tabel_pr_datamaengde(), fejllink(),
                          begrebslink(), vejviser("/mobilabonnement-til-aeldre/")],
         faq=[
@@ -22400,7 +22324,10 @@ hjemmet</a>.</p>
                ("/mobilabonnement-til-aeldre/", "Mobilabonnement til ældre"),
                ("/guides/esim/", "eSIM — tjek om din telefon understøtter det")])
 
-    smaa = sorted([a for a in ABON if a["data_gb"] <= 10], key=lambda a: a["pris"])[:12]
+    # Pakker, der købes for 30 dage ad gangen, er det nærmeste på taletid i sammenligningen.
+    # Små abonnementer med månedsafregning står på /mobilabonnement-1-10-gb/.
+    smaa = (sorted([a for a in ABON if a.get("periode_dage") and a["pris"] > 0], key=lambda a: a["pris"])
+            or sorted([a for a in ABON if a["data_gb"] <= 10], key=lambda a: a["pris"])[:3])
     byg_kategori(
         sti="/taletidskort/", etiket="Taletidskort",
         billede="taletidskort", spejlvend=True,
@@ -22408,11 +22335,12 @@ hjemmet</a>.</p>
         titel="Taletidskort — forudbetalt mobil uden regning",
         besk=("Taletid er forudbetalt, så regningen aldrig kan løbe løbsk. Se hvornår det "
               "betaler sig frem for et abonnement, og hvad du skal være opmærksom på."),
-        intro=("Taletid kan ikke overskrides. Her er de mindste abonnementer til "
-               "sammenligning, så du kan se, hvornår taletid holder op med at betale sig."),
+        intro=("Taletid kan ikke overskrides. Her er de pakker i min sammenligning, der købes for 30 dage "
+               "ad gangen. Abonnementer med fast månedsbetaling står på siden om "
+               "<a href=\"/mobilabonnement-1-10-gb/\">1–10 GB</a>."),
         udvalg=smaa, tekstfunktion=sider3.taletid,
         chips=[("Betaling", "forudbetalt"), ("Overforbrug", "umuligt"), ("Binding", "aldrig")],
-        tabeltitel="Små abonnementer til sammenligning med taletid",
+        tabeltitel="Pakker, der købes for 30 dage ad gangen",
         ekstra_tabeller=[fejllink(), begrebslink(),
                          vejviser("/taletidskort/")],
         faq=[
@@ -22561,9 +22489,9 @@ hjemmet</a>.</p>
 
     byg_guide("/guides/daekning-og-netvaerk/", "Dækning og netværk",
               "Dækning og netværk i Danmark",
-              f"Mobildækning i Danmark: TDC NET, Telenor/Norlys og 3",
-              "Der findes kun tre mobilnetværk i Danmark. Her er forskellen på dem, og "
-              "hvornår den betyder noget for dit valg af abonnement.",
+              "Mobildækning: find det net, der dækker bedst hos dig",
+              "Sådan finder du ud af, hvilket mobilnet der dækker bedst på din adresse, og "
+              "hvornår dækningen bør veje tungere end prisen på abonnementet.",
               """<section class="sektion baand-smal artikel">
 <div class="udtag"><p><strong>Kort svar:</strong> Danmark har tre mobilnetværk — TDC NET,
 TN-Network (ejet af Telenor og Norlys) og 3. Alle andre selskaber lejer sig ind på et af dem.
@@ -22617,8 +22545,6 @@ forbrugeraftaleloven. Test dækningen grundigt de første dage — hjemme, på a
 kælderen — mens du stadig kan fortryde.</p></div>
 </section>""",
               [
-                  {"sp": "Hvor mange mobilnetværk er der i Danmark?",
-                   "sv": "Tre: TDC NET, TN-Network (Telenor og Norlys) og 3. Alle andre mobilselskaber lejer sig ind på et af dem."},
                   {"sp": "Hvilket netværk har den bedste dækning i Danmark?",
                    "sv": "TDC NET har klaret sig bedst i Teknologisk Instituts målinger (bestilt af TDC NET) og står typisk stærkest i landdistrikter, "
                          "sommerhusområder og indendørs. I byerne er forskellen mellem de tre lille."},
