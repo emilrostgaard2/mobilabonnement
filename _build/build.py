@@ -421,11 +421,28 @@ def _uden_tankestreg(html):
     return re.sub(r"\x00(\d+)\x00", lambda m: gemt[int(m.group(1))], html)
 
 
+_FAELLES_EJERE = {
+    "pd": {"/guides/hvor-meget-data/"},
+    "rl": {"/billigste-mobilabonnement/"},
+    "pf": {"/hvad-koster-et-mobilabonnement/"},
+}
+
+
 def skriv(sti, html, prioritet="0.7", hyppighed="weekly", i_sitemap=True):
     # Kategoriteksterne indeholder pladsholdere til tabeller, der først kan
     # beregnes her. Løses ét sted frem for i hver enkelt sidebygger.
     if "[[" in html:
         html = indsaet_kattabeller(html)
+    # Fællesblokke står kun på den side, der ejer emnet. Alle andre sider får dem fjernet,
+    # så den samme tabel ikke går igen på tværs af sitet.
+    for _kode, _ejere in _FAELLES_EJERE.items():
+        if sti in _ejere:
+            html = html.replace(f"<!--fb:{_kode}-->", "").replace(f"<!--/fb:{_kode}-->", "")
+        else:
+            html = re.sub(rf"<!--fb:{_kode}-->.*?<!--/fb:{_kode}-->", "", html, flags=re.S)
+    # Indholdsfortegnelsen er bygget, før blokkene blev fjernet. Punkter uden mål ryddes væk.
+    html = re.sub(r'<li><a href="#([^"]+)">[^<]*</a></li>',
+                  lambda m: m.group(0) if f'id="{m.group(1)}"' in html else "", html)
     html = _pak_tabeller(html)
     html = _indsaet_citat(sti, html)
     if "Kort svar" not in html and 'id="kort-svar">' in html:
@@ -2931,7 +2948,7 @@ def tabel_pr_datamaengde():
                     f'<td class="tal"><strong>{kr(round(gns12(bedst)))} kr.</strong></td>'
                     f'<td class="tal">{kr(_aar12)} kr.</td>'
                     f'<td class="tal">{kr(bedst["pris"])} kr.</td><td class="tal">{prgb}</td></tr>')
-    return f"""<h3>Billigste abonnement i hver datakategori</h3>
+    return f"""<!--fb:pd--><h3>Billigste abonnement i hver datakategori</h3>
 <p>Den absolut laveste pris er sjældent relevant, hvis du bruger mere end 5 GB. Her er det
 billigste abonnement i hver kategori målt på snitprisen det første år.</p>
 <table><caption>Billigst i hver datakategori. Snit/md. og første år i alt regner intropris,
@@ -2939,7 +2956,7 @@ normalpris og oprettelse med. Normalpris pr. GB er normalprisen delt med datamæ
 <thead><tr><th scope="col">Datamængde</th><th scope="col">Billigste valg</th>
 <th scope="col">Snit/md. år 1</th><th scope="col">Første år i alt</th>
 <th scope="col">Normalpris/md.</th><th scope="col">Normalpris pr. GB</th></tr></thead>
-<tbody>{raekker}</tbody></table>"""
+<tbody>{raekker}</tbody></table><!--/fb:pd-->"""
 
 
 def tabel_prgb_rangliste(antal=12):
@@ -2951,12 +2968,12 @@ def tabel_prgb_rangliste(antal=12):
         raekker += (f'<tr><td>{i}</td><td><a href="/udbydere/{u["slug"]}/">{e(u["navn"])}</a> '
                     f'{e(_abonavn(a))}</td><td>{gb_tekst(a["data_gb"])}</td>'
                     f'<td>{kr(a["pris"])} kr.</td><td><strong>{prgb} kr.</strong></td></tr>')
-    return f"""<h3>Rangliste: flest gigabyte for pengene</h3>
+    return f"""<!--fb:rl--><h3>Rangliste: flest gigabyte for pengene</h3>
 <p>Pris pr. gigabyte er det eneste tal, der gør abonnementer af forskellig størrelse
 direkte sammenlignelige. Bemærk hvor langt nede på listen de billigste månedspriser
 ligger — lav månedspris og god værdi er ikke det samme.</p>
 <table><thead><tr><th>#</th><th>Abonnement</th><th>Data</th><th>Pris/md.</th>
-<th>Pris pr. GB</th></tr></thead><tbody>{raekker}</tbody></table>"""
+<th>Pris pr. GB</th></tr></thead><tbody>{raekker}</tbody></table><!--/fb:rl-->"""
 
 
 def tabel_aarsomkostning(antal=10):
@@ -3189,7 +3206,7 @@ def prisfordeling():
   <div class="seg-antal">{_antal_ab(len(planer))} · billigst hos {e(u["navn"])}</div>
 </div>"""
 
-    return f"""<h2>Sådan fordeler priserne sig på markedet</h2>
+    return f"""<!--fb:pf--><h2>Sådan fordeler priserne sig på markedet</h2>
 <p>Her er hele min sammenligning delt op efter datamængde. Priserne er
 gennemsnitspris over 12 måneder, så intro­tilbud ikke trækker billedet skævt.</p>
 <div class="fordeling">{raekker}</div>
@@ -3197,7 +3214,7 @@ gennemsnitspris over 12 måneder, så intro­tilbud ikke trækker billedet skæv
 6–15 GB til 31–60 GB er typisk under 40 kr. om måneden, mens datamængden femdobles. Det er
 grunden til, at jeg næsten altid anbefaler ét trin over dit målte forbrug.</p>
 <h3>Find dig selv i et segment</h3>
-<div class="segkort-gitter">{kort}</div>"""
+<div class="segkort-gitter">{kort}</div><!--/fb:pf-->"""
 
 
 def udbydergitter():
@@ -4473,14 +4490,8 @@ def forside_internet():
   <h2>Sammenlign internet og bredbånd</h2>
   <p class="led">Telemobil sammenligner også internet til hjemmet. Lige nu følger jeg {len(BB)} abonnementer
   fra {selskaber} selskaber, og internet koster typisk {kr(median)} kr. om måneden i snit det første år.</p>
-  <div class="fi-top">
-    <h3>De 5 billigste internetabonnementer lige nu</h3>
-    <ol class="fi-liste">{top5}</ol>
-    <p class="fi-knapper"><a class="knap knap-primaer" href="/bredbaand/">Se alle {len(BB)} internettilbud</a>
-    <a class="knap knap-linje" href="/bredbaand/adressetjek/">Tjek hvad du kan få på din adresse</a></p>
-    <p class="tabel-under">Sorteret efter prisen pr. måned i snit det første år, inklusive oprettelse og oplyst fragt.
-    Knapperne er reklamelinks.</p>
-  </div>
+  <p class="fi-knapper"><a class="knap knap-primaer" href="/bredbaand/">Se alle {len(BB)} internettilbud</a>
+  <a class="knap knap-linje" href="/bredbaand/adressetjek/">Tjek hvad du kan få på din adresse</a></p>
   <div class="behov-gitter">
     {"".join(f'<a class="behov-flise" href="{h}"><b>{e(t)}</b><span>{e(u)}</span></a>' for h, t, u in fliser)}
   </div>
@@ -4505,11 +4516,6 @@ def byg_forside():
                "og oprettelse sammen. Vælg derefter datamængde efter dit faktiske forbrug og tjek, "
                "hvilket net selskabet bruger. Den fulde prisliste står på siden om billigste "
                "mobilabonnement."},
-        {"sp": "Hvor meget data har jeg brug for?",
-         "sv": "Et dansk mobilabonnement brugte i gennemsnit 26,9 GB om måneden i andet halvår 2024 ifølge "
-               "Digitaliseringsstyrelsens telestatistik, og forbruget stiger med omkring 20 % om året. Bruger du primært wi-fi hjemme og på "
-               "arbejde, rækker 5-10 GB. Streamer du video på farten eller bruger telefonen som hotspot, bør du "
-               "vælge 50 GB eller mere."},
         {"sp": "Kan jeg beholde mit mobilnummer, når jeg skifter?",
          "sv": "Ja. Nummerportering er en rettighed i Danmark. Du bestiller hos den nye udbyder og oplyser dit "
                "nummer, hvorefter de klarer flytningen. Du skal ikke selv opsige dit gamle abonnement."},
@@ -4519,16 +4525,6 @@ def byg_forside():
         {"sp": "Hvad koster det at skifte mobilselskab?",
          "sv": "Selve skiftet er gratis. Du skal dog være opmærksom på eventuel binding og på restgæld, hvis du har "
                "købt telefon på afbetaling — den følger ikke med til det nye selskab."},
-        {"sp": "Hvad er forskellen på de danske mobilnet?",
-         "sv": "Der er tre fysiske mobilnet: TDC NET, TN-Network (som Telenor og Norlys ejer sammen) og 3. "
-               "Alle mobilselskaber kører på ét af dem. I Teknologisk Instituts måling fra foråret "
-               f"{NET_MAALING['aar']} (bestilt af TDC NET), hvor Telenor og Norlys blev målt hver for sig, havde alle fire målte net adgang til 5G på over 99 % af målestederne, "
-               "og TDC NET havde den højeste andel fejlfri oplevelse. Dækningen på din egen adresse betyder "
-               "mere end landsgennemsnittet."},
-        {"sp": "Hvad er EU-data?",
-         "sv": "Du kan bruge dit abonnement i EU/EØS til samme pris som hjemme, men selskaberne må sætte et "
-               "loft over, hvor meget data du kan bruge i udlandet. Det er det tal, jeg viser som EU-data på "
-               "hvert abonnement."},
         {"sp": "Tjener Telemobil penge på abonnementerne?",
          "sv": "Ja. Jeg får provision, når du bestiller via mine links. Rækkefølgen bestemmes af prisen eller "
                "af Telemobil-scoren — aldrig af provisionen. Priserne hentes automatisk fra selskabernes "
@@ -4648,9 +4644,6 @@ def byg_billigste():
         {"sp": "Hvad sker der, hvis jeg bruger mere data end inkluderet?",
          "sv": "Det afhænger af udbyderen. Nogle stopper forbindelsen, andre sætter hastigheden ned, og andre "
                "opkræver for ekstra forbrug. Slå datastop til i udbyderens app for at undgå uventede regninger."},
-        {"sp": "Kan jeg få mobilabonnement uden kreditvurdering?",
-         "sv": "Taletidsløsninger kræver normalt ikke kreditvurdering, da du betaler forud. Almindelige "
-               "abonnementer indebærer som regel en kreditvurdering."},
         {"sp": "Hvilket mobilnet bruger de billigste selskaber?",
          "sv": _billige_net_svar()},
         {"sp": "Hvad er forskellen på intropris og normalpris?",
@@ -4660,9 +4653,6 @@ def byg_billigste():
                "end det er."},
         {"sp": "Hvor tit ændrer mobilpriserne sig?",
          "sv": _prisaendring_svar()},
-        {"sp": "Kan jeg beholde mit nummer, når jeg skifter til et billigere abonnement?",
-         "sv": "Ja. Du bestiller nummerflytning hos det nye selskab, som opsiger det gamle abonnement for dig. "
-               "Du skal ikke selv opsige noget."},
     ]
 
     krop = f"""
@@ -4684,10 +4674,10 @@ def byg_billigste():
     erfaring('billigste') + tabel_skilt_mod_aar() + toplister_billigste() + redaktionens_valg()
     + prisaendringer() + prisstatistik()
     + tabel_billigst_pr_udbyder()
-    + tabel_prgb_rangliste() + tabel_aarsomkostning() + overforbrug() + '<h2>De skjulte omkostninger, folk overser</h2>', 1
+    + tabel_prgb_rangliste() + tabel_aarsomkostning() + '<h2>De skjulte omkostninger, folk overser</h2>', 1
 ).replace(
     '<h2>Min metode</h2>',
-    fejltabel() + udbydergitter() + '<h2>Min metode</h2>', 1
+    fejltabel() + '<h2>Min metode</h2>', 1
 ).replace('</section>', vejviser('/billigste-mobilabonnement/') + '</section>', 1)}
 
 <section class="sektion baand-smal">
@@ -4725,9 +4715,9 @@ def byg_billigste():
 
 def byg_fridata():
     sti = "/mobilabonnement-med-fri-data/"
-    titel = med_maaned(f"Billigste mobilabonnement med fri data{fra(D['pris_fri'], ' — fra ')}")
-    besk = ("Sammenlign mobilabonnementer med fri data." + fra(D['pris_fri'], " Priser fra ") + " "
-            "Se hvad fri data reelt dækker, og om du overhovedet har brug for det.")
+    titel = med_maaned(f"Mobilabonnement med fri data{fra(D['pris_fri'], ' — fra ')}")
+    besk = (f"Alle {len(fri)} mobilabonnementer med fri data." + fra(D['pris_fri'], " Priser fra ") + " "
+            "Se prisen for det første år, EU-data, fair use-grænser og hvad fri data koster ekstra.")
     krumme = [("/", "Forside"), (None, "Fri data")]
     # Kun abonnementer med fri data. De store pakker med fast datamængde står på
     # siden om 100 GB og på fri tale-siden, så listerne ikke går igen.
@@ -4788,7 +4778,7 @@ def byg_fridata():
 
     return skriv(sti, shell(
         sti=sti, titel=titel, beskrivelse=besk,
-        hero=hero_kort("Fri data", "Billigste mobilabonnement med fri data",
+        hero=hero_kort("Fri data", "Mobilabonnement med fri data",
                        f"{_antal_ab(len(fri))} med fri data fra {len({a['udbyder'] for a in fri})} selskaber — "
                        "sorteret efter, hvad de reelt koster det første år.",
                        fri, billede="med-fri-data",
@@ -21278,8 +21268,8 @@ kategori. <a href="/guides/hvor-meget-data/">Se hele guiden til dataforbrug</a>.
         "/mobilabonnement-uden-binding/", "Uden binding",
         "Mobilabonnement uden binding",
         f"Mobilabonnement uden binding — priser fra {min(a['pris'] for a in ubinding)} kr./md.",
-        "Sammenlign mobilabonnementer uden binding, sorteret efter reel pris over 12 måneder. "
-        "Skift når du vil — og se, hvad loven siger om binding.",
+        "Se det billigste mobilabonnement uden binding i hver datastørrelse, hvad loven siger om binding, "
+        "og hvor binding stadig findes. Skift, når du vil.",
         (f"{'Alle ' + str(len(ubinding)) if len(ubinding) == D['antal'] else str(len(ubinding)) + ' af ' + str(D['antal'])} "
          f"abonnementer i sammenligningen er uden binding. Her er det billigste i hver datastørrelse, målt på prisen "
          f"i snit det første år. <a href=\"/billigste-mobilabonnement/\">Hele prislisten står på siden med billigste mobilabonnement</a>."),
