@@ -3339,7 +3339,7 @@ def vejviser(aktuel=""):
         ("/mobilabonnement-med-fri-data/", "Med fri data",
          f"{_antal_ab(len([a for a in ABON if a['data_gb'] >= 9999]))}"),
         ("/mobilabonnement-med-fri-tale/", "Med fri tale",
-         f"{_antal_ab(len([a for a in ABON if a['tale'] == 'fri']))}"),
+         f"{_antal_ab(len([a for a in ABON if a['tale'] == 'fri' and a['data_gb'] < 9999]))}"),
         ("/mobilabonnement-uden-data/", "Uden data",
          f"{_antal_ab(len([a for a in ABON if a['data_gb'] == 0]))}"),
         ("/mobilabonnement-med-streaming/", "Med streaming",
@@ -3930,12 +3930,15 @@ def byg_forside():
     krop = f"""
 {omtale_stribe()}
 
-{pristabel(ABON_AAR, UMAP,
-           titel=f"Alle mobilabonnementer sammenlignet",
-           undertitel=f"{D['antal']} abonnementer fra {D['antal_udbydere']} udbydere, sorteret efter hvad de koster "
-                      "i snit det første år — intropris, normalpris og oprettelse regnet sammen. "
-                      "Skift sortering eller filtrér på data, pris og net.",
-           billigst_id=bedste_pr_gb['id'])}
+{pristabel(ABON_AAR[:10], UMAP,
+           titel="Sammenlign mobilabonnementer",
+           undertitel=f"Her er de 10 billigste af {D['antal']} abonnementer fra {D['antal_udbydere']} selskaber, "
+                      "regnet på hvad de koster i snit det første år: intropris, normalpris og oprettelse lagt sammen.",
+           filtre=False, vis=10, billigst_id=ABON_AAR[0]['id'])}
+
+<section class="sektion baand" style="padding-top:0">
+  <p style="margin:0"><a class="knap knap-linje" href="/billigste-mobilabonnement/">Se alle {D['antal']} abonnementer med filter</a></p>
+</section>
 
 {mini_beregner()}
 
@@ -4055,7 +4058,7 @@ def byg_billigste():
 
     krop = f"""
 {pristabel(ABON_AAR, UMAP,
-           titel="De 10 billigste mobilabonnementer lige nu",
+           titel=f"Alle {D['antal']} mobilabonnementer, billigste først",
            undertitel="Sorteret efter den reelle pris i snit det første år, så en lav intropris "
                       "ikke snyder. Vælg \"Laveste startpris\" for at se de laveste intropriser først.",
            billigst_id=bedste_pr_gb['id'])}
@@ -4196,7 +4199,7 @@ def byg_niche(sti, etiket, h1, titel, besk, intro, udvalg, brodtekst, faq, links
            billigst_id=udvalg[0]['id'] if udvalg else None, forvalg=forvalg)}
 {sidebillede(billede, spejlvend=spejlvend) if billede else ""}
 <section class="sektion baand-smal artikel">{gennemgangslinje(OPDATERET)}{brodtekst}
-{tabel_billigst_pr_udbyder()}{tabel_pr_datamaengde()}{fejllink()}{begrebslink()}</section>
+{tabel_pr_datamaengde()}{fejllink()}{begrebslink()}</section>
 <section class="sektion baand-smal">
   {laesvidere(links)}
   {forfatterboks()}
@@ -5263,7 +5266,6 @@ def byg_gb_side(slug, navn, lav, hoej, profil, beskrivelse):
   gætte. Kig på de seneste tre måneder og tag den højeste.
   <a href="/guides/hvor-meget-data/">Se hvordan du finder tallet</a>.</p>
 
-  {tabel_billigst_pr_udbyder()}
   {vejviser(sti)}
 </section>
 
@@ -5602,7 +5604,7 @@ def byg_vs_oversigt():
   {forfatterboks()}{afsloering()}
 </section>"""
     return skriv(sti, shell(
-        sti=sti, titel="Sammenlign mobilselskaber — to udbydere side om side",
+        sti=sti, titel="Udbyder mod udbyder: to mobilselskaber side om side",
         beskrivelse=("Stil to danske mobilselskaber op mod hinanden på pris, netværk, "
                      "EU-data og vilkår. Med matrix over alle udbydere."),
         opdateret=OPDATERET,
@@ -19829,7 +19831,7 @@ CITAT_KW = {
 CITAT_FILTER = {
     "/bedste-mobilabonnement/": lambda a: True,
     "/mobilabonnement-med-fri-data/": lambda a: a["data_gb"] >= 9999,
-    "/mobilabonnement-med-fri-tale/": lambda a: a["tale"] == "fri",
+    "/mobilabonnement-med-fri-tale/": lambda a: a["tale"] == "fri" and a["data_gb"] < 9999,
     "/mobilabonnement-uden-binding/": lambda a: not a["binding"],
     "/mobilabonnement-med-telefon/": lambda a: not a["binding"],
     "/mobilabonnement-til-aeldre/": lambda a: a["data_gb"] <= 15 and bool(
@@ -20731,23 +20733,28 @@ den nye udbyder og oplys dit nummer — så håndterer de opsigelsen automatisk.
         tabeltitel=f"De {min(10, len(ubinding))} billigste mobilabonnementer uden binding lige nu")
 
     # ---------------- Seks nye kategorisider ----------------
-    fritale = sorted([a for a in ABON if a["tale"] == "fri"], key=lambda a: a["pris"])
+    # Abonnementer med fri data har deres egen side. Her vises kun fri tale med en fast datamængde,
+    # så de to sider ikke viser de samme abonnementer.
+    fritale = sorted([a for a in ABON if a["tale"] == "fri" and a["data_gb"] < 9999], key=lambda a: a["pris"])
     byg_kategori(
         sti="/mobilabonnement-med-fri-tale/", etiket="Fri tale",
         forvalg={"ekstra": ["fritale"]},
         billede="med-fri-tale", spejlvend=False,
-        h1="Billigste mobilabonnement med fri tale",
-        titel=med_maaned(f"Billigste mobilabonnement med fri tale{fra(D['pris_fritale'], ' — fra ')}"),
+        h1="Mobilabonnement med fri tale",
+        foer_tabel=('<section class="sektion baand" style="padding-bottom:0"><p style="margin:0">Her står abonnementer med fri tale og en '
+                    'fast datamængde. Vil du også have fri data, står de på siden om '
+                    '<a href="/mobilabonnement-med-fri-data/">mobilabonnement med fri data</a>.</p></section>'),
+        titel=med_maaned(f"Mobilabonnement med fri tale{fra(D['pris_fritale'], ' — fra ')}"),
         besk=("Sammenlign mobilabonnementer med fri tale og fri sms."
               + fra(D['pris_fritale'], " Priser fra ")
               + " Se hvad fri tale dækker — og hvad det ikke gør."),
-        intro=(f"Alle abonnementer her har ubegrænsede opkald og sms til danske numre. "
+        intro=(f"Alle {len(fritale)} abonnementer her har ubegrænsede opkald og sms til danske numre og en fast datamængde. "
                f"Normalprisen starter ved {D['pris_fritale']} kr. om måneden — introtilbud kan være lavere."),
         udvalg=fritale, tekstfunktion=sider.fri_tale,
         chips=[("Fra", f"{D['pris_fritale']} kr."), ("Fri tale", "og sms"), ("Uden", "binding")],
         tabeltitel="Abonnementer med fri tale og sms",
         ekstra_tabeller=[mobil_maalgrupper(fritale, "mobilabonnement med fri tale"),
-                         tabel_billigst_pr_udbyder(), tabel_aarsomkostning(),
+
                          begrebslink(), fejllink(),
                          vejviser('/mobilabonnement-med-fri-tale/')],
         faq=[
@@ -20835,7 +20842,7 @@ den nye udbyder og oplys dit nummer — så håndterer de opsigelsen automatisk.
              "Der er ingen abonnementer helt uden data i min sammenligning lige nu. Et lille "
              "dataabonnement koster ofte det samme — slå bare mobildata fra i telefonen."),
         tabeltitel="Abonnementer uden mobildata",
-        ekstra_tabeller=[tabel_billigst_pr_udbyder(), tabel_pr_datamaengde(), tabel_aarsomkostning(), fejllink(), begrebslink(), vejviser()],
+        ekstra_tabeller=[tabel_pr_datamaengde(), fejllink(), begrebslink(), vejviser()],
         faq=[
             {"sp": "Findes der stadig mobilabonnement uden data?",
              "sv": "Ja, men udvalget er lille. De findes som faste abonnementer med tale og sms, som "
@@ -20871,7 +20878,7 @@ den nye udbyder og oplys dit nummer — så håndterer de opsigelsen automatisk.
         udvalg=stream, tekstfunktion=sider2.streaming,
         chips=[("Fra", f"{D['pris_streaming']} kr."), ("Tjenester", "inkluderet"), ("Én", "regning")],
         tabeltitel="Abonnementer med streaming inkluderet",
-        ekstra_tabeller=[tabel_pr_datamaengde(), tabel_prgb_rangliste(), tabel_aarsomkostning(), fejllink(), begrebslink(), vejviser()],
+        ekstra_tabeller=[tabel_pr_datamaengde(), tabel_prgb_rangliste(), fejllink(), begrebslink(), vejviser()],
         faq=[
             {"sp": "Kan det betale sig med streaming i mobilabonnementet?",
              "sv": "Kun hvis du allerede betaler for to eller flere af de tjenester, der indgår, og ikke deler dem "
@@ -20907,7 +20914,7 @@ den nye udbyder og oplys dit nummer — så håndterer de opsigelsen automatisk.
         udvalg=boernudvalg, tekstfunktion=sider2.boern,
         chips=[("Fra", f"{D['pris_boern']} kr."), ("Datastop", "anbefales"), ("Uden", "binding")],
         tabeltitel="Små abonnementer der passer til børn",
-        ekstra_tabeller=[erfaring('boern'), tabel_billigst_pr_udbyder(), tabel_pr_datamaengde(), tabel_aarsomkostning(), fejllink(), begrebslink(), vejviser()],
+        ekstra_tabeller=[erfaring('boern'), tabel_pr_datamaengde(), fejllink(), begrebslink(), vejviser()],
         faq=[
             {"sp": "Hvilket mobilabonnement er bedst til børn?",
              "sv": "Til de yngste er taletid tryggest, fordi udgiften er låst. Fra cirka 11-12 år er et lille "
@@ -20946,7 +20953,7 @@ den nye udbyder og oplys dit nummer — så håndterer de opsigelsen automatisk.
         udvalg=esimudvalg, tekstfunktion=sider2.esim,
         chips=[("Klar på", "få minutter"), ("Flere numre", "én telefon"), ("Fra", f"{D['pris_esim']} kr.")],
         tabeltitel="Abonnementer der kan leveres som eSIM",
-        ekstra_tabeller=[tabel_billigst_pr_udbyder(), tabel_prgb_rangliste(), fejllink(), begrebslink(), vejviser()],
+        ekstra_tabeller=[tabel_prgb_rangliste(), fejllink(), begrebslink(), vejviser()],
         faq=[
             {"sp": "Hvad er et eSIM?",
              "sv": "Et digitalt simkort indbygget i telefonen, som aktiveres med en QR-kode i stedet for et fysisk "
@@ -21063,9 +21070,9 @@ hjemmet</a>.</p>
                ("/guides/mistet-telefon/", "Mistet eller stjålet telefon"),
                ("/guides/mobil-virker-ikke/", "Mobilen virker ikke — fejlfinding")],
               billede="simkort", altbillede="Tekniker arbejder med simkort i forskellige størrelser",
-              ekstra=[begrebslink(), tabel_billigst_pr_udbyder(), udbydergitter(),
+              ekstra=[begrebslink(), udbydergitter(),
                       tabel_pr_datamaengde(), statistiktabel(), prisfordeling(),
-                      tabel_prgb_rangliste(), tabel_aarsomkostning(),
+                      tabel_prgb_rangliste(), 
                       vejviser("/guides/simkort/"),
                       kilder(["teleindustrien", "teleankenaevnet"],
                              ["Simkortstørrelser følger ISO/IEC 7810-standarden.",
@@ -21102,9 +21109,9 @@ hjemmet</a>.</p>
                ("/pin-og-puk-kode/", "Simkortet er spærret?")],
               billede="mobil-virker-ikke",
               altbillede="Kvinde fejlsøger på mobilen ved køkkenbordet",
-              ekstra=[udbydergitter(), begrebslink(), tabel_billigst_pr_udbyder(),
+              ekstra=[udbydergitter(), begrebslink(), 
                       statistiktabel(), tabel_pr_datamaengde(), prisfordeling(),
-                      tabel_aarsomkostning(), vejviser("/guides/mobil-virker-ikke/"),
+                      vejviser("/guides/mobil-virker-ikke/"),
                       kilder(["teleankenaevnet", "teleanke_klag", "digst_klage"],
                              ["Fejlfindingstrin: almindelig teknisk praksis, ikke "
                               "udbyderspecifik vejledning."])])
@@ -21141,9 +21148,9 @@ hjemmet</a>.</p>
                ("/hvem-ringer-til-mig/", "Svindelopkald — sådan genkender du dem")],
               billede="undgaa-hoej-regning",
               altbillede="Mand tjekker sit dataforbrug i mobilappen",
-              ekstra=[prisfordeling(), tabel_pr_datamaengde(), tabel_aarsomkostning(),
+              ekstra=[prisfordeling(), tabel_pr_datamaengde(), 
                       fejllink(), udbydergitter(), statistiktabel(), begrebslink(),
-                      tabel_billigst_pr_udbyder(), vejviser("/guides/undgaa-hoej-regning/"),
+                      vejviser("/guides/undgaa-hoej-regning/"),
                       kilder(["forbrugerombudsmanden", "teleankenaevnet"],
                              ["Spærringsmuligheder: udbydernes egne selvbetjeningsløsninger.",
                               "Jeg har ikke kortlagt hver enkelt udbyders overforbrugsmodel og "
@@ -21180,7 +21187,7 @@ hjemmet</a>.</p>
                ("/billigste-mobilabonnement/", "Billigste mobilabonnement")],
               billede="koeb-mobiltelefon",
               altbillede="Kvinde undersøger brugte mobiltelefoner i en butik",
-              ekstra=[tabel_aarsomkostning(), tabel_billigst_pr_udbyder(), udbydergitter(),
+              ekstra=[udbydergitter(),
                       prisfordeling(), begrebslink(), statistiktabel(),
                       tabel_pr_datamaengde(), tabel_prgb_rangliste(),
                       vejviser("/guides/koeb-mobiltelefon/"),
@@ -21225,8 +21232,8 @@ hjemmet</a>.</p>
         "statistiktabel": statistiktabel(),
         "prisfordeling": prisfordeling(),
     }) + f"""<section class="sektion baand-smal artikel">
-      {tabel_billigst_pr_udbyder()}
-      {tabel_aarsomkostning()}
+
+
       {udbyder_rangliste()}
       {vejviser(hk_sti)}
       {kilder(["forbrugerombudsmanden", "reklameidentifikation", "teleankenaevnet"],
@@ -21306,7 +21313,7 @@ hjemmet</a>.</p>
                ("/billigste-mobilabonnement/", "Billigste mobilabonnement")],
               billede="uden-kreditvurdering",
               altbillede="Mand undersøger mobilabonnementer uden kreditvurdering",
-              ekstra=[prisfordeling(), tabel_billigst_pr_udbyder(), tabel_pr_datamaengde(),
+              ekstra=[prisfordeling(), tabel_pr_datamaengde(),
                       begrebslink(), statistiktabel(), tabel_prgb_rangliste(), udbydergitter(),
                       vejviser("/guides/mobilabonnement-uden-kreditvurdering/"),
                       kilder(["experian", "borger_kredit", "datatilsynet"],
@@ -21347,8 +21354,8 @@ hjemmet</a>.</p>
                ("/billigste-mobilabonnement/", "Billigste mobilabonnement")],
               billede="til-familie",
               altbillede="Familie i parken kigger sammen på mobilen",
-              ekstra=[familie_regnestykke(), tabel_pr_datamaengde(), tabel_aarsomkostning(),
-                      tabel_billigst_pr_udbyder(), fejllink(), begrebslink(),
+              ekstra=[familie_regnestykke(), tabel_pr_datamaengde(), 
+                      fejllink(), begrebslink(),
                       vejviser("/mobilabonnement-til-familie/"),
                       kilder(["forbrugerombudsmanden", "teleankenaevnet"],
                              ["Priser: min egen sammenligning, opdateret " + OPDATERET + ".",
@@ -21385,9 +21392,9 @@ hjemmet</a>.</p>
                ("/billigste-mobilabonnement/", "Billigste mobilabonnement")],
               billede="skift-mobilselskab",
               altbillede="Person opsiger sit mobilabonnement på laptop",
-              ekstra=[tabel_aarsomkostning(), tabel_billigst_pr_udbyder(), fejllink(),
+              ekstra=[fejllink(),
                       begrebslink(), udbydergitter(), tabel_pr_datamaengde(), statistiktabel(),
-                      tabel_billigst_pr_udbyder(),
+
                       vejviser("/guides/opsig-mobilabonnement/"),
                       kilder(["teleankenaevnet", "teleanke_klag", "digst_klage",
                               "forbrugerombudsmanden"],
@@ -21426,7 +21433,7 @@ hjemmet</a>.</p>
                ("/mobilabonnement-uden-binding/", "Abonnementer uden binding")],
               billede="til-erhverv",
               altbillede="Erhvervsbruger taler i mobil på kontoret",
-              ekstra=[prisfordeling(), tabel_billigst_pr_udbyder(), tabel_aarsomkostning(),
+              ekstra=[prisfordeling(), 
                       udbydergitter(), tabel_pr_datamaengde(), begrebslink(), statistiktabel(),
                       tabel_prgb_rangliste(),
                       vejviser("/mobilabonnement-til-erhverv/"),
@@ -21450,8 +21457,8 @@ hjemmet</a>.</p>
         chips=[("Under 100 kr.", f"{len(u100)} valg"), ("Fra", f"{D['min_pris']} kr."),
                ("Binding", "0 mdr.")],
         tabeltitel="Alle abonnementer under 100 kr. om måneden",
-        ekstra_tabeller=[prisfordeling(), tabel_billigst_pr_udbyder(), tabel_prgb_rangliste(),
-                         tabel_aarsomkostning(), fejllink(), begrebslink(),
+        ekstra_tabeller=[prisfordeling(), tabel_prgb_rangliste(),
+                         fejllink(), begrebslink(),
                          kilder(
                              ["forbrugerombudsmanden", "reklameidentifikation", "teleankenaevnet"],
                              ["Priser: selskabernes produktfeeds via Adtraction, hentet to gange i døgnet. Vilkår: selskabernes egne sider.",
@@ -21523,7 +21530,7 @@ hjemmet</a>.</p>
                ("/mobilabonnement-uden-data/", "Abonnement uden data")],
               billede="trods-rki",
               altbillede="Mand undersøger mobilabonnementer på laptop på et bibliotek",
-              ekstra=[tabel_billigst_pr_udbyder(), tabel_pr_datamaengde(),
+              ekstra=[tabel_pr_datamaengde(),
                       vejviser("/guides/mobilabonnement-trods-rki/")])
 
     byg_guide("/guides/mobilabonnement-eller-bredbaand/", "Mobil eller bredbånd",
@@ -21604,7 +21611,7 @@ hjemmet</a>.</p>
                ("/hvem-ringer-til-mig/", "Ukendt opkald fra udlandet?")],
               billede="i-udlandet",
               altbillede="Kvinde bruger mobilen med roaming på en gade i Italien",
-              ekstra=[erfaring("udlandet"), tabel_billigst_pr_udbyder(), begrebslink(),
+              ekstra=[erfaring("udlandet"), begrebslink(),
                       vejviser("/guides/mobilabonnement-i-udlandet/")])
 
     byg_guide("/guides/prisstigning-mobilabonnement/", "Prisstigning",
@@ -21644,8 +21651,8 @@ hjemmet</a>.</p>
                ("/guides/skift-mobilselskab/", "Sådan skifter du mobilselskab")],
               billede="prisstigning",
               altbillede="Kvinde gennemgår sin mobilregning efter en prisstigning",
-              ekstra=[erfaring("prisstigning"), tabel_aarsomkostning(),
-                      tabel_billigst_pr_udbyder(), fejllink(),
+              ekstra=[erfaring("prisstigning"), 
+                      fejllink(),
                       vejviser("/guides/prisstigning-mobilabonnement/")])
 
     # ---------------- Musik, ældre, telefon og taletid ----------------
@@ -21664,7 +21671,7 @@ hjemmet</a>.</p>
         udvalg=musikudvalg, tekstfunktion=sider3.musik,
         chips=[("Fra", f"{D['pris_musik']} kr."), ("Musik", "ca. 100 MB/t"), ("Planer", str(len(musikudvalg)))],
         tabeltitel="Abonnementer med musik og lyd inkluderet",
-        ekstra_tabeller=[tabel_billigst_pr_udbyder(), tabel_pr_datamaengde(), fejllink(),
+        ekstra_tabeller=[tabel_pr_datamaengde(), fejllink(),
                          begrebslink(), vejviser("/mobilabonnement-med-musik/")],
         faq=[
             {"sp": "Hvad koster mobilabonnement med musik?",
@@ -21741,7 +21748,7 @@ hjemmet</a>.</p>
         udvalg=udenbinding, tekstfunktion=sider3.telefon,
         chips=[("Binding", "0 mdr."), ("Fra", f"{D['min_pris']} kr."), ("Frihed", "til at skifte")],
         tabeltitel="Abonnementer uden binding til dit kontantkøb",
-        ekstra_tabeller=[tabel_aarsomkostning(), tabel_billigst_pr_udbyder(), fejllink(),
+        ekstra_tabeller=[fejllink(),
                          begrebslink(), vejviser("/mobilabonnement-med-telefon/")],
         faq=[
             {"sp": "Kan det betale sig med telefon og abonnement samlet?",
@@ -21780,7 +21787,7 @@ hjemmet</a>.</p>
         udvalg=smaa, tekstfunktion=sider3.taletid,
         chips=[("Betaling", "forudbetalt"), ("Overforbrug", "umuligt"), ("Binding", "aldrig")],
         tabeltitel="Små abonnementer til sammenligning med taletid",
-        ekstra_tabeller=[tabel_billigst_pr_udbyder(), fejllink(), begrebslink(),
+        ekstra_tabeller=[fejllink(), begrebslink(),
                          vejviser("/taletidskort/")],
         faq=[
             {"sp": "Hvad er forskellen på taletid og abonnement?",
@@ -21883,7 +21890,7 @@ hjemmet</a>.</p>
                ("/mobilabonnement-uden-binding/", "Abonnementer uden binding")],
               billede="skift-mobilselskab",
               altbillede="Kvinde skifter mobilselskab på laptop og telefon på en café",
-              ekstra=[tabel_billigst_pr_udbyder(), tabel_aarsomkostning(), fejllink(),
+              ekstra=[fejllink(),
                       vejviser("/guides/skift-mobilselskab/"),
                       kilder(
                           ["digst_klage", "teleankenaevnet", "teleindustrien"],
@@ -22001,7 +22008,7 @@ kælderen — mens du stadig kan fortryde.</p></div>
                ("/guides/skift-mobilselskab/", "Sådan skifter du mobilselskab")],
               billede="daekning-og-netvaerk",
               altbillede="Kvinde med 5G-dækning på telefonen ved dansk kystby med mobilmast",
-              ekstra=[udbydergitter(), tabel_billigst_pr_udbyder(),
+              ekstra=[udbydergitter(), 
                       vejviser("/guides/daekning-og-netvaerk/"),
                       kilder(
                           ["digst_klage", "teleindustrien", "teleklagenaevnet"],
@@ -22071,7 +22078,7 @@ have data i udlandet, og det kræver ingen udskiftning af kort.</p>
                ("/udbydere/", "Alle udbydere")],
               billede="esim",
               altbillede="Rejsende aktiverer eSIM på telefonen i en lufthavn",
-              ekstra=[tabel_billigst_pr_udbyder(), begrebslink(),
+              ekstra=[begrebslink(),
                       vejviser("/guides/esim/"),
                       kilder(
                           ["teleindustrien", "teleankenaevnet"],

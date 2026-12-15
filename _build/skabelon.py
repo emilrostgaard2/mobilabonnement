@@ -596,6 +596,7 @@ def fod(opdateret):
       <div>
         <div class="fodtitel">Flere sammenligninger</div>
         <ul>
+          <li><a href="/">Sammenlign mobilabonnementer</a></li>
           <li><a href="/udbydere/">Alle udbydere</a></li>
           <li><a href="/mobilabonnement-med-telefon/">Med telefon</a></li>
           <li><a href="/mobilabonnement-uden-data/">Uden data</a></li>
