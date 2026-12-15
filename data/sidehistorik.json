@@ -16,17 +16,17 @@
  },
  "/anmeldelser/": {
   "dato": "2026-12-15",
-  "hash": "f1d830033c33bd1a",
+  "hash": "dfa8d50a1fff8f3d",
   "v": 1
  },
  "/bedste-mobilabonnement/": {
   "dato": "2026-12-15",
-  "hash": "8edd770a9e3a4c58",
+  "hash": "000de9b6c7ad2bb6",
   "v": 1
  },
  "/billigste-mobilabonnement/": {
   "dato": "2026-12-15",
-  "hash": "948572d626093ff8",
+  "hash": "59562c53269591ca",
   "v": 1
  },
  "/bredbaand/": {
@@ -36,7 +36,7 @@
  },
  "/bredbaand/5g/": {
   "dato": "2026-12-15",
-  "hash": "978ed09544c12735",
+  "hash": "fec57b4ea42f70f8",
   "v": 1
  },
  "/bredbaand/adressetjek/": {
@@ -46,7 +46,7 @@
  },
  "/bredbaand/fibernet/": {
   "dato": "2026-12-15",
-  "hash": "a5c746464f4e73b0",
+  "hash": "b776b2c26daf9501",
   "v": 1
  },
  "/bredbaand/guides/": {
@@ -56,7 +56,7 @@
  },
  "/bredbaand/kabel-internet/": {
   "dato": "2026-12-15",
-  "hash": "2b75f67300a88475",
+  "hash": "7f4ae6abf1643051",
   "v": 1
  },
  "/bredbaand/udbydere/": {
@@ -131,7 +131,7 @@
  },
  "/daekningskort/": {
   "dato": "2026-12-15",
-  "hash": "12bdf49bada3865e",
+  "hash": "06261d1b346607a4",
   "v": 1
  },
  "/danskernes-forbrug/": {
@@ -428,7 +428,7 @@
  },
  "/internet-priser/": {
   "dato": "2026-12-15",
-  "hash": "caec513507c05394",
+  "hash": "2e8def1b8964ad0f",
   "v": 1
  },
  "/internet-priser/aalborg/": {
@@ -528,27 +528,27 @@
  },
  "/mobilabonnement-1-10-gb/": {
   "dato": "2026-12-15",
-  "hash": "e47e39ebd7e71e2b",
+  "hash": "8c21a79283785eb5",
   "v": 1
  },
  "/mobilabonnement-10-30-gb/": {
   "dato": "2026-12-15",
-  "hash": "5b961b61830d8d19",
+  "hash": "78d41f0fdaf603b0",
   "v": 1
  },
  "/mobilabonnement-100-gb/": {
   "dato": "2026-12-15",
-  "hash": "05372f88b4318d25",
+  "hash": "d88ba308206303a9",
   "v": 1
  },
  "/mobilabonnement-30-50-gb/": {
   "dato": "2026-12-15",
-  "hash": "d18bf9b08a3b66bf",
+  "hash": "5f9b011cb4a45a6a",
   "v": 1
  },
  "/mobilabonnement-50-gb/": {
   "dato": "2026-12-15",
-  "hash": "1e632114dcb685b3",
+  "hash": "ba2de2a2b69b94a7",
   "v": 1
  },
  "/mobilabonnement-med-5g/": {
@@ -558,7 +558,7 @@
  },
  "/mobilabonnement-med-disney-plus/": {
   "dato": "2026-12-15",
-  "hash": "645f155d67889798",
+  "hash": "09cf9fec2cc886c4",
   "v": 1
  },
  "/mobilabonnement-med-esim/": {
@@ -568,17 +568,17 @@
  },
  "/mobilabonnement-med-fri-data/": {
   "dato": "2026-12-15",
-  "hash": "6672b6cf32bad563",
+  "hash": "8be964089a0cd553",
   "v": 1
  },
  "/mobilabonnement-med-fri-tale/": {
   "dato": "2026-12-15",
-  "hash": "181f90948dec1d54",
+  "hash": "07392966402167fe",
   "v": 1
  },
  "/mobilabonnement-med-hbo-max/": {
   "dato": "2026-12-15",
-  "hash": "6a6b7e4973aa3238",
+  "hash": "9d1ed9a1cf1c617e",
   "v": 1
  },
  "/mobilabonnement-med-lydbog/": {
@@ -593,7 +593,7 @@
  },
  "/mobilabonnement-med-netflix/": {
   "dato": "2026-12-15",
-  "hash": "8eec3bede5825ca9",
+  "hash": "059b3c90b1dbf40f",
   "v": 1
  },
  "/mobilabonnement-med-podimo/": {
@@ -625,22 +625,22 @@
  },
  "/mobilabonnement-med-tv2-play/": {
   "dato": "2026-12-15",
-  "hash": "ec1608fd080b743e",
+  "hash": "38588053cb698a09",
   "v": 1
  },
  "/mobilabonnement-med-viaplay/": {
   "dato": "2026-12-15",
-  "hash": "62a530792d929222",
+  "hash": "2f9781287c085224",
   "v": 1
  },
  "/mobilabonnement-til-aeldre/": {
   "dato": "2026-12-15",
-  "hash": "3643aba55c22088e",
+  "hash": "c36b7cb4cc30cc83",
   "v": 1
  },
  "/mobilabonnement-til-boern/": {
   "dato": "2026-12-15",
-  "hash": "92ce59fe3acccd00",
+  "hash": "e229735e9ac24228",
   "v": 1
  },
  "/mobilabonnement-til-erhverv/": {
@@ -660,12 +660,12 @@
  },
  "/mobilabonnement-uden-binding/": {
   "dato": "2026-12-15",
-  "hash": "54417ae09654b680",
+  "hash": "e914eb2805851498",
   "v": 1
  },
  "/mobilabonnement-uden-data/": {
   "dato": "2026-12-15",
-  "hash": "aad7a99652ce5b23",
+  "hash": "790b0618cf8a4aed",
   "v": 1
  },
  "/mobilabonnement-under-100-kr/": {
@@ -690,17 +690,17 @@
  },
  "/netvaerk/3/": {
   "dato": "2026-12-15",
-  "hash": "25b583711fe5ba86",
+  "hash": "d579e9e611497deb",
   "v": 1
  },
  "/netvaerk/tdc-net/": {
   "dato": "2026-12-15",
-  "hash": "7979502fe620d89a",
+  "hash": "3a51fb6aed76ab20",
   "v": 1
  },
  "/netvaerk/telenor/": {
   "dato": "2026-12-15",
-  "hash": "d8c547fc538e23b0",
+  "hash": "7853b7fa44d7c0e7",
   "v": 1
  },
  "/om-os/": {
@@ -850,7 +850,7 @@
  },
  "/taletidskort/": {
   "dato": "2026-12-15",
-  "hash": "9a00e5618e946005",
+  "hash": "9efadacc6dc0a3aa",
   "v": 1
  },
  "/telemobil-score/": {
@@ -860,7 +860,7 @@
  },
  "/udbydere/": {
   "dato": "2026-12-15",
-  "hash": "8711807ca82a174f",
+  "hash": "3c4ff77025f73a25",
   "v": 1
  },
  "/udbydere/cbb-mobil/": {
