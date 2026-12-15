@@ -1468,7 +1468,7 @@ def hero_forside():
     def udvalg_i(lav, hoej):
         pr = {}
         for a in ABON:
-            if lav <= a["data_gb"] <= hoej and a["pris"] > 0:
+            if i_baand(a["data_gb"], lav, hoej) and a["pris"] > 0:
                 if a["udbyder"] not in pr or a["pris"] < pr[a["udbyder"]]["pris"]:
                     pr[a["udbyder"]] = a
         return pr
@@ -1617,7 +1617,7 @@ def vaelger():
     til kategorisiderne."""
     knapper, grupper = "", ""
     for noegle, navn, lo, hi, sti in VAELGER_TRIN:
-        k = [a for a in _betalte() if lo <= a["data_gb"] <= hi]
+        k = [a for a in _betalte() if i_baand(a["data_gb"], lo, hi)]
         if not k:
             continue
         fra = min(gns12(a) for a in k)
@@ -1761,10 +1761,10 @@ SIDEBILLEDER = {
         "alt": "To personer griner sammen over en kop kaffe på en bænk ved en sø i en park",
         "h2": "Fri tale er standard — det er undtagelserne, du skal kigge efter",
         "tekst": [
-            "Næsten alle danske abonnementer har fri tale og fri sms inkluderet i dag, så "
+            "De fleste abonnementer i min sammenligning har fri tale inkluderet, så "
             "det er sjældent det, der adskiller dem. Det, der reelt varierer, er hvad "
             "der <em>ikke</em> er med.",
-            "Opkald til udlandet, opkald fra udlandet og overtakserede numre som 90-numre "
+            "Opkald til udlandet, opkald fra lande uden for EU og overtakserede numre som 90-numre "
             "falder som regel uden for fri tale og afregnes per minut. Ringer du "
             "jævnligt til familie i et andet land, er det dér, du skal sammenligne — "
             "ikke på minutprisen i Danmark.",
@@ -2216,7 +2216,7 @@ def tabel_fritale_undtagelser():
         ("Servicenumre (90-numre)", "Nej", "Op til flere kroner i minuttet eller pr. opkald"),
         ("Udenlandske betalingsnumre", "Nej", "Kendt svindelmønster — ring aldrig tilbage"),
         ("Opkald til udlandet fra udlandet", "Nej", "Roaming plus udlandstakst"),
-        ("Sms til danske numre", "Ja", "Indgår i fri sms hos alle"),
+        ("Sms til danske numre", "Som regel", "Fri sms hos de fleste. Se undtagelserne længere nede"),
         ("Mms", "Som regel", "Enkelte selskaber tager 0,50-1,50 kr. pr. stk."),
         ("Opkald mens du er i EU", "Ja", "Roamingreglerne dækker det"),
     ]
@@ -2579,7 +2579,7 @@ def prisstatistik():
     alle_priser = []
     for navn, lav, hoej in grupper:
         priser = sorted(a["pris"] for a in ABON
-                        if lav <= a["data_gb"] <= hoej and a["pris"] > 0
+                        if i_baand(a["data_gb"], lav, hoej) and a["pris"] > 0
                         and not a.get("forbrugsafregnet"))
         if not priser:
             continue
@@ -2996,8 +2996,8 @@ def tabel_aarsomkostning(antal=10):
                     f'<td><strong>{kr(aar)} kr.</strong></td>'
                     f'<td class="ja">{kr(besparelse)} kr.</td></tr>')
     return f"""<h3>Hvad koster abonnementet på et helt år?</h3>
-<p>Månedsprisen skjuler oprettelsesgebyrer. Her er den samlede førsteårsudgift for de
-billigste abonnementer, og hvad du sparer i forhold til markedets dyreste.</p>
+<p>Her er den samlede udgift det første år for de billigste abonnementer, inklusive intropris
+og oprettelse, og hvad du sparer i forhold til markedets dyreste.{" Lyca Mobile sælger pakker, der gælder 30 dage, så et år er 12,17 betalinger og ikke 12." if any(a.get("periode_dage") for a in ABON) else ""}</p>
 <table><thead><tr><th>Abonnement</th><th>Pr. md.</th><th>Oprettelse</th>
 <th>Første år</th><th>Sparet mod dyreste</th></tr></thead><tbody>{raekker}</tbody></table>"""
 
@@ -3190,7 +3190,7 @@ def prisfordeling():
     maks = 0
     fordelt = []
     for navn, lav, hoej, profil, beskriv in SEGMENTER:
-        planer = [a for a in ABON if lav <= a["data_gb"] <= hoej and a["pris"] > 0]
+        planer = [a for a in ABON if i_baand(a["data_gb"], lav, hoej) and a["pris"] > 0]
         if not planer:
             continue
         priser = sorted(gns12(a) for a in planer if gns12(a))
@@ -3951,17 +3951,8 @@ def fri_merpris():
                f'<td>{gb_tekst(st["data_gb"])}</td><td class="tal">{kr(st["pris"])} kr.</td>'
                f'<td class="tal">{kr(fr["pris"])} kr.</td><td class="tal"><strong>{kr(d)} kr.</strong></td>'
                f'<td class="tal">{kr(d * 12)} kr.</td></tr>')
-    store = [a for a in b if 100 <= a["data_gb"] < 9999]
-    ekstra = ""
-    if store and f:
-        s = min(store, key=lambda a: (a["pris"], -a["data_gb"]))
-        fb = min(f, key=lambda a: a["pris"])
-        if fb["pris"] > s["pris"]:
-            ekstra = (f"<p>Ser du på tværs af selskaber, er forskellen {kr(fb['pris'] - s['pris'])} kr. om måneden: "
-                      f"{e(_fuldnavn(fb))} koster {kr(fb['pris'])} kr., og {e(_fuldnavn(s))} koster "
-                      f"{kr(s['pris'])} kr. Det er {kr((fb['pris'] - s['pris']) * 12)} kr. om året for at slippe "
-                      f"for et loft på {s['data_gb']} GB. Hele regnestykket står i guiden "
-                      '<a href="/guides/fri-data-eller-100-gb/">fri data eller 100 GB</a>.</p>')
+    ekstra = ('<p>Om fri data kan betale sig i forhold til en stor pakke hos et andet selskab, har jeg regnet på i guiden '
+              '<a href="/guides/fri-data-eller-100-gb/">fri data eller 100 GB</a>.</p>')
     return f"""<h2 id="merpris">Så meget koster fri data ekstra hos samme selskab</h2>
 <p>Fri data koster {kr(min(mer))} til {kr(max(mer))} kr. mere om måneden end selskabets største pakke med
 fast datamængde. Tabellen viser normalpriser, så introtilbud ikke forstyrrer sammenligningen.</p>
@@ -4405,7 +4396,7 @@ def forside_guide():
     med_intro = [a for a in betalte if a.get("intro_pris") is not None and a.get("intro_mdr")]
     eks = ""
     if med_intro:
-        a = min(med_intro, key=gns12)
+        a = min([x for x in med_intro if not x.get("periode_dage")] or med_intro, key=gns12)
         u = UMAP[a["udbyder"]]
         m = a["intro_mdr"]
         ialt = round(gns12(a) * 12)
@@ -17206,7 +17197,7 @@ GREENTEL_MINUT = 0.48  # kr./min. efter inkluderet taletid, greentel.dk/priser 1
 def tabel_fri_tale_merpris():
     raekker = ""
     for navn, lav, hoej, sti_g in DATAGRUPPER:
-        k = [a for a in _betalte() if lav <= a["data_gb"] <= hoej]
+        k = [a for a in _betalte() if i_baand(a["data_gb"], lav, hoej)]
         med = [a for a in k if a["tale"] == "fri"]
         uden = [a for a in k if a["tale"] != "fri"]
         if not med or not uden:
@@ -20119,13 +20110,13 @@ def byg_indexnow_noegle():
 
 def _gruppe(a):
     for navn, lo, hi, _ in DATAGRUPPER:
-        if lo <= a["data_gb"] <= hi:
+        if i_baand(a["data_gb"], lo, hi):
             return navn
     return None
 
 
 def _gb_kort(a):
-    return "fri data" if a["data_gb"] >= 9999 else f"{kr(a['data_gb'])} GB"
+    return "fri data" if a["data_gb"] >= 9999 else gb_tekst(a["data_gb"])
 
 
 def _markedsmedian_pr_gruppe():
@@ -20151,7 +20142,7 @@ def vurdering_regler(u, egne):
     intro = [a for a in egne if a.get("intro_pris") is not None and a.get("intro_mdr")]
     billigst_i = []
     for gnavn, lo, hi, _ in DATAGRUPPER:
-        k = [a for a in alle if lo <= a["data_gb"] <= hi]
+        k = [a for a in alle if i_baand(a["data_gb"], lo, hi)]
         if k and min(k, key=lambda a: _samlet(a, 12))["udbyder"] == u["slug"]:
             billigst_i.append(gnavn[0].lower() + gnavn[1:])
     med = _markedsmedian_pr_gruppe()
@@ -20538,7 +20529,7 @@ def noegletal():
     alle = _betalte()
     grupper = []
     for navn, lo, hi, sti in DATAGRUPPER:
-        k = [a for a in alle if lo <= a["data_gb"] <= hi]
+        k = [a for a in alle if i_baand(a["data_gb"], lo, hi)]
         if not k:
             continue
         b_ = min(k, key=gns12)
@@ -21364,14 +21355,14 @@ den nye udbyder og oplys dit nummer — så håndterer de opsigelsen automatisk.
                     'fast datamængde. Vil du også have fri data, står de på siden om '
                     '<a href="/mobilabonnement-med-fri-data/">mobilabonnement med fri data</a>.</p></section>'),
         titel=med_maaned(f"Mobilabonnement med fri tale{fra(D['pris_fritale'], ' — fra ')}"),
-        besk=("Sammenlign mobilabonnementer med fri tale og fri sms."
+        besk=("Sammenlign mobilabonnementer med fri tale."
               + fra(D['pris_fritale'], " Priser fra ")
               + " Se hvad fri tale dækker — og hvad det ikke gør."),
-        intro=(f"Alle {len(fritale)} abonnementer her har ubegrænsede opkald og sms til danske numre og en fast datamængde. "
+        intro=(f"Alle {len(fritale)} abonnementer her har ubegrænsede opkald til danske numre og en fast datamængde. "
                f"Normalprisen starter ved {D['pris_fritale']} kr. om måneden — introtilbud kan være lavere."),
         udvalg=fritale, tekstfunktion=lambda D_, t_: sider.fri_tale({**D_, **fritale_tal()}, t_),
         chips=[("Fra", f"{D['pris_fritale']} kr."), ("Fri tale", "og sms"), ("Uden", "binding")],
-        tabeltitel="Abonnementer med fri tale og sms",
+        tabeltitel="Abonnementer med fri tale",
         # Kun blokke om tale. Prislister efter binding, 5G, streaming og familie står på deres egne sider.
         ekstra_tabeller=[begrebslink(), vejviser('/mobilabonnement-med-fri-tale/')],
         faq=[
@@ -22908,7 +22899,7 @@ have data i udlandet, og det kræver ingen udskiftning af kort.</p>
     byg_statisk("/metode/", "Min metode — sådan sammenligner jeg mobil og internet",
                 "Datagrundlag, beregninger og vurderingskriterier bag Telemobils "
                 "sammenligninger af mobilabonnementer og internet.",
-                "Metode", "Sådan sammenligner vi", metode_krop() + metode_vurdering_sektion() + metode_test_sektion(),
+                "Metode", "Sådan sammenligner jeg", metode_krop() + metode_vurdering_sektion() + metode_test_sektion(),
                 prioritet="0.6")
 
     firma = site.get("firma", {})

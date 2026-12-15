@@ -544,7 +544,7 @@ bruge de ti minutter, det tager at reagere.</p>
 <h2>Skal du skifte eller forhandle?</h2>
 
 <p>Forhandl først — det er hurtigst, og du beholder dit setup. Får du ikke markedsprisen,
-så skift. Skiftet tager typisk 1-5 hverdage, du beholder dit nummer, og du skal ikke opsige
+så skift. Du beholder dit nummer, og du skal ikke opsige
 noget selv. Se <a href="/guides/skift-mobilselskab/">guiden til at skifte mobilselskab</a>
 eller start med <a href="/billigste-mobilabonnement/">sammenligningen</a>.</p>
 </section>

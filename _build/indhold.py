@@ -43,13 +43,12 @@ Et abonnement til 79 kr. med 5 GB koster 15,80 kr. pr. GB. Et abonnement til 129
 gigabyte. Mine tabeller viser tallet direkte, så du kan sortere efter det.</li>
 
 <li><strong>Læs det med småt om kampagneprisen</strong>
-Rigtig mange lave priser gælder i seks måneder, hvorefter prisen stiger. Det er ikke
+Mange lave priser er introtilbud, der gælder nogle få måneder, hvorefter prisen stiger. Det er ikke
 nødvendigvis en dårlig aftale — men det er en aftale, du skal sætte en kalenderpåmindelse
 på. Se altid, hvad prisen bliver <em>efter</em> kampagnen, og gang op over tolv måneder.</li>
 
 <li><strong>Bestil og lad dem flytte nummeret</strong>
-Du skal ikke opsige noget selv. Den nye udbyder henter dit nummer fra den gamle, typisk
-inden for et par hverdage, og du har normalt højst få minutters afbrydelse. Din gamle
+Du skal ikke opsige noget selv. Den nye udbyder henter dit nummer fra den gamle. Din gamle
 aftale lukkes automatisk.</li>
 </ol>
 
@@ -80,10 +79,10 @@ til godt 16 kr. om måneden på et år, og det æder en billig pris hurtigt op, 
 alligevel skifter igen efter et halvt år.</p>
 
 <h3>Prisstigning efter kampagne</h3>
-<p>Det er den dyreste fælde på markedet. Et abonnement, der annonceres til 49 kr., kan
-koste 149 kr. fra måned syv. Over tolv måneder betaler du så i gennemsnit 99 kr. — ikke 49.
-Mine tabeller viser normalprisen, hvor den findes, men tjek altid vilkårene på
-udbyderens side før bestilling.</p>
+<p>Det er den dyreste fælde på markedet. Et konstrueret eksempel: et abonnement til 49 kr. i
+tre måneder og derefter 149 kr. koster i gennemsnit 124 kr. om måneden det første år, ikke 49.
+De faktiske tal for hvert abonnement står i tabellen over vist pris mod pris over 12 måneder
+længere oppe, og normalprisen står på hvert kort.</p>
 
 <h3>Overforbrug af data</h3>
 <p>Uden datastop koster ekstra data typisk et fast beløb pr. påbegyndt enhed, og det kan
@@ -172,8 +171,6 @@ bruger data. Se tabellen længere nede.</li>
 <li><strong>Dit forbrug svinger meget.</strong> Har du måneder med lavt forbrug og måneder langt
 over din pakke, slipper du for at købe ekstra data.</li>
 </ul>
-
-[[gruppe_prisudvikling_fri]]
 
 <h2>Hvad bruger man egentlig data på?</h2>
 

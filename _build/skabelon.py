@@ -876,12 +876,15 @@ def prisrække(a, u, billigst_pr_gb=False, gnsnit_aar=None, dyn=None,
     g = gns12(a)
     aar = (g * 12) if g is not None else 0
 
+    # Pakker, der gælder 30 dage, købes 365/30 = 12,17 gange på et år.
+    _per = 365 / a["periode_dage"] if a.get("periode_dage") else 12
+    _pt = lambda v: (f"{v:.2f}".replace(".", ",") if a.get("periode_dage") else f"{v:g}")
     if intro:
         m = min(a["intro_mdr"], 12)
         formel = (f'{a["intro_pris"]}×12' if m >= 12
-                  else f'{a["intro_pris"]}×{m} + {a["pris"]}×{12 - m}')
+                  else f'{a["intro_pris"]}×{m} + {a["pris"]}×{_pt(_per - m)}')
     else:
-        formel = f'{a["pris"]}×12'
+        formel = f'{a["pris"]}×{_pt(_per)}'
     if a.get("oprettelse"):
         formel += f' + {a["oprettelse"]}'
     formel = f"({formel}) ÷ 12"
