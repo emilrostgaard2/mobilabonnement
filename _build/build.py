@@ -3920,14 +3920,14 @@ def byg_forside():
     krumme = [(None, "Forside")]
 
     krop = f"""
+{omtale_stribe()}
+
 {pristabel(ABON_AAR, UMAP,
            titel=f"Alle mobilabonnementer sammenlignet",
            undertitel=f"{D['antal']} abonnementer fra {D['antal_udbydere']} udbydere, sorteret efter hvad de koster "
                       "i snit det første år — intropris, normalpris og oprettelse regnet sammen. "
                       "Skift sortering eller filtrér på data, pris og net.",
            billigst_id=bedste_pr_gb['id'])}
-
-{omtale_stribe()}
 
 {mini_beregner()}
 
