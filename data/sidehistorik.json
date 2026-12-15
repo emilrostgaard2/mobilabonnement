@@ -1,7 +1,7 @@
 {
  "/": {
   "dato": "2026-12-15",
-  "hash": "1bdbf789b637d188",
+  "hash": "2088f60203e6c5a3",
   "v": 1
  },
  "/12-maaneders-prisen/": {
@@ -26,7 +26,7 @@
  },
  "/billigste-mobilabonnement/": {
   "dato": "2026-12-15",
-  "hash": "9e1dc6cff057b6de",
+  "hash": "a8fc0bfcac24ed0b",
   "v": 1
  },
  "/bredbaand/": {
@@ -553,7 +553,7 @@
  },
  "/mobilabonnement-med-5g/": {
   "dato": "2026-12-15",
-  "hash": "a8b637f968b78117",
+  "hash": "ce5081dc745ea2c8",
   "v": 1
  },
  "/mobilabonnement-med-disney-plus/": {
@@ -563,12 +563,12 @@
  },
  "/mobilabonnement-med-esim/": {
   "dato": "2026-12-15",
-  "hash": "7f76e2335e7a5ebf",
+  "hash": "c6f48c7aef1c70d9",
   "v": 1
  },
  "/mobilabonnement-med-fri-data/": {
   "dato": "2026-12-15",
-  "hash": "845c9c3b8d28808a",
+  "hash": "5758cf29c186d14b",
   "v": 1
  },
  "/mobilabonnement-med-fri-tale/": {
@@ -588,7 +588,7 @@
  },
  "/mobilabonnement-med-musik/": {
   "dato": "2026-12-15",
-  "hash": "861780a1a5159cd8",
+  "hash": "1e52c8019917d0fc",
   "v": 1
  },
  "/mobilabonnement-med-netflix/": {
@@ -610,7 +610,7 @@
  },
  "/mobilabonnement-med-streaming/": {
   "dato": "2026-12-15",
-  "hash": "454d3adccc65066f",
+  "hash": "2296ecfa19ab48ec",
   "v": 1
  },
  "/mobilabonnement-med-streaming/tjenester/": {
@@ -635,12 +635,12 @@
  },
  "/mobilabonnement-til-aeldre/": {
   "dato": "2026-12-15",
-  "hash": "d8dd86f2a6c1e7d2",
+  "hash": "6c2c1f9995d567c6",
   "v": 1
  },
  "/mobilabonnement-til-boern/": {
   "dato": "2026-12-15",
-  "hash": "763bf80523bce43a",
+  "hash": "468d0a564645a7fe",
   "v": 1
  },
  "/mobilabonnement-til-erhverv/": {
@@ -655,22 +655,22 @@
  },
  "/mobilabonnement-til-unge/": {
   "dato": "2026-12-15",
-  "hash": "7678c2feab385aa7",
+  "hash": "187aa539d2dd9f0a",
   "v": 1
  },
  "/mobilabonnement-uden-binding/": {
   "dato": "2026-12-15",
-  "hash": "a6f09a72ad84b8ba",
+  "hash": "a3508e9b942d6872",
   "v": 1
  },
  "/mobilabonnement-uden-data/": {
   "dato": "2026-12-15",
-  "hash": "3d2a054779ef9ab7",
+  "hash": "b54afaa53474534f",
   "v": 1
  },
  "/mobilabonnement-under-100-kr/": {
   "dato": "2026-12-15",
-  "hash": "ca9530f11eedbe21",
+  "hash": "9149d1b2131bbc67",
   "v": 1
  },
  "/mobilabonnementer-black-friday/": {
@@ -860,7 +860,7 @@
  },
  "/udbydere/": {
   "dato": "2026-12-15",
-  "hash": "5ec5d16ba1ced720",
+  "hash": "66f1bfae4c0e3e6d",
   "v": 1
  },
  "/udbydere/cbb-mobil/": {
