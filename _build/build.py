@@ -269,12 +269,20 @@ def omtale_stribe():
     Kun navne fra data/omtale.json, og kun som tekst, ikke mediernes logoer."""
     if not OMTALE:
         return ""
-    navne = []
+    # Ét link pr. medie: den nyeste artikel. Findes der en logofil i assets/img/medier/, bruges den.
+    set_ = {}
     for o in OMTALE:
-        if o["medie"] not in navne:
-            navne.append(o["medie"])
-    led = "".join(f'<span style="font-weight:700;font-size:1.05rem;color:var(--blaek,#14143a);white-space:nowrap">{e(n)}</span>'
-                  for n in navne)
+        set_.setdefault(o["medie"], o)
+    dele = []
+    for navn, o in set_.items():
+        slug = re.sub(r"[^a-z0-9]+", "-", navn.lower().replace("ø", "oe").replace("æ", "ae").replace("å", "aa")).strip("-")
+        logo = next((f"/assets/img/medier/{slug}.{x}" for x in ("svg", "webp", "png")
+                     if os.path.exists(os.path.join(ROD, "assets", "img", "medier", f"{slug}.{x}"))), None)
+        indre = (f'<img src="{logo}" alt="{e(navn)}" height="28" style="height:28px;width:auto;display:block" loading="lazy">'
+                 if logo else e(navn))
+        dele.append(f'<a href="{e(o["url"])}" rel="noopener" target="_blank" title="{e(o["titel"])}" '
+                    f'style="font-weight:700;font-size:1.05rem;color:var(--blaek,#14143a);white-space:nowrap;text-decoration:none">{indre}</a>')
+    led = "".join(dele)
     return f"""<section class="sektion baand" style="padding-top:1.2rem;padding-bottom:1.2rem" aria-label="Omtale i medierne">
   <div style="display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.6rem">
     <span style="font-size:.9rem;color:#5b6178">Brugt som kilde af</span>
