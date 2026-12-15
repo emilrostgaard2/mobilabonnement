@@ -217,6 +217,8 @@ def kr(v):
 def gb_tekst(gb):
     if gb >= 9999:
         return "Fri data"
+    if 0 < gb < 1:
+        return f"{round(gb * 1000)} MB"
     return f"{gb} GB" if gb > 0 else "Ingen data"
 
 
@@ -226,7 +228,10 @@ def gns12(a):
         return None
     m = min(a.get("intro_mdr") or 0, 12)
     ip = a.get("intro_pris")
-    total = (ip * m if (ip is not None and m) else 0) + a["pris"] * (12 - m)
+    # Nogle selskaber sælger pakker, der gælder 30 dage ad gangen. Et år er 365 dage,
+    # så der skal købes 365/30 pakker og ikke 12.
+    perioder = 365 / a["periode_dage"] if a.get("periode_dage") else 12
+    total = (ip * m if (ip is not None and m) else 0) + a["pris"] * (perioder - m)
     return (total + a.get("oprettelse", 0)) / 12
 
 
@@ -962,8 +967,10 @@ def prisrække(a, u, billigst_pr_gb=False, gnsnit_aar=None, dyn=None,
                     f'<div class="pk-under">Fast pris</div>')
     if not forbrug and aar:
         prisblok += f'<div class="pk-under">{kr(aar)} kr. det første år</div>'
+    if a.get("periode_dage"):
+        prisblok += f'<div class="pk-manuel">Prisen gælder pr. {a["periode_dage"]} dage. Snittet er regnet om til et helt år.</div>'
     if a.get("manuel"):
-        prisblok += f'<div class="pk-manuel">Pris aflæst på {e(a["manuel"]["kilde"])} {e(_kort_dato(a["manuel"]["aflaest"]))}</div>'
+        prisblok += f'<div class="pk-manuel">{"Vilkår" if a["manuel"].get("vilkaar") else "Pris"} aflæst på {e(a["manuel"]["kilde"])} {e(_kort_dato(a["manuel"]["aflaest"]))}</div>'
 
     spar = ""
     if gnsnit_aar and not forbrug and aar and (gnsnit_aar - aar) / 12 >= 5:

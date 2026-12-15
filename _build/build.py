@@ -375,6 +375,11 @@ def _indsaet_kilder(sti, html):
     return html[:i] + blok + "\n" + html[i:]
 
 
+def _mb_vask(html):
+    """Datamængder under 1 GB skrives i MB."""
+    return re.sub(r"\b0[.,](\d) GB\b", lambda m: f"{int(m.group(1)) * 100} MB", html)
+
+
 def _sprogvask(html):
     """Retter det, skabelonerne ikke selv kan se: '59 af 59 abonnementer' og 'alle 2'."""
     def alle(m):
@@ -454,7 +459,7 @@ def skriv(sti, html, prioritet="0.7", hyppighed="weekly", i_sitemap=True):
     html = _fjern_dobbelt_maerke(html).replace("[[FRI_BEV]]", str(D["fri_bev"]))
     html = _indsaet_krydslinks(sti, html)
     html = _indsaet_kontekstlink(sti, html)
-    html = _uden_tankestreg(_sprogvask(html))
+    html = _uden_tankestreg(_sprogvask(_mb_vask(html)))
     if _tynd_side(sti):
         # Search Console (okt. 2026): Google crawlede ikke disse sider. De er
         # næsten ens skabeloner (driftsstatus) eller sideinddeling (guides/side-2).
@@ -667,11 +672,15 @@ def _manuelle_priser(liste):
         m, saet = r.get("match") or {}, r.get("saet") or {}
         egne = [a for a in liste if a["udbyder"] == r["udbyder"] and not a.get("streaming")]
         ramt = [a for a in egne if all(a.get(k) == v for k, v in m.items())]
-        maerke = {"kilde": r["kilde"], "url": r.get("url"), "aflaest": r["aflaest"]}
+        maerke = {"kilde": r["kilde"], "url": r.get("url"), "aflaest": r["aflaest"],
+                  "vilkaar": "intro_pris" not in saet}
         if ramt:
             for a in ramt:
-                if a.get("intro_pris") == saet.get("intro_pris") and a.get("intro_mdr") == saet.get("intro_mdr"):
+                if ("intro_pris" in saet and a.get("intro_pris") == saet.get("intro_pris")
+                        and a.get("intro_mdr") == saet.get("intro_mdr")):
                     continue  # feedet har indhentet hjemmesiden
+                if all(a.get(k) == v for k, v in saet.items()):
+                    continue  # feedet viser allerede det samme
                 a.update(saet)
                 a["manuel"] = maerke
         elif r.get("ny") and egne:
@@ -4868,7 +4877,7 @@ def quiz(plads="forside"):
              "pris": a["pris"], "gns": round(gns12(a) or a["pris"]),
              "tale": a["tale"], "stream": len(a.get("streaming", [])),
              "link": a["link"]}
-            for a in ABON if a["pris"] > 0 and not a.get("forbrugsafregnet")]
+            for a in ABON if a["pris"] > 0 and not a.get("forbrugsafregnet") and (a["data_gb"] >= 1 or a["data_gb"] == 0)]
     return f"""<section class="sektion baand" id="finder">
   <div class="quiz afslør">
     <div class="quiz-hoved">
