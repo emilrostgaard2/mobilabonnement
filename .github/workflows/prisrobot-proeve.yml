@@ -1,0 +1,36 @@
+name: Prøvekørsel af prisrobot
+on:
+  push:
+    branches: [main]
+    paths: ['_build/prisrobot_proeve.py']
+  workflow_dispatch:
+concurrency:
+  group: prisrobot-proeve
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  proeve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Installér browser
+        run: |
+          pip install playwright==1.49.1
+          python -m playwright install --with-deps chromium
+      - name: Læs prissiderne
+        run: python3 _build/prisrobot_proeve.py
+      - name: Gem resultatet i repoet
+        run: |
+          git config user.name "telemobil-bot"
+          git config user.email "bot@telemobil.dk"
+          git add data/robotproeve
+          git commit -m "Prøvekørsel af prisrobot" || exit 0
+          for n in 1 2 3; do
+            git pull --rebase origin main && git push && break
+            sleep 5
+          done
