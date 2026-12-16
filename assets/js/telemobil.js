@@ -1,6 +1,6 @@
 /* Links direkte til selskaber uden provisionsaftale er ikke reklamelinks. */
 function tmRel(href) {
-  return /^https:\/\/(www\.|shop\.)?(callme|unotel|telenor|3|norlys|altibox|nettalk)\.dk\//.test(String(href || ""))
+  return /^https?:\/\/(www\.|shop\.)?(callme|unotel|telenor|3|norlys|altibox|nettalk)\.dk(\/|$|\?)/i.test(String(href || ""))
     ? "noopener" : "sponsored nofollow noopener";
 }
 /* telemobil.dk, interaktion. Ingen afhængigheder. */
@@ -989,7 +989,7 @@ function tmRel(href) {
           }).join("") +
         '</div>' +
         '<p class="rf-note">Priserne er den pris, du starter på. Tallet i parentes er ' +
-        'gennemsnittet over 12 måneder. Annoncelinks: jeg kan modtage provision.</p>';
+        'gennemsnittet over 12 måneder. De fleste knapper er annoncelinks: jeg kan modtage provision.</p>';
     }
 
     html += '<div class="rf-bund">' +
