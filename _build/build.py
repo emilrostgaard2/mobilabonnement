@@ -670,15 +670,18 @@ def _manuelle_priser(liste):
         if i_dag > r.get("udloeber", ""):
             continue
         m, saet = r.get("match") or {}, r.get("saet") or {}
-        egne = [a for a in liste if a["udbyder"] == r["udbyder"] and not a.get("streaming")]
+        egne = [a for a in liste if a["udbyder"] == r["udbyder"]
+                and (r.get("med_streaming") or not a.get("streaming"))]
         ramt = [a for a in egne if all(a.get(k) == v for k, v in m.items())]
+        if r.get("fjern"):
+            # Feedet har en post, selskabet ikke længere sælger
+            for a in ramt:
+                liste.remove(a)
+            continue
         maerke = {"kilde": r["kilde"], "url": r.get("url"), "aflaest": r["aflaest"],
                   "vilkaar": "intro_pris" not in saet and not r.get("ny")}
         if ramt:
             for a in ramt:
-                if ("intro_pris" in saet and a.get("intro_pris") == saet.get("intro_pris")
-                        and a.get("intro_mdr") == saet.get("intro_mdr")):
-                    continue  # feedet har indhentet hjemmesiden
                 if all(a.get(k) == v for k, v in saet.items()):
                     continue  # feedet viser allerede det samme
                 a.update(saet)
