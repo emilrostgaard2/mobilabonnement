@@ -1,0 +1,268 @@
+#!/usr/bin/env python3
+"""Prisrobot: kontrollerer de håndaflæste abonnementer mod selskabernes egne sider.
+
+Robotten opfinder aldrig noget. Den gør kun én ting: for hvert abonnement i
+data/manuelle_priser.json ser den, om datamængde og pris stadig står sammen på
+selskabets egen prisside. Gør de det, forlænges aflæsningsdato og udløb.
+Gør de det ikke, røres reglen ikke, og afvigelsen skrives i
+data/prisrobot_log.json, så et menneske kan læse siden.
+
+Den præsenterer sig ærligt og respekterer robots.txt.
+"""
+import json, os, re, sys, time
+from datetime import date, timedelta
+from urllib import robotparser
+from urllib.parse import urlparse
+
+ROD = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REGLER = os.path.join(ROD, "data", "manuelle_priser.json")
+LOG = os.path.join(ROD, "data", "prisrobot_log.json")
+UA = ("Mozilla/5.0 (compatible; TelemobilPrisrobot/1.0; "
+      "+https://telemobil.dk/metode/)")
+FORLAENG_DAGE = 14
+VINDUE = 320          # tegn mellem datamængde og pris på selskabets side
+
+# Sider pr. selskab, hvor alle selskabets abonnementer står med pris.
+SIDER = {
+    "greentel": ["https://www.greentel.dk/mobilabonnement/",
+                 "https://www.greentel.dk/mobilabonnement/billige-abonnementer/",
+                 "https://www.greentel.dk/mobilabonnement/fri-tale/"],
+    "flexii": ["https://www.flexii.dk/mobilabonnement"],
+    "call-me": ["https://www.callme.dk/abonnementer/mobil/"],
+    "unotel": ["https://www.unotel.dk/mobilabonnementer"],
+    "telenor": ["https://www.telenor.dk/shop/abonnementer/abonnementer-til-dig/"],
+    "3": ["https://www.3.dk/shop/abonnementer/fri-tale-20-gb/"],
+    "oister": ["https://www.oister.dk/mobilabonnement/"],
+    "telmore": ["https://www.telmore.dk/mobilabonnement"],
+    "yousee": ["https://yousee.dk/shop/mobilabonnement"],
+    "eesy": ["https://eesy.dk/"],
+}
+
+
+def flad(tekst):
+    return re.sub(r"\s+", " ", tekst.replace(" ", " "))
+
+
+def data_moenster(gb):
+    if gb is None:
+        return None
+    if gb >= 9999:
+        return r"(?:fri|ubegrænset|ubegr\.)\s*(?:GB\s*)?data|data\s*:?\s*fri"
+    if 0 < gb < 1:
+        return rf"(?<![\d.,]){int(round(gb * 1000))}\s*MB"
+    return rf"(?<![\d.,]){int(gb)}\s*GB"
+
+
+def pris_moenster(pris):
+    return rf"(?<![\d.,]){int(pris)}\s*(?:,-|kr\b|KR\b)"
+
+
+def staar_sammen(tekst, gb, pris):
+    """Står datamængden og prisen inden for samme kort på siden?"""
+    dm, pm = data_moenster(gb), pris_moenster(pris)
+    if dm is None:
+        return False
+    for d in re.finditer(dm, tekst, re.I):
+        omegn = tekst[max(0, d.start() - VINDUE): d.end() + VINDUE]
+        if re.search(pm, omegn):
+            return True
+    return False
+
+
+def regel_tal(r):
+    """Datamængde og de priser, reglen påstår står på selskabets side."""
+    s, m, ny = r.get("saet", {}), r.get("match", {}), r.get("ny") or {}
+    gb = s.get("data_gb", ny.get("data_gb", m.get("data_gb")))
+    pris = s.get("pris", ny.get("pris", m.get("pris")))
+    intro = s.get("intro_pris", ny.get("intro_pris"))
+    return gb, pris, intro
+
+
+def kontroller(regler, tekster):
+    """Returnerer (bekræftede indeks, afvigelser). Rører ikke reglerne."""
+    ok, afvig = [], []
+    for i, r in enumerate(regler):
+        u = r.get("udbyder")
+        if u not in tekster or r.get("fjern") or r.get("robot") is False:
+            continue
+        gb, pris, intro = regel_tal(r)
+        if gb is None or pris is None:
+            continue
+        t = tekster[u]
+        if isinstance(t, dict):
+            # Flexiis "Bestem selv" har fire prislister: Danmark/EU og 4G/5G.
+            if "-m-" in (r.get("ny") or {}).get("id", ""):
+                m = r.get("match", {})
+                t = t.get(("eu" if m.get("eu_gb") else "dk") + ("5" if m.get("femg") else "4"), "")
+            else:
+                t = t["faste"]
+        fundet = staar_sammen(t, gb, pris)
+        if fundet and intro:
+            fundet = staar_sammen(t, gb, intro)
+        navn = (r.get("ny") or {}).get("navn") or f"{u} {gb} GB {pris} kr."
+        if fundet:
+            ok.append(i)
+        else:
+            afvig.append({"udbyder": u, "abonnement": navn, "data_gb": gb,
+                          "pris": pris, "intro_pris": intro,
+                          "besked": "Datamængde og pris står ikke længere sammen på selskabets side"})
+    return ok, afvig
+
+
+FLEXII_BESTEM = "https://www.flexii.dk/bestemselvmobilabonnement"
+
+
+def flexii_bestem_selv(ctx):
+    """Klikker Flexiis prisvælger igennem og gemmer hvert trin pr. prisliste."""
+    page = ctx.new_page()
+    ud = {}
+    try:
+        svar = page.goto(FLEXII_BESTEM, wait_until="domcontentloaded", timeout=45000)
+        page.wait_for_timeout(6000)
+        if not svar or svar.status != 200:
+            raise RuntimeError("HTTP-fejl")
+
+        def knap(start):
+            return page.locator("button:visible", has_text=re.compile("^\\s*" + re.escape(start))).first
+
+        for navn, omraade, net in (("dk4", "Få kun data i Danmark", "Vælg 4G netværk"),
+                                   ("dk5", "Få kun data i Danmark", "Vælg 5G netværk"),
+                                   ("eu4", "Få data i hele EU", "Vælg 4G netværk"),
+                                   ("eu5", "Få data i hele EU", "Vælg 5G netværk")):
+            knap(omraade).click(force=True)
+            page.wait_for_timeout(500)
+            knap(net).click(force=True)
+            page.wait_for_timeout(500)
+            for _ in range(12):
+                f = knap("Vælg færre GB")
+                if f.is_disabled():
+                    break
+                f.click(force=True)
+                page.wait_for_timeout(300)
+            trin = []
+            for _ in range(12):
+                t = flad(page.evaluate("document.body.innerText"))
+                i = t.find("GB DATA Vælg færre GB")
+                if i < 0:
+                    raise RuntimeError("prisvælgeren blev ikke fundet")
+                trin.append(t[max(0, i - 8): i + 130])
+                f = knap("Vælg flere GB")
+                if f.is_disabled() or (len(trin) > 1 and trin[-1] == trin[-2]):
+                    break
+                f.click(force=True)
+                page.wait_for_timeout(400)
+            ud[navn] = " ¦ ".join(trin)
+    finally:
+        page.close()
+    return ud
+
+
+def hent_tekster(regler):
+    from playwright.sync_api import sync_playwright
+    tekster, fejl = {}, []
+    egne = {}
+    for r in regler:
+        if r.get("url") and r.get("udbyder") in SIDER and r["url"] != FLEXII_BESTEM:
+            egne.setdefault(r["udbyder"], [])
+            if r["url"] not in SIDER[r["udbyder"]] and r["url"] not in egne[r["udbyder"]]:
+                egne[r["udbyder"]].append(r["url"])
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch()
+        ctx = browser.new_context(user_agent=UA, locale="da-DK",
+                                  viewport={"width": 1280, "height": 2000})
+        for slug, urls in SIDER.items():
+            urls = urls + egne.get(slug, [])
+            dele = []
+            for url in urls:
+                p = urlparse(url)
+                rp = robotparser.RobotFileParser()
+                rp.set_url(f"{p.scheme}://{p.netloc}/robots.txt")
+                try:
+                    rp.read()
+                    if not rp.can_fetch("TelemobilPrisrobot", url):
+                        fejl.append({"udbyder": slug, "url": url, "besked": "robots.txt siger nej"})
+                        dele = None
+                        break
+                except Exception:
+                    pass
+                page = ctx.new_page()
+                try:
+                    svar = page.goto(url, wait_until="domcontentloaded", timeout=45000)
+                    page.wait_for_timeout(6000)
+                    if not svar or svar.status != 200:
+                        raise RuntimeError(f"HTTP {svar.status if svar else '?'}")
+                    dele.append(page.evaluate("document.body ? document.body.innerText : ''"))
+                except Exception as f:
+                    fejl.append({"udbyder": slug, "url": url,
+                                 "besked": str(f).splitlines()[0][:160]})
+                    dele = None
+                finally:
+                    page.close()
+                if dele is None:
+                    break
+                time.sleep(2)
+            # Kun når ALLE selskabets sider er læst, kontrolleres selskabet.
+            if dele:
+                tekster[slug] = flad(" ¦ ".join(dele))
+        if "flexii" in tekster:
+            try:
+                priser = flexii_bestem_selv(ctx)
+                priser["faste"] = tekster["flexii"]
+                tekster["flexii"] = priser
+            except Exception as f:
+                fejl.append({"udbyder": "flexii", "url": FLEXII_BESTEM,
+                             "besked": str(f).splitlines()[0][:160]})
+                tekster["flexii"] = {"faste": tekster["flexii"]}
+        browser.close()
+    return tekster, fejl
+
+
+def main():
+    with open(REGLER, encoding="utf-8") as f:
+        d = json.load(f)
+    regler = d["rettelser"]
+    tekster, fejl = hent_tekster(regler)
+    ok, afvig = kontroller(regler, tekster)
+
+    i_dag = date.today()
+    nyt_udloeb = (i_dag + timedelta(days=FORLAENG_DAGE)).isoformat()
+    pr_udbyder = {}
+    for i, r in enumerate(regler):
+        if r.get("udbyder") in tekster:
+            pr_udbyder.setdefault(r["udbyder"], [0, 0])[1] += 1
+    for i in ok:
+        pr_udbyder[regler[i]["udbyder"]][0] += 1
+
+    aendret = 0
+    for i in ok:
+        r = regler[i]
+        u = r["udbyder"]
+        # Sikring: falder under halvdelen af et selskabs abonnementer igennem,
+        # er siden nok lavet om. Så forlænges intet hos det selskab.
+        n_ok, n_alle = pr_udbyder[u]
+        if n_ok * 2 < n_alle:
+            continue
+        # Udløbne regler vækkes ikke til live af robotten; dem læser et menneske.
+        if r.get("udloeber") and i_dag.isoformat() <= r["udloeber"] < nyt_udloeb:
+            r["udloeber"] = nyt_udloeb
+            r["aflaest"] = i_dag.isoformat()
+            r["aflaest_af"] = "robot"
+            aendret += 1
+
+    log = {"koert": i_dag.isoformat(),
+           "selskaber_laest": sorted(tekster),
+           "bekraeftet": {u: f"{a} af {b}" for u, (a, b) in sorted(pr_udbyder.items())},
+           "forlaenget": aendret,
+           "afvigelser": afvig,
+           "kunne_ikke_laeses": fejl}
+    with open(LOG, "w", encoding="utf-8") as f:
+        json.dump(log, f, ensure_ascii=False, indent=1)
+    if aendret:
+        with open(REGLER, "w", encoding="utf-8") as f:
+            json.dump(d, f, ensure_ascii=False, indent=1)
+    print(json.dumps({k: log[k] for k in ("bekraeftet", "forlaenget")}, ensure_ascii=False))
+    print(f"{len(afvig)} afvigelser, {len(fejl)} sider kunne ikke læses")
+
+
+if __name__ == "__main__":
+    sys.exit(main())
