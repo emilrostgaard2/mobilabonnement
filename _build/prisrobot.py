@@ -91,7 +91,7 @@ def kontroller(regler, tekster):
         t = tekster[u]
         if isinstance(t, dict):
             # Flexiis "Bestem selv" har fire prislister: Danmark/EU og 4G/5G.
-            if "-m-" in (r.get("ny") or {}).get("id", ""):
+            if r.get("url") == FLEXII_BESTEM:
                 m = r.get("match", {})
                 t = t.get(("eu" if m.get("eu_gb") else "dk") + ("5" if m.get("femg") else "4"), "")
             else:
@@ -131,37 +131,41 @@ def flexii_bestem_selv(ctx):
         except Exception:
             pass
 
-        def knap(start):
-            return page.locator("button:visible", has_text=re.compile("^\\s*" + re.escape(start))).first
-
-        for navn, omraade, net in (("dk4", "Få kun data i Danmark", "Vælg 4G netværk"),
-                                   ("dk5", "Få kun data i Danmark", "Vælg 5G netværk"),
-                                   ("eu4", "Få data i hele EU", "Vælg 4G netværk"),
-                                   ("eu5", "Få data i hele EU", "Vælg 5G netværk")):
-            knap(omraade).click(force=True)
-            page.wait_for_timeout(500)
-            knap(net).click(force=True)
-            page.wait_for_timeout(500)
-            for _ in range(12):
-                f = knap("Vælg færre GB")
-                if f.is_disabled():
-                    break
-                f.click(force=True)
-                page.wait_for_timeout(300)
-            trin = []
-            for _ in range(12):
-                t = flad(page.evaluate("document.body.innerText"))
-                m = re.search(r"\d+ GB DATA\b.{0,60}?\d+\s*,-.{0,140}", t, re.I)
-                if not m:
-                    j = t.find("Vælg flere GB")
-                    raise RuntimeError("prisvælgeren blev ikke fundet: " + t[max(0, j - 200): j + 200])
-                trin.append(m.group(0))
-                f = knap("Vælg flere GB")
-                if f.is_disabled() or (len(trin) > 1 and trin[-1] == trin[-2]):
-                    break
-                f.click(force=True)
-                page.wait_for_timeout(400)
-            ud[navn] = " ¦ ".join(trin)
+        # Samme klik, som en besøgende laver: vælg område og net, gå helt ned
+        # i datamængde og derefter ét trin op ad gangen.
+        ud = page.evaluate("""async () => {
+          const B = t => [...document.querySelectorAll('button')].find(
+            b => b.offsetParent && b.innerText.replace(/\\s+/g, ' ').trim().startsWith(t));
+          const sov = ms => new Promise(r => setTimeout(r, ms));
+          const snit = () => {
+            const t = document.body.innerText.replace(/\\s+/g, ' ');
+            const i = t.indexOf('Vælg færre GB');
+            return i < 0 ? '' : t.slice(Math.max(0, i - 40), i + 150);
+          };
+          const ud = {};
+          for (const [k, a, b] of [['dk4', 'Få kun data i Danmark', 'Vælg 4G netværk'],
+                                   ['dk5', 'Få kun data i Danmark', 'Vælg 5G netværk'],
+                                   ['eu4', 'Få data i hele EU', 'Vælg 4G netværk'],
+                                   ['eu5', 'Få data i hele EU', 'Vælg 5G netværk']]) {
+            if (!B(a) || !B(b)) return {fejl: 'knapperne blev ikke fundet'};
+            B(a).click(); await sov(500); B(b).click(); await sov(500);
+            for (let i = 0; i < 14; i++) {
+              const f = B('Vælg færre GB'); if (!f || f.disabled) break;
+              f.click(); await sov(300);
+            }
+            const trin = [];
+            for (let i = 0; i < 14; i++) {
+              const s = snit(); if (!s || s === trin[trin.length - 1]) break;
+              trin.push(s);
+              const f = B('Vælg flere GB'); if (!f || f.disabled) break;
+              f.click(); await sov(400);
+            }
+            ud[k] = trin.join(' ¦ ');
+          }
+          return ud;
+        }""")
+        if ud.get("fejl") or not all(ud.get(k) for k in ("dk4", "dk5", "eu4", "eu5")):
+            raise RuntimeError("prisvælgeren kunne ikke læses: " + json.dumps(ud, ensure_ascii=False)[:400])
     finally:
         page.close()
     return ud
