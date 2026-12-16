@@ -1,7 +1,7 @@
 {
  "/": {
-  "dato": "2026-12-15",
-  "hash": "0c481fbad1155904",
+  "dato": "2026-12-16",
+  "hash": "b2bd458108bb15f7",
   "v": 1
  },
  "/12-maaneders-prisen/": {
@@ -20,13 +20,13 @@
   "v": 1
  },
  "/bedste-mobilabonnement/": {
-  "dato": "2026-12-15",
-  "hash": "000de9b6c7ad2bb6",
+  "dato": "2026-12-16",
+  "hash": "0c3ad1377a18cf61",
   "v": 1
  },
  "/billigste-mobilabonnement/": {
-  "dato": "2026-12-15",
-  "hash": "59562c53269591ca",
+  "dato": "2026-12-16",
+  "hash": "1dd83a233d0fb2ab",
   "v": 1
  },
  "/bredbaand/": {
@@ -135,8 +135,8 @@
   "v": 1
  },
  "/danskernes-forbrug/": {
-  "dato": "2026-12-15",
-  "hash": "d84892161c860494",
+  "dato": "2026-12-16",
+  "hash": "d0c5e4f64ad2b30f",
   "v": 1
  },
  "/driftsstatus/": {
@@ -427,8 +427,8 @@
   "v": 1
  },
  "/internet-priser/": {
-  "dato": "2026-12-15",
-  "hash": "d58b3a37f2b18cbc",
+  "dato": "2026-12-16",
+  "hash": "60f8d52ab2a73c75",
   "v": 1
  },
  "/internet-priser/aalborg/": {
@@ -492,8 +492,8 @@
   "v": 1
  },
  "/kampagner/": {
-  "dato": "2026-12-15",
-  "hash": "995406e2d434ce39",
+  "dato": "2026-12-16",
+  "hash": "b9fcabedc009a0cd",
   "v": 1
  },
  "/kampagner/hoeretelefoner/": {
@@ -502,13 +502,13 @@
   "v": 1
  },
  "/kampagner/oister/": {
-  "dato": "2026-12-15",
-  "hash": "d220aefd0b7bfe3c",
+  "dato": "2026-12-16",
+  "hash": "d7152ceed1c7ff76",
   "v": 1
  },
  "/kampagner/telmore/": {
-  "dato": "2026-12-15",
-  "hash": "fa622a6d0467ae85",
+  "dato": "2026-12-16",
+  "hash": "11a710bbddcc1e7f",
   "v": 1
  },
  "/kontakt/": {
@@ -527,33 +527,33 @@
   "v": 1
  },
  "/mobilabonnement-1-10-gb/": {
-  "dato": "2026-12-15",
-  "hash": "8c21a79283785eb5",
+  "dato": "2026-12-16",
+  "hash": "a19486f0fae76223",
   "v": 1
  },
  "/mobilabonnement-10-30-gb/": {
-  "dato": "2026-12-15",
-  "hash": "78d41f0fdaf603b0",
+  "dato": "2026-12-16",
+  "hash": "24cb6684c868efb6",
   "v": 1
  },
  "/mobilabonnement-100-gb/": {
-  "dato": "2026-12-15",
-  "hash": "d88ba308206303a9",
+  "dato": "2026-12-16",
+  "hash": "4ad095cf22bece4f",
   "v": 1
  },
  "/mobilabonnement-30-50-gb/": {
-  "dato": "2026-12-15",
-  "hash": "5f9b011cb4a45a6a",
+  "dato": "2026-12-16",
+  "hash": "325c7ed563f5e81a",
   "v": 1
  },
  "/mobilabonnement-50-gb/": {
-  "dato": "2026-12-15",
-  "hash": "ba2de2a2b69b94a7",
+  "dato": "2026-12-16",
+  "hash": "ec321d0ba1c4e546",
   "v": 1
  },
  "/mobilabonnement-med-5g/": {
-  "dato": "2026-12-15",
-  "hash": "ff1453b606dfa8be",
+  "dato": "2026-12-16",
+  "hash": "9a8d9333dd23ea9f",
   "v": 1
  },
  "/mobilabonnement-med-disney-plus/": {
@@ -562,18 +562,18 @@
   "v": 1
  },
  "/mobilabonnement-med-esim/": {
-  "dato": "2026-12-15",
-  "hash": "88821d38f84f26e5",
+  "dato": "2026-12-16",
+  "hash": "03663e7077f4f257",
   "v": 1
  },
  "/mobilabonnement-med-fri-data/": {
-  "dato": "2026-12-15",
-  "hash": "fae925c84c9a2952",
+  "dato": "2026-12-16",
+  "hash": "2fd170bb87e533b4",
   "v": 1
  },
  "/mobilabonnement-med-fri-tale/": {
-  "dato": "2026-12-15",
-  "hash": "baf61df09bc617ec",
+  "dato": "2026-12-16",
+  "hash": "71a9d546c987e4d4",
   "v": 1
  },
  "/mobilabonnement-med-hbo-max/": {
@@ -582,13 +582,13 @@
   "v": 1
  },
  "/mobilabonnement-med-lydbog/": {
-  "dato": "2026-12-15",
-  "hash": "b9e18ac8b8a848bf",
+  "dato": "2026-12-16",
+  "hash": "5d33da8da308e2a8",
   "v": 1
  },
  "/mobilabonnement-med-musik/": {
-  "dato": "2026-12-15",
-  "hash": "ed5310467fd0ec91",
+  "dato": "2026-12-16",
+  "hash": "2b5475178710e50a",
   "v": 1
  },
  "/mobilabonnement-med-netflix/": {
@@ -609,8 +609,8 @@
   "hash": "04dbdf0f7ed235b0"
  },
  "/mobilabonnement-med-streaming/": {
-  "dato": "2026-12-15",
-  "hash": "423e8f986a714140",
+  "dato": "2026-12-16",
+  "hash": "dadebfce54781a3b",
   "v": 1
  },
  "/mobilabonnement-med-streaming/tjenester/": {
@@ -619,8 +619,8 @@
   "v": 1
  },
  "/mobilabonnement-med-telefon/": {
-  "dato": "2026-12-15",
-  "hash": "37dd5eb0679ce9c8",
+  "dato": "2026-12-16",
+  "hash": "fad4e68aa5b779cc",
   "v": 1
  },
  "/mobilabonnement-med-tv2-play/": {
@@ -634,13 +634,13 @@
   "v": 1
  },
  "/mobilabonnement-til-aeldre/": {
-  "dato": "2026-12-15",
-  "hash": "cceb99d8c5b1b512",
+  "dato": "2026-12-16",
+  "hash": "70e24d60a2613247",
   "v": 1
  },
  "/mobilabonnement-til-boern/": {
-  "dato": "2026-12-15",
-  "hash": "0acc6be22cde7431",
+  "dato": "2026-12-16",
+  "hash": "84c37700e2d6ec5e",
   "v": 1
  },
  "/mobilabonnement-til-erhverv/": {
@@ -654,28 +654,28 @@
   "v": 2
  },
  "/mobilabonnement-til-unge/": {
-  "dato": "2026-12-15",
-  "hash": "d4b81ec68b6a69bd",
+  "dato": "2026-12-16",
+  "hash": "64f84204441d0da0",
   "v": 1
  },
  "/mobilabonnement-uden-binding/": {
-  "dato": "2026-12-15",
-  "hash": "33dfdbcb9e28f8cd",
+  "dato": "2026-12-16",
+  "hash": "15d2c0da19561d24",
   "v": 1
  },
  "/mobilabonnement-uden-data/": {
-  "dato": "2026-12-15",
-  "hash": "790b0618cf8a4aed",
+  "dato": "2026-12-16",
+  "hash": "b972ba6150689950",
   "v": 1
  },
  "/mobilabonnement-under-100-kr/": {
-  "dato": "2026-12-15",
-  "hash": "065cfa4f4cfe0bcf",
+  "dato": "2026-12-16",
+  "hash": "1536319b389e35cf",
   "v": 1
  },
  "/mobilabonnementer-black-friday/": {
-  "dato": "2026-12-15",
-  "hash": "8321a9f3421965e3",
+  "dato": "2026-12-16",
+  "hash": "f7ed21417e85c860",
   "v": 1
  },
  "/mobilpriser/": {
@@ -689,18 +689,18 @@
   "v": 1
  },
  "/netvaerk/3/": {
-  "dato": "2026-12-15",
-  "hash": "ae7ca2a094271c67",
+  "dato": "2026-12-16",
+  "hash": "643cba981484e6e7",
   "v": 1
  },
  "/netvaerk/tdc-net/": {
-  "dato": "2026-12-15",
-  "hash": "b3da35749b99904d",
+  "dato": "2026-12-16",
+  "hash": "055eba50ec4449fe",
   "v": 1
  },
  "/netvaerk/telenor/": {
-  "dato": "2026-12-15",
-  "hash": "7853b7fa44d7c0e7",
+  "dato": "2026-12-16",
+  "hash": "4f47294d34b3ca5f",
   "v": 1
  },
  "/om-os/": {
@@ -729,8 +729,8 @@
   "v": 1
  },
  "/prisarkiv/": {
-  "dato": "2026-12-15",
-  "hash": "49791a7e2bd41eda",
+  "dato": "2026-12-16",
+  "hash": "d22caf2d218fd0bb",
   "v": 1
  },
  "/prisberegner/": {
@@ -739,8 +739,8 @@
   "v": 1
  },
  "/prisudvikling/": {
-  "dato": "2026-12-15",
-  "hash": "afdb54ec2ff42151",
+  "dato": "2026-12-16",
+  "hash": "276c3cf829dbacb1",
   "v": 1
  },
  "/privatlivspolitik/": {
@@ -764,83 +764,83 @@
   "v": 1
  },
  "/sammenlign/cbb-mobil-vs-lebara/": {
-  "dato": "2026-12-15",
-  "hash": "7db020f91a78f603",
+  "dato": "2026-12-16",
+  "hash": "4c57268212fef237",
   "v": 1
  },
  "/sammenlign/cbb-mobil-vs-oister/": {
-  "dato": "2026-12-15",
-  "hash": "7cb4ea5e1c28a5f6",
+  "dato": "2026-12-16",
+  "hash": "ef38a9d044edc8f4",
   "v": 1
  },
  "/sammenlign/cbb-mobil-vs-telmore/": {
-  "dato": "2026-12-15",
-  "hash": "82b6ddbea49f6ede",
+  "dato": "2026-12-16",
+  "hash": "d274d62138e1c796",
   "v": 1
  },
  "/sammenlign/duka-vs-cbb-mobil/": {
-  "dato": "2026-12-15",
-  "hash": "3ca03f1c59b6b9e1",
+  "dato": "2026-12-16",
+  "hash": "c69d128f539ee1eb",
   "v": 1
  },
  "/sammenlign/duka-vs-greentel/": {
-  "dato": "2026-12-15",
-  "hash": "fb236c5d3d4175d6",
+  "dato": "2026-12-16",
+  "hash": "83305b9b24559534",
   "v": 1
  },
  "/sammenlign/eesy-vs-flexii/": {
-  "dato": "2026-12-15",
-  "hash": "1163c9f132e8ae97",
+  "dato": "2026-12-16",
+  "hash": "4783bc69f6fd03a2",
   "v": 1
  },
  "/sammenlign/eesy-vs-telmore/": {
-  "dato": "2026-12-15",
-  "hash": "23ad10301cc41676",
+  "dato": "2026-12-16",
+  "hash": "68621268aadfbfcb",
   "v": 1
  },
  "/sammenlign/eesy-vs-yousee/": {
-  "dato": "2026-12-15",
-  "hash": "2f00525e17a9319b",
+  "dato": "2026-12-16",
+  "hash": "a3f70e698a9242e5",
   "v": 1
  },
  "/sammenlign/flexii-vs-greentel/": {
-  "dato": "2026-12-15",
-  "hash": "a7699fc58ef0f969",
+  "dato": "2026-12-16",
+  "hash": "f8bebde90764fdab",
   "v": 1
  },
  "/sammenlign/greentel-vs-eesy/": {
-  "dato": "2026-12-15",
-  "hash": "67d6c4ce3a7cc7a2",
+  "dato": "2026-12-16",
+  "hash": "d3d663b087d76f83",
   "v": 1
  },
  "/sammenlign/lebara-vs-lyca-mobile/": {
-  "dato": "2026-12-15",
-  "hash": "1f6691d56c2101db",
+  "dato": "2026-12-16",
+  "hash": "fc9cc5e4780615c5",
   "v": 1
  },
  "/sammenlign/oister-vs-eesy/": {
-  "dato": "2026-12-15",
-  "hash": "0e01296a60b7e9ab",
+  "dato": "2026-12-16",
+  "hash": "4d574348d5dfba0e",
   "v": 1
  },
  "/sammenlign/oister-vs-flexii/": {
-  "dato": "2026-12-15",
-  "hash": "fb09db4c3127ea63",
+  "dato": "2026-12-16",
+  "hash": "8911ff1ccbad9ab8",
   "v": 1
  },
  "/sammenlign/oister-vs-greentel/": {
-  "dato": "2026-12-15",
-  "hash": "2db95271e3f28c8c",
+  "dato": "2026-12-16",
+  "hash": "62a5673dff0a9268",
   "v": 1
  },
  "/sammenlign/telmore-vs-yousee/": {
-  "dato": "2026-12-15",
-  "hash": "12483fbe2926d5e8",
+  "dato": "2026-12-16",
+  "hash": "8df58d505e91bd85",
   "v": 1
  },
  "/sammenlign/yousee-vs-oister/": {
-  "dato": "2026-12-15",
-  "hash": "2e03dbc86caeeeca",
+  "dato": "2026-12-16",
+  "hash": "affffcabc5e39aab",
   "v": 1
  },
  "/speedtest/": {
@@ -849,8 +849,8 @@
   "v": 1
  },
  "/taletidskort/": {
-  "dato": "2026-12-15",
-  "hash": "9efadacc6dc0a3aa",
+  "dato": "2026-12-16",
+  "hash": "db1dfb2a557a46a2",
   "v": 1
  },
  "/telemobil-score/": {
@@ -864,103 +864,103 @@
   "v": 1
  },
  "/udbydere/cbb-mobil/": {
-  "dato": "2026-12-15",
-  "hash": "78ef79bbd0ccf160",
+  "dato": "2026-12-16",
+  "hash": "72c0d1a13ec0de69",
   "v": 1
  },
  "/udbydere/cbb-mobil/alternativer/": {
-  "dato": "2026-12-15",
-  "hash": "2bdcacc570394d69",
+  "dato": "2026-12-16",
+  "hash": "ca7be378c46905eb",
   "v": 1
  },
  "/udbydere/duka/": {
-  "dato": "2026-12-15",
-  "hash": "211e076858ccd688",
+  "dato": "2026-12-16",
+  "hash": "6f57caf6627b6b06",
   "v": 1
  },
  "/udbydere/duka/alternativer/": {
-  "dato": "2026-12-15",
-  "hash": "cc05631bae3f64b0",
+  "dato": "2026-12-16",
+  "hash": "6638098382b54769",
   "v": 1
  },
  "/udbydere/eesy/": {
-  "dato": "2026-12-15",
-  "hash": "6bc882e1100f3431",
+  "dato": "2026-12-16",
+  "hash": "2e1dea203146c4da",
   "v": 1
  },
  "/udbydere/eesy/alternativer/": {
-  "dato": "2026-12-15",
-  "hash": "5ad04f846cd46b3d",
+  "dato": "2026-12-16",
+  "hash": "9bdcea2ba8bbd064",
   "v": 1
  },
  "/udbydere/flexii/": {
-  "dato": "2026-12-15",
-  "hash": "8ebed935428ea918",
+  "dato": "2026-12-16",
+  "hash": "f28b36ebbaa05a99",
   "v": 1
  },
  "/udbydere/flexii/alternativer/": {
-  "dato": "2026-12-15",
-  "hash": "f9fd9587006e1d5d",
+  "dato": "2026-12-16",
+  "hash": "95a547b1abb99a4a",
   "v": 1
  },
  "/udbydere/greentel/": {
-  "dato": "2026-12-15",
-  "hash": "7c841bfcea684fc9",
+  "dato": "2026-12-16",
+  "hash": "653de3de38217388",
   "v": 1
  },
  "/udbydere/greentel/alternativer/": {
-  "dato": "2026-12-15",
-  "hash": "73c3c8915d48b45d",
+  "dato": "2026-12-16",
+  "hash": "833f990374ef5eca",
   "v": 1
  },
  "/udbydere/lebara/": {
-  "dato": "2026-12-15",
-  "hash": "d6c5deeb13b9416a",
+  "dato": "2026-12-16",
+  "hash": "9d3027584544a55b",
   "v": 1
  },
  "/udbydere/lebara/alternativer/": {
-  "dato": "2026-12-15",
-  "hash": "67da73c44368736d",
+  "dato": "2026-12-16",
+  "hash": "795b8fc9d049ff06",
   "v": 1
  },
  "/udbydere/lyca-mobile/": {
-  "dato": "2026-12-15",
-  "hash": "8b4dfcb7b386f04a",
+  "dato": "2026-12-16",
+  "hash": "12ffb346bc9e50f4",
   "v": 1
  },
  "/udbydere/lyca-mobile/alternativer/": {
-  "dato": "2026-12-15",
-  "hash": "64a5a8c8493ea3c8",
+  "dato": "2026-12-16",
+  "hash": "4209d984b608e30e",
   "v": 1
  },
  "/udbydere/oister/": {
-  "dato": "2026-12-15",
-  "hash": "3d0bd90f9bda45b6",
+  "dato": "2026-12-16",
+  "hash": "e3ba6b1e3e98bf32",
   "v": 1
  },
  "/udbydere/oister/alternativer/": {
-  "dato": "2026-12-15",
-  "hash": "aad11104828a8ef0",
+  "dato": "2026-12-16",
+  "hash": "6012deb31a742b6b",
   "v": 1
  },
  "/udbydere/telmore/": {
-  "dato": "2026-12-15",
-  "hash": "ce0efbe6a8648600",
+  "dato": "2026-12-16",
+  "hash": "cd63785f057caaeb",
   "v": 1
  },
  "/udbydere/telmore/alternativer/": {
-  "dato": "2026-12-15",
-  "hash": "b10fdb6e30392a93",
+  "dato": "2026-12-16",
+  "hash": "fc16a0859db6bf3f",
   "v": 1
  },
  "/udbydere/yousee/": {
-  "dato": "2026-12-15",
-  "hash": "882a0a2d168c36a0",
+  "dato": "2026-12-16",
+  "hash": "c8fa7c0efeb6bc5d",
   "v": 1
  },
  "/udbydere/yousee/alternativer/": {
-  "dato": "2026-12-15",
-  "hash": "dab0d55757cd7218",
+  "dato": "2026-12-16",
+  "hash": "018f773388aeaa22",
   "v": 1
  }
 }
