@@ -33,6 +33,8 @@ SIDER = {
     "telenor": ["https://www.telenor.dk/shop/abonnementer/abonnementer-til-dig/"],
     "3": ["https://www.3.dk/shop/abonnementer/fri-tale-20-gb/"],
     "oister": ["https://www.oister.dk/mobilabonnement/"],
+    "altibox": ["https://www.altibox.dk/mobilabonnementer"],
+    "nettalk": ["https://www.nettalk.dk/"],
     "telmore": ["https://www.telmore.dk/mobilabonnement"],
     "yousee": ["https://yousee.dk/shop/mobilabonnement"],
     "eesy": ["https://eesy.dk/"],
@@ -67,6 +69,44 @@ def staar_sammen(tekst, gb, pris):
         if re.search(pm, omegn):
             return True
     return False
+
+
+ALLE_PRISER = re.compile(r"(?<![\d.,])(\d{2,3})\s*(?:,-|kr\b|KR\b)")
+IKKE_PRIS = re.compile(r"(mindstepris|min\.?\s?pris|oprettelse|spar|gebyr|rabat|fragt)[^\d]{0,25}$", re.I)
+
+
+def priser_efter(tekst, slut):
+    """Priserne i kortet efter en datamængde, i den rækkefølge de står."""
+    ud = []
+    for m in ALLE_PRISER.finditer(tekst, slut, slut + VINDUE):
+        if not IKKE_PRIS.search(tekst[max(0, m.start() - 40): m.start()]):
+            ud.append(int(m.group(1)))
+    return ud
+
+
+def plads(tekst, gb, pris):
+    """På hvilke pladser (1., 2. ... pris efter datamængden) står prisen?"""
+    pladser = set()
+    for d in re.finditer(data_moenster(gb), tekst, re.I):
+        p = priser_efter(tekst, d.end())
+        if pris in p:
+            pladser.add(p.index(pris))
+    return pladser
+
+
+def ny_pris(tekst, gb, gammel, plads_nr):
+    """Prisen på den plads, hvor selskabets andre kort har deres pris.
+    Kun ét entydigt bud godtages, og det må højst afvige 40 % fra den gamle."""
+    bud = set()
+    for d in re.finditer(data_moenster(gb), tekst, re.I):
+        p = priser_efter(tekst, d.end())
+        if len(p) > plads_nr:
+            bud.add(p[plads_nr])
+    if len(bud) == 1:
+        b = bud.pop()
+        if b != gammel and abs(b - gammel) <= 0.4 * gammel:
+            return b
+    return None
 
 
 def regel_tal(r):
@@ -104,7 +144,7 @@ def kontroller(regler, tekster):
             ok.append(i)
         else:
             d = re.search(data_moenster(gb), t, re.I)
-            afvig.append({"regel": i, "udbyder": u, "abonnement": navn, "data_gb": gb,
+            afvig.append({"regel": i, "tekst": t, "udbyder": u, "abonnement": navn, "data_gb": gb,
                           "pris": pris, "intro_pris": intro,
                           "udsnit": (t[max(0, d.start() - 150): d.end() + 250] if d
                                      else "Datamængden står slet ikke på siden"),
@@ -269,7 +309,68 @@ def main():
     # forkert pris bliver ikke hængende. Gælder kun, når resten af selskabets
     # side blev genkendt; ellers er det siden, der er lavet om.
     kort_frist = (i_dag + timedelta(days=3)).isoformat()
+    # Selvrettelse af en ændret pris. Sker kun, når alt dette holder:
+    #  - abonnementet har ikke introtilbud, og selskabet har kun ét med den datamængde
+    #  - mindst tre af selskabets andre abonnementer blev bekræftet i dag, og
+    #    deres pris står alle på samme plads i kortet
+    #  - abonnementets egen pris stod på netop den plads, sidst den blev bekræftet
+    #  - på den plads står der ét entydigt tal, højst 40 % fra den gamle pris
+    # Husk, hvor i kortet hver bekræftet pris står. Det er forudsætningen for,
+    # at robotten senere tør rette netop det abonnement.
+    for i in ok:
+        r = regler[i]
+        tx = tekster[r["udbyder"]]
+        if isinstance(tx, dict):
+            continue
+        g2, p2, _ = regel_tal(r)
+        pl = plads(tx, g2, p2)
+        ny_pl = min(pl) if pl else None
+        if r.get("robot_plads") != ny_pl:
+            r["robot_plads"] = ny_pl
+            aendret += 1
+
+    rettet = []
+    for a in list(afvig):
+        r = regler[a["regel"]]
+        u, gb, t = a["udbyder"], a["data_gb"], a.pop("tekst")
+        if a["intro_pris"] or r.get("robot_ret") is False:
+            continue
+        samme_gb = [x for x in regler if x.get("udbyder") == u and not x.get("fjern")
+                    and regel_tal(x)[0] == gb and x.get("url") == r.get("url")]
+        if len(samme_gb) != 1:
+            continue
+        faelles = None
+        n = 0
+        for i in ok:
+            x = regler[i]
+            if x.get("udbyder") != u or x.get("url") != r.get("url"):
+                continue
+            g2, p2, _ = regel_tal(x)
+            tx = tekster[u]
+            if isinstance(tx, dict):
+                continue
+            pl = plads(tx, g2, p2)
+            faelles = pl if faelles is None else faelles & pl
+            n += 1
+        if n < 3 or not faelles or isinstance(t, dict):
+            continue
+        if r.get("robot_plads") != min(faelles):
+            continue
+        b = ny_pris(t, gb, a["pris"], min(faelles))
+        if b is None:
+            continue
+        maal = r["saet"] if ("pris" in r.get("saet", {}) or not r.get("ny")) else r["match"]
+        maal["pris"] = b
+        r["aflaest"] = i_dag.isoformat()
+        r["aflaest_af"] = "robot"
+        r["udloeber"] = max(r.get("udloeber", ""), nyt_udloeb)
+        rettet.append({"udbyder": u, "abonnement": a["abonnement"], "data_gb": gb,
+                       "gammel_pris": a["pris"], "ny_pris": b})
+        afvig.remove(a)
+        aendret += 1
+
     for a in afvig:
+        a.pop("tekst", None)
         r = regler[a.pop("regel")]
         n_ok, n_alle = pr_udbyder[a["udbyder"]]
         if n_ok * 2 >= n_alle and r.get("udloeber", "") > kort_frist:
@@ -281,6 +382,7 @@ def main():
            "selskaber_laest": sorted(tekster),
            "bekraeftet": {u: f"{a} af {b}" for u, (a, b) in sorted(pr_udbyder.items())},
            "forlaenget": aendret,
+           "rettet_af_robotten": rettet,
            "afvigelser": afvig,
            "kunne_ikke_laeses": fejl}
     with open(LOG, "w", encoding="utf-8") as f:
