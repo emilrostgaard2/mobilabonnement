@@ -1,0 +1,994 @@
+https://www.oister.dk/mobilabonnement/
+
+Du bestemmer over dine data
+
+OiSTER kan indsamle og behandle oplysninger om dine besøg, din adfærd, IP-adresse, geografisk placering, sider du besøger, og tekniske oplysninger ved hjælp af cookies. Ved dit besøg på oister.dk placeres egne cookies og cookies fra tredjeparter til:
+
+1) Nødvendige funktioner, som understøtter hjemmesidens funktionalitet.
+2) Funktioner til forbedring af din brugeroplevelse.
+3) Statistik og webanalyse omkring din brug af hjemmesiden.
+4) Markedsføring med henblik på at kunne vise dig annoncer, der er relevante for dig og dine interesser.
+
+Med dit samtykke ønsker vi, og i visse tilfælde vores tredjeparter, desuden at indsamle data og efterfølgende behandle personoplysninger via valgfrie cookies for at målrette og måle effekten af vores markedsføring, herunder via andre hjemmesider og sociale netværk. De virksomheder, som vi samarbejder med, kan du finde ved at trykke ”Vis detaljer”.
+
+Meta Ireland (”Meta”) og OiSTER er fælles dataansvarlige for den behandling, der finder sted i forbindelse med brugen af Facebook Conversion API. Hvis du samtykker til markedsføringscookies , der inkluderer Facebook Conversion API, bestemmer Meta og OiSTER i fællesskab, hvorfor og hvordan dine personoplysninger behandles.
+
+Det kan ikke udelukkes, at andre sociale netværk også behandler personoplysninger til egne formål i fælles dataansvar med OiSTER. Du samtykker derfor til denne eventuelle videregivelse.
+
+Såfremt dine oplysninger overføres til lande uden for EU/EEA, benytter vi EU Kommissionens Standardkontrakter som overførselsgrundlag.
+
+Hvis du vil vide mere om formålene med de forskellige cookies, og hvordan dine oplysninger behandles og deles med samarbejdspartnere så tryk ”Vis detaljer”. Du kan til enhver tid ændre eller trække dit samtykke tilbage ved at trykke på ”cookies” nederst på siden i højre hjørne under ”Om OiSTER”. Hvis du har givet samtykke til behandlingen af personoplysninger og indsamling af data og valgfrie cookies, behandler OiSTER dine personoplysninger i overensstemmelse med vores persondatapolitik
+
+Læs cookiepolitik
+Googles privatlivspolitik
+
+KUN NØDVENDIGE COOKIES
+OK TIL ALLE
+Vis detaljer
+Nødvendige
+Nødvendige cookies hjælper med at gøre en hjemmeside brugbar ved at aktivere grundlæggende funktioner, såsom side-navigation og adgang til sikre områder af hjemmesiden. Hjemmesiden kan ikke fungere optimalt uden disse cookies.
+Data Processor:
+Episerver
+Formål:
+Data Processor Privacy Policy:
+https://www.optimizely.com/legal/privacy-notice/
+Udløb:
+Session
+Navn:
+.Prod.Session
+Udbyder:
+www.oister.dk
+Data Processor:
+Cookie Information
+Formål:
+Understøtter websitets tekniske funktioner.
+Data Processor Privacy Policy:
+https://cookieinformation.com/cookie-and-privacy-policy/
+Udløb:
+et år
+Navn:
+CookieInformationConsent
+Udbyder:
+www.oister.dk
+Data Processor:
+Episerver
+Formål:
+Data Processor Privacy Policy:
+https://www.optimizely.com/legal/privacy-notice/
+Udløb:
+3 måneder
+Navn:
+EPiVisitedPages
+Udbyder:
+www.oister.dk
+Data Processor:
+Episerver
+Formål:
+Data Processor Privacy Policy:
+https://www.optimizely.com/legal/privacy-notice/
+Udløb:
+et år
+Navn:
+EPiServer_Commerce_AnonymousId
+Udbyder:
+www.oister.dk
+Data Processor:
+Sleeknote
+Formål:
+Samler information om brugerne og deres aktivitet på websitet. Oplysningerne bruges til at spore og analysere brugeradfærd og for at imødekomme de enkelte brugers behov.
+Data Processor Privacy Policy:
+https://sleeknote.com/privacy-policy
+Udløb:
+Session
+Navn:
+SNS
+Udbyder:
+www.oister.dk
+Funktionelle
+Vi indsamler oplysninger om dine foretrukne indstillinger og valg på hjemmesiden. Det gør vi for at kunne vise dig den version af hjemmesiden, der passer til dine præferencer. Oplysningerne bliver brugt til at afgøre, hvilken region og sprog du foretrækker, til at vise videoer og andre visuelle elementer på hjemmesiden fx jobsøgning.
+Data Processor:
+Optimizely
+Formål:
+Samler information om brugerne og deres aktivitet på websitet. Oplysningerne bruges til at spore og analysere brugeradfærd og levere målrettet annoncering.
+Data Processor Privacy Policy:
+https://www.optimizely.com/privacy
+Udløb:
+Session
+Navn:
+EPiStateMarker
+Udbyder:
+www.oister.dk
+Data Processor:
+Formål:
+Bruges i forbindelse med versionering og tilstandskontrol for at optimere ydelsen.
+Data Processor Privacy Policy:
+Udløb:
+Session
+Navn:
+_accutics
+Udbyder:
+www.oister.dk
+Data Processor:
+Cloudflare
+Formål:
+Understøtter websitets tekniske funktioner.
+Data Processor Privacy Policy:
+https://www.cloudflare.com/privacypolicy/
+Udløb:
+29 minutter
+Navn:
+__cf_bm
+Udbyder:
+.linkedin.com
+Statistiske
+Vi indsamler oplysninger om, hvordan du interagerer med hjemmesiden, herunder hvor ofte du besøger siden, og hvilke sider du kigger på. Det gør vi for at kunne optimere design, brugervenlighed og styrke effektiviteten af hjemmesiden. Derudover bruger vi oplysningerne til at give dig personaliseret indhold og udarbejde markedsanalyser.
+Data Processor:
+Google Analytics
+Formål:
+Indsamler oplysninger om brugerne og deres aktivitet på websitet via indlejrede videospillere med det formål at levere målrettet annoncering.
+Data Processor Privacy Policy:
+https://policies.google.com/technologies/partner-sites?hl=en
+Udløb:
+7 minutter
+Navn:
+FPGSID
+Udbyder:
+.oister.dk
+Data Processor:
+Google Analytics
+Formål:
+Indsamler oplysninger om brugerne og deres aktivitet på websitet til analyse og rapporteringsformål.
+Data Processor Privacy Policy:
+https://policies.google.com/technologies/partner-sites?hl=en
+Udløb:
+et år
+Navn:
+FPID
+Udbyder:
+.oister.dk
+Data Processor:
+Episerver
+Formål:
+Data Processor Privacy Policy:
+https://www.optimizely.com/legal/privacy-notice/
+Udløb:
+et år
+Navn:
+_dcid
+Udbyder:
+.oister.dk
+Data Processor:
+Google Analytics
+Formål:
+Indsamler oplysninger om brugerne og deres aktivitet på websitet til analyse og rapporteringsformål.
+Data Processor Privacy Policy:
+https://policies.google.com/technologies/partner-sites?hl=en
+Udløb:
+et år
+Navn:
+_ga
+Udbyder:
+.oister.dk
+Data Processor:
+Google Analytics
+Formål:
+Data Processor Privacy Policy:
+https://policies.google.com/technologies/partner-sites?hl=en
+Udløb:
+et år
+Navn:
+_ga_xxx
+Udbyder:
+.oister.dk
+Data Processor:
+Google Analytics
+Formål:
+Indsamler oplysninger om brugerne og deres aktivitet på websitet til analyse og rapporteringsformål.
+Data Processor Privacy Policy:
+https://policies.google.com/technologies/partner-sites?hl=en
+Udløb:
+20 timer
+Navn:
+FPLC
+Udbyder:
+.oister.dk
+Data Processor:
+Optimizely
+Formål:
+Data Processor Privacy Policy:
+https://www.optimizely.com/privacy
+Udløb:
+6 måneder
+Navn:
+optimizelySession
+Udbyder:
+.oister.dk
+Data Processor:
+Optimizely
+Formål:
+Data Processor Privacy Policy:
+https://www.optimizely.com/privacy
+Udløb:
+2 måneder
+Navn:
+VisitorID
+Udbyder:
+www.oister.dk
+Data Processor:
+Posthog
+Formål:
+Data Processor Privacy Policy:
+https://posthog.com/docs/privacy
+Udløb:
+Session
+Navn:
+posthog
+Udbyder:
+oister.dk
+Marketing
+Vi indsamler oplysninger om dine interesser, herunder hvilke sider og annoncer du klikker på, hvilke produkter eller ydelser du viser interesse for, eller køber, på denne og andre hjemmesider. Det gør vi for at kunne vise dig annoncer, der er relevante for dig og dine interesser. For at kunne vise dig målrettede annoncer på denne og andre hjemmesider, samarbejder vi med andre virksomheder, som vi deler oplysninger med. Det kan du læse mere om herunder.
+Data Processor:
+Adform
+Formål:
+Understøtter integrationen af ​​en tredjeparts platform på websitet for at levere målrettet annoncering.
+Data Processor Privacy Policy:
+https://site.adform.com/privacy-center/platform-privacy/product-and-services-privacy-policy
+Udløb:
+et år
+Navn:
+_scid
+Udbyder:
+.oister.dk
+Data Processor:
+Optimizely
+Formål:
+Samler information om brugerne og deres aktivitet på websitet. Informationen bruges til at spore og analysere brugeradfærd, for at imødekomme de enkelte brugers behov og for at levere målrettet annoncering.
+Data Processor Privacy Policy:
+https://www.optimizely.com/privacy
+Udløb:
+Session
+Navn:
+optimizelyRumLB
+Udbyder:
+rum.optimizely.com
+Data Processor:
+Facebook
+Formål:
+Identificerer browsere med det formål at levere reklamer og website statistik. Vi bruger Meta advanced matching til vores kampagneoptimering. Når du accepterer cookies modtager Meta advanced matching oplysninger om din e-mail, telefonnummer, navn og adresse, hvis du har foretaget et køb på vores hjemmeside efter at du har klikket på en annonce på en af Metas platforme (Facebook og Instagram). Det hjælper os til at forstå om en annonce rent faktisk leder til et køb.
+Data Processor Privacy Policy:
+https://www.facebook.com/privacy/explanation
+Udløb:
+3 måneder
+Navn:
+_fbp
+Udbyder:
+.oister.dk
+Data Processor:
+Snapchat
+Formål:
+Samler information om brugerne og deres aktivitet på websitet. Oplysningerne bruges til at spore og analysere brugeradfærd og levere målrettet annoncering.
+Data Processor Privacy Policy:
+https://www.snap.com/en-GB/privacy/privacy-center/
+Udløb:
+et år
+Navn:
+_scid_r
+Udbyder:
+.oister.dk
+Data Processor:
+Microsoft, Bing
+Formål:
+Samler information om brugerne og deres aktivitet på websitet. Oplysningerne bruges til at spore og analysere brugeradfærd og levere målrettet annoncering.
+Data Processor Privacy Policy:
+https://privacy.microsoft.com/en-us/privacystatement
+Udløb:
+et år
+Navn:
+_uetvid
+Udbyder:
+.oister.dk
+Data Processor:
+Google
+Formål:
+Understøtter integrationen af ​​en tredjeparts platform på websitet for at levere målrettet annoncering. Vi bruger Google enhanced conversions til vores kampagneoptimering. Når du accepterer cookies modtager Google enhanced conversions oplysninger om din e-mail, telefonnummer, navn og adresse, hvis du har foretaget et køb på vores hjemmeside efter at du har klikket på en annonce på en Google (søgemaskine) eller andre Google-platforme. Det hjælper os til at forstå om en annonce rent faktisk leder til et køb.
+Data Processor Privacy Policy:
+https://policies.google.com/technologies/partner-sites?hl=en
+Udløb:
+3 måneder
+Navn:
+_gcl_au
+Udbyder:
+.oister.dk
+Data Processor:
+Facebook
+Formål:
+Data Processor Privacy Policy:
+https://www.facebook.com/privacy/explanation
+Udløb:
+3 måneder
+Navn:
+_gtmeec
+Udbyder:
+.oister.dk
+Data Processor:
+LinkedIn
+Formål:
+Støtter online markedsføring ved at indsamle oplysninger om brugerne til at promovere produkter gennem partnere og andre platforme.
+Data Processor Privacy Policy:
+https://www.linkedin.com/legal/privacy-policy
+Udløb:
+6 måneder
+Navn:
+li_gc
+Udbyder:
+.linkedin.com
+Data Processor:
+LinkedIn
+Formål:
+Støtter online markedsføring ved at indsamle oplysninger om brugerne til at promovere produkter gennem partnere og andre platforme.
+Data Processor Privacy Policy:
+https://www.linkedin.com/legal/privacy-policy
+Udløb:
+en dag
+Navn:
+lidc
+Udbyder:
+.linkedin.com
+Data Processor:
+Sleeknote
+Formål:
+Samler information om brugerne, som bruges til markedsanalyser og rapporteringsformål.
+Data Processor Privacy Policy:
+https://sleeknote.com/privacy-policy
+Udløb:
+et år
+Navn:
+_sn_m
+Udbyder:
+www.oister.dk
+Data Processor:
+Snapchat
+Formål:
+Samler information om brugerne og deres aktivitet på websitet. Oplysningerne bruges til at spore og analysere brugeradfærd og levere målrettet annoncering.
+Data Processor Privacy Policy:
+https://www.snap.com/en-GB/privacy/privacy-center/
+Udløb:
+en dag
+Navn:
+X-AB
+Udbyder:
+sc-static.net
+Data Processor:
+Microsoft, Bing
+Formål:
+Identifies unique web browsers visiting Microsoft sites. These cookies are used for advertising, site analytics, and other operational purposes.
+Data Processor Privacy Policy:
+https://www.microsoft.com/en-us/privacy/privacystatement
+Udløb:
+et år
+Navn:
+MUID
+Udbyder:
+.bing.com
+Data Processor:
+LinkedIn
+Formål:
+Støtter online markedsføring ved at indsamle oplysninger om brugerne til at promovere produkter gennem partnere og andre platforme.
+Data Processor Privacy Policy:
+https://www.linkedin.com/legal/privacy-policy
+Udløb:
+et år
+Navn:
+bcookie
+Udbyder:
+.linkedin.com
+Data Processor:
+Google Marketing Platform
+Formål:
+Bruges til online marketing ved at indsamle oplysninger om brugerne og deres aktivitet på websitet. Oplysningerne bruges til at målrette annoncering til brugeren på tværs af forskellige kanaler og enheder. Vi bruger Google enhanced conversions til vores kampagneoptimering. Når du accepterer cookies modtager Google enhanced conversions oplysninger om din e-mail, telefonnummer, navn og adresse, hvis du har foretaget et køb på vores hjemmeside efter at du har klikket på en annonce på en Google (søgemaskine) eller andre Google-platforme. Det hjælper os til at forstå om en annonce rent faktisk leder til et køb.
+Data Processor Privacy Policy:
+https://policies.google.com/technologies/partner-sites?hl=en
+Udløb:
+et år
+Navn:
+IDE
+Udbyder:
+.doubleclick.net
+Data Processor:
+Microsoft, Bing
+Formål:
+Identifies unique web browsers visiting Microsoft sites. These cookies are used for advertising, site analytics, and other operational purposes.
+Data Processor Privacy Policy:
+https://www.microsoft.com/en-us/privacy/privacystatement
+Udløb:
+en dag
+Navn:
+_uetsid
+Udbyder:
+.oister.dk
+Uklassificerede
+Uklassificerede cookies er vi i færd med at klassificere sammen med udbyderne af de enkelte cookies.
+Data Processor:
+Formål:
+Data Processor Privacy Policy:
+Udløb:
+6 måneder
+Navn:
+https://www.oister.dk_0c014b81-eced-4409-885c-b7e49d05e1ff$$27280640361$$session_state
+Udbyder:
+a26704082161.cdn.optimizely.com
+Nødvendige
+Toggle for Nødvendige
+Funktionelle
+Toggle for Funktionelle cookie
+Statistiske
+Toggle for Statistiske cookie
+Marketing
+Toggle for Marketing cookie
+Hop til indhold
+0
+Antal varer i kurven: 0
+Søg på Oister.dk
+Søg
+ Mit OiSTER
+ Mobilabonnement
+12 timer - 12 GB data
+Fri tale - 40 GB data
+Fri tale - 100 GB data
+Fri tale - Fri data
+Med tilbehør
+Med streaming
+Til børn
+Til seniorer
+Til det lille forbrug
+ Internet
+Internet til hjemmet
+Mobilt bredbånd / På farten
+ Mobiler & tilbehør
+Mobiler
+Apple
+Samsung
+Motorola
+Tablets og computere
+Apple
+Samsung
+WiFi og modems
+Zyxel
+Tilbehør
+Cover
+Skærmbeskyttelse
+Headset
+Højtaler
+Oplader og kabler
+Smartwatches
+Smarthome
+OiSTER merchandise
+Outlet
+ Tips & Tricks
+Abonnementstjek
+Gi' en GiGA
+Tips til ferien
+Dine fordele med OiSTER+
+OiSTER Mobilforsikring
+OiSTER Bonus
+WiFi-opkald
+eSIM
+5G
+Mit OiSTER
+ Hjælp
+Ny kunde
+Nummerflytning
+Levering
+Simkortnummer
+Aktivering af simkort
+Fortrydelse
+Fuldmagt og erhvervsnummer
+Streaming
+Generelt
+Disney+
+TV 2 Play
+Viaplay
+Podimo
+Deezer
+Betalinger
+Betaling af abonnement
+Opkrævning ud over abonnement
+Nyt betalingskort
+Manglende betaling
+Manuel betaling
+OiSTER Afdrag
+2-faktor-betaling
+Mængderabat
+Betalingsmuligheder
+Forbrug
+Følg med i dit forbrug
+Tilkøb ekstra data
+Brug i EU
+Brug uden for EU
+OiSTER Travel
+HelloGlobe
+Fra Danmark til udlandet
+Sladrehank
+Support udland
+Abonnement
+Abonnementsskift
+Abonnementstjek
+PIN-kode og PUK-kode
+eSIM
+Simkort
+OiSTER+
+OiSTER Mobilforsikring
+RCS hos OiSTER
+5G
+Lånerouter
+Nyt nummer
+Gi' en GiGA
+Udelad oplysninger
+Saldokontrol
+Konferencekald
+Tyverispærring
+Tilmeld udlandstelefoni
+Indholdstakseret SMS
+OiSTER MobilBetaling
+Log ind på Mit OiSTER
+Overdragelse
+Opsigelse
+Mobilsupport
+Signal og dækning
+WiFi opkald
+Mobilsvar
+Problemer med data/MMS/iMessage på iPhone
+Problemer med data/MMS/SMS på Android
+Problemer med mobilen
+Viderestilling
+Banke På
+Reparation
+Internetsupport
+Dækning
+Opsætning af router
+Manglende signal på router
+Opsætning og installation af USB-modem
+Opdatering af USB-modem
+Afinstallation af USB-modem
+Manglende signal på USB-modem
+Fupnumre og -opkald
+Driftsstatus
+Kontakt os
+Energimærkning
+Fortryd aftale
+ Erhverv
+Internet
+Internet til erhverv
+OiSTER Basic
+12 timer - 12 GB data
+Fri tale - 100 GB data
+Fri tale - Fri data
+1000 GB mobilt bredbånd
+Mobilabonnementer
+til skarpe julepriser
+Mobilabonnement
+
+12
+ GB
+
+12 timer
+|
+12 GB i EU
+|
+5G
+
+Fri SMS/MMS
+Gratis oprettelse
+
+69
+,-
+/md.
+
+Læs mere
+
+Mest populære!
+
+40
+ GB
+
+Fri tale
+|
+30 GB i EU
+|
+5G
+
+Fri SMS/MMS
+Gratis oprettelse
+
+69
+,-
+/md.
+
+Første 6 mdr. Herefter 99,-/md.
+
+Læs mere
+Mobilabonnement
+
+100
+ GB
+
+Fri tale
+|
+30 GB i EU
+|
+5G
+
+Fri SMS/MMS
+Gratis oprettelse
+
+89
+,-
+/md.
+
+Første 6 mdr. Herefter 119,-/md.
+
+Læs mere
+Mobilabonnement
+
+Fri
+  data
+
+Fri tale
+|
+45 GB i EU
+|
+5G
+
+Fri SMS/MMS
+Gratis oprettelse
+
+149
+,-
+/md.
+
+Første 6 mdr. Herefter 199,-/md.
+
+Læs mere
+
+Inkl. Apple AirPods 5
+
+Fri
+  data
+
+Fri tale
+|
+50 GB i EU
+|
+5G
+
+Fri SMS/MMS
+AirPods (Værdi 1.160,-)
+
+199
+,-
+/md.
+
+Læs mere
+
+Min.pris m. oprettelse 1.293,- Binding 6 mdr.
+
+Gå til forrige
+Gå til næste
+ 
+
+Vi hjælper med et smil
+
+Bedst til prisen
+
+Brug mobilen i EU
+
+Er du allerede OiSTER-kunde?
+
+Så får du en bedre pris på dit næste abonnement - både mobilabonnement og internet.
+
+Log på og se dine priser
+Mobilabonnementer med tilbehør
+
+Få mere med i dit abonnement hos OiSTER. Med udvalgte mobilabonnementer kan du få populært tilbehør med i købet, såsom trådløse høretelefoner,  smartwatches, tablets og andre gadgets. Du får fri tale og fri data samtidig med at du får ekstra udstyr med i pakken. Bestil i dag og få et par Apple AirPods 4 til en værdi af 1.160,- med, når du bestiller fri tale og fri data.
+
+Find flere abonnementer
+
+Inkl. Apple AirPods 5
+
+Fri
+  data
+
+Fri tale
+|
+50 GB i EU
+|
+5G
+
+Fri SMS/MMS
+AirPods (Værdi 1.160,-)
+
+199
+,-
+/md.
+
+Bestil
+
+Min.pris m. oprettelse 1.293,- Binding 6 mdr.
+
+Allerede kunde?
+
+Som kunde hos OiSTER har du adgang til en række fordele. Log ind på Mit OiSTER og find tilbud og rabatter kun til dig, der er kunde hos OiSTER. Her finder du også fordelsklubben OiSTER+ med rabatter og tilbud på alt fra måltidskasser, træning, elektronik og meget mere. Du kan også dele data med Gi' en GiGA og tjekke, om du har det rette abonnement med Abonnementstjek.
+
+Log ind på Mit OiSTER
+Brug mobilen i udlandet
+
+Når du vælger et mobilabonnement hos OiSTER, er EU-roaming inkluderet. Det betyder, at du kan ringe, sende SMS og bruge data, når du rejser i EU på samme måde som hjemme i Danmark. Antallet af GB, du kan bruge i EU, afhænger af dit abonnement, så du kan vælge den løsning, der passer bedst til dit dataforbrug både hjemme og på rejsen. Derfor kan du nyde ferien uden at gå på kompromis med forbindelsen. 
+
+Læs mere her
+Få eSIM til dit mobilabonnement
+
+Hos OiSTER kan du få eSIM til dit mobilabonnement. Et eSIM er et digitalt SIM-kort, der erstatter det fysiske SIM-kort og gør det nemt at komme hurtigt i gang. Aktivér dit abonnement direkte på din telefon, behold dit nummer, og skift nemt mellem abonnementer og telefonnumre. eSIM er gratis hos OiSTER og fungerer både i Danmark og i udlandet.
+
+Læs mere om eSIM
+Dækning i hele Danmark
+
+Med et mobilabonnement fra OiSTER får du adgang til 3's landsdækkende mobilnetværk. Her får du 4G og 5G med høj hastighed og stabil forbindelse, så du kan være online, når du har brug for det. 3's 5G-netværk dækker 99 % af befolkningen og sikrer en god mobiloplevelse, uanset om du er hjemme eller på farten.
+
+Tjek din dækning
+Abonnementer til børn
+
+Skal dit barn have sit første telefonabonnement, eller er I på udkig efter et alternativ til det nuværende? Med OiSTER KiDS får du en billig løsning med fuld kontrol, så du trygt kan overlade mobilen til dit barn.
+
+Vi tilbyder forskellige features som fx sladrehank, hvor du får SMS'er tilsendt med en oversigt over dit barns forbrug. Og med saldokontrol skal du ikke bekymre dig om dyre overraskelser. Det gør OiSTER KiDS til et trygt telefonabonnement til børn.
+
+Læs mere
+Abonnementer til seniorer
+
+Leder du efter et enkelt og overskueligt telefonabonnement, behøver det ikke være kompliceret. Hos OiSTER finder du telefonabonnementer til seniorer, som primært bruger mobilen til opkald, beskeder, e-mails, nyheder og kontakt med familie og venner. Samtidig får du adgang til Mit OiSTER, hvor du nemt kan holde øje med dit abonnement, se dit forbrug og få overblik over dine muligheder. Det gør det nemt at få et billigt mobilabonnement med fokus på enkelhed, god service og skarpe priser. 
+
+Læs mere
+Valgfri streaming
+
+Vælg den streamingtjeneste, du helst vil have med i dit mobilabonnement. Med Fri tale og 45 GB til 169,-/md. kan du vælge mellem Disney+, Viaplay Film & Serier, TV 2 Play, Podimo eller Deezer Premium og få både mobilabonnement og underholdning samlet i én løsning.  
+
+Uanset om du er til film, serier, podcasts eller musik, får du adgang til den streamingtjeneste, der passer bedst til dig. Enkelt, overskueligt og til en skarp pris.
+
+Bestil abonnement med streaming
+Unikke fordele 
+med OiSTER+
+
+Som teleselskab ønsker vi at give vores kunder mere end bare mobilabonnementer. Derfor tilbyder vi som noget helt unikt masser af fordele, hvis du vælger at blive medlem af vores fordelsklub OiSTER+. Det koster ikke penge at være medlem, og du får massevis af rabatter og tilbud på alt fra måltidskasser, træning, tøj, elektronik, take-away og meget, meget mere.
+
+Se dine fordele
+Gi' en GiGA
+
+Du kan dele ud af dine GB – super let og helt gratis! Perfekt til dig, der vil glæde en ven eller et familiemedlem. Med OiSTERs service kan du dele ud af de GB, som er inkluderet i dit mobilabonnement. Er du OiSTER mobilkunde, kan du logge ind på Mit OiSTER og prøve Gi’ en GiGA allerede i dag. 
+
+Læs mere
+Mængderabat
+
+Vidste du, at du helt automatisk opnår mængderabat, når du har min. 3 aktive abonnementer på din OiSTER-profil og dermed kan spare penge på dine abonnementer? Jo flere numre du har hos os, jo flere penge kan du spare - hver eneste måned. 
+
+Læs mere
+Nem selvbetjening
+
+Vi giver dig din egen selvbetjeningsside, Mit OiSTER. Her kan du gratis skifte dit mobilabonnement, hvis dit behov skulle ændre sig. På Mit OiSTER kan du desuden følge med i dit forbrug, tilmelde services, bruge tilbud fra fordelsklubben OiSTER+, opdatere dine informationer, bestille nyt simkort og meget mere.
+
+Læs mere
+Gå til forrige
+Gå til næste
+Altid klar til at hjælpe
+
+Hos OiSTER gør vi vores bedste for at give dig svar på dine spørgsmål om mobiltelefoni, internet og mobilt bredbånd.
+
+Brug vores AI-assistent, som du finder nederst til højre eller ring til os på 70 31 30 70.
+
+Se åbningstider her
+Prisoversigt
+
+Abonnementer og services
+
+Dækningskort
+
+Tjek netværket i dit område
+
+Betaling
+
+Nem og sikker betaling
+
+Spørgsmål og svar om mobilabonnementer
+Hvilket mobilabonnement skal jeg vælge?
+
+For at vælge det rette mobilabonnement bør du først undersøge dit nuværende forbrug af data og tale. Hvis du primært bruger mobilen til beskeder, sociale medier og let streaming, kan et abonnement med 40 GB være tilstrækkeligt. 100 GB data kan være et godt valg, hvis du streamer meget video eller ofte bruger mobilen på farten. Har du et meget højt dataforbrug eller ønsker maksimal fleksibilitet, kan et abonnement med Fri data være relevant. Du bør også overveje, om du har brug for meget data i udlandet eller ønsker et abonnement med streamingtjenester inkluderet.
+
+ 
+
+Hos OiSTER finder du mobilabonnementer med forskellige mængder data, så du kan vælge en løsning, der passer til dit forbrug. Du kan se priserne på vores abonnementer på siden her, eller kontakte vores Kundeservice, hvis du har brug for hjælp til at finde det rette mobilabonnement.
+
+Hvordan skifter jeg abonnement?
+
+Det er nemt at skifte mobilabonnement. Når du bestiller et nyt abonnement hos en ny udbyder, kan du beholde dit nuværende telefonnummer. Den nye udbyder sørger for at flytte nummeret og opsige dit gamle abonnement, så skiftet sker automatisk. Ønsker du et nyt telefonnummer i stedet for at flytte dit nuværende, skal du normalt selv opsige dit gamle abonnement.
+
+ 
+
+Hos OiSTER kan du nemt flytte dit eksisterende nummer eller få et nyt nummer, når du bestiller et mobilabonnement.
+
+Hvad er det billigste mobilabonnement?
+
+Det billigste mobilabonnement afhænger af dit behov for data og tale. Når du sammenligner mobilabonnementer, bør du derfor se på både pris, datamængde, tale, dækning og eventuelle inkluderede tjenester. Har du et lavt forbrug, kan et abonnement med en mindre datapakke være tilstrækkeligt, mens et større abonnement ofte giver bedre værdi for pengene, hvis du streamer, bruger sociale medier eller deler internet fra mobilen.
+
+ 
+
+Hos OiSTER kan du vælge mellem mobilabonnementer med forskellige mængder data og tale, så du finder en løsning, der matcher dine behov. Det billigste mobilabonnement lige nu får du til 69,-/md.
+
+Hvad er det bedste mobilabonnement?
+
+Der findes ikke ét mobilabonnement, der er bedst for alle. Det rette abonnement afhænger af dit forbrug, dit budget og eventuelle ønsker om ekstra tjenester som streaming. Som tommelfingerregel kan et abonnement med 40 GB data være passende til almindelig daglig brug som sociale medier, musikstreaming og lettere videoforbrug. 100 GB data kan være et godt valg, hvis du streamer meget video eller bruger mobilen ofte på farten, mens Fri data er til dig, der ønsker maksimal fleksibilitet og ikke vil bekymre dig om dit dataforbrug.
+
+ 
+
+Hos OiSTER finder du mobilabonnementer til forskellige behov, og vi er stolte af at være kåret som bedst på "Værdi for pengene" i Loyalty Groups BrancheIndex Mobil 2026.
+
+Hvor meget koster et abonnement?
+
+Prisen på et mobilabonnement afhænger af, hvor meget data og tale du har brug for. Til et almindeligt forbrug kan du ofte få et mobilabonnement til omkring 100 kr. om måneden eller mindre, mens abonnementer med større datapakker eller fri data typisk koster mere.
+
+ 
+
+Hos OiSTER finder du mobilabonnementer i forskellige prisklasser, så du kan vælge den løsning, der passer til dit behov og budget.
+
+Hvor lang er bindingsperioden for mit abonnement?
+
+De fleste mobilabonnementer har ikke lange bindingsperioder, hvilket betyder, at du ikke er bundet til abonnementet i en længere periode. Enkelte abonnementer kan dog have binding, fx hvis de inkluderer tilbehør som mobiltelefoner, tablets eller andet udstyr. Det er også vigtigt at være opmærksom på, at manglende binding ikke nødvendigvis betyder, at abonnementet kan opsiges fra dag til dag. Mange abonnementer har opsigelsesvarsel.
+
+ 
+
+Hos OiSTER er opsigelsesvarslet normalt 30 dage, og enkelte abonnementer kan have binding, fx abonnementer med tilbehør eller internetabonnementer med lånerouter.
+
+Kan man bruge sit mobilabonnement i udlandet?
+
+Ja, de fleste mobilabonnementer kan bruges i udlandet, men det afhænger af abonnementets vilkår og den destination, du rejser til. Inden du rejser, bør du undersøge, hvor meget data, tale og SMS der er inkluderet i udlandet, da dette kan variere fra abonnement til abonnement. Inden for EU kan du normalt bruge dit mobilabonnement på samme måde som hjemme i Danmark, mens der uden for EU ofte gælder særlige priser og regler for roaming.
+
+ 
+
+Hos OiSTER er EU-roaming inkluderet i alle mobilabonnementer, så du kan ringe, sende SMS og bruge data i EU. Antallet af GB, du kan bruge i EU, afhænger af dit abonnement.
+
+Kan man få 5G dækning?
+
+Ja, hvis du har en 5G-kompatibel telefon og befinder dig i et område med 5G-dækning, kan du bruge 5G med et mobilabonnement med adgang til 5G-netværket. 5G giver typisk højere hastigheder, lavere forsinkelse og en mere stabil forbindelse end tidligere mobilteknologier. Den faktiske oplevelse afhænger blandt andet af din telefon, din placering og belastningen på mobilnetværket. Derfor kan hastigheden variere, selv inden for områder med 5G-dækning
+
+ 
+
+Hos OiSTER er 5G inkluderet i vores mobilabonnementer, så du kan få adgang til 5G-netværket, hvis du har en kompatibel enhed og befinder dig i et dækningsområde.
+
+Kan jeg få eSIM hos OiSTER?
+
+Ja, du kan få eSIM hos OiSTER, hvis din enhed understøtter eSIM. Et eSIM er et digitalt SIM-kort, som er indbygget i telefonen, og som fungerer på samme måde som et fysisk SIM-kort. Med eSIM slipper du for at indsætte et fysisk SIM-kort, og det kan gøre det nemmere at komme hurtigt i gang med dit abonnement. Det kan også være praktisk, hvis du ønsker at bruge flere telefonnumre på samme enhed eller skifte mellem abonnementer.
+
+ 
+
+Hos OiSTER er eSIM gratis og kan bruges på kompatible smartphones. Vigtigt: OiSTER eSIM kan ikke bruges i smartwatches/ure, OiSTER MiFi, OiSTER internetabonnementer eller datadelingskort.
+
+Læs mere om eSIM her.
+
+Kan jeg få mere data, hvis det er opbrugt?
+
+Ja, hvis du har brugt al den data, der er inkluderet i dit mobilabonnement, er det ofte muligt at købe ekstra data eller skifte til et abonnement med en større datapakke. Mulighederne afhænger af din udbyder og dit abonnement. Hvis du jævnligt løber tør for data, kan det være en fordel at vælge et abonnement med mere data eller fri data, så du undgår at skulle købe ekstra data løbende.
+
+ 
+
+Hos OiSTER kan du købe ekstra data, hvis du har brugt din inkluderede datapakke. Du kan også dele eller modtage data via Gi' en GiGA, hvor OiSTER-kunder kan sende data til hinanden.
+
+Ringer man gratis til andre med OiSTER-kunder?
+
+Ja, OiSTER-kunder kan ringe gratis til andre OiSTER-kunder. Opkald mellem OiSTER-numre bliver ikke trukket fra den taletid, der er inkluderet i abonnementet. Fordelen er, at familie, venner eller kolleger med OiSTER kan ringe frit til hinanden uden at skulle bekymre sig om forbrug af taletid. Du kan stadig ringe til numre hos andre teleselskaber som normalt inden for rammerne af dit abonnement.
+
+Hvordan er mobildækningen hos OiSTER?
+
+Mobildækning afhænger blandt andet af, hvor i landet du befinder dig, om du er indendørs eller udendørs, og hvilke omgivelser der er omkring dig. Derfor kan oplevelsen af dækning variere fra område til område. For at undersøge dækningen på din adresse eller i områder, du ofte opholder dig i, anbefales det at bruge et dækningskort. Her kan du se den forventede dækning for opkald, sms og mobildata. 
+
+ 
+
+Hos OiSTER benytter vi 3's landsdækkende mobilnetværk. Du kan tjekke dækningen i dit område på vores dækningskort, inden du vælger et mobilabonnement.
+
+Hvor meget data skal jeg bruge?
+
+Hvor meget data du har brug for, afhænger af, hvordan du bruger din mobil. Hvis du primært bruger mobilen til beskeder, sociale medier, e-mails og almindelig webbrowsing, kan en mindre datapakke være tilstrækkelig. Streamer du ofte musik eller video, bruger hotspot eller er meget online på farten, kan det være en fordel at vælge mere data.
+
+ 
+
+Som tommelfingerregel kan 40 GB data være passende til almindelig daglig brug, mens 100 GB data passer til de fleste, der streamer regelmæssigt eller bruger mobilen meget. Hvis du ikke vil bekymre dig om dit dataforbrug eller ofte bruger store mængder data, kan et abonnement med Fri data være det bedste valg.
+
+ 
+
+Hos OiSTER finder du mobilabonnementer med forskellige datapakker, så du kan vælge en løsning, der passer til dit forbrug og dine behov.
+
+Find det rette mobilabonnement hos OiSTER
+
+Hos OiSTER finder du mobilabonnementer til forskellige behov og forbrug. Uanset om du leder efter et billigt mobilabonnement, et telefonabonnement med fri data eller et mobilabonnement med streaming, har vi løsninger til skarpe priser. Har du flere abonnementer samlet hos OiSTER, får du desuden samlerabat, når du har mindst tre aktive abonnementer. Vi arbejder hver dag for at tilbyde nogle af markedets bedste priser, så du får mest muligt for pengene.
+
+Er du i tvivl om, hvilket mobilabonnement der passer bedst til deres behov. Søger du det billigste mobilabonnement, et billigt mobilabonnement med streaming eller det bedste mobilabonnement til prisen, afhænger valget af dit forbrug. Hos OiSTER finder du mobilabonnementer med fri tale, 5G, EU-roaming og streaming inkluderet. Vi kører ofte attraktive tilbud, så du kan finde det bedste mobilabonnement til dine behov til en lav pris. 
+
+Hvor meget data skal jeg vælge?
+
+Hvor meget data du har brug for, afhænger af, hvordan du bruger din mobil. Hvis du primært surfer, sender beskeder og bruger sociale medier, kan et billigt mobilabonnement eller telefonabonnement med en mindre datapakke være nok. Streamer du ofte video, musik eller bruger mobilen som hotspot, kan et mobilabonnement med fri data være et bedre valg. Hos OiSTER finder du mobilabonnementer til forskellige behov og forbrug, så du nemt kan finde det bedste mobilabonnement til prisen. Vi har ofte attraktive tilbud og skarpe priser på alt fra mobilabonnementer til børn til mobilabonnementer med streaming, så du kan vælge den løsning, der passer bedst til dig. 
+
+Mobilabonnement med fri tale
+
+Hos OiSTER finder du mobilabonnementer med fri tale og forskellige mængder data, så du kan vælge den løsning, der passer bedst til dit forbrug. Ringer du ofte til familie, venner eller kolleger, kan et mobilabonnement med fri tale være en stor fordel. Med fri tale slipper du for at holde øje med antallet af minutter og kan ringe, så meget du har brug for i hverdagen. Det giver frihed til lange samtaler og gør abonnementet nemt at overskue. 
+
+Hvorfor vælge OiSTER som teleselskab?
+
+OiSTER er et teleselskab med fokus på enkle abonnementer, skarpe priser og gode kundeoplevelser. Hos os får du 5G, EU-roaming, eSIM og mobilabonnementer til forskellige behov og forbrug. Uanset om du søger et billigt mobilabonnement, et mobilabonnement med fri data eller et mobilabonnement med streaming, gør vi det nemt at finde den løsning, der passer bedst til dig. Samtidig kan du få adgang til fordele og rabatter som en del af vores medlemsklub OiSTER+ og samlerabat, hvis du har min. 3 aktive abonnementer samlet hos os.
+
+Er der binding?
+
+Binding og opsigelsesvilkår varierer afhængigt af produktet. Eventuel binding og opsigelsesperiode fremgår for hvert abonnement, så du ved præcis, hvilke vilkår der gælder for dit mobilabonnement.
+
+Mobilabonnementer
+Mobilabonnementer
+12 timer - 12 GB data
+Fri tale - 40 GB data
+Fri tale - 100 GB data
+Fri tale - Fri GB data
+Find det rette abonnement
+Til børn
+Til seniorer
+Til erhverv
+Med tilbehør
+Med streaming
+Hjælp til mobilabonnement
+Nummerflytning
+Opkrævning ud over abonnement
+Følg med i dit forbrug
+Internet
+Internet
+5G Internet
+10 GB mobilt bredbånd
+100 GB mobilt bredbånd
+1000 GB mobilt bredbånd
+Hjælp til internet
+Tjek din adresse
+Dækning
+Opsætning af router
+Manglende signal på router
+Kundeshop
+Kundeshop
+Mobiler
+Tablets
+WiFi og modems
+Tilbehør
+Værd at vide
+OiSTER Afdrag
+Gi' en GiGA
+5G
+Data i udlandet
+Kend dine fordele
+Black Weeks
+Se også
+Mobiltelefoni for alle
+Billigste mobilabonnement
+Billig mobil
+Mobilselskaber
+Om OiSTER
+Om OiSTER
+Kontakt
+Dækningskort
+Prisliste
+Vilkår
+Om os
+E-mærket
+Cookies
+Persondatapolitik
+Fordelsklubben OiSTER+
+OiSTER for alle
+Ledige stillinger
+Klagevejledning
+Tilgængelighedserklæring
+Fortryd aftale
+
+Copyright © 2026 by OiSTER (Hi3G Denmark ApS). CVR: 26123445. All rights reserved.
+
+Vi bruger cookies på oister.dk for at forbedre og tilpasse brugervenligheden, så hvert besøg er så nemt som muligt for dig. Læs mere om cookies og hvordan du sletter cookies. 
+
+Luk popup

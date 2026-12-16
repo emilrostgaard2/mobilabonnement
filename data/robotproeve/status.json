@@ -1,0 +1,145 @@
+{
+ "koert": "2026-12-16T09:52:12+00:00",
+ "sider": [
+  {
+   "udbyder": "greentel",
+   "url": "https://www.greentel.dk/mobilabonnement/",
+   "http": 200,
+   "slut_url": "https://www.greentel.dk/mobilabonnement/",
+   "tegn": 5216,
+   "priser_fundet": 15,
+   "gb_fundet": 12,
+   "resultat": "læst"
+  },
+  {
+   "udbyder": "greentel",
+   "url": "https://www.greentel.dk/mobilabonnement/billige-abonnementer/",
+   "http": 200,
+   "slut_url": "https://www.greentel.dk/mobilabonnement/billige-abonnementer/",
+   "tegn": 6349,
+   "priser_fundet": 18,
+   "gb_fundet": 10,
+   "resultat": "læst"
+  },
+  {
+   "udbyder": "greentel",
+   "url": "https://www.greentel.dk/mobilabonnement/fri-tale/",
+   "http": 200,
+   "slut_url": "https://www.greentel.dk/mobilabonnement/fri-tale/",
+   "tegn": 5799,
+   "priser_fundet": 16,
+   "gb_fundet": 12,
+   "resultat": "læst"
+  },
+  {
+   "udbyder": "flexii",
+   "url": "https://www.flexii.dk/mobilabonnement",
+   "http": 200,
+   "slut_url": "https://www.flexii.dk/mobilabonnement",
+   "tegn": 16511,
+   "priser_fundet": 13,
+   "gb_fundet": 16,
+   "resultat": "læst"
+  },
+  {
+   "udbyder": "flexii",
+   "url": "https://www.flexii.dk/bestemselvmobilabonnement",
+   "http": 200,
+   "slut_url": "https://www.flexii.dk/bestemselvmobilabonnement",
+   "tegn": 16376,
+   "priser_fundet": 5,
+   "gb_fundet": 6,
+   "resultat": "læst"
+  },
+  {
+   "udbyder": "call-me",
+   "url": "https://www.callme.dk/abonnementer/mobil/",
+   "http": 200,
+   "slut_url": "https://www.callme.dk/abonnementer/mobil/",
+   "tegn": 32502,
+   "priser_fundet": 18,
+   "gb_fundet": 12,
+   "resultat": "læst"
+  },
+  {
+   "udbyder": "unotel",
+   "url": "https://www.unotel.dk/mobilabonnementer",
+   "http": 200,
+   "slut_url": "https://www.unotel.dk/mobilabonnementer",
+   "tegn": 7972,
+   "priser_fundet": 16,
+   "gb_fundet": 14,
+   "resultat": "læst"
+  },
+  {
+   "udbyder": "telenor",
+   "url": "https://www.telenor.dk/shop/abonnementer/abonnementer-til-dig/",
+   "http": 200,
+   "slut_url": "https://www.telenor.dk/shop/abonnementer/abonnementer-til-dig/",
+   "tegn": 15834,
+   "priser_fundet": 6,
+   "gb_fundet": 31,
+   "resultat": "læst"
+  },
+  {
+   "udbyder": "3",
+   "url": "https://www.3.dk/shop/abonnementer/fri-tale-20-gb/",
+   "http": 200,
+   "slut_url": "https://www.3.dk/shop/abonnementer/fri-tale-20-gb/",
+   "tegn": 31590,
+   "priser_fundet": 9,
+   "gb_fundet": 18,
+   "resultat": "læst"
+  },
+  {
+   "udbyder": "cbb-mobil",
+   "url": "https://www.cbb.dk/shop/mobilabonnementer",
+   "resultat": "robots.txt siger nej"
+  },
+  {
+   "udbyder": "oister",
+   "url": "https://www.oister.dk/mobilabonnement/",
+   "http": 200,
+   "slut_url": "https://www.oister.dk/mobilabonnement/",
+   "tegn": 34556,
+   "priser_fundet": 17,
+   "gb_fundet": 28,
+   "resultat": "læst"
+  },
+  {
+   "udbyder": "telmore",
+   "url": "https://www.telmore.dk/mobilabonnement",
+   "http": 200,
+   "slut_url": "https://www.telmore.dk/mobilabonnement",
+   "tegn": 18853,
+   "priser_fundet": 24,
+   "gb_fundet": 15,
+   "resultat": "læst"
+  },
+  {
+   "udbyder": "yousee",
+   "url": "https://yousee.dk/shop/mobilabonnement",
+   "http": 200,
+   "slut_url": "https://yousee.dk/shop/mobilabonnement",
+   "tegn": 8827,
+   "priser_fundet": 30,
+   "gb_fundet": 18,
+   "resultat": "læst"
+  },
+  {
+   "udbyder": "eesy",
+   "url": "https://eesy.dk/",
+   "http": 200,
+   "slut_url": "https://eesy.dk/",
+   "tegn": 5318,
+   "priser_fundet": 8,
+   "gb_fundet": 6,
+   "resultat": "læst"
+  },
+  {
+   "udbyder": "lebara",
+   "url": "https://www.lebara.dk/da/prepaid-packages.html",
+   "resultat": "robots.txt siger nej"
+  }
+ ]
+}

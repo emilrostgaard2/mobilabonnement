@@ -1,0 +1,1087 @@
+https://www.callme.dk/abonnementer/mobil/
+
+Websitet bruger cookies
+Vi bruger vores egne cookies samt cookies fra tredjeparter til at indsamle og behandle oplysninger om dig til følgende formål:
+1. Til at understøtte websitets funktionalitet for at give dig en bedre brugeroplevelse.
+2. Til at lave statistiske analyser af din brug af websitet for at forbedre din og andre besøgendes brugeroplevelse.
+3. Til at vise dig målrettet markedsføring deler vi dine oplysninger med en række samarbejdspartnere, som du kan finde ved at trykke ”vis detaljer”.
+
+Du kan læse mere om vores brug af cookies i vores cookieinformation. Du kan til enhver tid ændre eller trække dit samtykke tilbage ved at trykke på linket i footeren på websitet.
+Læs mere om vores brug af cookies
+Googles privatlivspolitik
+Kun nødvendige cookies
+Acceptér cookies
+Vis detaljer
+Nødvendige
+Nødvendige cookies hjælper med at gøre en hjemmeside brugbar ved at aktivere grundlæggende funktioner, såsom side-navigation og adgang til sikre områder af hjemmesiden. Hjemmesiden kan ikke fungere optimalt uden disse cookies.
+Data Processor:
+Microsoft, ASP.NET
+Formål:
+Understøtter integrationen af ​​en tredjeparts platform på websitet.
+Data Processor Privacy Policy:
+https://www.microsoft.com/en-us/privacy/privacystatement
+Udløb:
+Session
+Navn:
+ASP.NET_SessionId
+Udbyder:
+www.callme.dk
+Data Processor:
+Cookie Information
+Formål:
+Understøtter websitets tekniske funktioner.
+Data Processor Privacy Policy:
+https://cookieinformation.com/cookie-and-privacy-policy/
+Udløb:
+et år
+Navn:
+CookieInformationConfig
+Udbyder:
+policy.app.cookieinformation.com
+Data Processor:
+New Data processor
+Formål:
+Data Processor Privacy Policy:
+https://example.com/
+Udløb:
+Session
+Navn:
+locale
+Udbyder:
+reparation.callme.dk
+Data Processor:
+New Data processor
+Formål:
+Data Processor Privacy Policy:
+https://example.com/
+Udløb:
+Session
+Navn:
+languageCode
+Udbyder:
+reparation.callme.dk
+Data Processor:
+Cookie Information
+Formål:
+Understøtter websitets tekniske funktioner.
+Data Processor Privacy Policy:
+https://cookieinformation.com/cookie-and-privacy-policy/
+Udløb:
+et år
+Navn:
+CookieInformationConsent
+Udbyder:
+reparation.callme.dk
+Data Processor:
+New Data processor
+Formål:
+Data Processor Privacy Policy:
+https://example.com/
+Udløb:
+Session
+Navn:
+brand
+Udbyder:
+reparation.callme.dk
+Data Processor:
+Microsoft, Neudesic
+Formål:
+Understøtter funktionerne i et "Content Management System" til at sikre, at websitet fungerer korrekt.
+Data Processor Privacy Policy:
+https://www.microsoft.com/en-us/privacy/privacystatement
+Udløb:
+2 måneder
+Navn:
+.ASPXANONYMOUS
+Udbyder:
+www.callme.dk
+Data Processor:
+Cookie Information
+Formål:
+Bruges til at dele samtykke på tværs af domæner.
+Data Processor Privacy Policy:
+https://cookieinformation.com/cookie-and-privacy-policy/
+Udløb:
+et år
+Navn:
+CookieInformationConsent_xxx
+Udbyder:
+policy.app.cookieinformation.com
+Data Processor:
+Microsoft Azure
+Formål:
+Påkrævet for at websitet kan fungere.
+Data Processor Privacy Policy:
+https://www.microsoft.com/en-us/privacy/privacystatement
+Udløb:
+Session
+Navn:
+ARRAffinity
+Udbyder:
+.telia-dk.humany.net
+Data Processor:
+Microsoft, ASP.NET
+Formål:
+Understøtter websitets tekniske funktioner.
+Data Processor Privacy Policy:
+https://www.microsoft.com/en-us/privacy/privacystatement
+Udløb:
+15 minutter
+Navn:
+.AspNetCore.Correlationxxx
+Udbyder:
+netseidbroker.dk
+Data Processor:
+Queue-it
+Formål:
+Data Processor Privacy Policy:
+https://queue-it.com/privacy-policy
+Udløb:
+20 minutter
+Navn:
+QueueITAccepted-xxx
+Udbyder:
+.callme.dk
+Data Processor:
+Microsoft Azure
+Formål:
+Påkrævet for at websitet kan fungere.
+Data Processor Privacy Policy:
+https://www.microsoft.com/en-us/privacy/privacystatement
+Udløb:
+Session
+Navn:
+ARRAffinitySameSite
+Udbyder:
+.callme.humany.net
+Data Processor:
+Microsoft, ASP.NET
+Formål:
+Understøtter integrationen af ​​en tredjeparts platform på websitet.
+Data Processor Privacy Policy:
+https://www.microsoft.com/en-us/privacy/privacystatement
+Udløb:
+Session
+Navn:
+__RequestVerificationToken
+Udbyder:
+www.callme.dk
+Data Processor:
+Formål:
+Afventer
+Data Processor Privacy Policy:
+Udløb:
+15 minutter
+Navn:
+OpenIdConnect.nonce.xxx
+Udbyder:
+www.callme.dk
+Data Processor:
+Cookie Information
+Formål:
+Understøtter websitets tekniske funktioner.
+Data Processor Privacy Policy:
+https://cookieinformation.com/cookie-and-privacy-policy/
+Udløb:
+et år
+Navn:
+CookieInformationConsent
+Udbyder:
+www.callme.dk
+Data Processor:
+New Relic
+Formål:
+Indsamler oplysninger om websitet og indholdet til rapportering og sikkerhedsformål.
+Data Processor Privacy Policy:
+https://newrelic.com/termsandconditions/privacy
+Udløb:
+Session
+Navn:
+JSESSIONID
+Udbyder:
+coverage.ddc.teliasonera.net
+Data Processor:
+Microsoft Azure
+Formål:
+Påkrævet for at websitet kan fungere.
+Data Processor Privacy Policy:
+https://www.microsoft.com/en-us/privacy/privacystatement
+Udløb:
+Session
+Navn:
+ARRAffinitySameSite
+Udbyder:
+.telia-dk.humany.net
+Data Processor:
+Microsoft Azure
+Formål:
+Påkrævet for at websitet kan fungere.
+Data Processor Privacy Policy:
+https://www.microsoft.com/en-us/privacy/privacystatement
+Udløb:
+Session
+Navn:
+ARRAffinity
+Udbyder:
+.callme.humany.net
+Data Processor:
+Microsoft, ASP.NET
+Formål:
+Indsamler oplysninger om websitet og indholdet til rapportering og sikkerhedsformål.
+Data Processor Privacy Policy:
+https://www.microsoft.com/en-us/privacy/privacystatement
+Udløb:
+Session
+Navn:
+.AspNetCore.Antiforgeryxxx
+Udbyder:
+netseidbroker.mitid.dk
+Data Processor:
+Microsoft, ASP.NET
+Formål:
+Understøtter integrationen af ​​en tredjeparts platform på websitet.
+Data Processor Privacy Policy:
+https://www.microsoft.com/en-us/privacy/privacystatement
+Udløb:
+Session
+Navn:
+ASP.NET_SessionId
+Udbyder:
+etray.callme.dk
+Funktionelle
+Vi indsamler oplysninger om dine foretrukne indstillinger og valg på hjemmesiden. Det gør vi for at kunne vise dig den version af hjemmesiden, der passer til dine præferencer. Oplysningerne bliver brugt til at afgøre, hvilken region og sprog du foretrækker, til at vise videoer og andre visuelle elementer på hjemmesiden fx jobsøgning.
+Data Processor:
+Google
+Formål:
+Sikrer websitets og applikationssikkerheden.
+Data Processor Privacy Policy:
+https://policies.google.com/technologies/partner-sites?hl=en
+Udløb:
+6 måneder
+Navn:
+_GRECAPTCHA
+Udbyder:
+www.google.com
+Statistiske
+Vi indsamler oplysninger om, hvordan du interagerer med hjemmesiden, herunder hvor ofte du besøger siden, og hvilke sider du kigger på. Det gør vi for at kunne optimere design, brugervenlighed og styrke effektiviteten af hjemmesiden. Derudover bruger vi oplysningerne til at give dig personaliseret indhold og udarbejde markedsanalyser.
+Data Processor:
+Google Analytics
+Formål:
+Indsamler oplysninger om brugerne og deres aktivitet på websitet til analyse og rapporteringsformål.
+Data Processor Privacy Policy:
+https://policies.google.com/technologies/partner-sites?hl=en
+Udløb:
+et år
+Navn:
+_ga
+Udbyder:
+.callme.dk
+Data Processor:
+Google Analytics
+Formål:
+Data Processor Privacy Policy:
+https://policies.google.com/technologies/partner-sites?hl=en
+Udløb:
+et år
+Navn:
+_ga_xxx
+Udbyder:
+.www.callme.dk
+Data Processor:
+Google Analytics
+Formål:
+Data Processor Privacy Policy:
+https://policies.google.com/technologies/partner-sites?hl=en
+Udløb:
+et år
+Navn:
+_ga_xxx
+Udbyder:
+.callme.dk
+Data Processor:
+Google Analytics
+Formål:
+Indsamler oplysninger om brugerne og deres aktivitet på websitet til analyse og rapporteringsformål.
+Data Processor Privacy Policy:
+https://policies.google.com/technologies/partner-sites?hl=en
+Udløb:
+et år
+Navn:
+FPID
+Udbyder:
+.callme.dk
+Data Processor:
+Google Analytics
+Formål:
+Data Processor Privacy Policy:
+https://policies.google.com/technologies/partner-sites?hl=en
+Udløb:
+et år
+Navn:
+_ga_xxx
+Udbyder:
+www.callme.dk
+Data Processor:
+Google Analytics
+Formål:
+Indsamler oplysninger om brugerne og deres aktivitet på websitet via indlejrede videospillere med det formål at levere målrettet annoncering.
+Data Processor Privacy Policy:
+https://policies.google.com/technologies/partner-sites?hl=en
+Udløb:
+9 minutter
+Navn:
+FPGSID
+Udbyder:
+.callme.dk
+Data Processor:
+Google Analytics
+Formål:
+Indsamler oplysninger om brugerne og deres aktivitet på websitet til analyse og rapporteringsformål.
+Data Processor Privacy Policy:
+https://policies.google.com/technologies/partner-sites?hl=en
+Udløb:
+20 timer
+Navn:
+FPLC
+Udbyder:
+.callme.dk
+Marketing
+Vi indsamler oplysninger om dine interesser, herunder hvilke sider og annoncer du klikker på, hvilke produkter eller ydelser du viser interesse for, eller køber, på denne og andre hjemmesider. Det gør vi for at kunne vise dig annoncer, der er relevante for dig og dine interesser. For at kunne vise dig målrettede annoncer på denne og andre hjemmesider, samarbejder vi med andre virksomheder, som vi deler oplysninger med. Det kan du læse mere om herunder.
+Data Processor:
+Google
+Formål:
+Understøtter integrationen af ​​en tredjeparts platform på websitet for at levere målrettet annoncering.
+Data Processor Privacy Policy:
+https://policies.google.com/technologies/partner-sites?hl=en
+Udløb:
+3 måneder
+Navn:
+_gcl_au
+Udbyder:
+.callme.dk
+Data Processor:
+TikTok
+Formål:
+Støtter online markedsføring ved at indsamle oplysninger om brugerne til at promovere produkter gennem partnere og andre platforme.
+Data Processor Privacy Policy:
+https://www.tiktok.com/legal/page/eea/privacy-policy/en
+Udløb:
+3 måneder
+Navn:
+_ttp
+Udbyder:
+.tiktok.com
+Data Processor:
+TikTok
+Formål:
+Støtter online markedsføring ved at indsamle oplysninger om brugerne til at promovere produkter gennem partnere og andre platforme.
+Data Processor Privacy Policy:
+https://www.tiktok.com/legal/page/eea/privacy-policy/en
+Udløb:
+3 måneder
+Navn:
+_ttp
+Udbyder:
+.callme.dk
+Data Processor:
+Episerver
+Formål:
+Samler information om brugerne og deres aktivitet på websitet. Oplysningerne bruges til at spore og analysere brugeradfærd og levere målrettet annoncering.
+Data Processor Privacy Policy:
+https://www.optimizely.com/legal/privacy-notice/
+Udløb:
+3 måneder
+Navn:
+.EPiForm_BID
+Udbyder:
+www.callme.dk
+Data Processor:
+Microsoft, Bing
+Formål:
+Identifies unique web browsers visiting Microsoft sites. These cookies are used for advertising, site analytics, and other operational purposes.
+Data Processor Privacy Policy:
+https://www.microsoft.com/en-us/privacy/privacystatement
+Udløb:
+en dag
+Navn:
+_uetsid
+Udbyder:
+.callme.dk
+Data Processor:
+TikTok Inc.
+Formål:
+Bruges til at matche hændelser med TikTok-annoncekampagner med henblik på konverteringstilskrivning og annonceoptimering.
+Data Processor Privacy Policy:
+https://www.tiktok.com/legal/page/us/privacy-policy/en
+Udløb:
+3 måneder
+Navn:
+ttcsid
+Udbyder:
+.callme.dk
+Data Processor:
+TikTok Inc.
+Formål:
+Bruges til at matche hændelser med TikTok-annoncekampagner med henblik på konverteringstilskrivning og annonceoptimering.
+Data Processor Privacy Policy:
+https://www.tiktok.com/legal/page/us/privacy-policy/en
+Udløb:
+3 måneder
+Navn:
+ttcsid_[A-Za-z0-9]+
+Udbyder:
+.callme.dk
+Data Processor:
+Microsoft, Bing
+Formål:
+Samler information om brugerne og deres aktivitet på websitet. Oplysningerne bruges til at spore og analysere brugeradfærd og levere målrettet annoncering.
+Data Processor Privacy Policy:
+https://privacy.microsoft.com/en-us/privacystatement
+Udløb:
+et år
+Navn:
+_uetvid
+Udbyder:
+www.callme.dk
+Data Processor:
+Episerver
+Formål:
+Samler information om brugerne og deres aktivitet på websitet. Oplysningerne bruges til at spore og analysere brugeradfærd og levere målrettet annoncering.
+Data Processor Privacy Policy:
+https://www.optimizely.com/legal/privacy-notice/
+Udløb:
+3 måneder
+Navn:
+.EPiForm_VisitorIdentifier
+Udbyder:
+www.callme.dk
+Data Processor:
+Microsoft, Bing
+Formål:
+Samler information om brugerne og deres aktivitet på websitet. Oplysningerne bruges til at spore og analysere brugeradfærd og levere målrettet annoncering.
+Data Processor Privacy Policy:
+https://privacy.microsoft.com/en-us/privacystatement
+Udløb:
+et år
+Navn:
+_uetvid
+Udbyder:
+.callme.dk
+Data Processor:
+Google Marketing Platform
+Formål:
+Bruges til online marketing ved at indsamle oplysninger om brugerne og deres aktivitet på websitet. Oplysningerne bruges til at målrette annoncering til brugeren på tværs af forskellige kanaler og enheder.
+Data Processor Privacy Policy:
+https://policies.google.com/technologies/partner-sites?hl=en
+Udløb:
+et år
+Navn:
+IDE
+Udbyder:
+.doubleclick.net
+Data Processor:
+Microsoft, Bing
+Formål:
+Identifies unique web browsers visiting Microsoft sites. These cookies are used for advertising, site analytics, and other operational purposes.
+Data Processor Privacy Policy:
+https://www.microsoft.com/en-us/privacy/privacystatement
+Udløb:
+en dag
+Navn:
+_uetsid
+Udbyder:
+www.callme.dk
+Data Processor:
+TikTok Inc.
+Formål:
+Bruges til at matche hændelser med TikTok-annoncekampagner med henblik på konverteringstilskrivning og annonceoptimering.
+Data Processor Privacy Policy:
+https://www.tiktok.com/legal/page/us/privacy-policy/en
+Udløb:
+3 måneder
+Navn:
+ttcsid
+Udbyder:
+.www.callme.dk
+Data Processor:
+bmetric
+Formål:
+Samler information om brugerne og deres aktivitet på websitet. Oplysningerne bruges til at spore og analysere brugeradfærd og levere målrettet annoncering.
+Data Processor Privacy Policy:
+https://bmetric.com/privacy-policy/
+Udløb:
+30 minutter
+Navn:
+__telemetric.s
+Udbyder:
+.callme.dk
+Data Processor:
+Snapchat
+Formål:
+Samler information om brugerne og deres aktivitet på websitet. Oplysningerne bruges til at spore og analysere brugeradfærd og levere målrettet annoncering.
+Data Processor Privacy Policy:
+https://www.snap.com/en-GB/privacy/privacy-center/
+Udløb:
+en dag
+Navn:
+X-AB
+Udbyder:
+sc-static.net
+Data Processor:
+Snap
+Formål:
+Støtter online markedsføring ved at indsamle oplysninger om brugerne til at promovere produkter gennem partnere og andre platforme.
+Data Processor Privacy Policy:
+https://www.snap.com/en-US/privacy/privacy-center
+Udløb:
+et år
+Navn:
+sc_at
+Udbyder:
+.snapchat.com
+Data Processor:
+Snapchat
+Formål:
+Indsamler oplysninger om brugerne og deres aktivitet på websitet til analyse og rapporteringsformål.
+Data Processor Privacy Policy:
+https://www.snap.com/en-GB/privacy/privacy-center/
+Udløb:
+3 minutter
+Navn:
+_schn1
+Udbyder:
+.callme.dk
+Data Processor:
+bmetric
+Formål:
+Samler information om brugerne og deres aktivitet på websitet. Oplysningerne bruges til at spore og analysere brugeradfærd og levere målrettet annoncering.
+Data Processor Privacy Policy:
+https://bmetric.com/privacy-policy/
+Udløb:
+et år
+Navn:
+__telemetric.v
+Udbyder:
+.callme.dk
+Data Processor:
+TikTok Inc.
+Formål:
+Bruges til at matche hændelser med TikTok-annoncekampagner med henblik på konverteringstilskrivning og annonceoptimering.
+Data Processor Privacy Policy:
+https://www.tiktok.com/legal/page/us/privacy-policy/en
+Udløb:
+3 måneder
+Navn:
+ttcsid_[A-Za-z0-9]+
+Udbyder:
+.www.callme.dk
+Data Processor:
+Snapchat
+Formål:
+Samler information om brugerne og deres aktivitet på websitet. Oplysningerne bruges til at spore og analysere brugeradfærd og levere målrettet annoncering.
+Data Processor Privacy Policy:
+https://www.snap.com/en-GB/privacy/privacy-center/
+Udløb:
+et år
+Navn:
+_scid_r
+Udbyder:
+.callme.dk
+Data Processor:
+Microsoft, Bing
+Formål:
+Identifies unique web browsers visiting Microsoft sites. These cookies are used for advertising, site analytics, and other operational purposes.
+Data Processor Privacy Policy:
+https://www.microsoft.com/en-us/privacy/privacystatement
+Udløb:
+et år
+Navn:
+MUID
+Udbyder:
+.bing.com
+Data Processor:
+Adform
+Formål:
+Understøtter integrationen af ​​en tredjeparts platform på websitet for at levere målrettet annoncering.
+Data Processor Privacy Policy:
+https://site.adform.com/privacy-center/platform-privacy/product-and-services-privacy-policy
+Udløb:
+et år
+Navn:
+_scid
+Udbyder:
+.callme.dk
+Data Processor:
+TikTok
+Formål:
+Støtter online markedsføring ved at indsamle oplysninger om brugerne til at promovere produkter gennem partnere og andre platforme.
+Data Processor Privacy Policy:
+https://www.tiktok.com/legal/page/eea/privacy-policy/en
+Udløb:
+3 måneder
+Navn:
+_tt_enable_cookie
+Udbyder:
+.callme.dk
+Data Processor:
+Facebook
+Formål:
+Identificerer browsere med det formål at levere reklamer og website statistik.
+Data Processor Privacy Policy:
+https://www.facebook.com/privacy/explanation
+Udløb:
+3 måneder
+Navn:
+_fbp
+Udbyder:
+.callme.dk
+Data Processor:
+Snapchat
+Formål:
+Samler information om brugerne og deres aktivitet på websitet. Oplysningerne bruges til at spore og analysere brugeradfærd og levere målrettet annoncering.
+Data Processor Privacy Policy:
+https://www.snap.com/en-GB/privacy/privacy-center/
+Udløb:
+et år
+Navn:
+_scid_r
+Udbyder:
+.www.callme.dk
+Uklassificerede
+Uklassificerede cookies er vi i færd med at klassificere sammen med udbyderne af de enkelte cookies.
+Data Processor:
+Formål:
+Data Processor Privacy Policy:
+Udløb:
+2 måneder
+Navn:
+ct.aid
+Udbyder:
+.callme.dk
+Data Processor:
+Formål:
+Data Processor Privacy Policy:
+Udløb:
+30 minutter
+Navn:
+da_intState
+Udbyder:
+.www.callme.dk
+Data Processor:
+Formål:
+Data Processor Privacy Policy:
+Udløb:
+et år
+Navn:
+olympusReturnUrl
+Udbyder:
+www.callme.dk
+Data Processor:
+Formål:
+Data Processor Privacy Policy:
+Udløb:
+3 dage
+Navn:
+X-Correlation-Id
+Udbyder:
+netseidbroker.mitid.dk
+Data Processor:
+Formål:
+Data Processor Privacy Policy:
+Udløb:
+20 minutter
+Navn:
+mitid_authsessionid
+Udbyder:
+netseidbroker.mitid.dk
+Data Processor:
+Formål:
+Afventer
+Data Processor Privacy Policy:
+Udløb:
+en dag
+Navn:
+Humany__clientId
+Udbyder:
+www.callme.dk
+Data Processor:
+Formål:
+Data Processor Privacy Policy:
+Udløb:
+30 minutter
+Navn:
+da_sid
+Udbyder:
+.callme.dk
+Data Processor:
+Formål:
+Data Processor Privacy Policy:
+Udløb:
+3 dage
+Navn:
+X-Correlation-Id
+Udbyder:
+netseidbroker.dk
+Data Processor:
+Formål:
+Data Processor Privacy Policy:
+Udløb:
+3 dage
+Navn:
+original_redirect_uri
+Udbyder:
+netseidbroker.mitid.dk
+Data Processor:
+Formål:
+Data Processor Privacy Policy:
+Udløb:
+et år
+Navn:
+__app
+Udbyder:
+www.callme.dk
+Data Processor:
+Formål:
+Data Processor Privacy Policy:
+Udløb:
+30 minutter
+Navn:
+da_intState
+Udbyder:
+.callme.dk
+Data Processor:
+Formål:
+Data Processor Privacy Policy:
+Udløb:
+3 måneder
+Navn:
+_sbpee
+Udbyder:
+.callme.dk
+Data Processor:
+Formål:
+Data Processor Privacy Policy:
+Udløb:
+et år
+Navn:
+ct.mid
+Udbyder:
+.callme.dk
+Data Processor:
+Formål:
+Data Processor Privacy Policy:
+Udløb:
+4 timer
+Navn:
+original_redirect_uri
+Udbyder:
+netseidbroker.dk
+Data Processor:
+Formål:
+Afventer
+Data Processor Privacy Policy:
+Udløb:
+en dag
+Navn:
+Humany__parameters
+Udbyder:
+www.callme.dk
+Data Processor:
+Formål:
+Data Processor Privacy Policy:
+Udløb:
+et år
+Navn:
+da_lid
+Udbyder:
+.decibelinsight.net
+Data Processor:
+Formål:
+Data Processor Privacy Policy:
+Udløb:
+3 måneder
+Navn:
+_gtmeec
+Udbyder:
+.callme.dk
+Data Processor:
+Formål:
+Data Processor Privacy Policy:
+Udløb:
+25 minutter
+Navn:
+__Host-op-flow-ab74669d-0778-4cb8-a4af-ad9301631c26
+Udbyder:
+netseidbroker.dk
+Data Processor:
+Formål:
+Data Processor Privacy Policy:
+Udløb:
+et år
+Navn:
+uet_vid
+Udbyder:
+.callme.dk
+Data Processor:
+Formål:
+Data Processor Privacy Policy:
+Udløb:
+3 dage
+Navn:
+nebcausationid
+Udbyder:
+netseidbroker.dk
+Data Processor:
+Formål:
+Data Processor Privacy Policy:
+Udløb:
+10 minutter
+Navn:
+da_sid
+Udbyder:
+.decibelinsight.net
+Data Processor:
+Formål:
+Data Processor Privacy Policy:
+Udløb:
+et år
+Navn:
+_dcid
+Udbyder:
+.callme.dk
+Data Processor:
+Formål:
+Data Processor Privacy Policy:
+Udløb:
+et år
+Navn:
+da_lid
+Udbyder:
+.callme.dk
+Nødvendige
+Funktionelle
+Statistiske
+Marketing
+Menu
+Søg
+Log ind
+Kurv
+30 GB
+Fri tale
+5G | EU 30 GB
+129,-
+Læs mere
+Streaming til særpris!
+50 GB
+Fri tale
+5G | EU 30 GB
+139,-
+Læs mere
+Streaming til særpris!
+½ pris i 12 mdr.
+80 GB
+Fri tale
+5G | EU 30 GB
+149,-
+74,-
+Læs mere
+Streaming til særpris!
+Fri data
+Fri tale
+5G | EU 50 GB
+219,-
+Læs mere
+Streaming til særpris!
+Danmarks bedste mobilnetværk 2026*
+Rabat på streaming
+Fri tale og sms
+
+* Call me bruger Norlys’ mobilnetværk, der ud fra Open­signals målinger i Danmark fra 1. oktober til 29. december 2025 blev kåret som Best Network i Danmark.
+
+Det siger vores kunder
+Fri tale
+Fri data
+Dig&Mig Deal
+
+Måske markedets bedste pris på 5G mobilabonnement med fri tale og fri data – inklusiv 30 EU GB, når du opretter dig sammen med en du holder af.
+
+V/ køb af to abonnementer
+129,- /md./pers.
+Ved køb alene: 219,-/md./pers.
+Læs mere
+Både&Deal
+Mobilabonne­ment & 5G-internet inkl. router
+
+Få fri tale, 80 GB data og lynhurtigt 5G internet til dit hjem – samlet i én løsning. Og som ny Call me-kunde kan du få et udvalg af flere streamingtjenester i 2 mdr. til 0 kr. og herefter til særpris.
+
+188 ,-/md. de første 3 mdr.
+Herefter 298 kr./md. Mindstepris i 6 mdr.: 1.458 kr.
+Læs mere
+Forbrugsafregnet mobilabonnement
+
+For kun 29 kr. om måneden får du 0 kr. i opkaldsafgift og fri tale til alle Call me numre. Når du ringer til andre i Danmark og udlandet, betaler du kun for det, du taler – sekundafregnet naturligvis.
+
+World mobilabonnement
+
+Med et World mobilabonnement kan du slippe for bekymringer om en mobilregning der løber løbsk. Vi sender dig nemlig godt afsted på ferie med hele 35 GB EU data, som du også kan bruge i både Thailand, Tyrkiet og USA.
+
+80 GB
+fri tale
+35 GB i EU + Thailand, Tyrkiet & USA
+179,-
+Læs mere
+Streaming til særpris!
+VIL DU HA' HJÆLP OG ET GODT TILBUD?
+Indtast dit nummer her, så ringer vi dig op inden for 5 minutter.
+Telefonnummer
+ Ja tak. Jeg giver samtykke til, at Norlys Energi A/S, Norlys Telco A/S (inkl. Call me) må kontakte mig én gang inden for internet, underholdningstjenester, mobil og telefoni, elektronisk udstyr, energi, opladning, intelligent styring og tilbehør samt services indenfor de nævnte produktkategorier. Jeg kan altid trække mit samtykke tilbage. Læs, hvordan vi behandler dine personlige data i vores Persondatapolitik.
+Ring mig op
+Den bedste forbindelse kræver lidt – af os alle
+
+Nogle gange skal der bare et lille skub til at minde os om det, der virkelig betyder noget. Selvom mobilen giver adgang til mange muligheder, kan den også tage vores opmærksomhed fra dem, vi holder af. Heldigvis har du løsningen i hånden — mobilen er stadig noget af det, der binder os sammen.
+
+Pas på den gode forbindelse
+Dine fordele som Call me-kunde
+Det er nemt at blive kunde hos Call me
+
+Du kan være helt tryg ved at skifte dit nummer til Call me – vi klarer nemlig det hele for dig. Når du køber et mobilabonnement hos os, sørger vi for, at dit abonnement bliver opsagt hos din nuværende udbyder, og du får ovenikøbet oprettelsen for 0,-. Du vælger helt selv, om dit nummer skal overdrages til os hurtigst muligt, eller til en dato du selv vælger. Læs mere om nummerportering her.
+
+Hvis dit behov for data skulle ændre sig, kan du altid nemt og hurtigt skifte til et af vores øvrige abonnementer via selvbetjeningen.
+
+Få alt det bedste indhold med TV 2 Play
+
+Dyk ned i et fantastisk udvalg af fiktionsserier, dokumentarer, comedy, reality og børneunderholdning. Du kan også se TV 2s syv livekanaler, så du kan holde dig opdateret på nyhedsfronten eller heppe med til de største sportsevents i absolut verdensklasse. Som Call me-kunde kan du få et TV 2 Play-abonnement til en helt særlig pris.
+
+Læs mere
+Få Viaplay til 0,- de første 2 mdr.
+
+Er du til forrygende underholdning, nervepirrende spænding eller rapkæftet reality? Så bliver du vild med Viaplay! Og lige nu kan alle nye kunder hos Call me prøve Viaplay Film & Serier for 0,- de første 2 måneder.
+
+Så kan du invitere vennerne til serie-maraton eller samle familien og nyde jeres yndlingsfilm sammen. Efter de to måneder kan du enten vælge at afmelde dig igen eller streame videre til kun 139 kr. om måneden (normalpris 149,-/md.).
+
+Læs mere
+Vær sammen om utrolig god underholdning
+
+Lige nu kan alle nye kunder hos Call me streame HBO Max for 0,- de første 2 måneder. Med HBO Max kan du streame ikoniske serier, populære film, danske programmer og reality samt neglebidende True Crime. 
+
+Hvad glæder du dig mest til at se: House of the Dragon, The Penguin, eller at følge alle de største sportsstjerner? Med HBO Max får du det hele – og kan I ikke blive enige om, hvad I skal se, så stream på to enheder på samme tid. Som ny Call me-kunde kan du få HBO Max standard til 0,- i to måneder. Herefter 109 kr./md. (normalpris 119 kr./md.).
+
+Læs mere
+HiFi-lyd, som din yndlingsmusik fortjener
+
+Deezer giver dig adgang til over hundrede millioner sange, playlister og podcasts i knivskarp HiFi-lyd – helt uden reklamer. Og lige nu kan alle nye kunder hos Call me prøve Deezer for 0,- de første 2 måneder.
+
+Med Deezer kan du lytte til alt fra de største internationale hits til dine helt egne favoritter. Få de bedste personlige anbefalinger, der matcher lige præcis din musiksmag, opret playlister og nyd musikken, når som helst og uanset hvor du er – online eller offline på alle dine enheder.
+
+Læs mere
+Få mere mellem ørerne
+
+Som ny kunde i Call me kan du lige nu få ubegrænset adgang til Podimo Podcast for 0,- de første 2 måneder. Her kan du lytte til en masse spændende, underholdende og oplysende podcasts. Og uanset om det er krimi eller kærlighed, der får dig til at slå ørene ud, og lytte ekstra godt efter, så er der helt sikkert en podcast til dig.
+
+Forbind med Podimo Podcast for 0,- de første 2 måneder, når du er ny kunde. Herefter 69 kr./md.
+
+Læs mere
+Brug mobilen i udlandet
+
+Du kan bruge din inkluderede EU-data i både EU, Schweiz, Færøerne og Storbritannien – og du vil altid få besked via sms, hvis din data er ved at være brugt op.
+
+Hvis du rejser til lande uden for EU, Tyrkiet, USA og Thailand, og ikke har vores World mobilabonnement, anbefaler vi, at du slukker for dataroaming, inden du rejser. Så undgår du ubehagelige ekstraregninger.
+
+Du kan også bruge din taletid til at ringe til både danske og lokale numre, uanset i hvilket af ovenstående lande du befinder dig i. Naturligvis uden merpris.
+
+Læs mere
+Ofte stillede spørgsmål
+Hvordan flytter jeg mit nummer til Call me?
+Skal jeg selv opsige mit abonnement, når jeg flytter mit nummer?
+Hvornår bliver mit nummer flyttet?
+Hvorfor er min nummerflytning afvist?
+Vis flere
+Billige mobilabonnementer – få et enkelt og overskueligt abonnement
+
+Et mobilabonnement skal være enkelt. Det mener vi i hvert fald. Derfor har vi gjort vores abonnementer netop det – enkle. Det er nemt for dig at oprette (og opsige) og bruge. Du kan købe et mobilabonnement med mobil, hvor du får det bedste fra begge verdener. Find din mobiltelefon her. 
+
+Når vi siger, det er nemt, mener vi det. Du får nemlig altid gratis oprettelse og ingen binding, når du vælger et mobilabonnement fra Call me.
+
+Du kan også tage dit billige mobilabonnement med dig rundt i EU. Du skal heller ikke være nervøs for at ringe hjem, når du er på ferie. Du kan bruge din taletid til danske og lokale numre, når du befinder dig i et andet EU-land. Så kan du altid få fat i dem, du holder af – og de kan få fat på dig.
+
+Alle vores mobilabonnementer er nemme at overskue og lige så nemme at gennemskue. Der er ingen skjulte gebyrer eller lange bindingsperioder - kun gode, enkle og lave priser, hvor du får lige præcis det, du har brug for. De billige mobilabonnementer er altid til at forstå og til at betale. De er lige til, hvis vi selv skal sige det.
+
+Ændrer dine behov sig, kan du nemt skifte til et andet mobilabonnement, der passer dig bedre. Det kan du gøre ved at kontakte kundeservice eller bruge Mit Call me. Hvis du har brug for et ekstra datakort, kan du bestille det sammen med dit mobilabonnement. Du kan også bestille det senere. Det er helt op til dig.
+
+Få et billigt mobilabonnement uden binding og oprettelsesgebyr
+
+Ærligt talt, synes vi ikke, at du skal binde dig til noget som helst – i hvert fald ikke når det gælder dit mobilabonnement. Derfor har vi, i modsætning til mange andre teleselskaber, ingen binding på mobilabonnementer. Det vil sige, at du til enhver tid kan vælge lige netop det mobilabonnement, der passer dig allerbedst. Du skal ikke vente på, at en eventuel bindingsperiode udløber – for her er ingen binding og altid gratis oprettelse.
+
+Måske står du over for en rejse og vil have mere udlandsdata? Intet problem. Måske har du fået en kæreste i den anden ende af landet og har brug for fri tale? Heller ikke noget problem. Hvis du tit er på farten og elsker film og serier, men synes en mobilskærm er for lille, kan du smide det ekstra datakort i din tablet. Det gør det nemt at få det meste ud af dit abonnement.
+
+Med vores billige mobilabonnementer skal du ikke bekymre dig om bindingsperioder, oprettelsesgebyrer eller priser. Du kan altid skifte abonnementet, når du har behovet. Du kan også nemt dele mobildata med andre og få endnu mere ud af dit mobilabonnement.
+
+Du kan få stabilt mobilt bredbånd til lave priser, du kan tage med dig overalt. Kort sagt kan du få det, ligesom du gerne vil have det. Abonnementerne er enkle, og der er selvfølgelig heller ingen skjulte gebyrer eller lange bindingsperioder. Derudover er der som nævnt også gratis oprettelse.
+
+Betal kun for det, du bruger – ligesom med taletidskort
+
+Taletidskort er efterhånden en uddød race, men vi har faktisk et telefonabonnement, der minder en del om de klassiske taletidskort. Abonnementet hedder ”EU Basic 4G”. Med det betaler du kun for det, du bruger – præcis som med de gamle taletidskort.
+
+Med EU Basic 4G betaler du 29 kroner om måneden i abonnement og 59 øre pr. minut, du taler – prisen afregnes pr. sekund, hvilket vil sige, at du taler for mindre end én øre i sekundet. Der er ingen skjulte gebyrer eller omkostninger.
+
+Abonnementet er perfekt til f.eks. ældre mennesker, som gerne vil have en mobil med sig, når de skal på tur eller ferie. Så kan de altid få fat i nogen, hvis de har behov for det – og andre kan få fat på dem. Prisen er samtidig meget lavere sammenlignet med bl.a. fastnet og andre mobilabonnementer.
+
+Vi har billige mobilabonnementer til ethvert behov
+
+Vi har et bredt udvalg af billige mobilabonnementer, der egner sig til forskellige behov. Fælles for dem alle er dog, at de ikke har nogen bindingsperiode. De koster heller ikke noget for dig at oprette. Der er altså ingen skjulte omkostninger, når du vælger et mobilabonnement fra Call me. Desuden får du fri sms og fri mms med vores abonnementer. I nogle af vores mobilabonnementer er der også inkluderet fri tale.
+
+Abonnementerne har forskellige datamængder, taletid og EU-data, der passer til forskellige behov. De fleste af vores mobilabonnementer har en vis mængde data. Derudover har de fleste mobilabonnementer en dedikeret mængde data til brug i EU. Det gør det muligt at tage mobilen med dig på ferier og rejser, uden at du skal være bekymret for en stor ekstraregning.
+
+Hvis dine behov skulle ændre sig, kan du nemt og hurtigt skifte mobilabonnement til et, der passer dig bedre. Det kan du nemt gøre på Mit Call me, men du er selvfølgelig altid velkommen til at ringe til kundeservice, hvor vi sidder klar til at hjælpe dig – også hvis du har spørgsmål til vores abonnementer.
+
+Hvilket mobilabonnement skal jeg vælge? 
+
+Dit valg af mobilabonnement afhænger ene og alene at dit behov og dit forbrug. Det koster altid 0 kr. i oprettelse at vælge et mobilabonnement fra Call me. Men hvad er så det bedste mobilabonnement til dig? 
+
+Du skal se på, hvad du gerne vil have ud af dit mobilabonnement. Vi du gerne sende sms og mms i lange baner, skal du vælge et abonnement med fri sms og mms. Der er du så heldig, at der er fri sms og mms i alle vores mobilabonnementer. Du får også 10 GB fri data i EU i de fleste af vores mobilabonnementer. 
+
+Den største forskel på vores abonnementer er prisen, mængden af data og mængden af tale. Du skal derfor vurdere, hvor meget du taler og surfer på din mobil. Og hvis dit behov pludselig ændrer sig, kan du selvfølgelig blot skifte dit mobilabonnement. Der er som sagt ingen binding og altid gratis oprettelse af mobilabonnementer hos Call me. 
+
+Hos Call me kan du altså finde et mobilabonnement, der passer lige til dit behov og dit forbrug. Hold øje med vores side her for gode tilbud. Husk, at hos os er det altid gratis at vælge et nyt mobilabonnement. 
+
+ Abonnementer Mobilabonnementer
+Abonnementer
+Mobilabonnementer
+World abonnement
+5G internet
+Kundefordele
+Vilkår for abonnementer
+Mobiler og tablets
+Alle mobiler
+Tilbud
+iPhone 18 Pro-serien
+Samsung Galaxy S26-serien
+Brugte mobiler
+Tablets
+Reparation
+Hjælp
+Udlandspriser
+Dækning og drift
+Opsigelse
+Fortryd aftale
+Reklamationsret
+Guide til din nye mobil
+MMS-problemer
+Kontakt
+Om Call me
+Om os
+En del af Norlys
+Presse og nyheder
+Privatlivsinformation
+Whistleblower-ordning
+Cookieinformation
+Cookieindstillinger
+Tilmeld nyhedsbrev
+
+Call me, Norlys Telco A/S
+Slet Parkvej 5-7
+8310 Tranbjerg
+CVR 42405310
+kundeservice@callme.dk
+
+Få et tilbud
