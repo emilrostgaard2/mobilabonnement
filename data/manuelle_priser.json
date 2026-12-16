@@ -2197,8 +2197,7 @@
     "bemaerk": "Hastighed op til 100 Mbit. 15 kr./md. i gebyr uden kortbetaling",
     "loft_mbit": 100
    },
-   "saet": {},
-   "robot_afvig": 1
+   "saet": {}
   },
   {
    "udbyder": "norlys",
@@ -2231,8 +2230,7 @@
     "uden_provision": true,
     "bemaerk": "Hastighed op til 1000 Mbit. 15 kr./md. i gebyr uden kortbetaling"
    },
-   "saet": {},
-   "robot_afvig": 1
+   "saet": {}
   },
   {
    "udbyder": "altibox",
