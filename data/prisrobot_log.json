@@ -8,6 +8,7 @@
   "flexii",
   "greentel",
   "nettalk",
+  "norlys",
   "oister",
   "telenor",
   "telmore",
@@ -21,12 +22,34 @@
   "flexii": "38 af 38",
   "greentel": "6 af 6",
   "nettalk": "4 af 4",
+  "norlys": "1 af 3",
   "oister": "3 af 3",
   "telenor": "4 af 4",
   "unotel": "3 af 3"
  },
- "forlaenget": 0,
+ "forlaenget": 2,
  "rettet_af_robotten": [],
- "afvigelser": [],
+ "afvigelser": [
+  {
+   "udbyder": "norlys",
+   "abonnement": "Norlys Fri data 100 Mbit",
+   "data_gb": 9999,
+   "pris": 199,
+   "intro_pris": null,
+   "udsnit": "Din løsning Abonnement Fri 100 Fri data 50 GB i 80 lande Fri tale & sms Hastighed Op til 100 Mbit Ekstra brugere Streaming & tjenester Pris 149 kr./md. 149 kr./md. Mindstepris 164 kr. Indlæser… Abonnementer Fri 10 149 kr./md. Betalingsadmin. 15 kr./md. Mindste",
+   "besked": "Datamængde og pris står ikke længere sammen på selskabets side",
+   "kørsler_i_træk": 1
+  },
+  {
+   "udbyder": "norlys",
+   "abonnement": "Norlys Fri data 1000 Mbit",
+   "data_gb": 9999,
+   "pris": 289,
+   "intro_pris": null,
+   "udsnit": "Din løsning Abonnement Fri 1000 Fri data 70 GB i 80 lande Fri tale & sms Hastighed Op til 1000 Mbit Ekstra brugere Streaming & tjenester Pris 149 kr./md. 149 kr./md. Mindstepris 164 kr. Indlæser… Abonnementer Fri 10 149 kr./md. Betalingsadmin. 15 kr./md. Minds",
+   "besked": "Datamængde og pris står ikke længere sammen på selskabets side",
+   "kørsler_i_træk": 1
+  }
+ ],
  "kunne_ikke_laeses": []
 }
