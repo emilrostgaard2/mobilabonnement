@@ -367,8 +367,8 @@ def _indsaet_kilder(sti, html):
         egne = [f"Priser, hastigheder og vilkår for internet er hentet fra selskabernes egne datafeeds via "
                 f"Adtraction, senest {e(bb_dato())}. Prisen det første år er regnet af Telemobil."]
     else:
-        egne = [f"Priser, datamængder og vilkår er hentet fra selskabernes egne datafeeds via Adtraction, "
-                f"senest {e(OPDATERET)}. Snitprisen over 12 måneder er regnet af Telemobil."]
+        egne = [f"Priser, datamængder og vilkår kommer fra selskabernes datafeeds via Adtraction og fra "
+                f"selskabernes egne sider, senest {e(OPDATERET)}. Snitprisen over 12 måneder er regnet af Telemobil."]
     navne = ["bbk"] if "Bredbåndskortlægning" in html else []
     blok = f'<section class="sektion baand-smal artikel">{kilder(navne, egne)}</section>'
     i = html.rfind("</main>")
@@ -438,6 +438,9 @@ def skriv(sti, html, prioritet="0.7", hyppighed="weekly", i_sitemap=True):
     # beregnes her. Løses ét sted frem for i hver enkelt sidebygger.
     if "[[" in html:
         html = indsaet_kattabeller(html)
+    # Selskaber uden aftale: almindeligt link, ikke mærket som betalt
+    html = re.sub(r'(<a\b[^>]*href="https://www\.(?:callme|unotel|telenor|3)\.dk/[^"]*"[^>]*?)rel="sponsored nofollow noopener"',
+                  r'\1rel="noopener"', html)
     # Fællesblokke står kun på den side, der ejer emnet. Alle andre sider får dem fjernet,
     # så den samme tabel ikke går igen på tværs af sitet.
     for _kode, _ejere in _FAELLES_EJERE.items():
@@ -486,7 +489,7 @@ def skriv(sti, html, prioritet="0.7", hyppighed="weekly", i_sitemap=True):
             html = re.sub(r'(<div class="gennemgang[^"]*">.*?)Opdateret <b>[^<]*</b>',
                           lambda m: m.group(1) + linje, html, count=1, flags=re.S)
         if gd and "planliste" not in html and "kr./md" not in html and " kr." not in _artikeltekst(html):
-            html = re.sub(r'<span>Priser fra selskabernes produktfeeds via Adtraction, hentet to gange i døgnet</span>\n?',
+            html = re.sub(r'<span>Priser fra selskabernes produktfeeds via Adtraction og fra selskabernes egne sider</span>\n?',
                           '', html, count=1)
         elif dansk and not gd:
             html = re.sub(r'(<div class="gennemgang[^"]*">.*?Opdateret <b>)[^<]*(</b>)',
@@ -686,8 +689,9 @@ def _manuelle_priser(liste):
                     continue  # feedet viser allerede det samme
                 a.update(saet)
                 a["manuel"] = maerke
-        elif r.get("ny") and egne:
-            ny = dict(egne[0])
+        elif r.get("ny") and (egne or r.get("fuld")):
+            # "fuld": selskabet er ikke i feedet, så posten bærer alle felter selv
+            ny = dict(egne[0]) if egne else {"udbyder": r["udbyder"]}
             ny.update(m)
             ny.update(r["ny"])
             ny.update(saet)
@@ -3245,8 +3249,7 @@ def udbydergitter():
   <span class="ug-antal">{_antal_ab(len(planer))}</span>
 </a>"""
     return f"""<h2>Udbyderne side om side</h2>
-<p>Kun selskaber, jeg har en prisaftale med, har priser i sammenligningen. Klik videre
-for min gennemgang af det enkelte selskab.</p>
+<p>Klik videre for min gennemgang af det enkelte selskab.</p>
 <div class="ugkort-gitter">{kort}</div>"""
 
 
@@ -3556,8 +3559,8 @@ def redaktionens_valg():
 <p>Ved hver opdatering regner jeg ét abonnement ud i fire kategorier ud fra priserne i min
 sammenligning. Valgene er beregnet, ikke håndplukket, og provision indgår ikke.</p>
 <div class="rvkort-gitter">{kort}</div>
-<p class="rv-note">Beregnet {OPDATERET} ud fra priserne i min sammenligning, som hentes
-automatisk fra selskabernes produktfeeds via Adtraction.</p>"""
+<p class="rv-note">Beregnet {OPDATERET} ud fra priserne i min sammenligning, som kommer
+fra selskabernes produktfeeds via Adtraction og fra selskabernes egne sider.</p>"""
 
 
 def overforbrug():
@@ -6988,7 +6991,7 @@ def byg_udbyderoversigt():
   {vejviser("/udbydere/")}
 
   {kilder(["teleindustrien", "digst_klage", "teleankenaevnet"],
-          ["Priser: selskabernes produktfeeds via Adtraction, hentet to gange i døgnet. Vilkår: selskabernes egne sider.",
+          ["Priser: selskabernes produktfeeds via Adtraction og selskabernes egne sider. Vilkår: selskabernes egne sider.",
            "Ejerforhold: selskabernes egne oplysninger.",
            "Netværksangivelser: udbydernes egne oplysninger. Hvor de ikke kan verificeres, "
            "angiver jeg MVNO frem for at gætte."])}
@@ -7149,10 +7152,8 @@ def byg_udbyder(u):
 
   <h2>{e(uq.get("h2_net", f"Netværk og dækning hos {u['navn']}"))}</h2>
   <p>{netafsnit}</p>
-  <p>Bor du i en større by, er forskellen mellem de tre danske net lille i praksis. Bor du
-  på landet, i et sommerhusområde eller pendler du gennem tyndt befolkede områder, kan
-  forskellen være mærkbar. <a href="/guides/daekning-og-netvaerk/">Læs min gennemgang af
-  de tre netværk</a>.</p>
+  <p>Tjek {e(u['navn'])}s dækning på din egen adresse på <a href="/daekningskort/">dækningskortet</a>,
+  før du bestiller.</p>
 
   <h2>{e(uq.get("h2_hvem", f"Hvem passer {u['navn']} til?"))}</h2>
   <div class="kortgitter kg-2" style="margin:1.6rem 0">
@@ -7162,8 +7163,7 @@ def byg_udbyder(u):
 
   <h2>{e(uq.get("h2_sammenlign", f"{u['navn']} sammenlignet med alternativerne"))}</h2>
   <p>Her er de abonnementer fra andre udbydere, der ligger tættest på
-  {e(u['navn'])}s prisniveau. Bemærk især netværkskolonnen — det er der, den reelle forskel
-  ofte ligger.</p>
+  {e(u['navn'])}s prisniveau.</p>
   <table>
     <thead><tr><th>Abonnement</th><th>Data</th><th>Netværk</th><th>Pris/md.</th></tr></thead>
     <tbody>{sammenlign}</tbody>
@@ -7186,25 +7186,13 @@ def byg_udbyder(u):
 
   <h2>{e(uq.get("h2_skift", f"Sådan skifter du til {u['navn']}"))}</h2>
   {f"<p>{skiftnote}</p>" if skiftnote else ""}
-  <ol class="trin">
-    <li><strong>Tjek din nuværende aftale</strong>
-    Notér din binding og eventuel restgæld på en telefon købt på afbetaling. Restgælden
-    følger ikke med til den nye udbyder.</li>
-    <li><strong>Bestil og oplys dit nummer</strong>
-    Du skal ikke opsige dit nuværende abonnement selv. {e(u['navn'])} henter nummeret for dig.</li>
-    <li><strong>Aktivér simkort eller eSIM</strong>
-    eSIM er hurtigst og kan aktiveres samme dag. Fysisk simkort tager typisk 1–3 hverdage.</li>
-    <li><strong>Slå datastop til</strong>
-    Første ting du gør, når abonnementet er oprettet. Det forhindrer uventede regninger ved
-    overforbrug.</li>
-  </ol>
-  <p>Læs den fulde gennemgang i min guide til
+  <p>Bestil hos {e(u['navn'])}, og oplys dit nuværende nummer. Så henter {e(u['navn'])} nummeret og
+  opsiger dit gamle abonnement for dig. Hele forløbet står i min guide til
   <a href="/guides/skift-mobilselskab/">at skifte mobilselskab</a>.</p>
 
   <div class="advarsel">
-    <p><strong>Bemærk:</strong> Priser og vilkår ændrer sig løbende, og netværksaftaler kan
-    blive genforhandlet. Jeg opdaterer siden regelmæssigt, men {e(u['navn'])}s egen hjemmeside
-    er altid den primære kilde. Tjek de aktuelle vilkår før bestilling.</p>
+    <p><strong>Bemærk:</strong> {e(u['navn'])}s egen hjemmeside er altid den primære kilde.
+    Tjek de aktuelle vilkår der, før du bestiller.</p>
   </div>
 </section>
 
@@ -12934,6 +12922,10 @@ DRIFT_NET = {
     "lyca-mobile": "TN-Network",
     "oister": "3",
     "flexii": "3",
+    "call-me": "TN-Network",
+    "unotel": "TDC NET",
+    "telenor": "TN-Network",
+    "3": "3",
 }
 
 
@@ -15436,7 +15428,7 @@ Sidst opdateret: {ISO}. Sprog: dansk.
 
 ## Om mine data
 
-Priserne kommer fra selskabernes produktfeeds via affiliatenetværket Adtraction og hentes to gange i døgnet, morgen og eftermiddag. Kun selskaber med en aftale via Adtraction har priser i tabellerne, så sammenligningen dækker ikke hele markedet. Nøgletallet
+Priserne kommer fra selskabernes produktfeeds via affiliatenetværket Adtraction og fra selskabernes egne sider, når feedet mangler et abonnement eller er bagud. Håndlæste priser er mærket med kilde og dato. Sammenligningen dækker ikke hele markedet. Nøgletallet
 "gennemsnit over 12 måneder" beregnes som intropris ganget med introperioden plus
 normalpris for de resterende måneder, divideret med tolv, plus eventuelt
 oprettelsesgebyr. Prislister sorteres efter snitpris, aldrig efter provision. Bredbåndsdækning
@@ -15444,7 +15436,7 @@ pr. adresse kommer fra Digitaliseringsstyrelsens Bredbåndskortlægning.
 
 ## Forbehold
 
-Telemobil modtager provision fra de selskaber, der har priser i sammenligningen, når en
+Telemobil modtager provision fra de fleste selskaber i sammenligningen, når en
 bestilling sker via et link. Provisionen afgør, hvem der er med, men ikke rækkefølgen eller
 vurderingerne. Se {DOMAENE}/saadan-tjener-vi-penge/
 """)
@@ -19212,11 +19204,7 @@ def udbyder_kundeservice(u):
   <h2 id="kundeservice">{navn} kundeservice — telefon og åbningstider</h2>
   {boks}
   {spaer}
-  <p>Handler det om at opsige eller skifte, kan du gøre det uden at kontakte
-  selskabet: den nye udbyder opsiger selv den gamle og flytter dit nummer. Se
-  <a href="/guides/skift-mobilselskab/">hvordan du skifter mobilselskab</a>.</p>
-  <p>Er du utilfreds med en afgørelse, kan du klage til Teleankenævnet. Det er
-  gratis at få sagen vurderet, hvis selskabet har afvist din klage.</p>"""
+  <p>Har {navn} afvist din klage, kan du få sagen vurderet hos Teleankenævnet.</p>"""
 
 
 def kundeservice_faq(u):
@@ -19605,11 +19593,11 @@ def metode_krop():
         m = []
     start = dansk_dato(date.fromisoformat(m[0]["dato"])) if m else OPDATERET
     return f"""<section class="sektion baand-smal artikel">
-<div class="udtag"><p><strong>Kort svar:</strong> Priserne hentes automatisk fra
-selskabernes produktfeeds via Adtraction to gange i døgnet. Jeg regner hvert abonnement om
-til snitprisen det første år, gemmer alle priser dag for dag og sorterer efter pris — ikke
-efter hvad jeg tjener. Kun selskaber med en aftale via Adtraction har priser i tabellerne.
-Oplysninger, der ikke står i feedet, finder jeg på selskabernes egne sider og daterer.</p></div>
+<div class="udtag"><p><strong>Kort svar:</strong> Priserne kommer fra selskabernes produktfeeds via Adtraction
+og fra selskabernes egne sider. Jeg regner hvert abonnement om til snitprisen det første år,
+gemmer alle priser dag for dag og sorterer efter pris, ikke efter hvad jeg tjener. Priser,
+jeg selv har læst på et selskabs side, er mærket med kilde og dato på kortet, og selskaber,
+jeg ikke får provision fra, er også mærket.</p></div>
 
 <h2 id="datagrundlag">Hvor priserne kommer fra</h2>
 <p>Priser og abonnementsdata kommer fra de datafeeds, selskaberne selv leverer gennem
@@ -19669,10 +19657,10 @@ står over tabellen.</p>
 kan ikke købe en bedre placering eller få en kritisk formulering fjernet.</p>
 
 <h2 id="sortering">Hvem der er med</h2>
-<p>Provisionsaftaler afgør, hvilke selskaber der har priser i tabellerne. Jeg viser i dag kun
-priser fra selskaber, jeg har en aftale med gennem Adtraction, fordi det er derfra, de
-automatiske prisdata kommer. Det betyder, at ikke alle danske selskaber er med, og at
-sammenligningen ikke dækker hele markedet. Mangler et selskab, der er relevant for dig,
+<p>De fleste selskaber i tabellerne har jeg en provisionsaftale med gennem Adtraction, og
+deres priser kommer automatisk derfra. Selskaber uden aftale er også med, når jeg har læst
+priserne på deres egne sider. De er mærket på kortet, og jeg tjener ikke på dem. Ikke alle
+danske selskaber er med, så sammenligningen dækker ikke hele markedet. Mangler et selskab, der er relevant for dig,
 så sammenlign også på selskabets egen side.</p>
 
 <h2 id="kriterier">Vurderingskriterier</h2>
@@ -20242,7 +20230,7 @@ def vores_vurdering(u, egne):
   <h2 id="vurdering">Min vurdering af {e(u['navn'])}</h2>
   <p class="vurd-meta">Vurderet {e(OPDATERET)} af
   <a href="/om/emil-rostgaard/">{e(FORFATTER['navn'])}</a>. Bygger på priser fra
-  {e(u['navn'])}s datafeed, abonnementsvilkår og kontrollerede kundeservice-oplysninger.
+  {e(u['navn'])}s {"egen hjemmeside" if u.get("uden_provision") else "datafeed"}, abonnementsvilkår og kontrollerede kundeservice-oplysninger.
   Det er ikke en test. Reglerne bag vurderingen står i <a href="/metode/#vurdering">min
   metode</a> og er de samme for alle selskaber.</p>
   <div class="tabelramme"><table class="datatabel vurd-tabel">
@@ -22012,7 +22000,7 @@ hjemmet</a>.</p>
                          fejllink(), begrebslink(),
                          kilder(
                              ["forbrugerombudsmanden", "reklameidentifikation", "teleankenaevnet"],
-                             ["Priser: selskabernes produktfeeds via Adtraction, hentet to gange i døgnet. Vilkår: selskabernes egne sider.",
+                             ["Priser: selskabernes produktfeeds via Adtraction og selskabernes egne sider. Vilkår: selskabernes egne sider.",
                               "Gennemsnitspris over 12 mdr.: egen beregning — intropris ganget med "
                               "introperioden plus normalpris for resten, divideret med tolv, plus oprettelse.",
                               "Netværksangivelser: udbydernes egne oplysninger. Hvor de ikke kan "
@@ -22450,7 +22438,7 @@ hjemmet</a>.</p>
                       kilder(
                           ["digst_klage", "teleankenaevnet", "teleindustrien"],
                           ["Nummerportering: en rettighed i Danmark — den nye udbyder håndterer flytningen.",
-                           "Priser: selskabernes produktfeeds via Adtraction, hentet to gange i døgnet. Vilkår: selskabernes egne sider.",
+                           "Priser: selskabernes produktfeeds via Adtraction og selskabernes egne sider. Vilkår: selskabernes egne sider.",
                            "Tidsangivelser for portering er typiske intervaller, ikke garantier."])])
 
     byg_guide("/guides/hvor-meget-data/", "Hvor meget data",
@@ -22819,8 +22807,11 @@ have data i udlandet, og det kræver ingen udskiftning af kort.</p>
                 "præcis hvordan det fungerer, og hvad det ikke påvirker.",
                 "Forretningsmodel", "Sådan tjener Telemobil penge",
                 indhold.TJENER_PENGE.replace("[[PROVISION_SELSKABER]]", _og(
-                    sorted({UMAP[a["udbyder"]]["navn"] for a in ABON if a["pris"] > 0}
-                           | ({a["udbyder_navn"] for a in BB} if BB else set())))),
+                    sorted({UMAP[a["udbyder"]]["navn"] for a in ABON
+                            if a["pris"] > 0 and not UMAP[a["udbyder"]].get("uden_provision")}
+                           | ({a["udbyder_navn"] for a in BB} if BB else set())))
+                    + ". Disse selskaber er med på mobil uden provision: "
+                    + _og(sorted(u["navn"] for u in UDBYDERE if u.get("uden_provision")))),
                 prioritet="0.6")
 
     byg_statisk("/metode/", "Min metode — sådan sammenligner jeg mobil og internet",

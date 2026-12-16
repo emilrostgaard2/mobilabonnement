@@ -474,8 +474,9 @@ du betaler nøjagtig det samme, som hvis du var gået direkte til deres hjemmesi
 
 <h2>Hvad provisionen påvirker</h2>
 
-<p><strong>Hvem der er med.</strong> Priserne kommer automatisk fra selskaber, jeg har en
-aftale med gennem affiliatenetværket Adtraction. Derfor er ikke alle danske selskaber med,
+<p><strong>Hvem der er med.</strong> De fleste priser kommer automatisk fra selskaber, jeg har en
+aftale med gennem affiliatenetværket Adtraction. Selskaber uden aftale er med, når jeg selv har
+læst priserne på deres sider, og de er mærket på kortet. Ikke alle danske selskaber er med,
 og sammenligningen dækker ikke hele markedet.</p>
 <p>Lige nu har jeg en provisionsaftale med disse selskaber: [[PROVISION_SELSKABER]].</p>
 

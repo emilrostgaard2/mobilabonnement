@@ -685,7 +685,7 @@ def fod(opdateret):
 def afsloering(kort=False):
     if kort:
         return ('<p class="afsloering"><strong>Sådan tjener Telemobil penge:</strong> Telemobil '
-                'modtager provision, når du bestiller via mine links. Det påvirker ikke '
+                'modtager provision fra de fleste selskaber, når du bestiller via mine links. Det påvirker ikke '
                 'rækkefølgen i tabellerne, som sorteres efter den metode, der står over tabellen — aldrig efter provision. '
                 '<a href="/saadan-tjener-vi-penge/">Læs mere</a>.</p>')
     return ('<p class="afsloering"><strong>Annoncørinformation:</strong> Telemobil er gratis at '
@@ -731,7 +731,7 @@ OPDATERET_ISO_GLOBAL = ""  # sættes af build.py
 HAR_TESTS = False  # sættes af build.py, når data/tests.json har rigtige tests
 
 
-def gennemgangslinje(opdateret, fakta="Priser fra selskabernes produktfeeds via Adtraction, hentet to gange i døgnet"):
+def gennemgangslinje(opdateret, fakta="Priser fra selskabernes produktfeeds via Adtraction og fra selskabernes egne sider"):
     """Forfatternavnet linker til profilsiden. Et navn uden link kan ikke
     efterprøves — og så er det ikke et tillidssignal, bare en påstand."""
     return f"""<div class="gennemgang">
@@ -970,6 +970,8 @@ def prisrække(a, u, billigst_pr_gb=False, gnsnit_aar=None, dyn=None,
                     f'<div class="pk-under">Fast pris</div>')
     if not forbrug and aar:
         prisblok += f'<div class="pk-under">{kr(aar)} kr. det første år</div>'
+    if a.get("uden_provision"):
+        prisblok += f'<div class="pk-manuel">Jeg får ikke provision fra {e(u["navn"])}</div>'
     if a.get("periode_dage"):
         prisblok += f'<div class="pk-manuel">Prisen gælder pr. {a["periode_dage"]} dage. Snittet er regnet om til et helt år.</div>'
     if a.get("manuel"):
@@ -1181,14 +1183,14 @@ def pristabel(abonnementer, udbydere_map, *, titel, undertitel, filtre=True,
     <p class="opdateret-stribe">
       <span class="op-prik" aria-hidden="true"></span>
       <span><strong>Opdateret {e(opdateret)}</strong> · {"Listen viser " if not filtre or sorter is None else ""}{len(abonnementer)} {"abonnement" if len(abonnementer) == 1 else "abonnementer"}
-      fra {_selskaber(len({a.get("udbyder") for a in abonnementer}))} med prisaftale via Adtraction · <a href="/metode/#rangering">Sådan rangerer jeg</a></span>
+      fra {_selskaber(len({a.get("udbyder") for a in abonnementer}))} · <a href="/metode/#rangering">Sådan rangerer jeg</a></span>
     </p>
   </div>
   {filterhtml}
   <div class="listeramme afslør">
-    <p class="liste-afsloering"><strong>Annonce:</strong> Knapperne er reklamelinks. Jeg får provision,
-    når du bestiller via dem. Kun selskaber med en aftale har priser her. Det koster ikke ekstra og
-    påvirker aldrig rækkefølgen.
+    <p class="liste-afsloering"><strong>Annonce:</strong> De fleste knapper er reklamelinks. Jeg får provision,
+    når du bestiller via dem. Selskaber, jeg ikke får provision fra, er mærket på kortet. Det koster
+    ikke ekstra og påvirker aldrig rækkefølgen.
     <a href="/saadan-tjener-vi-penge/">Sådan tjener Telemobil penge</a></p>
     <div class="planliste">{kort}</div>
     <p class="pk-tom" data-tom hidden>Ingen abonnementer matcher filtrene.
@@ -1197,7 +1199,7 @@ def pristabel(abonnementer, udbydere_map, *, titel, undertitel, filtre=True,
     <div class="listefod">
       <span>Klik <strong>Se detaljer</strong> for EU-data, pris pr. GB og den reelle
       12-måneders pris, hvor intropris, normalpris og oprettelse regnes sammen.</span>
-      <span>Kilde: selskabernes produktfeeds via Adtraction</span>
+      <span>Kilde: selskabernes produktfeeds via Adtraction og selskabernes egne sider</span>
     </div>
   </div>
   {afsloering(kort=True)}
