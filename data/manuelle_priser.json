@@ -1207,6 +1207,329 @@
    }
   },
   {
+   "udbyder": "lebara",
+   "kilde": "lebara.dk",
+   "url": "https://www.lebara.dk/da/prepaid-packages.html",
+   "aflaest": "2026-12-16",
+   "udloeber": "2027-03-31",
+   "match": {
+    "data_gb": 200,
+    "pris": 129
+   },
+   "saet": {
+    "data_gb": 500,
+    "navn": "Lebara 500 GB"
+   }
+  },
+  {
+   "udbyder": "lyca-mobile",
+   "kilde": "lycamobile.dk",
+   "url": "https://www.lycamobile.dk/da/bundles/pay-as-you-go-sim/",
+   "aflaest": "2026-12-16",
+   "udloeber": "2027-03-31",
+   "match": {
+    "data_gb": 30,
+    "pris": 49
+   },
+   "saet": {
+    "eu_gb": 10
+   }
+  },
+  {
+   "udbyder": "lyca-mobile",
+   "kilde": "lycamobile.dk",
+   "url": "https://www.lycamobile.dk/da/bundles/pay-as-you-go-sim/",
+   "aflaest": "2026-12-16",
+   "udloeber": "2027-03-31",
+   "match": {
+    "data_gb": 100,
+    "pris": 99
+   },
+   "saet": {
+    "eu_gb": 20
+   }
+  },
+  {
+   "udbyder": "lyca-mobile",
+   "kilde": "lycamobile.dk",
+   "url": "https://www.lycamobile.dk/da/bundles/pay-as-you-go-sim/",
+   "aflaest": "2026-12-16",
+   "udloeber": "2027-03-31",
+   "match": {
+    "data_gb": 200,
+    "pris": 119
+   },
+   "saet": {
+    "eu_gb": 24
+   }
+  },
+  {
+   "udbyder": "oister",
+   "kilde": "oister.dk",
+   "url": "https://www.oister.dk/mobilabonnement/",
+   "aflaest": "2026-12-16",
+   "udloeber": "2027-03-31",
+   "match": {
+    "data_gb": 12,
+    "pris": 69
+   },
+   "saet": {
+    "tale": "12 timer"
+   }
+  },
+  {
+   "udbyder": "oister",
+   "kilde": "oister.dk",
+   "url": "https://www.oister.dk/mobilabonnement/",
+   "aflaest": "2026-12-16",
+   "udloeber": "2026-12-30",
+   "match": {
+    "data_gb": 40,
+    "pris": 99
+   },
+   "saet": {
+    "intro_pris": 69,
+    "intro_mdr": 6
+   }
+  },
+  {
+   "udbyder": "oister",
+   "kilde": "oister.dk",
+   "url": "https://www.oister.dk/mobilabonnement/",
+   "aflaest": "2026-12-16",
+   "udloeber": "2026-12-30",
+   "match": {
+    "data_gb": 100,
+    "pris": 119
+   },
+   "saet": {
+    "intro_pris": 89,
+    "intro_mdr": 6
+   }
+  },
+  {
+   "udbyder": "oister",
+   "kilde": "oister.dk",
+   "url": "https://www.oister.dk/mobilabonnement/",
+   "aflaest": "2026-12-16",
+   "udloeber": "2026-12-30",
+   "match": {
+    "data_gb": 9999,
+    "pris": 199
+   },
+   "saet": {
+    "intro_pris": 149,
+    "intro_mdr": 6
+   }
+  },
+  {
+   "udbyder": "cbb-mobil",
+   "kilde": "cbb.dk",
+   "url": "https://www.cbb.dk/shop/mobilabonnementer",
+   "aflaest": "2026-12-16",
+   "udloeber": "2026-12-30",
+   "match": {
+    "data_gb": 60,
+    "pris": 129,
+    "intro_pris": 64
+   },
+   "saet": {},
+   "fjern": true
+  },
+  {
+   "udbyder": "cbb-mobil",
+   "kilde": "cbb.dk",
+   "url": "https://www.cbb.dk/shop/mobilabonnementer",
+   "aflaest": "2026-12-16",
+   "udloeber": "2026-12-30",
+   "match": {
+    "data_gb": 60,
+    "pris": 129
+   },
+   "saet": {
+    "data_gb": 30,
+    "navn": "CBB Mobil 30 GB",
+    "intro_pris": 39,
+    "intro_mdr": 2,
+    "eu_gb": 30
+   }
+  },
+  {
+   "udbyder": "cbb-mobil",
+   "kilde": "cbb.dk",
+   "url": "https://www.cbb.dk/shop/mobilabonnementer",
+   "aflaest": "2026-12-16",
+   "udloeber": "2026-12-30",
+   "match": {
+    "data_gb": 80,
+    "pris": 139
+   },
+   "saet": {
+    "data_gb": 50,
+    "navn": "CBB Mobil 50 GB",
+    "intro_pris": 39,
+    "intro_mdr": 2,
+    "eu_gb": 30
+   }
+  },
+  {
+   "udbyder": "cbb-mobil",
+   "kilde": "cbb.dk",
+   "url": "https://www.cbb.dk/shop/mobilabonnementer",
+   "aflaest": "2026-12-16",
+   "udloeber": "2026-12-30",
+   "match": {
+    "data_gb": 80,
+    "pris": 149,
+    "eu_gb": 30
+   },
+   "ny": {
+    "id": "cbb-mobil-m-80-149",
+    "navn": "CBB Mobil 80 GB",
+    "tale": "fri",
+    "sms": "fri",
+    "femg": true,
+    "esim": true,
+    "binding": 0,
+    "oprettelse": 0,
+    "intro_pris": 39,
+    "intro_mdr": 2,
+    "streaming": [],
+    "forbrugsafregnet": false
+   },
+   "saet": {}
+  },
+  {
+   "udbyder": "eesy",
+   "kilde": "eesy.dk",
+   "url": "https://eesy.dk/",
+   "aflaest": "2026-12-16",
+   "udloeber": "2027-03-31",
+   "match": {
+    "data_gb": 30,
+    "pris": 129
+   },
+   "saet": {
+    "femg": true
+   }
+  },
+  {
+   "udbyder": "eesy",
+   "kilde": "eesy.dk",
+   "url": "https://eesy.dk/",
+   "aflaest": "2026-12-16",
+   "udloeber": "2027-03-31",
+   "match": {
+    "data_gb": 80,
+    "pris": 149
+   },
+   "saet": {
+    "femg": true
+   }
+  },
+  {
+   "udbyder": "telmore",
+   "kilde": "telmore.dk",
+   "url": "https://www.telmore.dk/mobilabonnement",
+   "aflaest": "2026-12-16",
+   "udloeber": "2027-03-31",
+   "match": {
+    "data_gb": 3,
+    "pris": 79
+   },
+   "saet": {
+    "eu_gb": 18,
+    "femg": false
+   }
+  },
+  {
+   "udbyder": "telmore",
+   "kilde": "telmore.dk",
+   "url": "https://www.telmore.dk/mobilabonnement",
+   "aflaest": "2026-12-16",
+   "udloeber": "2027-03-31",
+   "match": {
+    "data_gb": 45,
+    "pris": 149
+   },
+   "saet": {
+    "eu_gb": 33
+   }
+  },
+  {
+   "udbyder": "telmore",
+   "kilde": "telmore.dk",
+   "url": "https://www.telmore.dk/mobilabonnement",
+   "aflaest": "2026-12-16",
+   "udloeber": "2027-03-31",
+   "match": {
+    "data_gb": 200,
+    "pris": 169
+   },
+   "saet": {
+    "eu_gb": 37
+   }
+  },
+  {
+   "udbyder": "telmore",
+   "kilde": "telmore.dk",
+   "url": "https://www.telmore.dk/mobilabonnement",
+   "aflaest": "2026-12-16",
+   "udloeber": "2027-03-31",
+   "match": {
+    "data_gb": 9999,
+    "pris": 249
+   },
+   "saet": {
+    "eu_gb": 55
+   }
+  },
+  {
+   "udbyder": "yousee",
+   "kilde": "yousee.dk",
+   "url": "https://yousee.dk/shop/mobilabonnement",
+   "aflaest": "2026-12-16",
+   "udloeber": "2027-03-31",
+   "match": {
+    "data_gb": 50,
+    "pris": 219
+   },
+   "saet": {
+    "eu_gb": 50
+   },
+   "med_streaming": true
+  },
+  {
+   "udbyder": "yousee",
+   "kilde": "yousee.dk",
+   "url": "https://yousee.dk/shop/mobilabonnement",
+   "aflaest": "2026-12-16",
+   "udloeber": "2027-03-31",
+   "match": {
+    "data_gb": 100,
+    "pris": 249
+   },
+   "saet": {
+    "eu_gb": 60
+   },
+   "med_streaming": true
+  },
+  {
+   "udbyder": "yousee",
+   "kilde": "yousee.dk",
+   "url": "https://yousee.dk/shop/mobilabonnement",
+   "aflaest": "2026-12-16",
+   "udloeber": "2027-03-31",
+   "match": {
+    "data_gb": 9999,
+    "pris": 299
+   },
+   "saet": {
+    "eu_gb": 70
+   },
+   "med_streaming": true
+  },
+  {
    "udbyder": "greentel",
    "kilde": "greentel.dk",
    "url": "https://www.greentel.dk/mobilabonnement/",
