@@ -38,7 +38,6 @@ SIDER = {
     "3": ["https://www.3.dk/shop/abonnementer/fri-tale-20-gb/"],
     "oister": ["https://www.oister.dk/mobilabonnement/"],
     "altibox": ["https://www.altibox.dk/mobilabonnementer"],
-    "norlys": ["https://shop.norlys.dk/mobil/abonnementer/fri-data/bestil-abonnement/"],
     "nettalk": ["https://www.nettalk.dk/"],
     "telmore": ["https://www.telmore.dk/mobilabonnement"],
     "yousee": ["https://yousee.dk/shop/mobilabonnement"],
@@ -181,7 +180,16 @@ def kontroller(regler, tekster):
                 t = t.get(("eu" if m.get("eu_gb") else "dk") + ("5" if m.get("femg") else "4"), "")
             else:
                 t = t["faste"]
-        fundet = staar_sammen(t, gb, pris, intro, regel_intro_mdr(r) if intro else None)
+        mdr = regel_intro_mdr(r) if intro else None
+        if r.get("ny") and not intro:
+            # Introtilbuddet kan stå i en søsterregel, der rammer dette abonnement.
+            m0 = r.get("match", {})
+            for x in regler:
+                sx = x.get("saet", {})
+                if (x is not r and x.get("udbyder") == u and not x.get("ny") and sx.get("intro_pris")
+                        and all(m0.get(k, (r.get("ny") or {}).get(k)) == v for k, v in x.get("match", {}).items())):
+                    intro, mdr = sx["intro_pris"], sx.get("intro_mdr")
+        fundet = staar_sammen(t, gb, pris, intro, mdr)
         navn = (r.get("ny") or {}).get("navn") or f"{u} {gb} GB {pris} kr."
         if fundet:
             ok.append(i)
@@ -333,6 +341,9 @@ def main():
 
     aendret = 0
     for i in ok:
+        if regler[i].pop("robot_afvig", None):
+            aendret += 1
+    for i in ok:
         r = regler[i]
         u = r["udbyder"]
         # Sikring: falder under halvdelen af et selskabs abonnementer igennem,
@@ -417,7 +428,13 @@ def main():
         r = regler[a.pop("regel")]
         n_ok, n_alle = pr_udbyder[a["udbyder"]]
         prisregel = bool(r.get("ny")) or "pris" in r.get("saet", {}) or "intro_pris" in r.get("saet", {})
-        if prisregel and n_ok >= 2 and n_ok * 2 >= n_alle and r.get("udloeber", "") > kort_frist:
+        # Én afvigende kørsel kan være en fejllæsning. Fristen sættes først, når
+        # afvigelsen har stået to kørsler i træk.
+        r["robot_afvig"] = r.get("robot_afvig", 0) + 1
+        aendret += 1
+        a["kørsler_i_træk"] = r["robot_afvig"]
+        if (prisregel and r["robot_afvig"] >= 2 and n_ok >= 2 and n_ok * 2 >= n_alle
+                and r.get("udloeber", "") > kort_frist):
             r["udloeber"] = kort_frist
             a["forkortet_til"] = kort_frist
             aendret += 1
