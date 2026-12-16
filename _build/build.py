@@ -315,8 +315,15 @@ def _ts(tekst, skille):
     def ret(m):
         foer = m.group(1)
         efter = m.string[m.end():m.end() + 1]
-        if not foer or foer in ">\"'(" or not efter or efter in "<\"')":
+        start = not foer or foer in ">\"'("
+        slut = not efter or efter in "<\"')"
+        if start and slut:
             return foer + "–"                      # alene i en celle eller en attribut
+        if slut:
+            return foer + (" " if efter == "<" else "")   # hængende streg sidst i en etiket
+        if start:
+            return foer + (skille if foer == ">" else "")   # efter et link eller en fremhævning
+
         if foer in ",.:;!?":
             return foer + " "                      # der står allerede et tegn
         return foer + skille
@@ -906,8 +913,13 @@ D["pris_bedste"] = D["pris_mellem"]
 MUSIKTJENESTER = {"Deezer", "Telmore Musik", "YouSee Musik", "Mofibo", "Podimo",
                   "Musik", "Lydbøger"}
 D["pris_musik"] = _min(lambda a: MUSIKTJENESTER & set(a.get("streaming", [])))
-D["pris_aeldre"] = _min(lambda a: a["data_gb"] <= 15 and bool(
-    (UMAP[a["udbyder"]].get("kundeservice") or {}).get("tlf")))
+def _til_aeldre(a):
+    """Sidens løfte: fri tale, lidt data, ingen binding og et selskab, man kan ringe til."""
+    return (a["data_gb"] <= 30 and a.get("tale") == "fri" and not a["binding"]
+            and bool((UMAP[a["udbyder"]].get("kundeservice") or {}).get("tlf")))
+
+
+D["pris_aeldre"] = _min(_til_aeldre)
 
 
 def _beregn_fri_bev():
@@ -1989,7 +2001,7 @@ def hurtigvalg():
          "Laveste pris pr. gigabyte"),
         ("Billigst på TDC NET", sorted(tdc, key=lambda a: a["pris"]),
          "Laveste månedspris på TDC NET"),
-        ("Billigste fri data", sorted(frie, key=lambda a: a["pris"]),
+        ("Billigste fri data", sorted([a for a in frie if not a.get("loft_mbit")] or frie, key=lambda a: a["pris"]),
          "Ubegrænset data i Danmark"),
     ]
 
@@ -2064,8 +2076,8 @@ def hurtigvalg():
 def hf_hvordan():
     return """<section class="hf-hvordan"><div class="baand hf-hvordan-indre">
   <div><h3>Regnet på hele året</h3><p>Intropris, normalpris og oprettelse lægges sammen, så du ser, hvad det reelt koster.</p></div>
-  <div><h3>Priser fra selskaberne selv</h3><p>Hentet automatisk to gange i døgnet fra selskabernes egne produktdata.</p></div>
-  <div><h3>Sorteret efter pris, ikke provision</h3><p>Jeg får provision, når du bestiller via et link, og viser kun selskaber, jeg samarbejder med. Provisionen ændrer ikke rækkefølgen.</p></div>
+  <div><h3>Priser fra selskaberne selv</h3><p>Fra selskabernes produktfeeds og deres egne prissider. En robot kontrollerer de aflæste priser hver nat.</p></div>
+  <div><h3>Sorteret efter pris, ikke provision</h3><p>Jeg får provision fra de fleste selskaber, når du bestiller via et link. Selskaber uden aftale er også med og er mærket på kortet. Provisionen ændrer ikke rækkefølgen.</p></div>
 </div></section>"""
 
 
@@ -3015,7 +3027,8 @@ SEGMENTER = [
     ("16–30 GB", 16, 30, "Aktiv bruger", "Pendling og lidt video på farten"),
     ("31–60 GB", 31, 60, "Streamer", "Video dagligt uden wi-fi"),
     ("61–150 GB", 61, 150, "Storforbruger", "Hotspot til laptop og tablet"),
-    ("Fri data", 900, 9999, "Uden loft", "Mobilen er husstandens internet"),
+    ("151–1000 GB", 151, 1000, "Meget stor pakke", "Næsten som fri data, men med et loft"),
+    ("Fri data", 9999, 9999, "Uden loft", "Mobilen er husstandens internet"),
 ]
 
 
@@ -4513,7 +4526,7 @@ def byg_forside():
             )
     if BB:
         besk = (f"Sammenlign mobilabonnementer fra {D['antal_udbydere']} danske selskaber side om side. Se det billigste hos "
-                "hvert selskab regnet på hele det første år, og find det, der passer til dit forbrug.")
+                "hvert selskab regnet på hele det første år.")
 
     faq = [
         {"sp": "Hvordan sammenligner jeg mobilabonnementer bedst?",
@@ -4532,9 +4545,10 @@ def byg_forside():
          "sv": "Selve skiftet er gratis. Du skal dog være opmærksom på eventuel binding og på restgæld, hvis du har "
                "købt telefon på afbetaling — den følger ikke med til det nye selskab."},
         {"sp": "Tjener Telemobil penge på abonnementerne?",
-         "sv": "Ja. Jeg får provision, når du bestiller via mine links. Rækkefølgen bestemmes af prisen eller "
-               "af Telemobil-scoren — aldrig af provisionen. Priserne hentes automatisk fra selskabernes "
-               "datafeeds to gange i døgnet, og jeg har en offentlig rettelseslog."},
+         "sv": "Ja. Jeg får provision fra de fleste selskaber, når du bestiller via mine links. Selskaber uden "
+               "aftale er mærket på kortet. Rækkefølgen bestemmes af prisen eller af Telemobil-scoren og "
+               "aldrig af provisionen. Priserne kommer fra selskabernes datafeeds og egne prissider, "
+               "og jeg har en offentlig rettelseslog."},
     ]
 
     krumme = [(None, "Forside")]
@@ -4623,7 +4637,7 @@ def udbyderkort(u):
 
 def byg_billigste():
     sti = "/billigste-mobilabonnement/"
-    titel = med_maaned(f"Billigste mobilabonnement — fra {D['min_normalpris']} kr./md.")
+    titel = med_maaned(f"Billigste mobilabonnement: {D['antal']} priser sammenlignet")
     besk = (f"Se det billigste mobilabonnement i min sammenligning lige nu. {D['antal']} abonnementer "
             f"sammenlignet på pris, data og pris pr. GB. Opdateret {OPDATERET}.")
     krumme = [("/", "Forside"), (None, "Billigste mobilabonnement")]
@@ -5651,7 +5665,7 @@ tabellen, ikke tallet på skiltet.</p>""",
     "10-30-gb": {
         "h2": "Danmarks mest almindelige interval",
         "brød": """<p>Ligger du her, er du helt gennemsnitlig — og det er en fordel. Det er
-intervallet med flest abonnementer på markedet, og dermed den hårdeste
+et interval med mange abonnementer på markedet, og dermed hård
 konkurrence på pris. Her er der flere abonnementer at vælge mellem end i den lave ende.</p>
 <p>20-30 GB dækker daglig brug af sociale medier, musik, navigation og et par
 timers video om ugen uden for wi-fi. Det er nok til pendling med tog eller bus,
@@ -6493,7 +6507,7 @@ def byg_daekningstjek():
         netkort += f"""<div class="netkort">
   <h3>{e(n["navn"])}</h3>
   <p class="netkort-kort">{e(n["kort"])}</p>
-  <p><strong>Stærkest:</strong> {e(n["styrke"][:150])}…</p>
+  <p><strong>Stærkest:</strong> {e(n["styrke"].split(". ")[0].rstrip(".") + ".")}</p>
   <p class="netkort-selskaber"><strong>Selskaber:</strong> {e(", ".join(selskaber)) or "se udbydere"}</p>
   <a href="/netvaerk/{n["slug"]}/" class="knap knap-linje knap-lille">Se abonnementer på nettet</a>
 </div>"""
@@ -6654,8 +6668,8 @@ def byg_prisberegner():
                "Det er samme regnestykke, som alle priser på Telemobil er sorteret efter."},
         {"sp": "Hvilke abonnementer sammenligner I med?",
          "sv": f"De {len(betalte)} mobilabonnementer fra {D['antal_udbydere']} selskaber, som Telemobil har priser på. "
-               f"Priserne hentes automatisk fra selskabernes datafeeds og er senest opdateret {OPDATERET}. "
-               "Selskaber uden prisaftale er ikke med, så der kan findes billigere abonnementer andre steder."},
+               f"Priserne kommer fra selskabernes datafeeds og egne prissider og er senest opdateret {OPDATERET}. "
+               "Jeg har ikke alle selskaber med, så der kan findes billigere abonnementer andre steder."},
         {"sp": "Gemmer I de tal, jeg skriver?",
          "sv": "Nej. Beregningen sker i din egen browser, og tallene bliver ikke sendt til mig."},
     ]
@@ -6912,8 +6926,8 @@ def byg_udbyderoversigt():
          "sv": f"Blandt dem jeg følger, har flere selskaber 5-7 abonnementer. Et stort udvalg er "
                "ikke i sig selv en fordel — en kort prisliste gør ofte beslutningen nemmere."},
         {"sp": "Anbefaler I selskaber, I tjener penge på?",
-         "sv": "Jeg gennemgår også selskaber, jeg ikke har en provisionsaftale med, men priserne i "
-               "tabellerne kommer kun fra selskaber med en aftale via Adtraction. Rækkefølgen i "
+         "sv": "Jeg får provision fra de fleste selskaber i tabellerne, men ikke fra alle. Selskaber "
+               "uden aftale er også med, og det står på deres kort. Rækkefølgen i "
                "tabellerne afgøres af metoden over hver tabel og aldrig af provision."},
     ]
 
@@ -7052,7 +7066,7 @@ def udbyder_faktaboks(u, egne):
         ("Abonnementer", f"{len(egne)}" if egne else None),
         ("Priser fra", f"{kr(min(priser))} kr./md." if priser else None),
         ("Uden binding", f"{binding_fri} af {len(egne)}" if egne else None),
-        ("eSIM", "Ja" if any(a.get("esim") for a in egne) else ("Nej" if egne else None)),
+        ("eSIM", "Ja" if any(a.get("esim") for a in egne) else ("Ikke oplyst" if egne else None)),
         ("Trustpilot", (f'{tp["score"]:.1f}'.replace(".", ",") + " af 5")
          if tp.get("score") else None),
     ]
@@ -7102,7 +7116,7 @@ def byg_udbyder(u):
                      "kapacitet hos en af de tre danske netværksejere: TDC NET, Telenor eller 3. "
                      "Netværksaftaler bliver løbende genforhandlet og kan skifte, og derfor "
                      f"angiver jeg ikke et net her uden at have verificeret det. Tjek den "
-                     f"aktuelle netværksangivelse på {e(u['navn'])}s egen side, hvis dækning "
+                     f"aktuelle netværksangivelse på {e(_gen(u['navn']))} egen side, hvis dækning "
                      "afgør dit valg — det er den vigtigste enkeltoplysning om "
                      "enhver udbyder, fordi den bestemmer, hvor godt din telefon virker.")
     else:
@@ -7152,7 +7166,7 @@ def byg_udbyder(u):
 
   <h2>{e(uq.get("h2_net", f"Netværk og dækning hos {u['navn']}"))}</h2>
   <p>{netafsnit}</p>
-  <p>Tjek {e(u['navn'])}s dækning på din egen adresse på <a href="/daekningskort/">dækningskortet</a>,
+  <p>Tjek {e(_gen(u['navn']))} dækning på din egen adresse på <a href="/daekningskort/">dækningskortet</a>,
   før du bestiller.</p>
 
   <h2>{e(uq.get("h2_hvem", f"Hvem passer {u['navn']} til?"))}</h2>
@@ -7163,7 +7177,7 @@ def byg_udbyder(u):
 
   <h2>{e(uq.get("h2_sammenlign", f"{u['navn']} sammenlignet med alternativerne"))}</h2>
   <p>Her er de abonnementer fra andre udbydere, der ligger tættest på
-  {e(u['navn'])}s prisniveau.</p>
+  {e(_gen(u['navn']))} prisniveau.</p>
   <table>
     <thead><tr><th>Abonnement</th><th>Data</th><th>Netværk</th><th>Pris/md.</th></tr></thead>
     <tbody>{sammenlign}</tbody>
@@ -7171,7 +7185,7 @@ def byg_udbyder(u):
   <p>Se alle abonnementer i min <a href="/billigste-mobilabonnement/">sammenligning af
   billigste mobilabonnement</a>.</p>
   {vs_links(u)}
-  {f'<p>Se også <a href="/kampagner/{u["slug"]}/">{e(u["navn"])}s aktuelle kampagner</a> regnet om til pris over 12 måneder.</p>' if u["slug"] in KAMPAGNE_UDBYDERE else ""}
+  {f'<p>Se også <a href="/kampagner/{u["slug"]}/">{e(_gen(u["navn"]))} aktuelle kampagner</a> regnet om til pris over 12 måneder.</p>' if u["slug"] in KAMPAGNE_UDBYDERE else ""}
   {(lambda bb_u: f'<p>{e(u["navn"])} sælger også internet derhjemme. Se priser og hastigheder på '
     f'<a href="/bredbaand/udbydere/{bb_u[0]["udbyder"]}/">{e(u["navn"].replace(" Mobil", ""))} internet</a>, '
     f'eller sammenlign med resten af markedet under '
@@ -7191,7 +7205,7 @@ def byg_udbyder(u):
   <a href="/guides/skift-mobilselskab/">at skifte mobilselskab</a>.</p>
 
   <div class="advarsel">
-    <p><strong>Bemærk:</strong> {e(u['navn'])}s egen hjemmeside er altid den primære kilde.
+    <p><strong>Bemærk:</strong> {e(_gen(u['navn']))} egen hjemmeside er altid den primære kilde.
     Tjek de aktuelle vilkår der, før du bestiller.</p>
   </div>
 </section>
@@ -8586,7 +8600,7 @@ def bb_raekke(a, *, billigst=False, gnsnit_aar=None):
   <div class="pk-panel" id="{panel_id}" hidden>
     <dl class="pk-fakta">{faktahtml}</dl>
     {fordelehtml}
-    <p class="pk-formel"><strong>Første år:</strong> {formel} = {kr(aar)} kr.,
+    <p class="pk-formel"><strong>Første år:</strong> {formel.replace(" ÷ 12", "").strip("()")} = {kr(aar)} kr.,
     altså {kr(snit)} kr. om måneden i gennemsnit.</p>
     {advarhtml}
   </div>
@@ -8954,7 +8968,7 @@ adressetjek — der er ingen grund til at regne på et produkt, du ikke kan få.
 </ul>
 
 <h2>Sådan har jeg gjort</h2>
-<p>Priserne hentes automatisk fra udbydernes egne datafeeds to gange i døgnet. Jeg
+<p>Priserne kommer fra selskabernes datafeeds og egne prissider og opdateres hver dag. Jeg
 regner på førsteårsprisen — tilbudspris, normalpris og oprettelse lagt sammen — og
 aldrig på tilbudsprisen alene. Jeg viser kun produkter fra selskaber, jeg har
 datafeed fra, så listen dækker ikke hele markedet.
@@ -10812,6 +10826,8 @@ det første år.</caption>
 
 
 def _gen(navn):
+    if navn[-1:].isdigit():
+        return navn + "'s"                         # 3's
     return navn + ("'" if navn[-1:].lower() in "sxz" else "s")
 
 
@@ -11208,7 +11224,7 @@ og alle <a href="/bredbaand/">internetabonnementer sorteret efter pris</a>.</p>
     skriv(sti, shell(
         sti=sti, titel="Hvilket internet kan jeg få? Tjek din adresse",
         beskrivelse=("Hvilket internet kan jeg få på min adresse? Skriv adressen og se fiber, kabel og 5G "
-                     "hos dig ifølge Digitaliseringsstyrelsen — og det billigste internet, der kan leveres."),
+                     "hos dig ifølge Digitaliseringsstyrelsen."),
         hero=bb_hero("Hvilket internet kan jeg få på min adresse?",
                      "Skriv din adresse og se, om du kan få fiber, kabel eller 5G, hvor hurtigt det er, "
                      "og hvad det billigste koster.", BB),
@@ -11372,7 +11388,7 @@ bredbånd</a>.</p>
 {bb_guides()}
 
 <h2>Sådan har jeg gjort</h2>
-<p>Priserne hentes automatisk fra udbydernes egne datafeeds to gange i døgnet. Jeg
+<p>Priserne kommer fra selskabernes datafeeds og egne prissider og opdateres hver dag. Jeg
 regner på normalprisen og på førsteårsprisen — aldrig på tilbudsprisen alene.
 Oprettelse indgår, hvor selskabet oplyser den.</p>
 <p>Jeg viser kun produkter fra selskaber, jeg har et datafeed fra. Det betyder, at
@@ -11428,11 +11444,10 @@ ikke har adgang til priser for. Læs mere om
 
     skriv("/bredbaand/", shell(
         sti="/bredbaand/",
-        titel=(f"Billigste bredbånd: priser fra {kr(round(min(bb_aarspris(a) for a in BB) / 12))} kr./md. "
-               f"– {len(BB)} tilbud"),
+        titel=f"Billigste bredbånd: {len(BB)} tilbud på fiber, 5G og coax",
         beskrivelse=(f"Billigste bredbånd i {vis_maaned()[0]} {vis_maaned()[1]}: {len(BB)} tilbud "
                      f"på fiber, 5G og coax fra {selskaber} selskaber, sorteret efter reel pris "
-                     f"det første år. Fra {kr(round(min(bb_aarspris(a) for a in BB) / 12))} kr./md. i snit."),
+                     f"det første år."),
         hero=bb_hero("Billigste bredbånd",
                      "Skriv din adresse, og se hvilket bredbånd du kan få — fiber, kabel eller 5G — og "
                      "hvad det billigste internet koster regnet på hele året.", BB),
@@ -11861,7 +11876,7 @@ abonnement.</p>
         f"{len(BB)} bredbåndsprodukter, opdateret to gange i døgnet.",
         f"""<section class="sektion baand-smal artikel">
 <div class="udtag"><p><strong>Kort svar:</strong> Jeg henter priserne fra
-udbydernes egne datafeeds to gange i døgnet og regner på dem. Her er, hvad tallene
+selskabernes datafeeds og egne prissider og regner på dem. Her er, hvad tallene
 viser om det danske marked lige nu — og du må gerne citere dem.</p></div>
 
 <p>De fleste tal om det danske telemarked stammer fra branchens egne opgørelser
@@ -11962,8 +11977,8 @@ efterspørges — og som sjældent er tilgængelige et samlet sted:</p>
 end et halvt døgn.</p>
 
 <h2>Sådan har jeg målt</h2>
-<p>Tallene er regnet på de abonnementer, jeg har adgang til gennem udbydernes
-datafeeds. Det dækker en stor del af det danske marked, men ikke det hele — der
+<p>Tallene er regnet på de abonnementer, jeg har priser på fra selskabernes
+datafeeds og egne prissider. Det dækker en stor del af det danske marked, men ikke det hele — der
 findes lokale fiberselskaber og mindre mobilselskaber, jeg ikke har prisdata fra.</p>
 <p>Jeg regner altid på normalprisen, aldrig på introprisen. En intropris fortæller,
 hvad en kampagne koster i tre måneder, ikke hvad markedet ligger på. Hvor jeg
@@ -12019,7 +12034,7 @@ med udtræk.</p>
           "sv": f"{round(len([a for a in ABON if not a.get('binding') and a['pris'] > 0]) / max(1, len([a for a in ABON if a['pris'] > 0])) * 100)} "
                 f"procent af abonnementerne i min sammenligning er uden binding."},
          {"sp": "Hvor opdaterede er tallene?",
-          "sv": "Jeg henter priserne fra udbydernes datafeeds to gange i døgnet og "
+          "sv": "Jeg henter priserne fra selskabernes datafeeds og egne prissider hver dag og "
                 "regner tallene ud ved hver opdatering."},
          {"sp": "Må jeg citere tallene?",
           "sv": "Ja. Angiv Telemobil som kilde med et link til denne side, og skriv "
@@ -13035,7 +13050,7 @@ def drift_logo(u):
        width="{_logo_w(u['slug'], 40)}" height="40" loading="eager" decoding="async" class="dk-logo">
   <div class="dk-net"><span>Kører på</span><b>{e(net)}</b></div>
   <a class="dk-knap" href="{e(DRIFT_SIDER[u['slug']][0])}"
-     rel="nofollow noopener" target="_blank">Åbn {e(u['navn'])}s hjemmeside</a>
+     rel="nofollow noopener" target="_blank">Åbn {e(_gen(u['navn']))} hjemmeside</a>
   <p class="dk-note">Driftsinfo står under Kundeservice eller Hjælp</p>
 </div>"""
 
@@ -13055,7 +13070,7 @@ def drifttabel():
   <td class="bb-udbyder"><a href="/driftsstatus/{u['slug']}/">{logohtml}
       <span class="tabel-under">{e(u['navn'])}</span></a></td>
   <td>{e(net)}</td>
-  <td><a href="{e(url)}" rel="nofollow noopener" target="_blank">{e(u['navn'])}s
+  <td><a href="{e(url)}" rel="nofollow noopener" target="_blank">{e(_gen(u['navn']))}
       hjemmeside</a></td>
 </tr>"""
     return f"""<div class="tabelramme">
@@ -13274,7 +13289,7 @@ def byg_driftsstatus_selskab(u):
 {gennemgangslinje(OPDATERET, fakta=f"Link til {_gen(navn)} officielle driftsinfo")}
 <div class="udtag"><p><strong>Kort svar:</strong> Virker {e(navn)} ikke? Slå flytilstand til og
 fra igen — det løser den hyppigste årsag. Hjælper det ikke, så find Driftsinfo på
-<a href="{e(url)}" rel="nofollow noopener" target="_blank">{e(navn)}s hjemmeside</a>
+<a href="{e(url)}" rel="nofollow noopener" target="_blank">{e(_gen(navn))} hjemmeside</a>
 under Kundeservice eller Hjælp. Det er den eneste kilde opdateret i realtid.</p></div>
 
 <h2>Tjek det her først</h2>
@@ -13305,7 +13320,7 @@ egen telefon.</p>
 
 <h2>Hvor melder du fejlen?</h2>
 <p>Er problemet ikke løst efter listen ovenfor, og står der intet under
-{e(navn)}s driftsinfo, så kontakt dem direkte. Oplys adresse, tidspunkt og hvad der konkret ikke
+{e(_gen(navn))} driftsinfo, så kontakt dem direkte. Oplys adresse, tidspunkt og hvad der konkret ikke
 virker — opkald, sms eller data. Så går fejlsøgningen meget hurtigere.</p>
 <p>Kontaktoplysninger står på <a href="/udbydere/{u['slug']}/">min side om
 {e(navn)}</a>.</p>
@@ -13333,7 +13348,7 @@ du beholder dit nummer, når du skifter.</p>
 
     faq = [
         {"sp": f"Er der nedbrud hos {navn} lige nu?",
-         "sv": f"Find Driftsinfo på {navn}s hjemmeside under Kundeservice eller "
+         "sv": f"Find Driftsinfo på {_gen(navn)} hjemmeside under Kundeservice eller "
                f"Hjælp — det er den eneste kilde opdateret i realtid. Prøv først at "
                f"slå flytilstand til og fra."},
         {"sp": f"Hvilket net kører {navn} på?",
@@ -14956,7 +14971,7 @@ def _kampagne_regnestykke(u, kampagner):
 
     egen_linje = ""
     if egen_billigst:
-        egen_linje = (f'<p>Til sammenligning koster {e(u["navn"])}s eget billigste '
+        egen_linje = (f'<p>Til sammenligning koster {e(_gen(u["navn"]))} eget billigste '
                       f'abonnement {kr(egen_billigst["pris"])} kr./md. uden kampagne. '
                       f'Vil du bare have lav pris hos dem, er det dét, du skal kigge '
                       f'på — ikke kampagnen.</p>')
@@ -15264,15 +15279,18 @@ def hurtigpris_dialog():
         intro = a.get("intro_pris") is not None and a.get("intro_mdr")
         vist = a["intro_pris"] if intro else a["pris"]
         under = (f'i {a["intro_mdr"]} mdr., derefter {kr(a["pris"])} kr.'
+                 + (f', {a["binding"]} mdr. binding' if a["binding"] else "")
                  if intro else ("Ingen binding" if a["binding"] == 0
                                 else f'{a["binding"]} mdr. binding'))
+        if a.get("periode_dage"):
+            under += f', pr. {a["periode_dage"]} dage'
         gb = a["data_gb"]
         gruppe = ("fri" if gb >= 9999 else "stor" if gb > 50
                   else "mellem" if gb > 15 else "lille")
         raekker += f"""<li class="hp-raekke" data-gruppe="{gruppe}" data-slug="{e(u['slug'])}">
   <img src="/assets/img/logoer/{u['logo']}" alt="{e(u['navn'])}" loading="lazy"
     width="{round(u['logo_w'] * 22 / u['logo_h'])}" height="22" decoding="async">
-  <div class="hp-navn"><b>{e(u['navn'])}</b><span>{gb_tekst(gb)} · {e(under)}</span></div>
+  <div class="hp-navn"><b>{e(u['navn'])}</b><span>{gb_tekst(gb)}{f" op til {a['loft_mbit']} Mbit" if a.get("loft_mbit") else ""}{" kun Danmark" if "kun Danmark" in a.get("navn", "") else ""} · {e(under)}</span></div>
   <div class="hp-pris"><b>{kr(vist)}</b><span>kr./md.</span></div>
   <a class="knap knap-primaer hp-cta" href="{a['link']}" rel="sponsored nofollow noopener"
     target="_blank" data-udgaaende="{e(u['slug'])}" data-abonnement="{e(a['id'])}"
@@ -15305,7 +15323,7 @@ def hurtigpris_dialog():
       matcher — se hele listen for flere.</p>
     <div class="hp-fod">
       <a href="/billigste-mobilabonnement/" class="knap knap-linje">Se alle {D['antal']} abonnementer</a>
-      <small>Jeg får provision, hvis du klikker videre. Det påvirker ikke rækkefølgen.</small>
+      <small>Jeg får provision fra de fleste selskaber, hvis du klikker videre. Det påvirker ikke rækkefølgen.</small>
     </div>
   </div>
 </div>"""
@@ -16090,8 +16108,8 @@ annoncen.</p></div>
 
 <h2 id="tilbud">De bedste Black Friday-tilbud på mobilabonnement lige nu</h2>
 <p>Her er alle abonnementer med kampagnepris i min sammenligning, sorteret efter hvor
-mange kroner du reelt sparer det første år. Jeg henter priserne direkte fra selskabernes
-datafeeds, så listen skifter automatisk, når Black Week-priserne går i luften.</p>
+mange kroner du reelt sparer det første år. Priserne kommer fra selskabernes
+datafeeds og egne prissider, så listen skifter, når Black Week-priserne går i luften.</p>
 {kamp_blok}
 
 <h2>Billigste abonnement i hver størrelse under Black Friday</h2>
@@ -16277,13 +16295,13 @@ def tabel_mistet_udbydere():
             continue
         esim = [a for a in mine if a.get("esim")]
         uden = [a for a in mine if not a["binding"]]
-        billigst = min(uden or mine, key=visningspris)
+        billigst = min(uden, key=lambda a: a["pris"]) if uden else None
         raekker += f"""<tr>
   <td><a href="/udbydere/{u['slug']}/"><strong>{e(u['navn'])}</strong></a></td>
   <td>{netlabel(u)}</td>
   <td>{'Ja' if esim else 'Ikke oplyst'}</td>
   <td>{e((u.get('kundeservice') or {}).get('spaerring') or 'Kontakt kundeservice')}</td>
-  <td class="tal">{kr(visningspris(billigst))} kr.</td>
+  <td class="tal">{f"{kr(billigst['pris'])} kr." if billigst else "Kun med binding"}</td>
 </tr>"""
     return f"""<div class="tabelramme">
 <table class="datatabel">
@@ -16291,7 +16309,7 @@ def tabel_mistet_udbydere():
   sider. Med eSIM kan du typisk have dit nummer aktivt igen samme dag.</caption>
   <thead><tr><th scope="col">Selskab</th><th scope="col">Net</th>
     <th scope="col">eSIM</th><th scope="col">Sådan spærrer du simkortet</th>
-    <th scope="col">Billigst uden binding</th></tr></thead>
+    <th scope="col">Billigste normalpris uden binding</th></tr></thead>
   <tbody>{raekker}</tbody>
 </table>
 </div>"""
@@ -16457,8 +16475,7 @@ tjekke ved brugt køb.</p>
 </ol>
 
 {kilder(["mitid_spaer", "mitid_misbrug", "politi_tyveri"],
-        ["Oplysninger om eSIM og binding hentet fra selskabernes datafeeds og opdateret "
-         "to gange i døgnet."])}
+        ["Oplysninger om eSIM og binding hentet fra selskabernes datafeeds og egne sider."])}
 </section>"""
 
     faq = [
@@ -16769,7 +16786,7 @@ tal i telefonens indstillinger under mobildata, eller brug
 </ol>
 
 {kilder([],
-        ["Priser, datamængder, EU-data og 5G hentet fra selskabernes datafeeds to gange i "
+        ["Priser, datamængder, EU-data og 5G hentet fra selskabernes datafeeds og egne prissider hver "
          "døgnet. Snitprisen er intropris, normalpris og oprettelse over 12 måneder delt med 12.",
          "Dataforbrug: Digitaliseringsstyrelsens telestatistik for andet halvår 2024."])}
 </section>"""
@@ -16928,7 +16945,7 @@ skifte mobilselskab</a>.</p>
 {kilder(["digst_portering", "nummervejledning", "teleindu_portering", "cbb_vilkaar",
          "teleankenaevnet"],
         ["Antal abonnementer uden binding og selskaber med eSIM hentet fra selskabernes "
-         "datafeeds to gange i døgnet."])}
+         "datafeeds og egne sider."])}
 </section>"""
 
     faq = [
@@ -17068,7 +17085,7 @@ gang med 12. Det er din besparelse om året.</p>
 </ul>
 
 {kilder(["slutbrugerbek", "teleankenaevnet"],
-        [f"Priser hentet fra selskabernes datafeeds to gange i døgnet. Referenceprisen på "
+        [f"Priser hentet fra selskabernes datafeeds og egne prissider hver dag. Referenceprisen på "
          f"{REF_PRIS} kr. er et regneeksempel, ikke et gennemsnit af markedet."])}
 </section>"""
 
@@ -17207,7 +17224,7 @@ ringer mange korte opkald.</p>
 <p>Find dit faktiske forbrug i dit selskabs app eller på fakturaen, før du vælger loft.</p>
 
 {kilder(["greentel_priser"],
-        ["Taletid, datamængde og priser hentet fra selskabernes datafeeds to gange i døgnet.",
+        ["Taletid, datamængde og priser hentet fra selskabernes datafeeds og egne prissider hver dag.",
          "Greentels minutpris kontrolleret på selskabets prisside 1. november 2026."])}
 </section>"""
 
@@ -17502,7 +17519,7 @@ Teleankenævnet.</p>
     byg_guide(sti, "Opsig internet", "Sådan opsiger du internet hos Norlys, YouSee, Telenor og flere",
               "Opsig internet: Norlys, YouSee, Telenor, Hiper og EWII",
               "Sådan opsiger du internet hos Norlys, YouSee og Telenor: telefonnumre, opsigelsesvarsel, "
-              "binding og returnering af router — og hvordan det nye selskab kan opsige for dig.",
+              "binding og returnering af router.",
               brod, faq,
               [("/bredbaand/", "Billigste bredbånd"),
                ("/guides/internet-uden-binding/", "Internet uden binding"),
@@ -17620,7 +17637,7 @@ hvis I streamer.</p>
 
 {kilder(["yousee_sommerhus", "norlys_5g", "telenor_5g", "hiper_sommerhus", "tre_mobilt", "bolius_sommerhus", "bbk"],
         [f"Muligheder for brug i sommerhus og pause kontrolleret på selskabernes sider {TJEKKET}.",
-         "Priser hentet fra selskabernes datafeeds to gange i døgnet."])}
+         "Priser hentet fra selskabernes datafeeds og egne prissider hver dag."])}
 </section>"""
     faq = [
         {"sp": "Hvordan får man internet i sommerhus?",
@@ -18315,7 +18332,7 @@ mobilselskabet kan begrænse deling eller tage betaling for den.</p>
   <li>Er forbindelsen langsom, så tjek dækningen i <a href="/daekningskort/">dækningstjekket</a>.</li>
 </ol>
 
-{kilder(["apple_hotspot", "apple_instant", "google_hotspot", "ms_metered"], ["Priser hentet fra selskabernes datafeeds to gange i døgnet."])}
+{kilder(["apple_hotspot", "apple_instant", "google_hotspot", "ms_metered"], ["Priser hentet fra selskabernes datafeeds og egne prissider hver dag."])}
 </section>"""
     faq = [
         {"sp": "Hvordan deler man internet fra mobil til computer?",
@@ -18507,7 +18524,7 @@ i <a href="/guides/god-internethastighed/">hvad er en god internethastighed</a>.
     byg_guide(sti, "Internetforstærker", "Internetforstærker: extender, mesh eller ny router?",
               "Internet forstærker: extender, mesh eller ny router?",
               "Dårligt wi-fi i nogle rum? Se om du skal vælge en internetforstærker, et mesh-system, "
-              "powerline eller en ny router — og test først, om problemet er wi-fi eller forbindelsen.",
+              "powerline eller en ny router.",
               brod, faq,
               [("/guides/langsomt-internet/", "Langsomt internet? Find årsagen"),
                ("/guides/god-internethastighed/", "Hvad er en god internethastighed?"),
@@ -18870,7 +18887,7 @@ og <a href="/guides/mobilabonnement-uden-kreditvurdering/">mobilabonnement uden
 kreditvurdering</a>.</p>
 
 {kilder(["studiz_eesy", "greentel_studie"],
-        [f"Priser fra selskabernes datafeeds, opdateret {OPDATERET}. Studierabatten er "
+        [f"Priser fra selskabernes datafeeds og egne prissider, opdateret {OPDATERET}. Studierabatten er "
          f"regnet af normalprisen."])}
 </section>"""
 
@@ -19081,7 +19098,7 @@ skifte størrelse eller selskab, når det passer — og beholde nummeret, så be
 ikke skal have et nyt.</p>
 
 {kilder(["trivselskommissionen", "uvm_mobilfri"],
-        [f"Priser fra selskabernes datafeeds, opdateret {OPDATERET}."])}
+        [f"Priser fra selskabernes datafeeds og egne prissider, opdateret {OPDATERET}."])}
 </section>"""
 
     faq = [
@@ -19194,10 +19211,10 @@ def udbyder_kundeservice(u):
             dato = f" {dansk_dato(date.fromisoformat(ks['kontrolleret']))}"
         kontrol = (f'<p class="ks-kilde">Kontrolleret{dato} på '
                    f'<a href="{e(ks["url"])}" rel="nofollow noopener" target="_blank">'
-                   f'{navn}s egen side</a>. Åbningstider kan ændre sig på helligdage — '
+                   f'{_gen(navn)} egen side</a>. Åbningstider kan ændre sig på helligdage — '
                    f'tjek selskabets side, før du ringer.</p>')
     boks = (f'<dl class="ks-boks">{liste}</dl>{kontrol}' if liste else
-            f'<p>Kontaktoplysninger står på {navn}s egen hjemmeside under kundeservice '
+            f'<p>Kontaktoplysninger står på {_gen(navn)} egen hjemmeside under kundeservice '
             f'eller kontakt.</p>')
     spaer = ""
     if ks.get("spaerring"):
@@ -19222,12 +19239,12 @@ def kundeservice_faq(u):
             sv += f" Mistet telefon: {ks['spaerring']}."
         return {"sp": f"Kan man ringe til {n}?", "sv": sv}
     if ks.get("tlf"):
-        sv = f"{n}s kundeservice har telefon {ks['tlf']}."
+        sv = f"{_gen(n)} kundeservice har telefon {ks['tlf']}."
         if ks.get("tider"):
             sv += f" Åbningstider: {ks['tider']}."
         if ks.get("spaerring"):
             sv += f" Mistet telefon: {ks['spaerring']}."
-        return {"sp": f"Hvad er {n}s telefonnummer til kundeservice?", "sv": sv}
+        return {"sp": f"Hvad er {_gen(n)} telefonnummer til kundeservice?", "sv": sv}
     return None
 
 
@@ -19315,7 +19332,7 @@ def udbyder_prisudvikling(u):
     d_med = meds[-1] - meds[0]
     d_min = mins[-1] - mins[0]
     if abs(d_med) < 0.5 and abs(d_min) < 0.5:
-        dom = (f"{navn}s priser har ikke ændret sig, siden jeg begyndte at måle "
+        dom = (f"{_gen(navn)} priser har ikke ændret sig, siden jeg begyndte at måle "
                f"{e(start_txt)}.")
         dom_kl = "pg-flad"
     elif d_med > 0:
@@ -19385,12 +19402,12 @@ def udbyder_prisudvikling(u):
     def _udv(navn_, fra_, til_):
         return (f"{navn_} har ligget fast på {kr(til_)} kr." if fra_ == til_
                 else f"{navn_} gik fra {kr(fra_)} til {kr(til_)} kr.")
-    sr = (f"Graf over {u['navn']}s priser fra {start_txt} til i dag. "
+    sr = (f"Graf over {_gen(u['navn'])} priser fra {start_txt} til i dag. "
           f"{_udv('Billigste abonnement', round(mins[0]), round(mins[-1]))} "
           f"{_udv('Den typiske pris', round(meds[0]), round(meds[-1]))} om måneden.")
 
     return f"""
-  <h2 id="prisudvikling">Sådan har {navn}s priser udviklet sig</h2>
+  <h2 id="prisudvikling">Sådan har {_gen(navn)} priser udviklet sig</h2>
   <p class="pg-dom {dom_kl}">{dom}</p>
   {kort}
   <figure class="pg">
@@ -19409,7 +19426,7 @@ def udbyder_prisudvikling(u):
     </div>
     <div class="pg-x" aria-hidden="true">{xetiketter}</div>
     <figcaption class="pg-forklaring">
-      <span><i class="pg-i-med"></i>Typisk pris (det midterste af {navn}s abonnementer)</span>
+      <span><i class="pg-i-med"></i>Typisk pris (det midterste af {_gen(navn)} abonnementer)</span>
       <span><i class="pg-i-min"></i>Billigste abonnement</span>
       <span class="pg-kilde">Normalpriser pr. måned, målt dagligt fra selskabets
       datafeed. Intropriser er ikke med.</span>
@@ -19604,10 +19621,13 @@ jeg selv har læst på et selskabs side, er mærket med kilde og dato på kortet
 jeg ikke får provision fra, er også mærket.</p></div>
 
 <h2 id="datagrundlag">Hvor priserne kommer fra</h2>
-<p>Priser og abonnementsdata kommer fra de datafeeds, selskaberne selv leverer gennem
-affiliate-netværket Adtraction. Det er de samme produktdata, selskaberne bruger i deres egen
-markedsføring. Feedet hentes automatisk to gange i døgnet, og siderne bygges igen hver
-gang. Datoen for seneste opdatering står på siderne.</p>
+<p>Priser og abonnementsdata kommer fra to steder. Det ene er de datafeeds, selskaberne selv
+leverer gennem affiliate-netværket Adtraction. Feedet hentes automatisk to gange i døgnet.
+Det andet er selskabernes egne prissider, som jeg aflæser, når et selskab ikke har et feed,
+eller når feedet er bagud. De aflæste priser kontrollerer en robot hver nat mod selskabets
+side. Stemmer pris og datamængde ikke længere, tages abonnementet af listen efter tre dage,
+medmindre jeg har læst det igen. På hvert kort står, om prisen er fra feedet eller aflæst,
+og hvornår.</p>
 <p>Lige nu følger jeg {antal} mobilabonnementer fra {selsk} selskaber{f" og {bb} bredbåndsprodukter" if bb else ""}.
 Priserne gemmes ved hver opdatering, og jeg har målt dagligt siden {e(start)}. Det er
 grundlaget for <a href="/prisarkiv/">prisarkivet</a>, <a href="/prisudvikling/">prisudviklingen</a>
@@ -20100,7 +20120,7 @@ def vurdering_regler(u, egne):
         return "alle" if k == n else "ingen" if k == 0 else f"{k} af {n}"
     fakta = (f"Binding: {'ingen' if uden_b == n else f'på {n - uden_b} af {n}'}. "
              f"Oprettelse: {'ingen' if uden_o == n else f'på {n - uden_o} af {n}'}. "
-             + (f"eSIM på {andel(esim)}, " if esim else "eSIM: ikke oplyst. ")
+             + (f"eSIM på {andel(esim)}. " if esim else "eSIM: ikke oplyst. ")
              + f"5G på {andel(femg)}."
              + (f" EU-data: {kr(min(eu))}–{kr(max(eu))} GB." if eu and min(eu) != max(eu)
                 else f" EU-data: {kr(eu[0])} GB." if eu else ""))
@@ -20109,7 +20129,8 @@ def vurdering_regler(u, egne):
     elif uden_b == n:
         dom, forkl = "Gode", "Ingen binding, men oprettelse på nogle abonnementer."
     else:
-        dom, forkl = "Svagere", "Binding på nogle abonnementer. Tjek den samlede mindstepris."
+        dom, forkl = "Svagere", (("Binding på alle abonnementer." if uden_b == 0 else "Binding på nogle abonnementer.")
+                                 + " Tjek den samlede mindstepris.")
     rk.append(("Vilkår", fakta, dom, forkl))
 
     # --- Netværk
@@ -20151,6 +20172,8 @@ def vurdering_regler(u, egne):
         dom, forkl = "Middel", ("Normalprisen er let at finde, men "
                                 + ("springet efter introperioden er stort."
                                    if spring >= 2.5 else "priserne er steget i måleperioden."))
+    elif spring >= 1.5:
+        dom, forkl = "Middel", "Normalprisen er mindst halvanden gang introprisen. Regn på hele året."
     else:
         dom, forkl = "God", "Intropriserne ligger tæt på normalprisen."
     rk.append(("Gennemsigtighed", fakta, dom, forkl))
@@ -20234,7 +20257,7 @@ def vores_vurdering(u, egne):
   <h2 id="vurdering">Min vurdering af {e(u['navn'])}</h2>
   <p class="vurd-meta">Vurderet {e(OPDATERET)} af
   <a href="/om/emil-rostgaard/">{e(FORFATTER['navn'])}</a>. Bygger på priser fra
-  {e(u['navn'])}s {"egen hjemmeside" if u.get("uden_provision") else "datafeed"}, abonnementsvilkår og kontrollerede kundeservice-oplysninger.
+  {e(_gen(u['navn']))} {"egen hjemmeside" if u.get("uden_provision") else "datafeed"}, abonnementsvilkår og kontrollerede kundeservice-oplysninger.
   Det er ikke en test. Reglerne bag vurderingen står i <a href="/metode/#vurdering">min
   metode</a> og er de samme for alle selskaber.</p>
   <div class="tabelramme"><table class="datatabel vurd-tabel">
@@ -20532,8 +20555,7 @@ måneden.</p></div>
 
 <h2 id="citer">Sådan citerer du tallene</h2>
 <p>Tallene må frit bruges med kildeangivelse: <em>Kilde: Telemobil.dk, {e(OPDATERET)}</em>,
-med link til denne side. Priserne hentes automatisk fra selskabernes datafeeds to gange i
-døgnet. Se <a href="/metode/">min metode</a>, hent rådata under
+med link til denne side. Priserne kommer fra selskabernes datafeeds og egne prissider. Se <a href="/metode/">min metode</a>, hent rådata under
 <a href="/aabne-data/">åbne data</a>, og se hver enkelt ændring i
 <a href="/prisarkiv/">prisarkivet</a>.</p>
 </section>"""
@@ -21262,7 +21284,7 @@ den nye udbyder og oplys dit nummer — så håndterer de opsigelsen automatisk.
                     'fast datamængde. Vil du også have fri data, står de på siden om '
                     '<a href="/mobilabonnement-med-fri-data/">mobilabonnement med fri data</a>.</p></section>'),
         titel=med_maaned(f"Mobilabonnement med fri tale: {len(fritale)} sammenlignet"),
-        besk=(f"Sammenlign {len(fritale)} mobilabonnementer med fri tale. Se det billigste i hver datastørrelse "
+        besk=(f"Sammenlign {len(fritale)} mobilabonnementer med fri tale og fast datamængde. Se det billigste i hver datastørrelse "
               "og på hvert mobilnet, og hvad fri tale ikke dækker."),
         intro=(f"Alle {len(fritale)} abonnementer her har ubegrænsede opkald til danske numre og en fast datamængde. "
                f"Normalprisen starter ved {D['pris_fritale']} kr. om måneden — introtilbud kan være lavere."),
@@ -21441,7 +21463,8 @@ den nye udbyder og oplys dit nummer — så håndterer de opsigelsen automatisk.
     # Ét abonnement pr. selskab: forældre vælger ofte samme selskab, som de selv har.
     boernudvalg = []
     for _u in UDBYDERE:
-        _k = [a for a in ABON if a["udbyder"] == _u["slug"] and a["pris"] > 0 and 1 <= a["data_gb"] <= 15]
+        _k = [a for a in ABON if a["udbyder"] == _u["slug"] and a["pris"] > 0 and 1 <= a["data_gb"] <= 15
+              and not a["binding"]]
         if _k:
             boernudvalg.append(min(_k, key=lambda a: (a["pris"], -a["data_gb"])))
     boernudvalg.sort(key=lambda a: a["pris"])
@@ -21780,8 +21803,8 @@ hjemmet</a>.</p>
       {udbyder_rangliste()}
       {vejviser(hk_sti)}
       {kilder(["forbrugerombudsmanden", "reklameidentifikation", "teleankenaevnet"],
-              ["Alle tal er beregnet på mine egne prisdata, som opdateres to gange dagligt "
-               "fra udbydernes datafeeds.",
+              ["Alle tal er beregnet på mine egne prisdata fra selskabernes datafeeds og "
+               "egne prissider.",
                "Gennemsnittet er aritmetisk og ikke vægtet efter salgstal — jeg kender ikke "
                "udbydernes salgsfordeling og foregiver ikke andet.",
                "Jeg bruger 12-måneders-prisen, ikke introprisen. Se metoden for formlen."])}
@@ -22013,7 +22036,7 @@ hjemmet</a>.</p>
         faq=[
             {"sp": "Hvor mange mobilabonnementer koster under 100 kr.?",
              "sv": f"Jeg følger {_antal_ab(len(u100))} under 100 kr. om måneden. De starter ved "
-                   f"{D['min_pris']} kr. for et taleabonnement og {D['min_pris_data']} kr. for det "
+                   f"{D['min_pris']} kr. i normalpris og {D['min_pris_data']} kr. med introtilbud for det "
                    "billigste med mobildata."},
             {"sp": "Hvad får man for under 100 kr.?",
              "sv": "Typisk fri tale, fri sms, 5G og mellem 5 og 60 GB data uden binding. Det dækker "
@@ -22239,8 +22262,7 @@ hjemmet</a>.</p>
 
     # Til ældre: kun selskaber, man kan ringe til. Det er sidens løfte.
     # Fri tale, lidt data og et selskab, man kan ringe til.
-    aeldreudvalg = sorted([a for a in ABON if a["data_gb"] <= 30 and a.get("tale") == "fri" and a["pris"] > 0
-                           and (UMAP[a["udbyder"]].get("kundeservice") or {}).get("tlf")],
+    aeldreudvalg = sorted([a for a in ABON if a["pris"] > 0 and _til_aeldre(a)],
                           key=lambda a: gns12(a) or 9e9)[:8]
     byg_kategori(
         sti="/mobilabonnement-til-aeldre/", etiket="Til ældre",
@@ -22691,7 +22713,7 @@ have data i udlandet, og det kræver ingen udskiftning af kort.</p>
           ["Formlen er min egen. Jeg har ikke set andre danske sammenligningssider "
            "beregne og sortere efter den, men de fleste viser normalprisen ved siden af "
            "introprisen.",
-           "Priser hentes automatisk fra udbydernes egne datafeeds to gange i døgnet."])}
+           "Priser kommer fra selskabernes datafeeds og egne prissider og opdateres hver dag."])}
 </section>"""
     byg_statisk("/12-maaneders-prisen/",
                 "12-måneders-prisen — sådan beregner jeg den reelle pris",
@@ -22864,8 +22886,8 @@ have data i udlandet, og det kræver ingen udskiftning af kort.</p>
 
   <h2>Sådan arbejder jeg</h2>
   <ul class="pilliste">
-    <li><strong>Priserne hentes automatisk</strong> fra selskabernes datafeeds to gange i
-    døgnet og gemmes, så jeg kan vise prisudviklingen. Se <a href="/prisarkiv/">prisarkivet</a>.</li>
+    <li><strong>Priserne kommer fra selskaberne selv</strong>, enten fra deres datafeeds eller
+    aflæst på deres egne prissider. Feedpriserne gemmes, så jeg kan vise prisudviklingen. Se <a href="/prisarkiv/">prisarkivet</a>.</li>
     <li><strong>Alle beregninger følger samme metode</strong>, som er beskrevet på
     <a href="/metode/">metodesiden</a>. Intropris og oprettelse regnes altid med over 12 måneder.</li>
     <li><strong>Vurderingerne skriver jeg selv</strong> efter at have læst selskabernes
@@ -22971,7 +22993,7 @@ have data i udlandet, og det kræver ingen udskiftning af kort.</p>
   <tbody>
   <tr><td><strong>Nødvendige</strong></td><td>Får siden til at fungere. Kan ikke fravælges.</td><td>Sessionen</td></tr>
   <tr><td><strong>Statistik</strong></td><td>Måler hvilke sider der bruges, så vi kan forbedre dem. Anonymiseret.</td><td>Op til 24 mdr.</td></tr>
-  <tr><td><strong>Affiliatesporing</strong></td><td>Registrerer at du kom fra os, så vi kan modtage provision ved bestilling.</td><td>Sættes af udbyderen</td></tr>
+  <tr><td><strong>Affiliatesporing</strong></td><td>Registrerer, at du kom fra Telemobil, så jeg kan modtage provision ved bestilling.</td><td>Sættes af udbyderen</td></tr>
   </tbody>
   </table>
   <h2>Sådan afviser eller sletter du cookies</h2>

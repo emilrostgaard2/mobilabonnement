@@ -144,8 +144,8 @@ def _kildetekst(a, u):
         return f"Pris aflæst på {e(m['kilde'])} {e(_kort_dato(m['aflaest']))}"
     if m:
         return (f"Pris aflæst på {e(m['kilde'])} {e(_kort_dato(m['aflaest']))}, "
-                f"fordi {e(u['navn'])}s datafeed viste en ældre pris")
-    return f"Pris fra {e(u['navn'])}s datafeed, hentet {e(OPDATERET_GLOBAL)}"
+                f"fordi {e(_gen(u['navn']))} datafeed viste en ældre pris")
+    return f"Pris fra {e(_gen(u['navn']))} datafeed, hentet {e(OPDATERET_GLOBAL)}"
 
 
 def hist_linje(aid, pris_nu):
@@ -733,6 +733,27 @@ OPDATERET_ISO_GLOBAL = ""  # sættes af build.py
 HAR_TESTS = False  # sættes af build.py, når data/tests.json har rigtige tests
 
 
+def _gen(navn):
+    if navn[-1:].isdigit():
+        return navn + "'s"
+    return navn + ("'" if navn[-1:].lower() in "sxz" else "s")
+
+
+def _afsloering(abonnementer):
+    """Oplysningen over en liste skal passe til netop de links, listen har."""
+    uden = [a for a in abonnementer if a.get("uden_provision")]
+    link = '<a href="/saadan-tjener-vi-penge/">Sådan tjener Telemobil penge</a>'
+    if abonnementer and len(uden) == len(abonnementer):
+        return ('<p class="liste-afsloering"><strong>Ingen reklamelinks her:</strong> Jeg får ikke provision '
+                f'for abonnementerne i denne liste. Knapperne går direkte til selskabets egen side. {link}</p>')
+    if uden:
+        return ('<p class="liste-afsloering"><strong>Annonce:</strong> De fleste knapper er reklamelinks. Jeg får provision, '
+                'når du bestiller via dem. Selskaber, jeg ikke får provision fra, er mærket på kortet. Det koster '
+                f'ikke ekstra og påvirker aldrig rækkefølgen. {link}</p>')
+    return ('<p class="liste-afsloering"><strong>Annonce:</strong> Knapperne er reklamelinks. Jeg får provision, '
+            f'når du bestiller via dem. Det koster ikke ekstra og påvirker aldrig rækkefølgen. {link}</p>')
+
+
 def gennemgangslinje(opdateret, fakta="Priser fra selskabernes produktfeeds via Adtraction og fra selskabernes egne sider"):
     """Forfatternavnet linker til profilsiden. Et navn uden link kan ikke
     efterprøves — og så er det ikke et tillidssignal, bare en påstand."""
@@ -789,12 +810,12 @@ def beregn_maerker(abonnementer):
     frie = [a for a in betalte if a["data_gb"] >= 9999]
 
     if betalte:
-        saet(min(betalte, key=lambda a: a["pris"]), "Billigst i alt", "puls")
+        saet(min(betalte, key=lambda a: a["pris"]), "Laveste normalpris", "puls")
     if endelig:
         saet(min(endelig, key=lambda a: a["pris"] / a["data_gb"]), "Bedste pris pr. GB", "puls")
         saet(max(endelig, key=lambda a: a["data_gb"]), "Mest data", "signal")
     if frie:
-        saet(min(frie, key=lambda a: a["pris"]), "Billigste fri data", "signal")
+        saet(min([a for a in frie if not a.get("loft_mbit")] or frie, key=lambda a: a["pris"]), "Billigste fri data", "signal")
     if med_data:
         saet(max(med_data, key=lambda a: a.get("eu_gb", 0)), "Flest EU-data", "berry")
         saet(min(med_data, key=lambda a: gns12(a) or 9e9), "Lavest over 12 mdr.", "puls")
@@ -896,7 +917,8 @@ def prisrække(a, u, billigst_pr_gb=False, gnsnit_aar=None, dyn=None,
     if a.get("badge"):
         flagtekst, flagklasse = e(a["badge"]), "sol"
     elif intro:
-        flagtekst = f'{kr(a["intro_pris"])} kr./md. de første {a["intro_mdr"]} mdr.'
+        _hvor = "den første måned" if a["intro_mdr"] == 1 else "de første %s mdr." % a["intro_mdr"]
+        flagtekst = f'{kr(a["intro_pris"])} kr./md. {_hvor}'
         flagklasse = "nat"
     elif dyn_liste:
         flagtekst, flagklasse = e(dyn_liste[0][0]), dyn_liste[0][1]
@@ -1192,10 +1214,7 @@ def pristabel(abonnementer, udbydere_map, *, titel, undertitel, filtre=True,
   </div>
   {filterhtml}
   <div class="listeramme afslør">
-    <p class="liste-afsloering"><strong>Annonce:</strong> De fleste knapper er reklamelinks. Jeg får provision,
-    når du bestiller via dem. Selskaber, jeg ikke får provision fra, er mærket på kortet. Det koster
-    ikke ekstra og påvirker aldrig rækkefølgen.
-    <a href="/saadan-tjener-vi-penge/">Sådan tjener Telemobil penge</a></p>
+    {_afsloering(abonnementer)}
     <div class="planliste">{kort}</div>
     <p class="pk-tom" data-tom hidden>Ingen abonnementer matcher filtrene.
       <button type="button" class="knap knap-linje knap-lille" data-nulstil>Nulstil filtre</button></p>

@@ -538,7 +538,7 @@ discountabonnement næsten altid billigere.
 </table>
 
 <p>Læg mærke til de to nederste rækker. 5G og fravær af binding sælges nogle gange som
-erhvervsfordele, men er standard på privatmarkedet. Det er ikke noget, du skal betale
+erhvervsfordele, men findes også på de fleste privatabonnementer. Det er ikke noget, du skal betale
 ekstra for.</p>
 
 <h2>Hvornår giver erhverv mening?</h2>

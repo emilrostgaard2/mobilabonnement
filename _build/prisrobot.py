@@ -20,6 +20,10 @@ LOG = os.path.join(ROD, "data", "prisrobot_log.json")
 UA = ("Mozilla/5.0 (compatible; TelemobilPrisrobot/1.0; "
       "+https://telemobil.dk/metode/)")
 FORLAENG_DAGE = 14
+# Selvrettelse er slået fra: en uafhængig gennemgang viste, at robotten kunne
+# skrive en ny intropris ind som fast normalpris. Indtil hvert selskab har sin
+# egen præcise læser, melder robotten kun afvigelser, og et menneske retter.
+SELVRET = False
 VINDUE = 320          # tegn mellem datamængde og pris på selskabets side
 
 # Sider pr. selskab, hvor alle selskabets abonnementer står med pris.
@@ -34,6 +38,7 @@ SIDER = {
     "3": ["https://www.3.dk/shop/abonnementer/fri-tale-20-gb/"],
     "oister": ["https://www.oister.dk/mobilabonnement/"],
     "altibox": ["https://www.altibox.dk/mobilabonnementer"],
+    "norlys": ["https://shop.norlys.dk/mobil/abonnementer/fri-data/bestil-abonnement/"],
     "nettalk": ["https://www.nettalk.dk/"],
     "telmore": ["https://www.telmore.dk/mobilabonnement"],
     "yousee": ["https://yousee.dk/shop/mobilabonnement"],
@@ -59,35 +64,67 @@ def pris_moenster(pris):
     return rf"(?<![\d.,]){int(pris)}\s*(?:,-|kr\b|KR\b|/md\b)"
 
 
-def staar_sammen(tekst, gb, pris):
-    """Står datamængden og prisen inden for samme kort på siden?"""
-    dm, pm = data_moenster(gb), pris_moenster(pris)
+EU_FOER = re.compile(r"(EU|heraf|udland\w*|roaming|ekstra|\+)[ :]{0,2}$", re.I)
+EU_EFTER = re.compile(r"^\W{0,3}(i\s+)?(EU\b|i\s+udland|uden\s+for|ekstra|delt|roaming|heraf|i\s+\d+\s+lande)", re.I)
+
+
+def data_steder(tekst, gb):
+    """Steder, hvor datamængden står som abonnementets egen datamængde.
+    "20 GB i EU", "heraf 20 GB" og "20 GB ekstra data" tæller ikke."""
+    dm = data_moenster(gb)
     if dm is None:
-        return False
+        return
     for d in re.finditer(dm, tekst, re.I):
-        omegn = tekst[max(0, d.start() - VINDUE): d.end() + VINDUE]
-        if re.search(pm, omegn):
+        if EU_FOER.search(tekst[max(0, d.start() - 14): d.start()]):
+            continue
+        if EU_EFTER.search(tekst[d.end(): d.end() + 22]):
+            continue
+        yield d
+
+
+def staar_sammen(tekst, gb, pris, intro=None, intro_mdr=None):
+    """Står prisen som en af de første priser lige efter datamængden?
+
+    En pris et andet sted i nærheden (nabokortet, en tilkøbspakke, en telefon)
+    tæller ikke. Har abonnementet introtilbud, skal intropris, normalpris og
+    antallet af måneder alle stå i samme kort."""
+    for d in data_steder(tekst, gb):
+        med_sted = priser_med_sted(tekst, d.end())[: 2 if intro else 1]
+        foerste = [p for p, _ in med_sted]
+        if pris not in foerste:
+            continue
+        if not intro:
             return True
+        if intro not in foerste:
+            continue
+        kort = tekst[max(0, d.start() - 60): med_sted[-1][1] + 40]
+        if intro_mdr and not re.search(rf"(?<!\d){int(intro_mdr)}\s*(mdr|md\b|måned)", kort, re.I):
+            continue
+        return True
     return False
 
 
 ALLE_PRISER = re.compile(r"(?<![\d.,])(\d{2,3})\s*(?:,-|kr\b|KR\b|/md\b)")
-IKKE_PRIS = re.compile(r"(mindstepris|min\.?\s?pris|oprettelse|spar|gebyr|rabat|fragt).{0,30}$", re.I)
+IKKE_PRIS = re.compile(r"(mindstepris|min\.?\s?pris|(?<!gratis )oprettelse|spar|gebyr|rabat|fragt|alene)\W{0,4}(i\s+\d+\s+mdr\.?\W{0,3})?$", re.I)
 
 
-def priser_efter(tekst, slut):
-    """Priserne i kortet efter en datamængde, i den rækkefølge de står."""
+def priser_med_sted(tekst, slut):
+    """(pris, slutposition) for priserne i kortet efter en datamængde, i rækkefølge."""
     ud = []
     for m in ALLE_PRISER.finditer(tekst, slut, slut + VINDUE):
         if not IKKE_PRIS.search(tekst[max(0, m.start() - 40): m.start()]):
-            ud.append(int(m.group(1)))
+            ud.append((int(m.group(1)), m.end()))
     return ud
+
+
+def priser_efter(tekst, slut):
+    return [p for p, _ in priser_med_sted(tekst, slut)]
 
 
 def plads(tekst, gb, pris):
     """På hvilke pladser (1., 2. ... pris efter datamængden) står prisen?"""
     pladser = set()
-    for d in re.finditer(data_moenster(gb), tekst, re.I):
+    for d in data_steder(tekst, gb):
         p = priser_efter(tekst, d.end())
         if pris in p:
             pladser.add(p.index(pris))
@@ -98,7 +135,7 @@ def ny_pris(tekst, gb, gammel, plads_nr):
     """Prisen på den plads, hvor selskabets andre kort har deres pris.
     Kun ét entydigt bud godtages, og det må højst afvige 40 % fra den gamle."""
     bud = set()
-    for d in re.finditer(data_moenster(gb), tekst, re.I):
+    for d in data_steder(tekst, gb):
         p = priser_efter(tekst, d.end())
         if len(p) > plads_nr:
             bud.add(p[plads_nr])
@@ -118,6 +155,11 @@ def regel_tal(r):
     return gb, pris, intro
 
 
+def regel_intro_mdr(r):
+    s, ny = r.get("saet", {}), r.get("ny") or {}
+    return s.get("intro_mdr", ny.get("intro_mdr"))
+
+
 def kontroller(regler, tekster):
     """Returnerer (bekræftede indeks, afvigelser). Rører ikke reglerne."""
     ok, afvig = [], []
@@ -128,6 +170,9 @@ def kontroller(regler, tekster):
         gb, pris, intro = regel_tal(r)
         if gb is None or pris is None:
             continue
+        # Regler, der kun retter vilkår (5G, EU-data), kan robotten ikke efterprøve.
+        if not r.get("ny") and not ({"pris", "intro_pris"} & set(r.get("saet", {}))):
+            continue
         t = tekster[u]
         if isinstance(t, dict):
             # Flexiis "Bestem selv" har fire prislister: Danmark/EU og 4G/5G.
@@ -136,9 +181,7 @@ def kontroller(regler, tekster):
                 t = t.get(("eu" if m.get("eu_gb") else "dk") + ("5" if m.get("femg") else "4"), "")
             else:
                 t = t["faste"]
-        fundet = staar_sammen(t, gb, pris)
-        if fundet and intro:
-            fundet = staar_sammen(t, gb, intro)
+        fundet = staar_sammen(t, gb, pris, intro, regel_intro_mdr(r) if intro else None)
         navn = (r.get("ny") or {}).get("navn") or f"{u} {gb} GB {pris} kr."
         if fundet:
             ok.append(i)
@@ -330,7 +373,7 @@ def main():
             aendret += 1
 
     rettet = []
-    for a in list(afvig):
+    for a in (list(afvig) if SELVRET else []):
         r = regler[a["regel"]]
         u, gb, t = a["udbyder"], a["data_gb"], a.pop("tekst")
         if a["intro_pris"] or r.get("robot_ret") is False:
@@ -373,7 +416,8 @@ def main():
         a.pop("tekst", None)
         r = regler[a.pop("regel")]
         n_ok, n_alle = pr_udbyder[a["udbyder"]]
-        if n_ok * 2 >= n_alle and r.get("udloeber", "") > kort_frist:
+        prisregel = bool(r.get("ny")) or "pris" in r.get("saet", {}) or "intro_pris" in r.get("saet", {})
+        if prisregel and n_ok >= 2 and n_ok * 2 >= n_alle and r.get("udloeber", "") > kort_frist:
             r["udloeber"] = kort_frist
             a["forkortet_til"] = kort_frist
             aendret += 1
@@ -388,8 +432,9 @@ def main():
     with open(LOG, "w", encoding="utf-8") as f:
         json.dump(log, f, ensure_ascii=False, indent=1)
     if aendret:
-        with open(REGLER, "w", encoding="utf-8") as f:
+        with open(REGLER + ".ny", "w", encoding="utf-8") as f:
             json.dump(d, f, ensure_ascii=False, indent=1)
+        os.replace(REGLER + ".ny", REGLER)
     print(json.dumps({k: log[k] for k in ("bekraeftet", "forlaenget")}, ensure_ascii=False))
     print(f"{len(afvig)} afvigelser, {len(fejl)} sider kunne ikke læses")
 

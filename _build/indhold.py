@@ -99,8 +99,7 @@ dig, fordi du har brug for et bestemt net, mere EU-data eller streaming, så se
 er fremkommet. Derfor lægger jeg metoden åbent frem.</p>
 
 <ul>
-<li><strong>Datagrundlag.</strong> Priserne hentes automatisk fra udbydernes egne datafeeds
-to gange i døgnet. Vilkår som fair use og kundeservice kontrollerer jeg selv på selskabernes
+<li><strong>Datagrundlag.</strong> Priserne kommer fra selskabernes datafeeds og egne prissider. Vilkår som fair use og kundeservice kontrollerer jeg selv på selskabernes
 sider. Jeg regner på hele året, så både intropris og normalpris tæller med.</li>
 <li><strong>Sortering.</strong> Prislisten sorteres efter prisen i snit over de første
 12 måneder, hvor intropris, normalpris og oprettelse er regnet med. Provision påvirker ikke
@@ -406,8 +405,8 @@ det første år. Se <a href="/bredbaand/">billigste bredbånd</a> og
 <h2>Sådan arbejder jeg</h2>
 
 <ul>
-<li><strong>Jeg henter priser fra kilden.</strong> Alle priser hentes automatisk fra udbydernes
-egne datafeeds to gange i døgnet, og hver prisændring gemmes med dato i prisarkivet.</li>
+<li><strong>Jeg henter priser fra kilden.</strong> Priserne kommer fra selskabernes datafeeds
+og egne prissider, og prisændringer i feedet gemmes med dato i prisarkivet.</li>
 <li><strong>Jeg sorterer efter pris — altid.</strong> Provision påvirker ikke rækkefølgen.
 Ingen udbyder kan købe sig til en placering eller en anbefaling.</li>
 <li><strong>Jeg skriver også ulemperne.</strong> Hver udbyderomtale indeholder en liste over,
@@ -460,7 +459,7 @@ TJENER_PENGE = """
 <div class="udtag">
 <p><strong>Kort svar:</strong> Telemobil er gratis for dig at bruge. Jeg tjener penge på
 provision, når du bestiller et abonnement via et af mine links. Det koster dig ikke mere.
-Provisionen afgør, hvilke selskaber der har priser i tabellerne, men ikke rækkefølgen eller
+Jeg får ikke provision fra alle selskaber i tabellerne, og provisionen afgør hverken rækkefølgen eller
 hvad jeg skriver om dem.</p>
 </div>
 
@@ -514,7 +513,7 @@ METODE = """
 
 <h2>Datagrundlag</h2>
 
-<p>Mine priser hentes automatisk fra udbydernes egne datafeeds to gange i døgnet, og
+<p>Mine priser kommer fra selskabernes datafeeds og egne prissider og opdateres hver dag, og
 opdateringsdatoen fremgår øverst på hver side. Vilkår, der ikke står i feedet — fx fair use
 og kundeservice — kontrollerer jeg selv på selskabernes sider og skriver datoen ved.</p>
 

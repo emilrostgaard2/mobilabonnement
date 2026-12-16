@@ -224,8 +224,7 @@ UNIK = {
         "h2_sammenlign": "Greentel mod de øvrige danske discountselskaber",
         "h2_skift": "Sådan skifter du til Greentel",
         "net_note": ("Greentel er en MVNO — et selskab uden eget mobilnet, der lejer kapacitet "
-                     "hos en af de tre danske netværksejere. Jeg angiver ikke et net her uden "
-                     "at have verificeret det, fordi MVNO-aftaler bliver genforhandlet. Tjek "
+                     "hos en af de tre danske netværksejere. Nettet på kortene er det, selskabet selv oplyser. Tjek "
                      "den aktuelle angivelse hos Greentel, hvis dækning er det vigtigste for dig."),
         "skift_note": ("Hos en lille udbyder som Greentel er kundeservice digital og "
                        "begrænset. Sørg for at have adgang til din mail og dit MitID, når du "
@@ -265,8 +264,7 @@ UNIK = {
         "h2_sammenlign": "Duka mod de øvrige enkle abonnementer",
         "h2_skift": "Sådan skifter du til Duka",
         "net_note": ("Duka er en MVNO uden eget mobilnet og lejer kapacitet hos en af de tre "
-                     "danske netværksejere. Jeg angiver ikke et net uden at have verificeret "
-                     "det. Tjek den aktuelle netværksangivelse hos Duka, hvis dækning vejer "
+                     "danske netværksejere. Nettet på kortene er det, selskabet selv oplyser. Tjek den aktuelle netværksangivelse hos Duka, hvis dækning vejer "
                      "tungt i dit valg."),
         "skift_note": ("Duka markedsfører abonnementer uden binding og uden oprettelsesgebyr. "
                        "Tjek dog altid de aktuelle vilkår på det konkrete produkt ved "
@@ -343,8 +341,7 @@ UNIK = {
         "h2_sammenlign": "eesy mod de øvrige digitale udbydere",
         "h2_skift": "Sådan opretter du dig hos eesy",
         "net_note": ("eesy er en MVNO uden eget mobilnet og lejer kapacitet hos en af de tre "
-                     "danske netværksejere. Jeg angiver ikke et net uden at have verificeret "
-                     "det. Tjek eesys egen side for den aktuelle angivelse."),
+                     "danske netværksejere. Nettet på kortene er det, selskabet selv oplyser. Tjek eesys egen side for den aktuelle angivelse."),
         "skift_note": ("Hos en rent digital udbyder foregår alt i app og selvbetjening. Vælg "
                        "eSIM, hvis din telefon understøtter det — så kan du være oppe at køre "
                        "få minutter efter bestilling i stedet for at vente på posten."),
@@ -382,8 +379,7 @@ UNIK = {
         "h2_sammenlign": "Flexii mod færdige pakker fra andre udbydere",
         "h2_skift": "Sådan sætter du dit Flexii-abonnement sammen",
         "net_note": ("Flexii er en MVNO uden eget mobilnet og lejer kapacitet hos en af de tre "
-                     "danske netværksejere. Jeg angiver ikke et net uden at have verificeret "
-                     "det. Tjek Flexiis egen side for den aktuelle angivelse."),
+                     "danske netværksejere. Nettet på kortene er det, selskabet selv oplyser. Tjek Flexiis egen side for den aktuelle angivelse."),
         "skift_note": ("Fordi du selv sammensætter abonnementet, er det værd at bruge fem "
                        "minutter på at finde dit faktiske forbrug først. Ellers ender du "
                        "typisk med at vælge rigeligt af alt — og så er en færdig pakke "
@@ -403,13 +399,12 @@ UNIK = {
              "tre måneder i telefonens indstillinger, lægge tyve procent til, og vælge "
              "derefter. Se <a href=\"/guides/hvor-meget-data/\">min guide</a> til hvordan du "
              "finder tallet.</p>"),
-            ("Derfor er Flexii svær at sammenligne i en pristabel",
-             "<p>Det er værd at være åben om en begrænsning ved mine egne tabeller: Flexii "
-             "har ikke én pris. Fordi du selv sammensætter abonnementet, findes der ikke et "
-             "fast produkt, jeg kan stille op ved siden af en færdig pakke fra en anden udbyder.</p>"
-             "<p>De priser, jeg viser for Flexii, tager derfor udgangspunkt i en typisk "
-             "sammensætning med fri tale og den angivne datamængde. Din egen konfiguration kan "
-             "blive både billigere og dyrere, afhængigt af hvad du vælger til og fra.</p>"
+            ("Sådan har jeg fået Flexii ind i en pristabel",
+             "<p>Flexii sælger både faste pakker og en vælger, hvor du selv bestemmer datamængde, "
+             "4G eller 5G og om abonnementet skal gælde i EU. Jeg har aflæst hvert trin i vælgeren på "
+             "flexii.dk og lagt dem ind som selvstændige abonnementer, alle med fri tale.</p>"
+             "<p>Det er derfor, Flexii fylder så meget på listen. Navnet på hvert kort fortæller, "
+             "om det er 4G eller 5G, og om det kun gælder i Danmark.</p>"
              "<p>Brug tallene som et udgangspunkt for at vurdere, om Flexii ligger i det "
              "rigtige prisleje for dig — og lav derefter den præcise beregning på Flexiis "
              "egen side med netop din sammensætning. Det er den eneste måde at få et retvisende "

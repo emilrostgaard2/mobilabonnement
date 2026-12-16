@@ -153,7 +153,7 @@ abonnement med mobildata koster {kr(D['min_pris_data'])} kr. for
 den dækker i dag et fuldt abonnement med fri tale, fri sms, 5G og datamængder, der rækker
 til langt over gennemsnitsdanskerens forbrug.</p>
 
-<p>Det skyldes, at konkurrencen i Danmark er hårdest netop i dette prisleje. Tyve selskaber
+<p>Det skyldes, at konkurrencen i Danmark er hårdest netop i dette prisleje. Mange selskaber
 slås om de samme kunder mellem 50 og 99 kr., og det presser både prisen og datamængden. Går
 du over 100 kr., betaler du typisk for noget andet end data: bedre netværk, streaming eller
 kundeservice.</p>
