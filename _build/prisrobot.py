@@ -283,10 +283,16 @@ def norlys_vaelger(ctx):
             pass
         for mbit in (10, 100, 1000):
             page.get_by_text(f"Op til {mbit} Mbit", exact=True).first.click(timeout=8000, force=True)
-            page.wait_for_timeout(1500)
-            t = flad(page.evaluate("document.body.innerText"))
-            i = t.find("Din løsning")
-            stykke = t[i: i + 260] if i >= 0 else ""
+            stykke = ""
+            for _ in range(10):                    # prisen hentes efter klikket
+                page.wait_for_timeout(1500)
+                t = flad(page.evaluate("document.body.innerText"))
+                i = t.find("Din løsning")
+                stykke = t[i: i + 260] if i >= 0 else ""
+                if stykke and "Indlæser" not in stykke:
+                    break
+            if "Indlæser" in stykke:
+                raise RuntimeError("prisen blev ikke færdigindlæst")
             # Oversigten skal selv sige, hvilken hastighed den gælder.
             if f"Op til {mbit} Mbit" not in stykke:
                 raise RuntimeError(f"oversigten viste ikke {mbit} Mbit: {stykke[:160]}")
