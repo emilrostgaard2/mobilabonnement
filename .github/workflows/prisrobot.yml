@@ -41,9 +41,11 @@ jobs:
           python3 - <<'PY'
           import json, sys
           d = json.load(open("data/prisrobot_log.json"))
+          for a in d.get("rettet_af_robotten", []):
+              print("RETTET:", a["udbyder"], a["abonnement"], a["gammel_pris"], "->", a["ny_pris"])
           for a in d["afvigelser"]:
               print("AFVIGELSE:", a["udbyder"], a["abonnement"])
           for f in d["kunne_ikke_laeses"]:
               print("KUNNE IKKE LÆSES:", f["udbyder"], f["url"], f["besked"][:120])
-          sys.exit(1 if d["afvigelser"] or d["kunne_ikke_laeses"] else 0)
+          sys.exit(1 if d["afvigelser"] or d["kunne_ikke_laeses"] or d.get("rettet_af_robotten") else 0)
           PY
