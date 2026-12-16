@@ -673,7 +673,7 @@ def _manuelle_priser(liste):
         egne = [a for a in liste if a["udbyder"] == r["udbyder"] and not a.get("streaming")]
         ramt = [a for a in egne if all(a.get(k) == v for k, v in m.items())]
         maerke = {"kilde": r["kilde"], "url": r.get("url"), "aflaest": r["aflaest"],
-                  "vilkaar": "intro_pris" not in saet}
+                  "vilkaar": "intro_pris" not in saet and not r.get("ny")}
         if ramt:
             for a in ramt:
                 if ("intro_pris" in saet and a.get("intro_pris") == saet.get("intro_pris")
