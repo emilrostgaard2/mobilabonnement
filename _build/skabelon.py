@@ -995,7 +995,7 @@ def prisrække(a, u, billigst_pr_gb=False, gnsnit_aar=None, dyn=None,
         ekstra.append("streaming")
 
     tag = ("Taletid" if a["data_gb"] == 0
-           else "5G-internet" if a.get("femg") else "4G-internet")
+           else "5G" if a.get("femg") else "4G")
     panel_id = f'd-{e(a["id"])}'
     klasse = " fremhaev" if billigst_pr_gb else ""
     logo_w = round(u.get("logo_w", 240) * 40 / u.get("logo_h", 96))
