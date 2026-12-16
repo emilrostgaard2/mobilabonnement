@@ -103,8 +103,11 @@ def kontroller(regler, tekster):
         if fundet:
             ok.append(i)
         else:
+            d = re.search(data_moenster(gb), t, re.I)
             afvig.append({"udbyder": u, "abonnement": navn, "data_gb": gb,
                           "pris": pris, "intro_pris": intro,
+                          "udsnit": (t[max(0, d.start() - 150): d.end() + 250] if d
+                                     else "Datamængden står slet ikke på siden"),
                           "besked": "Datamængde og pris står ikke længere sammen på selskabets side"})
     return ok, afvig
 
@@ -121,6 +124,12 @@ def flexii_bestem_selv(ctx):
         page.wait_for_timeout(6000)
         if not svar or svar.status != 200:
             raise RuntimeError("HTTP-fejl")
+        # Cookiebanneret dækker vælgeren. Vælg kun de nødvendige.
+        try:
+            page.get_by_text(re.compile("kun nødvendige", re.I)).first.click(timeout=4000)
+            page.wait_for_timeout(800)
+        except Exception:
+            pass
 
         def knap(start):
             return page.locator("button:visible", has_text=re.compile("^\\s*" + re.escape(start))).first
@@ -142,10 +151,11 @@ def flexii_bestem_selv(ctx):
             trin = []
             for _ in range(12):
                 t = flad(page.evaluate("document.body.innerText"))
-                i = t.find("GB DATA Vælg færre GB")
-                if i < 0:
-                    raise RuntimeError("prisvælgeren blev ikke fundet")
-                trin.append(t[max(0, i - 8): i + 130])
+                m = re.search(r"\d+ GB DATA\b.{0,60}?\d+\s*,-.{0,140}", t, re.I)
+                if not m:
+                    j = t.find("Vælg flere GB")
+                    raise RuntimeError("prisvælgeren blev ikke fundet: " + t[max(0, j - 200): j + 200])
+                trin.append(m.group(0))
                 f = knap("Vælg flere GB")
                 if f.is_disabled() or (len(trin) > 1 and trin[-1] == trin[-2]):
                     break
@@ -211,7 +221,7 @@ def hent_tekster(regler):
                 tekster["flexii"] = priser
             except Exception as f:
                 fejl.append({"udbyder": "flexii", "url": FLEXII_BESTEM,
-                             "besked": str(f).splitlines()[0][:160]})
+                             "besked": str(f).splitlines()[0][:600]})
                 tekster["flexii"] = {"faste": tekster["flexii"]}
         browser.close()
     return tekster, fejl
@@ -227,9 +237,10 @@ def main():
     i_dag = date.today()
     nyt_udloeb = (i_dag + timedelta(days=FORLAENG_DAGE)).isoformat()
     pr_udbyder = {}
-    for i, r in enumerate(regler):
-        if r.get("udbyder") in tekster:
-            pr_udbyder.setdefault(r["udbyder"], [0, 0])[1] += 1
+    for a in afvig:
+        pr_udbyder.setdefault(a["udbyder"], [0, 0])[1] += 1
+    for i in ok:
+        pr_udbyder.setdefault(regler[i]["udbyder"], [0, 0])[1] += 1
     for i in ok:
         pr_udbyder[regler[i]["udbyder"]][0] += 1
 
