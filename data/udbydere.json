@@ -555,6 +555,242 @@
     "kontrolleret": "2026-09-28"
    },
    "adresse": null
+  },
+  {
+   "slug": "call-me",
+   "navn": "Call me",
+   "logo": "call-me.webp",
+   "netvaerk": "TN-Network",
+   "ejer": "Norlys",
+   "hjemmeside": "https://www.callme.dk",
+   "grundlagt": null,
+   "tagline": "Fire abonnementer med fri tale på Norlys' mobilnet",
+   "kort": "Call me har fire abonnementer med fri tale og 5G, alle uden binding og oprettelse. Selskabet hører under Norlys og bruger Norlys' mobilnet.",
+   "anmeldelse": "Call me holder udvalget kort: 30 GB, 50 GB, 80 GB og fri data. Alle fire har fri tale, fri sms og 5G, og alle er uden binding og oprettelse ifølge Call mes egen side. Det gør selskabet let at overskue, men der er intet til dig, der kun vil have et lille abonnement med timepakke.\n\nPriserne ligger i den dyre halvdel af min sammenligning. Det billigste koster 129 kr. om måneden, hvor flere lavprisselskaber har fri tale til under det halve. Til gengæld får du 30 GB EU-data allerede på det mindste abonnement og 50 GB på fri data.\n\nCall me skriver selv, at de bruger Norlys' mobilnet. Det er samme net, som blandt andre CBB bruger, og dækningen på din adresse kan du slå op på dækningskortet, før du bestiller.\n\nJeg får ikke provision fra Call mes mobilabonnementer. Linket går direkte til callme.dk.",
+   "fordele": [
+    "Fri tale, fri sms og 5G på alle fire abonnementer",
+    "30 GB EU-data fra det mindste abonnement",
+    "Ingen binding og ingen oprettelse",
+    "Kundeservice på telefon på hverdage"
+   ],
+   "ulemper": [
+    "Intet abonnement under 129 kr. om måneden",
+    "Ingen små abonnementer med timepakke",
+    "Kun fire abonnementer at vælge mellem"
+   ],
+   "bedst_til": "Dig der vil have fri tale, 5G og en pæn mængde EU-data uden at skulle vælge mellem mange varianter.",
+   "daarligt_til": "Dig der bruger lidt data og vil betale mindst muligt.",
+   "faq": [
+    {
+     "sp": "Hvilket mobilnet bruger Call me?",
+     "sv": "Call me skriver på deres egen side, at de bruger Norlys' mobilnet."
+    },
+    {
+     "sp": "Har Call me binding?",
+     "sv": "Nej. Call me oplyser 0 kr. i oprettelse og ingen binding på mobilabonnementerne."
+    },
+    {
+     "sp": "Hvordan kontakter jeg Call me?",
+     "sv": "På telefon 43 66 90 90, mandag til torsdag kl. 8–16 og fredag kl. 8–15, eller skriftligt via callme.dk."
+    }
+   ],
+   "trustpilot": {
+    "score": 4.3,
+    "antal": 38666,
+    "hentet": "2026-12-16"
+   },
+   "ejer_note": null,
+   "kundeservice": {
+    "tlf": "43 66 90 90",
+    "tider": "Mandag–torsdag kl. 8–16, fredag kl. 8–15",
+    "email": null,
+    "chat": null,
+    "ingen_telefon": false,
+    "spaerring": null,
+    "url": "https://www.callme.dk/kundeservice/kontakt-kundeservice/",
+    "kontrolleret": "2026-12-16"
+   },
+   "adresse": null,
+   "uden_provision": true,
+   "logo_w": 385,
+   "logo_h": 120
+  },
+  {
+   "slug": "unotel",
+   "navn": "UnoTel",
+   "logo": "unotel.webp",
+   "netvaerk": "TDC NET",
+   "ejer": "UnoTel A/S",
+   "hjemmeside": "https://www.unotel.dk",
+   "grundlagt": null,
+   "tagline": "Tre abonnementer på TDC's net med introtilbud",
+   "kort": "UnoTel har tre abonnementer med fri tale og 5G på TDC's net. Alle tre har et introtilbud de første tre måneder og er uden binding.",
+   "anmeldelse": "UnoTel sælger tre abonnementer: 30 GB, 60 GB og fri data. Alle har fri tale, fri sms og mms og 5G, og UnoTel oplyser selv TDC netværk og ingen binding. Oprettelsen er 0 kr.\n\nDet interessante ved UnoTel er prisen for at komme på TDC's net. 30 GB koster 99 kr. om måneden i normalpris, og det er under, hvad de andre selskaber på samme net tager for et tilsvarende abonnement i min sammenligning. De første tre måneder er prisen lavere, så regn på hele året og ikke på introprisen.\n\nUnoTel er et lille selskab målt på anmeldelser. På Trustpilot har de under tusind anmeldelser, hvor de store har titusinder, så scoren hviler på et smallere grundlag.\n\nJeg får ikke provision fra UnoTel. Linket går direkte til unotel.dk.",
+   "fordele": [
+    "TDC's net til en lavere normalpris end koncernens egne mærker",
+    "Fri tale, fri sms og 5G på alle abonnementer",
+    "eSIM og datadelingskort som tilvalg",
+    "Ingen binding og 0 kr. i oprettelse"
+   ],
+   "ulemper": [
+    "Kun tre abonnementer",
+    "Kundeservice er lukket i weekenden",
+    "Få anmeldelser på Trustpilot sammenlignet med de store selskaber"
+   ],
+   "bedst_til": "Dig der vil på TDC's net og samtidig holde prisen nede.",
+   "daarligt_til": "Dig der vil have et lille abonnement eller hjælp i weekenden.",
+   "faq": [
+    {
+     "sp": "Hvilket mobilnet bruger UnoTel?",
+     "sv": "UnoTel oplyser på deres egen side, at abonnementerne kører på TDC netværk."
+    },
+    {
+     "sp": "Hvad koster UnoTel efter introtilbuddet?",
+     "sv": "Normalpriserne er 99 kr. for 30 GB, 119 kr. for 60 GB og 199 kr. for fri data. Introprisen gælder de første tre måneder."
+    },
+    {
+     "sp": "Hvornår har UnoTels kundeservice åbent?",
+     "sv": "Mandag til torsdag kl. 9–16 og fredag kl. 9–15 på telefon 70 25 50 80. Lukket i weekender og på helligdage."
+    }
+   ],
+   "trustpilot": {
+    "score": 3.7,
+    "antal": 738,
+    "hentet": "2026-12-16"
+   },
+   "ejer_note": null,
+   "kundeservice": {
+    "tlf": "70 25 50 80",
+    "tider": "Mandag–torsdag kl. 9–16, fredag kl. 9–15",
+    "email": "support@unotel.dk",
+    "chat": null,
+    "ingen_telefon": false,
+    "spaerring": null,
+    "url": "https://www.unotel.dk/kundeservice",
+    "kontrolleret": "2026-12-16"
+   },
+   "adresse": null,
+   "uden_provision": true,
+   "logo_w": 369,
+   "logo_h": 120
+  },
+  {
+   "slug": "telenor",
+   "navn": "Telenor",
+   "logo": "telenor.webp",
+   "netvaerk": "TN-Network",
+   "ejer": "Telenor",
+   "hjemmeside": "https://www.telenor.dk",
+   "grundlagt": null,
+   "tagline": "Samme data i Danmark og EU, og roaming i 105 lande",
+   "kort": "Telenor har fire abonnementer med fri tale, hvor hele datamængden også kan bruges i EU. Roaming i 105 lande er med, og der er ingen binding.",
+   "anmeldelse": "Telenor er et af de selskaber, der selv ejer mobilnet i Danmark. De fire abonnementer til private hedder 30 GB, 80 GB, 120 GB og fri data, og alle har fri tale og sms, gratis oprettelse og ingen binding ifølge Telenors egen side.\n\nDet, der skiller Telenor ud i min sammenligning, er data i udlandet. Datamængden er delt mellem Danmark og EU, så 80 GB derhjemme også er 80 GB i EU. Hos de fleste andre selskaber er EU-loftet lavere end den danske datamængde. Oven i det følger data uden for EU med: fra 30 GB på det mindste abonnement til 65 GB på fri data. På fri data er der en fair use-grænse på 1.000 GB i EU.\n\nPrisen afspejler det. Det billigste abonnement koster 169 kr. om måneden, og der er ingen introtilbud på siden. Rejser du sjældent, betaler du for noget, du ikke bruger.\n\nJeg får ikke provision fra Telenor. Linket går direkte til telenor.dk.",
+   "fordele": [
+    "Hele datamængden kan bruges i EU",
+    "Data uden for EU følger med på alle abonnementer",
+    "Kundeservice på telefon til kl. 20 på hverdage",
+    "Ingen binding og gratis oprettelse"
+   ],
+   "ulemper": [
+    "Billigste abonnement koster 169 kr. om måneden",
+    "Ingen introtilbud",
+    "Dyrt, hvis du kun bruger mobilen i Danmark"
+   ],
+   "bedst_til": "Dig der rejser meget, også uden for EU, og vil bruge mobilen som derhjemme.",
+   "daarligt_til": "Dig der kun bruger mobilen i Danmark og går efter laveste pris.",
+   "faq": [
+    {
+     "sp": "Kan jeg bruge al min data i EU hos Telenor?",
+     "sv": "Ja, ifølge Telenors egen side er datamængden delt mellem Danmark og EU. På fri data er der en fair use-grænse på 1.000 GB i EU."
+    },
+    {
+     "sp": "Har Telenor binding?",
+     "sv": "Nej. Telenor oplyser gratis oprettelse og ingen binding på mobilabonnementerne til private."
+    },
+    {
+     "sp": "Hvornår har Telenors kundeservice åbent?",
+     "sv": "Mandag til fredag kl. 8–20 på telefon 72 100 100."
+    }
+   ],
+   "trustpilot": {
+    "score": 3.8,
+    "antal": 45140,
+    "hentet": "2026-12-16"
+   },
+   "ejer_note": null,
+   "kundeservice": {
+    "tlf": "72 100 100",
+    "tider": "Mandag–fredag kl. 8–20",
+    "email": null,
+    "chat": null,
+    "ingen_telefon": false,
+    "spaerring": null,
+    "url": "https://www.telenor.dk/kundeservice/",
+    "kontrolleret": "2026-12-16"
+   },
+   "adresse": null,
+   "uden_provision": true,
+   "logo_w": 432,
+   "logo_h": 120
+  },
+  {
+   "slug": "3",
+   "navn": "3",
+   "logo": "3.webp",
+   "netvaerk": "3",
+   "ejer": "3",
+   "hjemmeside": "https://www.3.dk",
+   "grundlagt": null,
+   "tagline": "Eget net, syv abonnementer og data i udlandet",
+   "kort": "3 ejer sit eget mobilnet og har syv abonnementer: tre små, der kun virker i Danmark, og fire med fri tale, hvor data også kan bruges i udlandet med 3LikeHome.",
+   "anmeldelse": "3 har to slags abonnementer. De tre små, 3 timer med 3 GB, 8 timer med 8 GB og 15 timer med 15 GB, koster 60, 80 og 100 kr. om måneden og kan kun bruges i Danmark. Det står tydeligt på 3's egne sider, og det er værd at vide, før du rejser.\n\nDe fire store har fri tale: 20 GB, 50 GB, 100 GB og fri data. Her følger 3LikeHome med, som giver data i EU og Storbritannien og et loft for lande uden for. På 20 og 50 GB er hele datamængden også til rådighed uden for EU ifølge 3. På fri data er grænsen 1.000 GB i EU og 75 GB uden for.\n\nAlle abonnementer har 5G, gratis oprettelse og ingen binding. Opsigelsesperioden er 30 dage ifølge 3's vilkår på produktsiderne. Priserne på de store ligger højt: 20 GB med fri tale koster 150 kr., hvor 3's egne lavprismærker Oister og Flexii sælger adgang til samme net for mindre.\n\nJeg får ikke provision fra 3's mobilabonnementer. Linket går direkte til 3.dk.",
+   "fordele": [
+    "5G på alle abonnementer, også de små",
+    "3LikeHome med data i udlandet på abonnementer med fri tale",
+    "Ingen binding og gratis oprettelse",
+    "eSIM"
+   ],
+   "ulemper": [
+    "De tre små abonnementer virker kun i Danmark",
+    "Dyrere end Oister og Flexii på samme net",
+    "Ingen introtilbud på mobilabonnementerne"
+   ],
+   "bedst_til": "Dig der rejser og vil have data med i udlandet, eller som vil have 5G på et lille abonnement.",
+   "daarligt_til": "Dig der vil have den laveste pris på 3's net. Der er Oister og Flexii billigere.",
+   "faq": [
+    {
+     "sp": "Kan 3's små abonnementer bruges i udlandet?",
+     "sv": "Nej. 3 skriver, at abonnementerne med 3, 8 og 15 timers tale kun kan bruges i Danmark."
+    },
+    {
+     "sp": "Hvad er 3LikeHome?",
+     "sv": "Det er 3's navn for data i udlandet. På abonnementerne med fri tale kan du bruge data i EU og Storbritannien og en fast mængde i lande uden for."
+    },
+    {
+     "sp": "Hvor lang er opsigelsen hos 3?",
+     "sv": "30 dage ifølge vilkårene på 3's produktsider. Der er ingen binding."
+    }
+   ],
+   "trustpilot": {
+    "score": 3.7,
+    "antal": 21795,
+    "hentet": "2026-12-16"
+   },
+   "ejer_note": null,
+   "kundeservice": {
+    "tlf": "70 313 313",
+    "tider": null,
+    "email": null,
+    "chat": null,
+    "ingen_telefon": false,
+    "spaerring": null,
+    "url": "https://www.3.dk/hjaelp/",
+    "kontrolleret": "2026-12-16"
+   },
+   "adresse": null,
+   "uden_provision": true,
+   "logo_w": 96,
+   "logo_h": 120
   }
  ]
 }
