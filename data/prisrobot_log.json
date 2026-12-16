@@ -8,7 +8,6 @@
   "flexii",
   "greentel",
   "nettalk",
-  "norlys",
   "oister",
   "telenor",
   "telmore",
@@ -19,55 +18,15 @@
   "3": "7 af 7",
   "altibox": "6 af 6",
   "call-me": "4 af 4",
-  "flexii": "36 af 38",
+  "flexii": "38 af 38",
   "greentel": "6 af 6",
   "nettalk": "4 af 4",
-  "norlys": "1 af 3",
   "oister": "3 af 3",
   "telenor": "4 af 4",
   "unotel": "3 af 3"
  },
- "forlaenget": 10,
+ "forlaenget": 0,
  "rettet_af_robotten": [],
- "afvigelser": [
-  {
-   "udbyder": "flexii",
-   "abonnement": "Flexii 50 GB 4G",
-   "data_gb": 50,
-   "pris": 79,
-   "intro_pris": null,
-   "udsnit": "STIL SENEST 21. DEC. 20 GB DATA OG 20 GB I EU 51 KR. PR. MÅNED PR/MD I 6 MDR.* HEREFTER 69,-/MD. BESTIL SENEST 21. DEC. BESTIL NU Læs mere > FRI TALE 50 GB DATA 30 GB DATA I EU 66,- 89 ,- PR/MD I 6 MDR.* HEREFTER 89,-/MD. BESTIL SENEST 21. DEC. 50 GB DATA OG 30 GB I EU 66 KR. PR. MÅNED PR/MD I 6 MDR.* HEREFTER 89,-/MD. BESTIL SENEST 21. DEC. BESTIL NU Læs mere > FRI TALE FRI DATA 40 GB DATA I EU 111,- ",
-   "besked": "Datamængde og pris står ikke længere sammen på selskabets side",
-   "forkortet_til": "2026-12-19"
-  },
-  {
-   "udbyder": "flexii",
-   "abonnement": "Flexii 150 GB 4G",
-   "data_gb": 150,
-   "pris": 99,
-   "intro_pris": null,
-   "udsnit": "Fadet 4, 1799 København V CVR: 26123445 Flexii TikTok Flexii Facebook Flexii Instagram Mobilabonnementer Fri tale I 20 GB Fri tale I 50 GB Fri tale I 150 GB Fri tale I Fri data Kids Bestem selv dit mobilabonnemt Priser og EU-lande Dækningskort Vilkår & betingelser Hvor meget er 1 GB data? Hjælp Nummerflytning Aktivering af simkort Betaling af abonnement Skift abonnement Se dit forbrug Simkort Fortrydels",
-   "besked": "Datamængde og pris står ikke længere sammen på selskabets side",
-   "forkortet_til": "2026-12-19"
-  },
-  {
-   "udbyder": "norlys",
-   "abonnement": "Norlys Fri data 100 Mbit",
-   "data_gb": 9999,
-   "pris": 199,
-   "intro_pris": null,
-   "udsnit": "en via din browser. Læs mere om cookies Googles privatlivspolitik ACCEPTÉR ALLE AFVIS ALLE TILPAS DIT VALG Start Mobil Abonnementer Tilpas abonnement Ubegrænset data og tale. Fuld frihed. Få fri data – og vælg den hastighed, der passer til dit behov. Vil flere i familien have samme frihed, tilføjer du blot ekstra brugere. Fri data Brug mobilen i 80 lande Hastighed op til 10, 100 eller 1000 Mbit Fri tale & sms Sa",
-   "besked": "Datamængde og pris står ikke længere sammen på selskabets side"
-  },
-  {
-   "udbyder": "norlys",
-   "abonnement": "Norlys Fri data 1000 Mbit",
-   "data_gb": 9999,
-   "pris": 289,
-   "intro_pris": null,
-   "udsnit": "en via din browser. Læs mere om cookies Googles privatlivspolitik ACCEPTÉR ALLE AFVIS ALLE TILPAS DIT VALG Start Mobil Abonnementer Tilpas abonnement Ubegrænset data og tale. Fuld frihed. Få fri data – og vælg den hastighed, der passer til dit behov. Vil flere i familien have samme frihed, tilføjer du blot ekstra brugere. Fri data Brug mobilen i 80 lande Hastighed op til 10, 100 eller 1000 Mbit Fri tale & sms Sa",
-   "besked": "Datamængde og pris står ikke længere sammen på selskabets side"
-  }
- ],
+ "afvigelser": [],
  "kunne_ikke_laeses": []
 }
