@@ -2,9 +2,14 @@
  "_om": "Offentlig rettelseslog. Skriv kun faktiske rettelser — dato, side og hvad der var forkert.",
  "rettelser": [
   {
+   "dato": "2026-12-16",
+   "side": "/saadan-tjener-vi-penge/",
+   "tekst": "Sammenligningen er udvidet fra 10 til 17 mobilselskaber. Syv af dem får jeg ikke provision fra: 3, Altibox, Call me, Nettalk, Norlys, Telenor og UnoTel. Flere sider skrev stadig, at jeg kun viser selskaber med en aftale, og at alle priser kommer fra datafeeds. Det er rettet: priserne kommer nu både fra selskabernes datafeeds og fra deres egne prissider, og kort uden provision er mærket."
+  },
+  {
    "dato": "2026-11-08",
    "side": "/metode/",
-   "tekst": "Flere sider skrev, at sammenligningen dækker \"hele markedet\" eller \"alle danske udbydere\". Priserne kommer kun fra selskaber med en aftale via Adtraction. Formuleringerne er rettet til \"i vores sammenligning\", og /metode/ har fået et afsnit om, hvad hver tabel sorteres efter."
+   "tekst": "Flere sider skrev, at sammenligningen dækker \"hele markedet\" eller \"alle danske udbydere\". Priserne kommer kun fra selskaber med en aftale via Adtraction. Formuleringerne er rettet til \"i min sammenligning\", og /metode/ har fået et afsnit om, hvad hver tabel sorteres efter."
   },
   {
    "dato": "2026-11-08",
@@ -49,7 +54,7 @@
   {
    "dato": "2026-10-08",
    "side": "/netvaerk/",
-   "tekst": "Teknologisk Instituts netværksmåling er opdateret fra 2025 til 2026-rapporten (TDC NET 96 %, Norlys 94 %, Telenor 93 %, 3 91 %). Vi skriver nu også, at testen blev skærpet i 2026, så tallene ikke kan sammenlignes direkte med 2025."
+   "tekst": "Teknologisk Instituts netværksmåling er opdateret fra 2025 til 2026-rapporten (TDC NET 96 %, Norlys 94 %, Telenor 93 %, 3 91 %). Jeg skriver nu også, at testen blev skærpet i 2026, så tallene ikke kan sammenlignes direkte med 2025."
   },
   {
    "dato": "2026-10-08",
@@ -74,7 +79,7 @@
   {
    "dato": "2026-10-08",
    "side": "/mobilabonnement-til-familie/",
-   "tekst": "Eksemplet med en familie på fire brugte faste beløb (200-280 kr. og over 500 kr.), som ikke kom fra vores data. Beløbet regnes nu ud fra de aktuelle priser."
+   "tekst": "Eksemplet med en familie på fire brugte faste beløb (200-280 kr. og over 500 kr.), som ikke kom fra mine data. Beløbet regnes nu ud fra de aktuelle priser."
   },
   {
    "dato": "2026-10-08",
@@ -99,7 +104,7 @@
   {
    "dato": "2026-09-30",
    "side": "/",
-   "tekst": "Forsiden skrev, at vi også viser selskaber, vi ikke har en aftale med. Det var ikke længere korrekt og er fjernet."
+   "tekst": "Forsiden skrev, at jeg også viser selskaber, vi ikke har en aftale med. Det var ikke længere korrekt og er fjernet."
   },
   {
    "dato": "2026-09-30",
@@ -124,7 +129,7 @@
   {
    "dato": "2026-09-28",
    "side": "/saadan-tjener-vi-penge/",
-   "tekst": "Siden skrev, at vi også viser selskaber uden provisionsaftale. I dag kommer alle priser fra selskaber med en aftale. Rettet."
+   "tekst": "Siden skrev, at jeg også viser selskaber uden provisionsaftale. I dag kommer alle priser fra selskaber med en aftale. Rettet."
   },
   {
    "dato": "2026-09-28",

@@ -1150,62 +1150,6 @@
    "robot_plads": 0
   },
   {
-   "udbyder": "cbb-mobil",
-   "kilde": "cbb.dk",
-   "url": "https://www.cbb.dk/shop/mobilabonnementer",
-   "aflaest": "2026-11-25",
-   "udloeber": "2026-11-30",
-   "match": {
-    "data_gb": 9999,
-    "pris": 219
-   },
-   "saet": {
-    "intro_pris": 99,
-    "intro_mdr": 12,
-    "eu_gb": 40
-   }
-  },
-  {
-   "udbyder": "cbb-mobil",
-   "kilde": "cbb.dk",
-   "url": "https://www.cbb.dk/shop/mobilabonnementer",
-   "aflaest": "2026-11-25",
-   "udloeber": "2026-11-30",
-   "match": {
-    "data_gb": 30,
-    "pris": 149
-   },
-   "ny": {
-    "id": "cbb-mobil-manuel-30gb",
-    "navn": "CBB 30 GB"
-   },
-   "saet": {
-    "intro_pris": 99,
-    "intro_mdr": 12,
-    "eu_gb": 30
-   }
-  },
-  {
-   "udbyder": "cbb-mobil",
-   "kilde": "cbb.dk",
-   "url": "https://www.cbb.dk/shop/mobilabonnementer",
-   "aflaest": "2026-11-25",
-   "udloeber": "2026-11-30",
-   "match": {
-    "data_gb": 100,
-    "pris": 149
-   },
-   "ny": {
-    "id": "cbb-mobil-manuel-100gb",
-    "navn": "CBB 100 GB"
-   },
-   "saet": {
-    "intro_pris": 99,
-    "intro_mdr": 12,
-    "eu_gb": 30
-   }
-  },
-  {
    "udbyder": "greentel",
    "kilde": "greentel.dk",
    "url": "https://www.greentel.dk/mobilabonnement/billige-abonnementer/",
@@ -1841,7 +1785,7 @@
     "navn": "Telenor 30 GB",
     "tale": "fri",
     "sms": "fri",
-    "femg": false,
+    "femg": true,
     "esim": false,
     "binding": 0,
     "oprettelse": 0,
@@ -1874,7 +1818,7 @@
     "navn": "Telenor 80 GB",
     "tale": "fri",
     "sms": "fri",
-    "femg": false,
+    "femg": true,
     "esim": false,
     "binding": 0,
     "oprettelse": 0,
@@ -1907,7 +1851,7 @@
     "navn": "Telenor 120 GB",
     "tale": "fri",
     "sms": "fri",
-    "femg": false,
+    "femg": true,
     "esim": false,
     "binding": 0,
     "oprettelse": 0,
@@ -1940,7 +1884,7 @@
     "navn": "Telenor Fri Data",
     "tale": "fri",
     "sms": "fri",
-    "femg": false,
+    "femg": true,
     "esim": false,
     "binding": 0,
     "oprettelse": 0,
@@ -2215,7 +2159,8 @@
     "badge": null,
     "link": "https://shop.norlys.dk/mobil/abonnementer/fri-data/bestil-abonnement/",
     "uden_provision": true,
-    "bemaerk": "Hastighed op til 10 Mbit. 15 kr./md. i gebyr uden kortbetaling"
+    "bemaerk": "Hastighed op til 10 Mbit. 15 kr./md. i gebyr uden kortbetaling",
+    "loft_mbit": 10
    },
    "saet": {}
   },
@@ -2248,7 +2193,8 @@
     "badge": null,
     "link": "https://shop.norlys.dk/mobil/abonnementer/fri-data/bestil-abonnement/",
     "uden_provision": true,
-    "bemaerk": "Hastighed op til 100 Mbit. 15 kr./md. i gebyr uden kortbetaling"
+    "bemaerk": "Hastighed op til 100 Mbit. 15 kr./md. i gebyr uden kortbetaling",
+    "loft_mbit": 100
    },
    "saet": {}
   },

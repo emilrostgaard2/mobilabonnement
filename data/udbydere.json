@@ -10,22 +10,21 @@
    "hjemmeside": "https://www.cbb.dk",
    "grundlagt": 2000,
    "tagline": "Lav pris uden binding — og en app der faktisk virker",
-   "kort": "CBB Mobil er Telenors prisbrand og en af de mest stabile spillere i den billige ende. Ingen binding, ingen oprettelse, og en prisstruktur der er til at forstå.",
-   "anmeldelse": "CBB Mobil er for mig benchmarken i den billige ende af det danske marked. Selskabet er ejet af Telenor og kører på TN-Network, det fælles net Telenor og Norlys ejer sammen, hvilket i praksis betyder, at du får dækning på niveau med et af landets tre store net til en pris, der ligger klart under det, moderselskabet selv tager for tilsvarende abonnementer.\n\nDet, der adskiller CBB fra flere af de rene discountbrands, er, at prisen ikke er en lokketilbudspris. Du finder sjældent den type kampagne, hvor prisen tredobles efter seks måneder. Det gør CBB til et af de få selskaber, hvor den pris, du ser ved bestilling, også er den pris, du betaler om et år. For en almindelig forbruger er det ofte flere hundrede kroner værd over en abonnementsperiode sammenlignet med et kampagneabonnement, man glemmer at genforhandle.\n\nAppen fortjener at blive nævnt, fordi den er en reel konkurrenceparameter i den billige ende. Du kan se dit forbrug løbende, skifte abonnement uden at ringe nogen steder hen, og slå datastop til. Netop datastop er værd at aktivere fra dag ét, hvis du har børn på abonnementet eller selv har det med at streame video på farten.\n\nSvaghederne er der. Kundeservice er primært digital, og har du brug for at tale med et menneske hurtigt, er ventetiden længere end hos de store. Der følger ingen streamingtjenester eller mobilforsikring med, som man ser hos Telmore og YouSee. Og skal du bruge meget data i udlandet uden for EU, er CBB ikke det stærkeste valg.",
+   "kort": "CBB Mobil er Telenors prisbrand i den billige ende. Ingen binding og ingen oprettelse, men lige nu introtilbud på alle abonnementer, så regn på hele året.",
+   "anmeldelse": "CBB Mobil er for mig benchmarken i den billige ende af det danske marked. Selskabet er ejet af Telenor og kører på TN-Network, det fælles net Telenor og Norlys ejer sammen, hvilket i praksis betyder, at du får dækning på niveau med et af landets tre store net til en pris, der ligger klart under det, moderselskabet selv tager for tilsvarende abonnementer.\n\nCBB har lige nu introtilbud på alle sine abonnementer: en lav pris de første to måneder og derefter normalprisen. Springet er stort, så det er normalprisen og prisen for hele det første år, du skal sammenligne på, ikke tallet på forsiden af tilbuddet. Begge dele står på kortene herunder.\n\nAppen fortjener at blive nævnt, fordi den er en reel konkurrenceparameter i den billige ende. Du kan se dit forbrug løbende, skifte abonnement uden at ringe nogen steder hen, og slå datastop til. Netop datastop er værd at aktivere fra dag ét, hvis du har børn på abonnementet eller selv har det med at streame video på farten.\n\nSvaghederne er der. Kundeservice er primært digital, og har du brug for at tale med et menneske hurtigt, er ventetiden længere end hos de store. Der følger ingen streamingtjenester eller mobilforsikring med, som man ser hos Telmore og YouSee. Og skal du bruge meget data i udlandet uden for EU, er CBB ikke det stærkeste valg.",
    "fordele": [
     "Ingen binding og typisk ingen oprettelsesgebyr",
     "Kører på TN-Network med bred 4G- og 5G-dækning",
-    "Prisen holder — sjældent skjulte prisstigninger efter kampagneperiode",
     "Velfungerende app med forbrugsoversigt og datastop",
     "Nemt at skifte abonnement op og ned fra måned til måned"
    ],
    "ulemper": [
+    "Introtilbud på alle abonnementer med stort spring til normalprisen",
     "Ingen streaming eller forsikring med i prisen",
-    "Kundeservice er overvejende digital med længere svartid",
     "Begrænsede fordele ved brug uden for EU"
    ],
-   "bedst_til": "Dig der vil have lav fast pris, fri tale og et solidt net — og som ikke har brug for streaming oveni.",
-   "daarligt_til": "Dig der vil samle mobil, tv og streaming ét sted eller har brug for telefonisk kundeservice.",
+   "bedst_til": "Dig der vil have fri tale og et solidt net uden binding, og som ikke har brug for streaming oveni.",
+   "daarligt_til": "Dig der vil samle mobil, tv og streaming ét sted.",
    "faq": [
     {
      "sp": "Hvilket netværk bruger CBB Mobil?",
@@ -128,7 +127,7 @@
     "Kører på TDC NET med meget stærk dækning",
     "Streamingtjenester inkluderet kan give reel besparelse",
     "Én samlet regning i stedet for fem forskellige abonnementer",
-    "Ingen lang binding på de fleste produkter"
+    "Ingen binding på abonnementerne i min sammenligning"
    ],
    "ulemper": [
     "Svært at prissammenligne direkte med rene mobilabonnementer",
@@ -182,7 +181,7 @@
    "fordele": [
     "Ofte flest gigabyte for pengene i mellem- og højdatakategorien",
     "Høje hastigheder i byer og tætbefolkede områder",
-    "Ingen binding på hovedparten af abonnementerne",
+    "Ingen binding på abonnementerne i min sammenligning",
     "Enkel prisstruktur uden mange tillæg"
    ],
    "ulemper": [
@@ -203,7 +202,7 @@
     },
     {
      "sp": "Har Oister 5G?",
-     "sv": "Ja, 5G er tilgængeligt på flere af Oisters abonnementer, men det fremgår af det enkelte abonnement, om det er inkluderet."
+     "sv": "Ja. Alle Oisters abonnementer i min sammenligning er mærket med 5G på Oisters egen side."
     }
    ],
    "trustpilot": {
@@ -911,7 +910,7 @@
    "navn": "Nettalk",
    "logo": "nettalk.webp",
    "netvaerk": "TDC NET",
-   "ejer": "Netto",
+   "ejer": "Nettalk",
    "hjemmeside": "https://www.nettalk.dk",
    "grundlagt": null,
    "tagline": "Nettos teleselskab med ekstra data, når du handler i Netto",
