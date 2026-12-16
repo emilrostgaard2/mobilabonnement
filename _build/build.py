@@ -4123,7 +4123,8 @@ taletid pr. måned. Normalpriser, opdateret {e(OPDATERET)}.</caption>
 <thead><tr><th scope="col">Abonnement</th><th scope="col">Taletid</th><th scope="col">Data</th>
 <th scope="col">Normalpris</th></tr></thead>
 <tbody>{rk}</tbody></table></div>
-<p>{len(med)} af {len(b)} abonnementer har fri tale. De {len(uden)} uden har alle højst {graense} GB data,
+<p>{len(med)} af {len(b)} abonnementer har fri tale. {len([x for x in med if x["data_gb"] < 9999])} af dem har en fast
+datamængde og står i listen her, mens resten har fri data. De {len(uden)} uden har alle højst {graense} GB data,
 og over {graense} GB har alle abonnementer fri tale. Det mindste abonnement med fri tale er
 {e(_fuldnavn(mindst))} til {kr(mindst['pris'])} kr. Den billigste timepakke koster {kr(bill_u['pris'])} kr.
 ({e(_fuldnavn(bill_u))}), og det billigste med fri tale koster {kr(bill_m['pris'])} kr. Forskellen er
@@ -4895,7 +4896,7 @@ def quiz(plads="forside"):
     <div class="quiz-hoved">
       <span class="etiket">Gratis værktøj</span>
       <h2>Find abonnementet der passer til dit forbrug</h2>
-      <p class="led">Fire spørgsmål. Jeg matcher mod alle {_antal_ab(len(data))} og regner
+      <p class="led">Fire spørgsmål. Jeg matcher mod abonnementerne i min sammenligning og regner
       på gennemsnitsprisen over 12 måneder — ikke intro­prisen.</p>
     </div>
     <div class="quiz-krop" data-quiz>
@@ -7083,7 +7084,7 @@ def byg_udbyder(u):
     sti = f"/udbydere/{u['slug']}/"
     egne = [a for a in ABON if a["udbyder"] == u["slug"]]
     fra = min(a["pris"] for a in egne) if egne else None
-    titel = (med_maaned(f"{u['navn']} mobilabonnement — fra {fra} kr./md.") if fra
+    titel = (med_maaned(f"{u['navn']} mobilabonnement: {len([a for a in egne if a['pris'] > 0])} priser og vilkår") if fra
              else f"{u['navn']} mobilabonnement — priser, netværk og anmeldelse")
     _net = {"TDC NET": "TDC NET", "TN-Network": "TN-Network (Telenor/Norlys)", "3": "3's net"}
     netbesk = (f"{u['navn']} lejer sig ind på et af de danske netværk. "
@@ -12675,11 +12676,15 @@ def telemobil_score(a):
     v += 5 if not opret else (3 if opret <= 99 else 0)
     v += 2 if a.get("esim") else 0
     v += 2 if a.get("femg") else 0
+    # Fri data med hastighedsloft er ikke det samme som fri data i fuld fart.
+    loft = a.get("loft_mbit")
+    if loft:
+        v -= 8 if loft <= 10 else 3
     # Inkluderede tjenester er reel værdi. Uden det her scorer et abonnement
     # med ni streamingtjenester lavest, alene fordi det er dyrest.
     inkl = len(a.get("streaming") or [])
     v += min(4, inkl * 1.5)
-    p_vilkaar = min(20.0, v)
+    p_vilkaar = max(0.0, min(20.0, v))
 
     # --- Kundetilfredshed, 10 point --------------------------------------
     tp = (UMAP.get(a["udbyder"], {}).get("trustpilot") or {})
@@ -12767,7 +12772,8 @@ SCORE_VÆGTE = [
      "forskellige datamængder."),
     ("Vilkår", 20,
      "Binding (7 point), oprettelse (5), eSIM (2), 5G (2) og inkluderede tjenester "
-     "(op til 4). Et abonnement uden binding er mere værd end et med, alt andet lige."),
+     "(op til 4). Et abonnement uden binding er mere værd end et med, alt andet lige. "
+     "Har fri data et hastighedsloft, trækkes 8 point fra ved højst 10 Mbit og 3 point ved højst 100 Mbit."),
     ("Kundetilfredshed", 10,
      "Trustpilot-score vægtet efter antal anmeldelser. Få anmeldelser gør "
      "scoren følsom over for enkeltsager."),
@@ -14339,7 +14345,9 @@ def _udviklingstabel(maalinger):
     return f"""<h2 id="udvikling">Sådan har medianprisen flyttet sig</h2>
 <p>Fra {e(dansk_dato(date.fromisoformat(først["dato"])))} til {e(dansk_dato(date.fromisoformat(sidst["dato"])))}. Jeg sammenligner medianprisen,
 fordi den ikke påvirkes af, at enkelte dyre abonnementer kommer til eller falder
-fra i mellemtiden.</p>
+fra i mellemtiden. Målingerne dækker kun de abonnementer, jeg henter automatisk fra
+selskabernes produktfeeds. Derfor kan tallene afvige fra tabellen over alle abonnementer
+længere nede, hvor de håndaflæste også er med.</p>
 <table><thead><tr><th>Datamængde</th><th>{e(_dd(først["dato"]))}</th>
 <th>{e(_dd(sidst["dato"]))}</th><th>Ændring</th></tr></thead>
 <tbody>{raekker}</tbody></table>"""
@@ -14376,8 +14384,8 @@ def prisindeks_tabel(maalinger):
                f'<td class="tal">{kr(round(g3)) + " kr." if g3 else "–"}</td>'
                f'<td class="tal">{m.get("antal", "")}</td></tr>')
     return f"""<h2 id="prisindeks">Telemobils mobilprisindeks</h2>
-<p>Medianen af normalpriserne på alle abonnementer i min sammenligning, målt ved månedens sidste
-måling. Første måned er sat til 100. Tallene må citeres med kildeangivelse, og rådata ligger under
+<p>Medianen af normalpriserne på de abonnementer, jeg måler automatisk fra selskabernes
+produktfeeds, ved månedens sidste måling. Håndaflæste abonnementer er ikke med i indekset. Første måned er sat til 100. Tallene må citeres med kildeangivelse, og rådata ligger under
 <a href="/aabne-data/">åbne data</a>.</p>
 <div class="tabelramme"><table class="datatabel">
 <caption>Mobilprisindeks pr. måned: median normalpris i alt og i tre datakategorier. Indeks

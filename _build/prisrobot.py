@@ -173,7 +173,9 @@ def kontroller(regler, tekster):
         if not r.get("ny") and not ({"pris", "intro_pris"} & set(r.get("saet", {}))):
             continue
         t = tekster[u]
-        if isinstance(t, dict):
+        if u == "norlys":
+            t = t.get(str((r.get("ny") or {}).get("id", "").rsplit("-", 1)[-1]), "")
+        elif isinstance(t, dict):
             # Flexiis "Bestem selv" har fire prislister: Danmark/EU og 4G/5G.
             if r.get("url") == FLEXII_BESTEM:
                 m = r.get("match", {})
@@ -262,6 +264,38 @@ def flexii_bestem_selv(ctx):
     return ud
 
 
+NORLYS_VAELGER = "https://shop.norlys.dk/mobil/abonnementer/fri-data/bestil-abonnement/"
+
+
+def norlys_vaelger(ctx):
+    """Vælger hver hastighed hos Norlys og gemmer oversigten "Din løsning" for hver."""
+    page = ctx.new_page()
+    ud = {}
+    try:
+        svar = page.goto(NORLYS_VAELGER, wait_until="domcontentloaded", timeout=45000)
+        page.wait_for_timeout(6000)
+        if not svar or svar.status != 200:
+            raise RuntimeError("HTTP-fejl")
+        try:
+            page.get_by_text(re.compile("afvis alle", re.I)).first.click(timeout=4000)
+            page.wait_for_timeout(800)
+        except Exception:
+            pass
+        for mbit in (10, 100, 1000):
+            page.get_by_text(f"Op til {mbit} Mbit", exact=True).first.click(timeout=8000, force=True)
+            page.wait_for_timeout(1500)
+            t = flad(page.evaluate("document.body.innerText"))
+            i = t.find("Din løsning")
+            stykke = t[i: i + 260] if i >= 0 else ""
+            # Oversigten skal selv sige, hvilken hastighed den gælder.
+            if f"Op til {mbit} Mbit" not in stykke:
+                raise RuntimeError(f"oversigten viste ikke {mbit} Mbit: {stykke[:160]}")
+            ud[str(mbit)] = stykke
+    finally:
+        page.close()
+    return ud
+
+
 def hent_tekster(regler):
     from playwright.sync_api import sync_playwright
     tekster, fejl = {}, []
@@ -309,6 +343,11 @@ def hent_tekster(regler):
             # Kun når ALLE selskabets sider er læst, kontrolleres selskabet.
             if dele:
                 tekster[slug] = flad(" ¦ ".join(dele))
+        try:
+            tekster["norlys"] = norlys_vaelger(ctx)
+        except Exception as f:
+            fejl.append({"udbyder": "norlys", "url": NORLYS_VAELGER,
+                         "besked": str(f).splitlines()[0][:300]})
         if "flexii" in tekster:
             try:
                 priser = flexii_bestem_selv(ctx)
