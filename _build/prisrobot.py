@@ -56,11 +56,14 @@ def data_moenster(gb):
         return r"(?:fri|ubegrænset|ubegr\.)\s*(?:GB\s*)?data|data\s*:?\s*fri"
     if 0 < gb < 1:
         return rf"(?<![\d.,]){int(round(gb * 1000))}\s*MB"
-    return rf"(?<![\d.,]){int(gb)}\s*GB"
+    tal = str(int(gb))
+    if len(tal) > 3:                               # 1000 GB skrives også 1.000 GB
+        tal = tal[:-3] + r"\.?" + tal[-3:]
+    return rf"(?<![\d.,]){tal}\s*GB"
 
 
 def pris_moenster(pris):
-    return rf"(?<![\d.,]){int(pris)}\s*(?:,-|kr\b|KR\b|/md\b)"
+    return rf"(?<![\d.,]){int(pris)}(?:,00)?\s*(?:,-|kr\b|KR\b|/md\b)"
 
 
 EU_FOER = re.compile(r"(EU|heraf|udland\w*|roaming|ekstra|\+)[ :]{0,2}$", re.I)
@@ -103,7 +106,7 @@ def staar_sammen(tekst, gb, pris, intro=None, intro_mdr=None):
     return False
 
 
-ALLE_PRISER = re.compile(r"(?<![\d.,])(\d{2,3})\s*(?:,-|kr\b|KR\b|/md\b)")
+ALLE_PRISER = re.compile(r"(?<![\d.,])(\d{2,3})(?:,00)?\s*(?:,-|kr\b|KR\b|/md\b)")
 IKKE_PRIS = re.compile(r"(mindstepris|min\.?\s?pris|(?<!gratis )oprettelse|spar|gebyr|rabat|fragt|alene)\W{0,4}(i\s+\d+\s+mdr\.?\W{0,3})?$", re.I)
 
 
@@ -387,6 +390,7 @@ def main():
     aendret = 0
     for i in ok:
         if regler[i].pop("robot_afvig", None):
+            regler[i].pop("robot_afvig_dato", None)
             aendret += 1
     for i in ok:
         r = regler[i]
@@ -475,8 +479,11 @@ def main():
         prisregel = bool(r.get("ny")) or "pris" in r.get("saet", {}) or "intro_pris" in r.get("saet", {})
         # Én afvigende kørsel kan være en fejllæsning. Fristen sættes først, når
         # afvigelsen har stået to kørsler i træk.
-        r["robot_afvig"] = r.get("robot_afvig", 0) + 1
-        aendret += 1
+        # To kørsler samme dag tæller som én.
+        if r.get("robot_afvig_dato") != i_dag.isoformat():
+            r["robot_afvig"] = r.get("robot_afvig", 0) + 1
+            r["robot_afvig_dato"] = i_dag.isoformat()
+            aendret += 1
         a["kørsler_i_træk"] = r["robot_afvig"]
         if (prisregel and r["robot_afvig"] >= 2 and n_ok >= 2 and n_ok * 2 >= n_alle
                 and r.get("udloeber", "") > kort_frist):

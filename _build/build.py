@@ -689,13 +689,18 @@ def _manuelle_priser(liste):
                 liste.remove(a)
             continue
         maerke = {"kilde": r["kilde"], "url": r.get("url"), "aflaest": r["aflaest"],
-                  "vilkaar": "intro_pris" not in saet and not r.get("ny")}
+                  "ny": bool(r.get("ny")),
+                  "vilkaar": not r.get("ny") and not ({"pris", "intro_pris"} & set(saet))}
         if ramt:
             for a in ramt:
                 if all(a.get(k) == v for k, v in saet.items()):
                     continue  # feedet viser allerede det samme
                 a.update(saet)
-                a["manuel"] = maerke
+                # En senere vilkårsregel må ikke skjule, at prisen er aflæst, eller at
+                # abonnementet slet ikke står i feedet.
+                gl = a.get("manuel") or {}
+                a["manuel"] = dict(maerke, ny=maerke["ny"] or gl.get("ny", False),
+                                   vilkaar=maerke["vilkaar"] and gl.get("vilkaar", True))
         elif r.get("ny") and (egne or r.get("fuld")):
             # "fuld": selskabet er ikke i feedet, så posten bærer alle felter selv
             ny = dict(egne[0]) if egne else {"udbyder": r["udbyder"]}
@@ -2001,7 +2006,7 @@ def hurtigvalg():
          "Laveste pris pr. gigabyte"),
         ("Billigst på TDC NET", sorted(tdc, key=lambda a: a["pris"]),
          "Laveste månedspris på TDC NET"),
-        ("Billigste fri data", sorted([a for a in frie if not a.get("loft_mbit")] or frie, key=lambda a: a["pris"]),
+        ("Billigste fri data", sorted([a for a in frie if not a.get("loft_mbit")], key=lambda a: a["pris"]),
          "Ubegrænset data i Danmark"),
     ]
 
@@ -6645,7 +6650,7 @@ def mini_beregner():
         <option value="9999">Fri data</option></select></label>
     </div>
     <div class="pb-svar" data-ob-svar aria-live="polite" hidden></div>
-    <p class="vt-note"><strong>Annonce:</strong> Knappen i resultatet er et reklamelink. Rækkefølgen er beregnet ud fra pris.
+    <p class="vt-note"><strong>Annonce:</strong> Knappen i resultatet er for de fleste selskaber et reklamelink. Rækkefølgen er beregnet ud fra pris.
     <a href="/prisberegner/">Åbn den fulde prisberegner</a>, hvor du også kan regne på et konkret tilbud og vælge net.</p>
   </div>
   {_pb_data()}
@@ -6667,11 +6672,11 @@ def byg_prisberegner():
         {"sp": "Hvordan regner beregneren totalprisen?",
          "sv": "Intropris gange antal intromåneder, plus normalpris i resten af de 12 måneder, plus oprettelse. "
                "Det er samme regnestykke, som alle priser på Telemobil er sorteret efter."},
-        {"sp": "Hvilke abonnementer sammenligner I med?",
+        {"sp": "Hvilke abonnementer sammenligner du med?",
          "sv": f"De {len(betalte)} mobilabonnementer fra {D['antal_udbydere']} selskaber, som Telemobil har priser på. "
                f"Priserne kommer fra selskabernes datafeeds og egne prissider og er senest opdateret {OPDATERET}. "
                "Jeg har ikke alle selskaber med, så der kan findes billigere abonnementer andre steder."},
-        {"sp": "Gemmer I de tal, jeg skriver?",
+        {"sp": "Gemmer du de tal, jeg skriver?",
          "sv": "Nej. Beregningen sker i din egen browser, og tallene bliver ikke sendt til mig."},
     ]
     krop = f"""
@@ -6717,7 +6722,7 @@ plus normalpris i resten af de 12 måneder, plus oprettelse. Beregneren sammenli
         {"".join(f'<option value="{e(n)}">{e(n)}</option>' for n in net)}</select></label>
     </div>
     <div class="pb-svar" data-ob-svar aria-live="polite" hidden></div>
-    <p class="vt-note"><strong>Annonce:</strong> Knapperne i resultatet er reklamelinks. Rækkefølgen er beregnet ud fra
+    <p class="vt-note"><strong>Annonce:</strong> De fleste knapper i resultatet er reklamelinks. Rækkefølgen er beregnet ud fra
     pris og kan ikke købes. Husk at tjekke binding og opsigelsesvarsel hos dit nuværende selskab.</p>
   </div>
   {_pb_data()}
@@ -6926,7 +6931,7 @@ def byg_udbyderoversigt():
         {"sp": "Hvilket selskab har flest abonnementer at vælge mellem?",
          "sv": f"Blandt dem jeg følger, har flere selskaber 5-7 abonnementer. Et stort udvalg er "
                "ikke i sig selv en fordel — en kort prisliste gør ofte beslutningen nemmere."},
-        {"sp": "Anbefaler I selskaber, I tjener penge på?",
+        {"sp": "Anbefaler du selskaber, du tjener penge på?",
          "sv": "Jeg får provision fra de fleste selskaber i tabellerne, men ikke fra alle. Selskaber "
                "uden aftale er også med, og det står på deres kort. Rækkefølgen i "
                "tabellerne afgøres af metoden over hver tabel og aldrig af provision."},
@@ -7513,7 +7518,7 @@ def tabel_esim_udbydere():
         billigst = min(med, key=lambda a: a["pris"]) if med else None
         raekker += f"""<tr>
   <td><a href="/udbydere/{u['slug']}/"><strong>{e(u['navn'])}</strong></a></td>
-  <td class="tal">{"Ja" if med else "Nej"}</td>
+  <td class="tal">{"Ja" if med else "Ikke oplyst"}</td>
   <td class="tal">{len(med)} af {len(egne)}</td>
   <td class="tal">{kr(billigst['pris']) + ' kr.' if billigst else '—'}</td>
   <td class="tal">{e(netlabel(u))}</td>
@@ -8983,7 +8988,7 @@ Læs mere om <a href="/metode/">min metode</a>.</p>
          "sv": f"{kr(fra)} kr. om måneden det første år hos "
                f"{udvalg[0]['udbyder_navn']}, når tilbudspris, normalpris og "
                f"oprettelse regnes med."},
-        {"sp": "Hvorfor regner I på hele året?",
+        {"sp": "Hvorfor regner du på hele året?",
          "sv": "Fordi næsten alle abonnementer har en tilbudspris de første tre til "
                "seks måneder. Sammenligner man kun på den, vinder det tilbud, der "
                "stiger mest bagefter."},
@@ -11429,7 +11434,7 @@ ikke har adgang til priser for. Læs mere om
          "sv": "For en til to personer med almindeligt forbrug, ja. Til hjemmearbejde "
                "med videomøder, onlinespil eller flere samtidige streams er en fast "
                "forbindelse klart bedre."},
-        {"sp": "Hvorfor sorterer I ikke efter månedsprisen?",
+        {"sp": "Hvorfor sorterer du ikke efter månedsprisen?",
          "sv": "Fordi næsten alle abonnementer har en tilbudspris de første tre til "
                "seks måneder. Flere tilbud har samme startpris, men lander på vidt "
                "forskellige beløb, når hele året regnes igennem."},
@@ -13526,7 +13531,7 @@ før du vælger efter pris alene.</p>
          "sv": "Delvist. Den dækker selskabets samlede forretning, ikke kun "
                "mobilabonnementer, og antallet af anmeldelser betyder mere end "
                "selve tallet."},
-        {"sp": "Modtager I betaling for anmeldelserne?",
+        {"sp": "Modtager du betaling for anmeldelserne?",
          "sv": "Jeg modtager provision, når nogen bestiller via mine links, men det "
                "påvirker hverken vurderingen eller rækkefølgen. Udbydere kan ikke "
                "betale sig til en bedre placering."},
@@ -13793,8 +13798,8 @@ def _prisaendring_svar():
     op = len([x for x in aendr if x["til"] > x["fra"]])
     ned = len(aendr) - op
     return (f"Siden {start} har jeg registreret {len(aendr)} prisændring{'' if len(aendr) == 1 else 'er på enkelte abonnementer'} "
-            f"({ned or 'ingen'} fald og {op or 'ingen'} stigning{'' if op == 1 else 'er'}). Jeg henter priserne to gange i døgnet, og hver ændring står "
-            "i mit offentlige prisarkiv.")
+            f"({ned or 'ingen'} fald og {op or 'ingen'} stigning{'' if op == 1 else 'er'}). Jeg måler feed-priserne to gange i døgnet, og hver ændring står "
+            "i mit offentlige prisarkiv. Håndaflæste priser er ikke med i arkivet.")
 
 def _prisarkiv_data():
     """Samler alle målte prisændringer. Returnerer (målinger, ændringer)."""
@@ -14012,10 +14017,10 @@ hjælper gerne journalister og studerende.</p>
 </section>"""
 
     faq = [
-        {"sp": "Hvor mange prismålinger har I gemt?",
+        {"sp": "Hvor mange prismålinger har du gemt?",
          "sv": f"{kr(maalinger)} målinger fordelt på {len(med)} måledage siden "
                f"{dansk_dato(date.fromisoformat(med[0]['dato']))}. Jeg henter priserne to gange i døgnet."},
-        {"sp": "Måler I på tilbudsprisen eller normalprisen?",
+        {"sp": "Måler du på tilbudsprisen eller normalprisen?",
          "sv": "Normalprisen. En kampagne, der starter eller udløber, er ikke en "
                "prisændring — det er en kampagne. Jeg måler reelle justeringer af, "
                "hvad abonnementet koster bagefter."},
@@ -14026,7 +14031,7 @@ hjælper gerne journalister og studerende.</p>
         {"sp": "Må jeg bruge tallene i en artikel?",
          "sv": "Ja. Angiv Telemobil som kilde med et link til denne side, og skriv "
                "hvornår tallene er hentet."},
-        {"sp": "Dækker I hele det danske marked?",
+        {"sp": "Dækker du hele det danske marked?",
          "sv": "Nej. Jeg måler de abonnementer, jeg har adgang til gennem selskabernes "
                "produktfeeds via Adtraction. Selskaber uden aftale er ikke med."},
     ]
@@ -14469,10 +14474,10 @@ tager højde for det.</p>
          "sv": "Det svinger. Jeg måler median- og gennemsnitsprisen pr. datastørrelse to "
                "gange dagligt og viser udviklingen på denne side, så du kan se det "
                "faktiske forløb frem for at gætte."},
-        {"sp": "Hvorfor bruger I medianprisen?",
+        {"sp": "Hvorfor bruger du medianprisen?",
          "sv": "Fordi gennemsnittet trækkes skævt af enkelte dyre abonnementer. Medianen "
                "er den midterste pris og viser bedre, hvad et typisk abonnement koster."},
-        {"sp": "Regner I med introprisen?",
+        {"sp": "Regner du med introprisen?",
          "sv": "Nej. Jeg bruger altid normalprisen. En intropris måler en kampagne, ikke "
                "prisniveauet på markedet."},
         {"sp": "Hvor ofte opdateres tallene?",
@@ -19633,8 +19638,9 @@ jeg ikke får provision fra, er også mærket.</p></div>
 leverer gennem affiliate-netværket Adtraction. Feedet hentes automatisk to gange i døgnet.
 Det andet er selskabernes egne prissider, som jeg aflæser, når et selskab ikke har et feed,
 eller når feedet er bagud. De aflæste priser kontrollerer en robot hver nat mod selskabets
-side. Stemmer pris og datamængde ikke længere, tages abonnementet af listen efter tre dage,
-medmindre jeg har læst det igen. På hvert kort står, om prisen er fra feedet eller aflæst,
+side. Stemmer pris og datamængde ikke i to kørsler i træk, får abonnementet tre dages frist
+og tages derefter af listen, medmindre jeg har læst det igen. Nogle selskaber tillader ikke
+robotter på deres side. Dem læser jeg selv mindst hver 14. dag. På hvert kort står, om prisen er fra feedet eller aflæst,
 og hvornår.</p>
 <p>Lige nu følger jeg {antal} mobilabonnementer fra {selsk} selskaber{f" og {bb} bredbåndsprodukter" if bb else ""}.
 Priserne gemmes ved hver opdatering, og jeg har målt dagligt siden {e(start)}. Det er
@@ -19717,8 +19723,8 @@ så sammenlign også på selskabets egen side.</p>
 
 <h2 id="rettelser">Rettelser</h2>
 <p>Finder du en pris eller oplysning, der ikke stemmer, så <a href="/kontakt/">skriv til
-os</a> med et link til selskabets side. Jeg retter faktuelle fejl hurtigst muligt og skriver
-det i mit <a href="/rettelser/">offentlige rettelseslog</a>.</p>
+mig</a> med et link til selskabets side. Jeg retter faktuelle fejl hurtigst muligt og skriver
+det i min <a href="/rettelser/">offentlige rettelseslog</a>.</p>
 
 <h2 id="aendringer">Ændringer i metoden</h2>
 <ul class="pilliste">
@@ -19817,7 +19823,7 @@ Skriv fx: <em>Kilde: Telemobil.dk, prisdata hentet [dato]</em> — med link til
 telemobil.dk.</p>
 
 <h2>Hvor dataene kommer fra</h2>
-<p>Priserne stammer fra selskabernes egne produktdata via Adtraction og hentes automatisk.
+<p>Priserne stammer fra selskabernes egne produktdata via Adtraction og fra deres egne prissider.
 Se <a href="/metode/">min metode</a> for, hvordan jeg regner, og hvad dataene ikke dækker.
 Priser kan ændre sig mellem to opdateringer, og selskabets egen side er altid gældende.</p>
 
@@ -20265,7 +20271,7 @@ def vores_vurdering(u, egne):
   <h2 id="vurdering">Min vurdering af {e(u['navn'])}</h2>
   <p class="vurd-meta">Vurderet {e(OPDATERET)} af
   <a href="/om/emil-rostgaard/">{e(FORFATTER['navn'])}</a>. Bygger på priser fra
-  {e(_gen(u['navn']))} {"egen hjemmeside" if u.get("uden_provision") else "datafeed"}, abonnementsvilkår og kontrollerede kundeservice-oplysninger.
+  {e(_gen(u['navn']))} {"egen hjemmeside" if u.get("uden_provision") else "datafeed og egen hjemmeside"}, abonnementsvilkår og kontrollerede kundeservice-oplysninger.
   Det er ikke en test. Reglerne bag vurderingen står i <a href="/metode/#vurdering">min
   metode</a> og er de samme for alle selskaber.</p>
   <div class="tabelramme"><table class="datatabel vurd-tabel">
@@ -20378,8 +20384,7 @@ CITAT_FILTER = {
     "/mobilabonnement-med-fri-tale/": lambda a: a["tale"] == "fri" and a["data_gb"] < 9999,
     "/mobilabonnement-uden-binding/": lambda a: not a["binding"],
     "/mobilabonnement-med-telefon/": lambda a: not a["binding"],
-    "/mobilabonnement-til-aeldre/": lambda a: a["data_gb"] <= 15 and bool(
-        (UMAP[a["udbyder"]].get("kundeservice") or {}).get("tlf")),
+    "/mobilabonnement-til-aeldre/": lambda a: _til_aeldre(a),
     "/mobilabonnement-med-esim/": lambda a: bool(a.get("esim")),
     "/mobilabonnement-med-5g/": lambda a: bool(a.get("femg")),
     "/mobilabonnement-uden-data/": lambda a: a["data_gb"] == 0,
@@ -21368,7 +21373,7 @@ den nye udbyder og oplys dit nummer — så håndterer de opsigelsen automatisk.
              "sv": "TDC NET har gennem en årrække klaret sig bedst i Teknologisk Instituts målinger af netkvalitet, "
                    "som TDC NET selv bestiller. I byerne er forskellen til TN-Network (Telenor/Norlys) og 3 dog lille i praksis. "
                    "Dækningen på din egen adresse betyder mere end landsgennemsnittet."},
-            {"sp": "Hvordan vurderer I abonnementerne?",
+            {"sp": "Hvordan vurderer du abonnementerne?",
              "sv": "Med Telemobil-scoren fra 0 til 100: " + ", ".join(
                        f"{navn.lower()} {v} %" for navn, v, _ in SCORE_VÆGTE) +
                    ". Den regnes maskinelt for alle abonnementer ved hver opdatering, og provision indgår ikke. "
@@ -21796,7 +21801,7 @@ hjemmet</a>.</p>
          "sv": "Ikke på selve forbindelsen. Der findes kun tre mobilnet i Danmark, og alle "
                "selskaber lejer sig ind på et af dem. Forskellen ligger i datamængde, "
                "kundeservice og tillægsydelser."},
-        {"sp": "Hvordan har I regnet gennemsnittet ud?",
+        {"sp": "Hvordan har du regnet gennemsnittet ud?",
          "sv": "Som det aritmetiske gennemsnit af 12-måneders-prisen på alle abonnementer i "
                "min sammenligning. Jeg vægter ikke efter salgstal, fordi jeg ikke kender "
                "udbydernes salgsfordeling."},
@@ -22271,7 +22276,7 @@ hjemmet</a>.</p>
     # Til ældre: kun selskaber, man kan ringe til. Det er sidens løfte.
     # Fri tale, lidt data og et selskab, man kan ringe til.
     aeldreudvalg = sorted([a for a in ABON if a["pris"] > 0 and _til_aeldre(a)],
-                          key=lambda a: gns12(a) or 9e9)[:8]
+                          key=lambda a: gns12(a) or 9e9)
     byg_kategori(
         sti="/mobilabonnement-til-aeldre/", etiket="Til ældre",
         billede="til-aeldre", spejlvend=False,

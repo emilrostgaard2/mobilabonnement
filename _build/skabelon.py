@@ -140,8 +140,11 @@ def _kort_dato(iso):
 
 def _kildetekst(a, u):
     m = a.get("manuel")
-    if m and a.get("uden_provision"):
+    if m and (a.get("uden_provision") or m.get("ny")):
         return f"Pris aflæst på {e(m['kilde'])} {e(_kort_dato(m['aflaest']))}"
+    if m and m.get("vilkaar"):
+        return (f"Pris fra {e(_gen(u['navn']))} datafeed, hentet {e(OPDATERET_GLOBAL)}. "
+                f"Vilkår aflæst på {e(m['kilde'])} {e(_kort_dato(m['aflaest']))}")
     if m:
         return (f"Pris aflæst på {e(m['kilde'])} {e(_kort_dato(m['aflaest']))}, "
                 f"fordi {e(_gen(u['navn']))} datafeed viste en ældre pris")
@@ -815,7 +818,9 @@ def beregn_maerker(abonnementer):
         saet(min(endelig, key=lambda a: a["pris"] / a["data_gb"]), "Bedste pris pr. GB", "puls")
         saet(max(endelig, key=lambda a: a["data_gb"]), "Mest data", "signal")
     if frie:
-        saet(min([a for a in frie if not a.get("loft_mbit")] or frie, key=lambda a: a["pris"]), "Billigste fri data", "signal")
+        _uden_loft = [a for a in frie if not a.get("loft_mbit")]
+        if _uden_loft:
+            saet(min(_uden_loft, key=lambda a: a["pris"]), "Billigste fri data", "signal")
     if med_data:
         saet(max(med_data, key=lambda a: a.get("eu_gb", 0)), "Flest EU-data", "berry")
         saet(min(med_data, key=lambda a: gns12(a) or 9e9), "Lavest over 12 mdr.", "puls")
@@ -995,7 +1000,7 @@ def prisrække(a, u, billigst_pr_gb=False, gnsnit_aar=None, dyn=None,
     if not forbrug and aar:
         prisblok += f'<div class="pk-under">{kr(aar)} kr. det første år</div>'
     if a.get("uden_provision"):
-        prisblok += f'<div class="pk-manuel">Jeg får ikke provision fra {e(u["navn"])}</div>'
+        prisblok += f'<div class="pk-manuel">Jeg får ikke provision fra {e(u["navn"])} på mobil</div>'
     if a.get("bemaerk"):
         prisblok += f'<div class="pk-manuel">{e(a["bemaerk"])}</div>'
     if a.get("periode_dage"):

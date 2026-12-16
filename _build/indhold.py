@@ -466,7 +466,7 @@ hvad jeg skriver om dem.</p>
 <h2>Hvordan provisionen fungerer</h2>
 
 <p>Når du klikker på et link til en udbyder på Telemobil, registreres det, at du kom fra
-os. Bestiller du derefter et abonnement, modtager jeg et beløb fra udbyderen. Klik alene
+Telemobil. Bestiller du derefter et abonnement, modtager jeg et beløb fra udbyderen. Klik alene
 udløser ingen provision. Beløbet betales af
 udbyderen som en del af deres markedsføringsbudget — det lægges ikke oven i din pris, og
 du betaler nøjagtig det samme, som hvis du var gået direkte til deres hjemmeside.</p>

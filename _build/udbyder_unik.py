@@ -21,19 +21,13 @@ UNIK = {
                        "selskabsskifte med nummerportering — du får ikke automatisk overført "
                        "dine indstillinger eller din historik."),
         "sektioner": [
-            ("Prisstabilitet: CBB's stærkeste kort",
-             "<p>Det, der gør CBB interessant i en kategori fuld af discountselskaber, er "
-             "ikke den laveste pris. Det er, at prisen holder. Store dele af markedet kører "
-             "på kampagnepriser, der gælder tre eller seks måneder, hvorefter de stiger "
-             "kraftigt. CBB har historisk holdt sig fra den model.</p>"
-             "<p>Forskellen er større, end den lyder. Et abonnement til 39 kr. i seks "
-             "måneder og 99 kr. derefter koster i gennemsnit 69 kr. over et år. Et CBB-"
-             "abonnement til 69 kr. hele vejen koster 69 kr. Prisen er den samme — men den "
-             "ene kræver, at du husker at genforhandle, og den anden gør det ikke. For de fleste "
-             "danskere er det forskellen mellem at spare pengene og at tro, man sparede dem.</p>"
-             "<p>Min anbefaling er derfor, at du sammenligner CBB på normalpris mod andres "
-             "normalpris, ikke mod deres kampagnepris. Gør du det, ligger CBB konkurrencedygtigt "
-             "i næsten alle datakategorier.</p>"),
+            ("Sådan læser du CBB's priser",
+             "<p>CBB har lige nu introtilbud på alle abonnementer i min sammenligning: en lav "
+             "pris de første måneder og derefter normalprisen, som er flere gange højere. "
+             "Det er den model, mange discountselskaber bruger, og CBB er ingen undtagelse.</p>"
+             "<p>Sammenlign derfor CBB på prisen for hele det første år og på normalprisen, "
+             "ikke på tallet i tilbuddet. Begge dele står på hvert kort herunder, og i "
+             "vurderingen kan du se, hvordan CBB ligger i forhold til markedet lige nu.</p>"),
             ("CBB-appen og datastop",
              "<p>Appen er en reel konkurrenceparameter i den billige ende, hvor kundeservice "
              "ellers er skåret ind til benet. Hos CBB kan du se dit forbrug løbende, skifte "

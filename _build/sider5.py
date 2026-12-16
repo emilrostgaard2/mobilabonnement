@@ -71,7 +71,7 @@ forskellen noget: der findes nogle meget store pakker, som trækker gennemsnitte
 
 <p>Prisen pr. gigabyte ligger i gennemsnit på
 {f"{S['gns_prgb']:.2f}".replace(".", ",")} kr., men det bedste tilbud i markedet ligger på
-{f"{S['bedste_prgb']:.2f}".replace(".", ",")} kr. Der er altså en faktor seks til otte
+{f"{S['bedste_prgb']:.2f}".replace(".", ",")} kr. Der er altså stor forskel
 mellem det gennemsnitlige og det bedste køb, hvis du måler på data alene.</p>
 
 <p>Tre ting er blevet standard og bør ikke koste ekstra:</p>
@@ -169,8 +169,8 @@ rettigheder</a>.</p>
 
 <h2>Sådan har jeg regnet</h2>
 
-<p>Tallene på denne side er beregnet på {S['antal']} abonnementer fra de udbydere, jeg har
-datafeed fra. Jeg bruger 12-måneders-prisen, altså intropris ganget med introperioden plus
+<p>Tallene på denne side er beregnet på {S['antal']} abonnementer fra selskabernes datafeeds og
+egne prissider. Jeg bruger 12-måneders-prisen, altså intropris ganget med introperioden plus
 normalpris for de resterende måneder, plus eventuelt oprettelsesgebyr, divideret med tolv.</p>
 
 <p>Gennemsnittet er det aritmetiske gennemsnit af alle abonnementer, ikke vægtet efter
