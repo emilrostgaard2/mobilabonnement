@@ -16,7 +16,7 @@
  ],
  "bekraeftet": {
   "3": "7 af 7",
-  "altibox": "0 af 6",
+  "altibox": "6 af 6",
   "call-me": "4 af 4",
   "eesy": "2 af 2",
   "flexii": "38 af 38",
@@ -28,63 +28,8 @@
   "unotel": "3 af 3",
   "yousee": "3 af 3"
  },
- "forlaenget": 43,
+ "forlaenget": 11,
  "rettet_af_robotten": [],
- "afvigelser": [
-  {
-   "udbyder": "altibox",
-   "abonnement": "Altibox 2 GB",
-   "data_gb": 2,
-   "pris": 49,
-   "intro_pris": 25,
-   "udsnit": "Streaming Mobil Kundeservice Inspiration Tjek din adresse Forside Mobilabonnementer Mobilabonnementer Gratis oprettelse Fri SMS & MMS Bedste mobilnet 2 GB i EU 2 timer 2 GB data 49 /md 25 /md Bestil Pris efter 3 mdr. 49 kr./md. Mindstepris i 6 mdr. 222,- 10 GB i EU Fri tale 10 GB data 89 /md 45 /md Bestil Pris efter 3 mdr. 89 kr./md. Mindstepris i 6 mdr. 402,- 25 GB i EU Fri tale 30 GB data 119 /md 60",
-   "besked": "Datamængde og pris står ikke længere sammen på selskabets side"
-  },
-  {
-   "udbyder": "altibox",
-   "abonnement": "Altibox 10 GB",
-   "data_gb": 10,
-   "pris": 89,
-   "intro_pris": 45,
-   "udsnit": "tis oprettelse Fri SMS & MMS Bedste mobilnet 2 GB i EU 2 timer 2 GB data 49 /md 25 /md Bestil Pris efter 3 mdr. 49 kr./md. Mindstepris i 6 mdr. 222,- 10 GB i EU Fri tale 10 GB data 89 /md 45 /md Bestil Pris efter 3 mdr. 89 kr./md. Mindstepris i 6 mdr. 402,- 25 GB i EU Fri tale 30 GB data 119 /md 60 /md Bestil Pris efter 3 mdr. 119 kr./md. Mindstepris i 6 mdr. 537,- 30 GB i EU Fri tale 60 GB data 139 /m",
-   "besked": "Datamængde og pris står ikke længere sammen på selskabets side"
-  },
-  {
-   "udbyder": "altibox",
-   "abonnement": "Altibox 30 GB",
-   "data_gb": 30,
-   "pris": 119,
-   "intro_pris": 60,
-   "udsnit": "tepris i 6 mdr. 222,- 10 GB i EU Fri tale 10 GB data 89 /md 45 /md Bestil Pris efter 3 mdr. 89 kr./md. Mindstepris i 6 mdr. 402,- 25 GB i EU Fri tale 30 GB data 119 /md 60 /md Bestil Pris efter 3 mdr. 119 kr./md. Mindstepris i 6 mdr. 537,- 30 GB i EU Fri tale 60 GB data 139 /md 70 /md Bestil Pris efter 3 mdr. 139 kr./md. Mindstepris i 6 mdr. 627,- 35 GB i EU Fri tale 100 GB data 169 /md 85 /md Bestil P",
-   "besked": "Datamængde og pris står ikke længere sammen på selskabets side"
-  },
-  {
-   "udbyder": "altibox",
-   "abonnement": "Altibox 60 GB",
-   "data_gb": 60,
-   "pris": 139,
-   "intro_pris": 70,
-   "udsnit": "pris i 6 mdr. 402,- 25 GB i EU Fri tale 30 GB data 119 /md 60 /md Bestil Pris efter 3 mdr. 119 kr./md. Mindstepris i 6 mdr. 537,- 30 GB i EU Fri tale 60 GB data 139 /md 70 /md Bestil Pris efter 3 mdr. 139 kr./md. Mindstepris i 6 mdr. 627,- 35 GB i EU Fri tale 100 GB data 169 /md 85 /md Bestil Pris efter 3 mdr. 169 kr./md. Mindstepris i 6 mdr. 762,- 55 GB i EU Fri tale Fri data 259 /md 130 /md Bestil Pr",
-   "besked": "Datamængde og pris står ikke længere sammen på selskabets side"
-  },
-  {
-   "udbyder": "altibox",
-   "abonnement": "Altibox 100 GB",
-   "data_gb": 100,
-   "pris": 169,
-   "intro_pris": 85,
-   "udsnit": "pris i 6 mdr. 537,- 30 GB i EU Fri tale 60 GB data 139 /md 70 /md Bestil Pris efter 3 mdr. 139 kr./md. Mindstepris i 6 mdr. 627,- 35 GB i EU Fri tale 100 GB data 169 /md 85 /md Bestil Pris efter 3 mdr. 169 kr./md. Mindstepris i 6 mdr. 762,- 55 GB i EU Fri tale Fri data 259 /md 130 /md Bestil Pris efter 3 mdr. 259 kr./md. Mindstepris i 6 mdr. 1167,- Tilbuddet med halv pris de første 3 mdr. gælder kun ved",
-   "besked": "Datamængde og pris står ikke længere sammen på selskabets side"
-  },
-  {
-   "udbyder": "altibox",
-   "abonnement": "Altibox Fri Data",
-   "data_gb": 9999,
-   "pris": 259,
-   "intro_pris": 130,
-   "udsnit": "ris i 6 mdr. 627,- 35 GB i EU Fri tale 100 GB data 169 /md 85 /md Bestil Pris efter 3 mdr. 169 kr./md. Mindstepris i 6 mdr. 762,- 55 GB i EU Fri tale Fri data 259 /md 130 /md Bestil Pris efter 3 mdr. 259 kr./md. Mindstepris i 6 mdr. 1167,- Tilbuddet med halv pris de første 3 mdr. gælder kun ved oprettelse af nye abonnementer og har 6 mdr. binding. Opsigelse er løbende måned + 1 md. Leder du efter det beds",
-   "besked": "Datamængde og pris står ikke længere sammen på selskabets side"
-  }
- ],
+ "afvigelser": [],
  "kunne_ikke_laeses": []
 }

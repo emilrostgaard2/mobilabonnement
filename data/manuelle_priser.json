@@ -1854,7 +1854,7 @@
     "uden_provision": true
    },
    "saet": {},
-   "robot_plads": 0
+   "robot_plads": null
   },
   {
    "udbyder": "telenor",
@@ -2316,7 +2316,8 @@
     "uden_provision": true,
     "bemaerk": "6 måneders binding med introtilbuddet"
    },
-   "saet": {}
+   "saet": {},
+   "robot_plads": 0
   },
   {
    "udbyder": "altibox",
@@ -2349,7 +2350,8 @@
     "uden_provision": true,
     "bemaerk": "6 måneders binding med introtilbuddet"
    },
-   "saet": {}
+   "saet": {},
+   "robot_plads": 0
   },
   {
    "udbyder": "altibox",
@@ -2382,7 +2384,8 @@
     "uden_provision": true,
     "bemaerk": "6 måneders binding med introtilbuddet"
    },
-   "saet": {}
+   "saet": {},
+   "robot_plads": 0
   },
   {
    "udbyder": "altibox",
@@ -2415,7 +2418,8 @@
     "uden_provision": true,
     "bemaerk": "6 måneders binding med introtilbuddet"
    },
-   "saet": {}
+   "saet": {},
+   "robot_plads": 0
   },
   {
    "udbyder": "altibox",
@@ -2448,7 +2452,8 @@
     "uden_provision": true,
     "bemaerk": "6 måneders binding med introtilbuddet"
    },
-   "saet": {}
+   "saet": {},
+   "robot_plads": 0
   },
   {
    "udbyder": "altibox",
@@ -2481,7 +2486,8 @@
     "uden_provision": true,
     "bemaerk": "6 måneders binding med introtilbuddet"
    },
-   "saet": {}
+   "saet": {},
+   "robot_plads": 0
   },
   {
    "udbyder": "nettalk",
@@ -2514,7 +2520,7 @@
     "uden_provision": true
    },
    "saet": {},
-   "robot_plads": 0
+   "robot_plads": null
   },
   {
    "udbyder": "nettalk",
@@ -2547,7 +2553,7 @@
     "uden_provision": true
    },
    "saet": {},
-   "robot_plads": 0
+   "robot_plads": null
   },
   {
    "udbyder": "nettalk",
@@ -2580,7 +2586,7 @@
     "uden_provision": true
    },
    "saet": {},
-   "robot_plads": 0
+   "robot_plads": null
   },
   {
    "udbyder": "nettalk",
@@ -2613,7 +2619,7 @@
     "uden_provision": true
    },
    "saet": {},
-   "robot_plads": 0
+   "robot_plads": null
   }
  ]
 }
