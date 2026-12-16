@@ -32,10 +32,13 @@ jobs:
           git config user.email "bot@telemobil.dk"
           git add data/prisrobot_log.json data/manuelle_priser.json
           git commit -m "Prisrobot: håndaflæste priser kontrolleret" || exit 0
+          ok=0
           for n in 1 2 3; do
-            git pull --rebase origin main && git push && break
+            if git pull --rebase origin main && git push; then ok=1; break; fi
+            git rebase --abort 2>/dev/null || true
             sleep 5
           done
+          if [ "$ok" != "1" ]; then echo "Kunne ikke gemme robottens resultat i repoet"; exit 1; fi
       - name: Giv besked, hvis noget skal læses i hånden
         run: |
           python3 - <<'PY'
