@@ -978,7 +978,7 @@
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/mobilabonnement",
    "aflaest": "2026-12-16",
-   "udloeber": "2026-12-21",
+   "udloeber": "2026-12-30",
    "match": {
     "data_gb": 20,
     "pris": 69,
@@ -987,14 +987,15 @@
    "saet": {
     "intro_pris": 51,
     "intro_mdr": 6
-   }
+   },
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/mobilabonnement",
    "aflaest": "2026-12-16",
-   "udloeber": "2026-12-21",
+   "udloeber": "2026-12-30",
    "match": {
     "data_gb": 50,
     "pris": 89,
@@ -1003,14 +1004,15 @@
    "saet": {
     "intro_pris": 66,
     "intro_mdr": 6
-   }
+   },
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/fri-tale-150-gb-5g",
    "aflaest": "2026-12-16",
-   "udloeber": "2026-12-21",
+   "udloeber": "2026-12-30",
    "match": {
     "data_gb": 150,
     "pris": 109,
@@ -1019,14 +1021,15 @@
    "saet": {
     "intro_pris": 81,
     "intro_mdr": 6
-   }
+   },
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/mobilabonnement",
    "aflaest": "2026-12-16",
-   "udloeber": "2026-12-21",
+   "udloeber": "2026-12-30",
    "match": {
     "data_gb": 9999,
     "pris": 149,
@@ -1035,14 +1038,15 @@
    "saet": {
     "intro_pris": 111,
     "intro_mdr": 6
-   }
+   },
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/fri-tale-20-gb",
    "aflaest": "2026-12-16",
-   "udloeber": "2026-12-21",
+   "udloeber": "2026-12-30",
    "match": {
     "data_gb": 20,
     "pris": 59,
@@ -1052,14 +1056,15 @@
    "saet": {
     "intro_pris": 44,
     "intro_mdr": 6
-   }
+   },
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/fri-tale-50-gb",
    "aflaest": "2026-12-16",
-   "udloeber": "2026-12-21",
+   "udloeber": "2026-12-30",
    "match": {
     "data_gb": 50,
     "pris": 79,
@@ -1069,14 +1074,15 @@
    "saet": {
     "intro_pris": 59,
     "intro_mdr": 6
-   }
+   },
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/fri-tale-150-gb",
    "aflaest": "2026-12-16",
-   "udloeber": "2026-12-21",
+   "udloeber": "2026-12-30",
    "match": {
     "data_gb": 150,
     "pris": 99,
@@ -1086,14 +1092,15 @@
    "saet": {
     "intro_pris": 74,
     "intro_mdr": 6
-   }
+   },
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/fri-tale-fri-data-4g",
    "aflaest": "2026-12-16",
-   "udloeber": "2026-12-21",
+   "udloeber": "2026-12-30",
    "match": {
     "data_gb": 9999,
     "pris": 144,
@@ -1103,7 +1110,8 @@
    "saet": {
     "intro_pris": 108,
     "intro_mdr": 6
-   }
+   },
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "greentel",
