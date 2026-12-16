@@ -56,7 +56,7 @@ def data_moenster(gb):
 
 
 def pris_moenster(pris):
-    return rf"(?<![\d.,]){int(pris)}\s*(?:,-|kr\b|KR\b)"
+    return rf"(?<![\d.,]){int(pris)}\s*(?:,-|kr\b|KR\b|/md\b)"
 
 
 def staar_sammen(tekst, gb, pris):
@@ -71,8 +71,8 @@ def staar_sammen(tekst, gb, pris):
     return False
 
 
-ALLE_PRISER = re.compile(r"(?<![\d.,])(\d{2,3})\s*(?:,-|kr\b|KR\b)")
-IKKE_PRIS = re.compile(r"(mindstepris|min\.?\s?pris|oprettelse|spar|gebyr|rabat|fragt)[^\d]{0,25}$", re.I)
+ALLE_PRISER = re.compile(r"(?<![\d.,])(\d{2,3})\s*(?:,-|kr\b|KR\b|/md\b)")
+IKKE_PRIS = re.compile(r"(mindstepris|min\.?\s?pris|oprettelse|spar|gebyr|rabat|fragt).{0,30}$", re.I)
 
 
 def priser_efter(tekst, slut):
