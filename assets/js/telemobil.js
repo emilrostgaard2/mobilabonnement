@@ -1,3 +1,8 @@
+/* Links direkte til selskaber uden provisionsaftale er ikke reklamelinks. */
+function tmRel(href) {
+  return /^https:\/\/(www\.|shop\.)?(callme|unotel|telenor|3|norlys|altibox|nettalk)\.dk\//.test(String(href || ""))
+    ? "noopener" : "sponsored nofollow noopener";
+}
 /* telemobil.dk, interaktion. Ingen afhængigheder. */
 (function () {
   "use strict";
@@ -934,7 +939,7 @@
       intro +
       '<div class="rf-knapper">' +
         '<a class="knap knap-primaer rf-cta" href="' + f.link +
-          '" rel="sponsored nofollow noopener" target="_blank" data-udgaaende="hero">' +
+          '" rel="' + tmRel(f.link) + '" target="_blank" data-udgaaende="hero">' +
           'Se tilbud →</a>' +
         '<a class="rf-laes" href="' + f.side + '">Læs om ' + esc(f.udbyder) + '</a>' +
       '</div>' +
@@ -1374,7 +1379,7 @@
         return r(esc(n.charAt(0).toUpperCase() + n.slice(1)), function (x) { return esc(x.stats[n] || "–"); });
       }).join("") +
       r("", function (x) {
-        return '<a class="knap knap-primaer" href="' + esc(x.href) + '" rel="sponsored nofollow noopener" target="_blank" data-udgaaende="' + esc(x.udbyder) + '">' + esc(x.knap) + "</a>";
+        return '<a class="knap knap-primaer" href="' + esc(x.href) + '" rel="' + tmRel(x.href) + '" target="_blank" data-udgaaende="' + esc(x.udbyder) + '">' + esc(x.knap) + "</a>";
       }) +
       "</tbody></table></div>";
     dlg.querySelector(".sml-luk").addEventListener("click", function () { dlg.close(); });
@@ -1401,7 +1406,7 @@
   function forslag(a) {
     return '<li><span><strong>' + esc(a.n) + "</strong> " + esc(a.k) + '<small>' + esc(a.t) + " · normalpris " + kr(a.p) +
       " kr./md.</small></span><span class=\"pb-pris\"><strong>" + kr(a.y) + ' kr.</strong><small>første år</small></span>' +
-      '<a class="knap knap-primaer" href="' + esc(a.l) + '" rel="sponsored nofollow noopener" target="_blank" data-udgaaende="' +
+      '<a class="knap knap-primaer" href="' + esc(a.l) + '" rel="' + tmRel(a.l) + '" target="_blank" data-udgaaende="' +
       esc(a.u) + '" data-abonnement="' + esc(a.i) + '">Gå til ' + esc(a.n) + "</a></li>";
   }
 
