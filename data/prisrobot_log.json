@@ -16,8 +16,8 @@
   "3": "7 af 7",
   "call-me": "4 af 4",
   "eesy": "2 af 2",
-  "flexii": "8 af 39",
-  "greentel": "9 af 10",
+  "flexii": "8 af 38",
+  "greentel": "9 af 9",
   "oister": "4 af 4",
   "telenor": "4 af 4",
   "telmore": "4 af 4",
@@ -32,6 +32,7 @@
    "data_gb": 20,
    "pris": 59,
    "intro_pris": null,
+   "udsnit": "Datamængden står slet ikke på siden",
    "besked": "Datamængde og pris står ikke længere sammen på selskabets side"
   },
   {
@@ -40,6 +41,7 @@
    "data_gb": 50,
    "pris": 79,
    "intro_pris": null,
+   "udsnit": "Datamængden står slet ikke på siden",
    "besked": "Datamængde og pris står ikke længere sammen på selskabets side"
   },
   {
@@ -48,6 +50,7 @@
    "data_gb": 150,
    "pris": 99,
    "intro_pris": null,
+   "udsnit": "Datamængden står slet ikke på siden",
    "besked": "Datamængde og pris står ikke længere sammen på selskabets side"
   },
   {
@@ -56,6 +59,7 @@
    "data_gb": 9999,
    "pris": 144,
    "intro_pris": null,
+   "udsnit": "Datamængden står slet ikke på siden",
    "besked": "Datamængde og pris står ikke længere sammen på selskabets side"
   },
   {
@@ -64,6 +68,7 @@
    "data_gb": 10,
    "pris": 39,
    "intro_pris": 19,
+   "udsnit": "Datamængden står slet ikke på siden",
    "besked": "Datamængde og pris står ikke længere sammen på selskabets side"
   },
   {
@@ -72,6 +77,7 @@
    "data_gb": 20,
    "pris": 59,
    "intro_pris": 29,
+   "udsnit": "Datamængden står slet ikke på siden",
    "besked": "Datamængde og pris står ikke længere sammen på selskabets side"
   },
   {
@@ -80,6 +86,7 @@
    "data_gb": 50,
    "pris": 69,
    "intro_pris": 34,
+   "udsnit": "Datamængden står slet ikke på siden",
    "besked": "Datamængde og pris står ikke længere sammen på selskabets side"
   },
   {
@@ -88,6 +95,7 @@
    "data_gb": 100,
    "pris": 79,
    "intro_pris": 39,
+   "udsnit": "Datamængden står slet ikke på siden",
    "besked": "Datamængde og pris står ikke længere sammen på selskabets side"
   },
   {
@@ -96,6 +104,7 @@
    "data_gb": 200,
    "pris": 109,
    "intro_pris": 54,
+   "udsnit": "Datamængden står slet ikke på siden",
    "besked": "Datamængde og pris står ikke længere sammen på selskabets side"
   },
   {
@@ -104,6 +113,7 @@
    "data_gb": 500,
    "pris": 129,
    "intro_pris": 64,
+   "udsnit": "Datamængden står slet ikke på siden",
    "besked": "Datamængde og pris står ikke længere sammen på selskabets side"
   },
   {
@@ -112,6 +122,7 @@
    "data_gb": 1000,
    "pris": 134,
    "intro_pris": 67,
+   "udsnit": "Datamængden står slet ikke på siden",
    "besked": "Datamængde og pris står ikke længere sammen på selskabets side"
   },
   {
@@ -120,6 +131,7 @@
    "data_gb": 10,
    "pris": 44,
    "intro_pris": 22,
+   "udsnit": "Datamængden står slet ikke på siden",
    "besked": "Datamængde og pris står ikke længere sammen på selskabets side"
   },
   {
@@ -128,6 +140,7 @@
    "data_gb": 20,
    "pris": 64,
    "intro_pris": 32,
+   "udsnit": "Datamængden står slet ikke på siden",
    "besked": "Datamængde og pris står ikke længere sammen på selskabets side"
   },
   {
@@ -136,6 +149,7 @@
    "data_gb": 50,
    "pris": 74,
    "intro_pris": 37,
+   "udsnit": "Datamængden står slet ikke på siden",
    "besked": "Datamængde og pris står ikke længere sammen på selskabets side"
   },
   {
@@ -144,6 +158,7 @@
    "data_gb": 100,
    "pris": 84,
    "intro_pris": 42,
+   "udsnit": "Datamængden står slet ikke på siden",
    "besked": "Datamængde og pris står ikke længere sammen på selskabets side"
   },
   {
@@ -152,6 +167,7 @@
    "data_gb": 200,
    "pris": 114,
    "intro_pris": 57,
+   "udsnit": "Datamængden står slet ikke på siden",
    "besked": "Datamængde og pris står ikke længere sammen på selskabets side"
   },
   {
@@ -160,6 +176,7 @@
    "data_gb": 500,
    "pris": 134,
    "intro_pris": 67,
+   "udsnit": "Datamængden står slet ikke på siden",
    "besked": "Datamængde og pris står ikke længere sammen på selskabets side"
   },
   {
@@ -168,6 +185,7 @@
    "data_gb": 1000,
    "pris": 139,
    "intro_pris": 69,
+   "udsnit": "Datamængden står slet ikke på siden",
    "besked": "Datamængde og pris står ikke længere sammen på selskabets side"
   },
   {
@@ -176,6 +194,7 @@
    "data_gb": 15,
    "pris": 49,
    "intro_pris": 24,
+   "udsnit": "Datamængden står slet ikke på siden",
    "besked": "Datamængde og pris står ikke længere sammen på selskabets side"
   },
   {
@@ -184,6 +203,7 @@
    "data_gb": 25,
    "pris": 69,
    "intro_pris": 34,
+   "udsnit": "Datamængden står slet ikke på siden",
    "besked": "Datamængde og pris står ikke længere sammen på selskabets side"
   },
   {
@@ -192,6 +212,7 @@
    "data_gb": 55,
    "pris": 79,
    "intro_pris": 39,
+   "udsnit": "Datamængden står slet ikke på siden",
    "besked": "Datamængde og pris står ikke længere sammen på selskabets side"
   },
   {
@@ -200,6 +221,7 @@
    "data_gb": 110,
    "pris": 89,
    "intro_pris": 44,
+   "udsnit": "Datamængden står slet ikke på siden",
    "besked": "Datamængde og pris står ikke længere sammen på selskabets side"
   },
   {
@@ -208,6 +230,7 @@
    "data_gb": 220,
    "pris": 119,
    "intro_pris": 59,
+   "udsnit": "Datamængden står slet ikke på siden",
    "besked": "Datamængde og pris står ikke længere sammen på selskabets side"
   },
   {
@@ -216,6 +239,7 @@
    "data_gb": 550,
    "pris": 139,
    "intro_pris": 69,
+   "udsnit": "Datamængden står slet ikke på siden",
    "besked": "Datamængde og pris står ikke længere sammen på selskabets side"
   },
   {
@@ -224,6 +248,7 @@
    "data_gb": 15,
    "pris": 54,
    "intro_pris": 27,
+   "udsnit": "Datamængden står slet ikke på siden",
    "besked": "Datamængde og pris står ikke længere sammen på selskabets side"
   },
   {
@@ -232,6 +257,7 @@
    "data_gb": 25,
    "pris": 74,
    "intro_pris": 37,
+   "udsnit": "Datamængden står slet ikke på siden",
    "besked": "Datamængde og pris står ikke længere sammen på selskabets side"
   },
   {
@@ -240,6 +266,7 @@
    "data_gb": 55,
    "pris": 84,
    "intro_pris": 42,
+   "udsnit": "Datamængden står slet ikke på siden",
    "besked": "Datamængde og pris står ikke længere sammen på selskabets side"
   },
   {
@@ -248,6 +275,7 @@
    "data_gb": 110,
    "pris": 94,
    "intro_pris": 47,
+   "udsnit": "Datamængden står slet ikke på siden",
    "besked": "Datamængde og pris står ikke længere sammen på selskabets side"
   },
   {
@@ -256,6 +284,7 @@
    "data_gb": 220,
    "pris": 124,
    "intro_pris": 62,
+   "udsnit": "Datamængden står slet ikke på siden",
    "besked": "Datamængde og pris står ikke længere sammen på selskabets side"
   },
   {
@@ -264,6 +293,7 @@
    "data_gb": 550,
    "pris": 144,
    "intro_pris": 72,
+   "udsnit": "Datamængden står slet ikke på siden",
    "besked": "Datamængde og pris står ikke længere sammen på selskabets side"
   }
  ],
@@ -271,7 +301,7 @@
   {
    "udbyder": "flexii",
    "url": "https://www.flexii.dk/bestemselvmobilabonnement",
-   "besked": "prisvælgeren blev ikke fundet"
+   "besked": "prisvælgeren blev ikke fundet:  3’s 4- og 5G-netværk. Tjek hastighederne under Det med småt nederst på siden her. Husk endelig, at for at kunne tilgå 5G-netværket, skal du have en 5G-klar mobil. ? FRI DATA 40 GB I EU Vælg færre GB Vælg flere GB 72,- 144 ,- FRI GB data og 40 GB I EU 72 kr. pr. måned Pr/md i 3 mdr.* Herefter 144,-/md. Fair use-grænse: 2 TB. tom. 28/12 PR/MD I 3 MDR.* HEREFTER 144,-/MD. FAIR USE-GRÆNSE: 2 TB. TOM."
   }
  ]
 }
