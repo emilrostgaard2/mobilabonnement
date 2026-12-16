@@ -26,7 +26,8 @@
     "streaming": [],
     "forbrugsafregnet": false
    },
-   "saet": {}
+   "saet": {},
+   "robot_plads": 0
   },
   {
    "udbyder": "greentel",
@@ -53,7 +54,8 @@
     "streaming": [],
     "forbrugsafregnet": false
    },
-   "saet": {}
+   "saet": {},
+   "robot_plads": 0
   },
   {
    "udbyder": "greentel",
@@ -80,7 +82,8 @@
     "streaming": [],
     "forbrugsafregnet": false
    },
-   "saet": {}
+   "saet": {},
+   "robot_plads": 0
   },
   {
    "udbyder": "greentel",
@@ -107,7 +110,8 @@
     "streaming": [],
     "forbrugsafregnet": false
    },
-   "saet": {}
+   "saet": {},
+   "robot_plads": 0
   },
   {
    "udbyder": "greentel",
@@ -134,7 +138,8 @@
     "streaming": [],
     "forbrugsafregnet": false
    },
-   "saet": {}
+   "saet": {},
+   "robot_plads": 0
   },
   {
    "udbyder": "greentel",
@@ -161,7 +166,8 @@
     "streaming": [],
     "forbrugsafregnet": false
    },
-   "saet": {}
+   "saet": {},
+   "robot_plads": 0
   },
   {
    "udbyder": "flexii",
@@ -1125,7 +1131,8 @@
    },
    "saet": {
     "eu_gb": 20
-   }
+   },
+   "robot_plads": 0
   },
   {
    "udbyder": "greentel",
@@ -1139,7 +1146,8 @@
    },
    "saet": {
     "eu_gb": 22
-   }
+   },
+   "robot_plads": 0
   },
   {
    "udbyder": "cbb-mobil",
@@ -1212,7 +1220,8 @@
     "navn": "Greentel 100 MB",
     "sms": "begrænset",
     "eu_gb": 0.1
-   }
+   },
+   "robot_plads": 0
   },
   {
    "udbyder": "lebara",
@@ -1298,7 +1307,8 @@
    "saet": {
     "intro_pris": 69,
     "intro_mdr": 6
-   }
+   },
+   "robot_plads": 0
   },
   {
    "udbyder": "oister",
@@ -1313,7 +1323,8 @@
    "saet": {
     "intro_pris": 89,
     "intro_mdr": 6
-   }
+   },
+   "robot_plads": 0
   },
   {
    "udbyder": "oister",
@@ -1328,7 +1339,8 @@
    "saet": {
     "intro_pris": 149,
     "intro_mdr": 6
-   }
+   },
+   "robot_plads": 0
   },
   {
    "udbyder": "cbb-mobil",
@@ -1419,7 +1431,8 @@
    },
    "saet": {
     "femg": true
-   }
+   },
+   "robot_plads": 0
   },
   {
    "udbyder": "eesy",
@@ -1433,7 +1446,8 @@
    },
    "saet": {
     "femg": true
-   }
+   },
+   "robot_plads": 0
   },
   {
    "udbyder": "telmore",
@@ -1448,7 +1462,8 @@
    "saet": {
     "eu_gb": 18,
     "femg": false
-   }
+   },
+   "robot_plads": 0
   },
   {
    "udbyder": "telmore",
@@ -1462,7 +1477,8 @@
    },
    "saet": {
     "eu_gb": 33
-   }
+   },
+   "robot_plads": 0
   },
   {
    "udbyder": "telmore",
@@ -1476,7 +1492,8 @@
    },
    "saet": {
     "eu_gb": 37
-   }
+   },
+   "robot_plads": 0
   },
   {
    "udbyder": "telmore",
@@ -1490,7 +1507,8 @@
    },
    "saet": {
     "eu_gb": 55
-   }
+   },
+   "robot_plads": 0
   },
   {
    "udbyder": "yousee",
@@ -1505,7 +1523,8 @@
    "saet": {
     "eu_gb": 50
    },
-   "med_streaming": true
+   "med_streaming": true,
+   "robot_plads": 0
   },
   {
    "udbyder": "yousee",
@@ -1520,7 +1539,8 @@
    "saet": {
     "eu_gb": 60
    },
-   "med_streaming": true
+   "med_streaming": true,
+   "robot_plads": 0
   },
   {
    "udbyder": "yousee",
@@ -1535,7 +1555,8 @@
    "saet": {
     "eu_gb": 70
    },
-   "med_streaming": true
+   "med_streaming": true,
+   "robot_plads": 0
   },
   {
    "udbyder": "greentel",
@@ -1601,7 +1622,8 @@
     "link": "https://www.callme.dk/abonnementer/mobil/",
     "uden_provision": true
    },
-   "saet": {}
+   "saet": {},
+   "robot_plads": 0
   },
   {
    "udbyder": "call-me",
@@ -1633,7 +1655,8 @@
     "link": "https://www.callme.dk/abonnementer/mobil/",
     "uden_provision": true
    },
-   "saet": {}
+   "saet": {},
+   "robot_plads": 0
   },
   {
    "udbyder": "call-me",
@@ -1665,7 +1688,8 @@
     "link": "https://www.callme.dk/abonnementer/mobil/",
     "uden_provision": true
    },
-   "saet": {}
+   "saet": {},
+   "robot_plads": 0
   },
   {
    "udbyder": "call-me",
@@ -1697,7 +1721,8 @@
     "link": "https://www.callme.dk/abonnementer/mobil/",
     "uden_provision": true
    },
-   "saet": {}
+   "saet": {},
+   "robot_plads": 0
   },
   {
    "udbyder": "unotel",
@@ -1729,7 +1754,8 @@
     "link": "https://www.unotel.dk/mobilabonnementer",
     "uden_provision": true
    },
-   "saet": {}
+   "saet": {},
+   "robot_plads": 0
   },
   {
    "udbyder": "unotel",
@@ -1761,7 +1787,8 @@
     "link": "https://www.unotel.dk/mobilabonnementer",
     "uden_provision": true
    },
-   "saet": {}
+   "saet": {},
+   "robot_plads": 0
   },
   {
    "udbyder": "unotel",
@@ -1793,7 +1820,8 @@
     "link": "https://www.unotel.dk/mobilabonnementer",
     "uden_provision": true
    },
-   "saet": {}
+   "saet": {},
+   "robot_plads": 0
   },
   {
    "udbyder": "telenor",
@@ -1825,7 +1853,8 @@
     "link": "https://www.telenor.dk/shop/abonnementer/abonnementer-til-dig/",
     "uden_provision": true
    },
-   "saet": {}
+   "saet": {},
+   "robot_plads": 0
   },
   {
    "udbyder": "telenor",
@@ -1857,7 +1886,8 @@
     "link": "https://www.telenor.dk/shop/abonnementer/abonnementer-til-dig/",
     "uden_provision": true
    },
-   "saet": {}
+   "saet": {},
+   "robot_plads": 0
   },
   {
    "udbyder": "telenor",
@@ -1889,7 +1919,8 @@
     "link": "https://www.telenor.dk/shop/abonnementer/abonnementer-til-dig/",
     "uden_provision": true
    },
-   "saet": {}
+   "saet": {},
+   "robot_plads": 0
   },
   {
    "udbyder": "telenor",
@@ -1921,7 +1952,8 @@
     "link": "https://www.telenor.dk/shop/abonnementer/abonnementer-til-dig/",
     "uden_provision": true
    },
-   "saet": {}
+   "saet": {},
+   "robot_plads": 0
   },
   {
    "udbyder": "3",
@@ -1953,7 +1985,8 @@
     "link": "https://www.3.dk/shop/abonnementer/3-timer-3-gb-mobilabonnement/",
     "uden_provision": true
    },
-   "saet": {}
+   "saet": {},
+   "robot_plads": 0
   },
   {
    "udbyder": "3",
@@ -1985,7 +2018,8 @@
     "link": "https://www.3.dk/shop/abonnementer/8-timer-8-gb-mobilabonnement/",
     "uden_provision": true
    },
-   "saet": {}
+   "saet": {},
+   "robot_plads": 0
   },
   {
    "udbyder": "3",
@@ -2017,7 +2051,8 @@
     "link": "https://www.3.dk/shop/abonnementer/15-timer-15-gb-mobilabonnement/",
     "uden_provision": true
    },
-   "saet": {}
+   "saet": {},
+   "robot_plads": 0
   },
   {
    "udbyder": "3",
@@ -2049,7 +2084,8 @@
     "link": "https://www.3.dk/shop/abonnementer/fri-tale-20-gb/",
     "uden_provision": true
    },
-   "saet": {}
+   "saet": {},
+   "robot_plads": 0
   },
   {
    "udbyder": "3",
@@ -2081,7 +2117,8 @@
     "link": "https://www.3.dk/shop/abonnementer/fri-tale-50-gb/",
     "uden_provision": true
    },
-   "saet": {}
+   "saet": {},
+   "robot_plads": 0
   },
   {
    "udbyder": "3",
@@ -2113,7 +2150,8 @@
     "link": "https://www.3.dk/shop/abonnementer/fri-tale-100-gb/",
     "uden_provision": true
    },
-   "saet": {}
+   "saet": {},
+   "robot_plads": 0
   },
   {
    "udbyder": "3",
@@ -2145,7 +2183,8 @@
     "link": "https://www.3.dk/shop/abonnementer/fri-tale-fri-data/",
     "uden_provision": true
    },
-   "saet": {}
+   "saet": {},
+   "robot_plads": 0
   },
   {
    "udbyder": "norlys",
@@ -2474,7 +2513,8 @@
     "link": "https://www.nettalk.dk/",
     "uden_provision": true
    },
-   "saet": {}
+   "saet": {},
+   "robot_plads": 0
   },
   {
    "udbyder": "nettalk",
@@ -2506,7 +2546,8 @@
     "link": "https://www.nettalk.dk/",
     "uden_provision": true
    },
-   "saet": {}
+   "saet": {},
+   "robot_plads": 0
   },
   {
    "udbyder": "nettalk",
@@ -2538,7 +2579,8 @@
     "link": "https://www.nettalk.dk/",
     "uden_provision": true
    },
-   "saet": {}
+   "saet": {},
+   "robot_plads": 0
   },
   {
    "udbyder": "nettalk",
@@ -2570,7 +2612,8 @@
     "link": "https://www.nettalk.dk/",
     "uden_provision": true
    },
-   "saet": {}
+   "saet": {},
+   "robot_plads": 0
   }
  ]
 }
