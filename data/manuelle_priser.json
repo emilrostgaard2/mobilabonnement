@@ -201,7 +201,7 @@
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/fri-tale-50-gb",
    "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "udloeber": "2026-12-19",
    "match": {
     "data_gb": 50,
     "pris": 79,
@@ -228,7 +228,7 @@
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/fri-tale-150-gb",
    "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "udloeber": "2026-12-19",
    "match": {
     "data_gb": 150,
     "pris": 99,
@@ -1252,7 +1252,7 @@
     "intro_pris": 69,
     "intro_mdr": 6
    },
-   "robot_plads": 0
+   "robot_plads": 1
   },
   {
    "udbyder": "oister",
@@ -1268,7 +1268,7 @@
     "intro_pris": 89,
     "intro_mdr": 6
    },
-   "robot_plads": 0
+   "robot_plads": 1
   },
   {
    "udbyder": "oister",
@@ -1798,7 +1798,7 @@
     "uden_provision": true
    },
    "saet": {},
-   "robot_plads": null
+   "robot_plads": 0
   },
   {
    "udbyder": "telenor",
@@ -2162,7 +2162,8 @@
     "bemaerk": "Hastighed op til 10 Mbit. 15 kr./md. i gebyr uden kortbetaling",
     "loft_mbit": 10
    },
-   "saet": {}
+   "saet": {},
+   "robot_plads": 0
   },
   {
    "udbyder": "norlys",
@@ -2466,7 +2467,7 @@
     "uden_provision": true
    },
    "saet": {},
-   "robot_plads": null
+   "robot_plads": 0
   },
   {
    "udbyder": "nettalk",
@@ -2499,7 +2500,7 @@
     "uden_provision": true
    },
    "saet": {},
-   "robot_plads": null
+   "robot_plads": 0
   },
   {
    "udbyder": "nettalk",
@@ -2532,7 +2533,7 @@
     "uden_provision": true
    },
    "saet": {},
-   "robot_plads": null
+   "robot_plads": 0
   },
   {
    "udbyder": "nettalk",
@@ -2565,7 +2566,7 @@
     "uden_provision": true
    },
    "saet": {},
-   "robot_plads": null
+   "robot_plads": 0
   }
  ]
 }
