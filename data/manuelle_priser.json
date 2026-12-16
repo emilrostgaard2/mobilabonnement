@@ -2,6 +2,1138 @@
  "_om": "Priser lagt ind i hånden, når et selskabs datafeed halter efter selskabets egen hjemmeside. Hver rettelse har kilde, aflæsningsdato og udløbsdato og falder selv væk efter udløb, eller når feedet viser samme tilbudspris. Rettelsen mærkes på kortet.",
  "rettelser": [
   {
+   "udbyder": "greentel",
+   "kilde": "greentel.dk",
+   "url": "https://www.greentel.dk/mobilabonnement/billige-abonnementer/",
+   "aflaest": "2026-12-16",
+   "udloeber": "2026-12-30",
+   "match": {
+    "data_gb": 5,
+    "pris": 55,
+    "femg": true,
+    "eu_gb": 5
+   },
+   "ny": {
+    "id": "greentel-m-5-55",
+    "navn": "Greentel 5 GB",
+    "tale": "5 timer",
+    "sms": "fri",
+    "esim": true,
+    "binding": 0,
+    "oprettelse": 0,
+    "intro_pris": null,
+    "intro_mdr": 0,
+    "streaming": [],
+    "forbrugsafregnet": false
+   },
+   "saet": {}
+  },
+  {
+   "udbyder": "greentel",
+   "kilde": "greentel.dk",
+   "url": "https://www.greentel.dk/mobilabonnement/billige-abonnementer/",
+   "aflaest": "2026-12-16",
+   "udloeber": "2026-12-30",
+   "match": {
+    "data_gb": 10,
+    "pris": 65,
+    "femg": true,
+    "eu_gb": 10
+   },
+   "ny": {
+    "id": "greentel-m-10-65",
+    "navn": "Greentel 10 GB",
+    "tale": "2 timer",
+    "sms": "fri",
+    "esim": true,
+    "binding": 0,
+    "oprettelse": 0,
+    "intro_pris": null,
+    "intro_mdr": 0,
+    "streaming": [],
+    "forbrugsafregnet": false
+   },
+   "saet": {}
+  },
+  {
+   "udbyder": "greentel",
+   "kilde": "greentel.dk",
+   "url": "https://www.greentel.dk/mobilabonnement/fri-tale/",
+   "aflaest": "2026-12-16",
+   "udloeber": "2026-12-30",
+   "match": {
+    "data_gb": 15,
+    "pris": 79,
+    "femg": true,
+    "eu_gb": 15
+   },
+   "ny": {
+    "id": "greentel-m-15-79",
+    "navn": "Greentel 15 GB",
+    "tale": "fri",
+    "sms": "fri",
+    "esim": true,
+    "binding": 0,
+    "oprettelse": 0,
+    "intro_pris": null,
+    "intro_mdr": 0,
+    "streaming": [],
+    "forbrugsafregnet": false
+   },
+   "saet": {}
+  },
+  {
+   "udbyder": "greentel",
+   "kilde": "greentel.dk",
+   "url": "https://www.greentel.dk/mobilabonnement/billige-abonnementer/",
+   "aflaest": "2026-12-16",
+   "udloeber": "2026-12-30",
+   "match": {
+    "data_gb": 20,
+    "pris": 79,
+    "femg": true,
+    "eu_gb": 20
+   },
+   "ny": {
+    "id": "greentel-m-20-79",
+    "navn": "Greentel 20 GB",
+    "tale": "2 timer",
+    "sms": "fri",
+    "esim": true,
+    "binding": 0,
+    "oprettelse": 0,
+    "intro_pris": null,
+    "intro_mdr": 0,
+    "streaming": [],
+    "forbrugsafregnet": false
+   },
+   "saet": {}
+  },
+  {
+   "udbyder": "greentel",
+   "kilde": "greentel.dk",
+   "url": "https://www.greentel.dk/mobilabonnement/fri-tale/",
+   "aflaest": "2026-12-16",
+   "udloeber": "2026-12-30",
+   "match": {
+    "data_gb": 100,
+    "pris": 119,
+    "femg": true,
+    "eu_gb": 26
+   },
+   "ny": {
+    "id": "greentel-m-100-119",
+    "navn": "Greentel 100 GB",
+    "tale": "fri",
+    "sms": "fri",
+    "esim": true,
+    "binding": 0,
+    "oprettelse": 0,
+    "intro_pris": null,
+    "intro_mdr": 0,
+    "streaming": [],
+    "forbrugsafregnet": false
+   },
+   "saet": {}
+  },
+  {
+   "udbyder": "greentel",
+   "kilde": "greentel.dk",
+   "url": "https://www.greentel.dk/mobilabonnement/fri-tale/",
+   "aflaest": "2026-12-16",
+   "udloeber": "2026-12-30",
+   "match": {
+    "data_gb": 1000,
+    "pris": 189,
+    "femg": true,
+    "eu_gb": 41
+   },
+   "ny": {
+    "id": "greentel-m-1000-189",
+    "navn": "Greentel 1000 GB",
+    "tale": "fri",
+    "sms": "fri",
+    "esim": true,
+    "binding": 0,
+    "oprettelse": 0,
+    "intro_pris": null,
+    "intro_mdr": 0,
+    "streaming": [],
+    "forbrugsafregnet": false
+   },
+   "saet": {}
+  },
+  {
+   "udbyder": "flexii",
+   "kilde": "flexii.dk",
+   "url": "https://www.flexii.dk/fri-tale-20-gb",
+   "aflaest": "2026-12-16",
+   "udloeber": "2026-12-30",
+   "match": {
+    "data_gb": 20,
+    "pris": 59,
+    "femg": false,
+    "eu_gb": 20
+   },
+   "ny": {
+    "id": "flexii-m-p4-20",
+    "navn": "Flexii 20 GB 4G",
+    "tale": "fri",
+    "sms": "fri",
+    "esim": true,
+    "binding": 0,
+    "oprettelse": 0,
+    "intro_pris": null,
+    "intro_mdr": 0,
+    "streaming": [],
+    "forbrugsafregnet": false
+   },
+   "saet": {}
+  },
+  {
+   "udbyder": "flexii",
+   "kilde": "flexii.dk",
+   "url": "https://www.flexii.dk/fri-tale-50-gb",
+   "aflaest": "2026-12-16",
+   "udloeber": "2026-12-30",
+   "match": {
+    "data_gb": 50,
+    "pris": 79,
+    "femg": false,
+    "eu_gb": 20
+   },
+   "ny": {
+    "id": "flexii-m-p4-50",
+    "navn": "Flexii 50 GB 4G",
+    "tale": "fri",
+    "sms": "fri",
+    "esim": true,
+    "binding": 0,
+    "oprettelse": 0,
+    "intro_pris": null,
+    "intro_mdr": 0,
+    "streaming": [],
+    "forbrugsafregnet": false
+   },
+   "saet": {}
+  },
+  {
+   "udbyder": "flexii",
+   "kilde": "flexii.dk",
+   "url": "https://www.flexii.dk/fri-tale-150-gb",
+   "aflaest": "2026-12-16",
+   "udloeber": "2026-12-30",
+   "match": {
+    "data_gb": 150,
+    "pris": 99,
+    "femg": false,
+    "eu_gb": 30
+   },
+   "ny": {
+    "id": "flexii-m-p4-150",
+    "navn": "Flexii 150 GB 4G",
+    "tale": "fri",
+    "sms": "fri",
+    "esim": true,
+    "binding": 0,
+    "oprettelse": 0,
+    "intro_pris": null,
+    "intro_mdr": 0,
+    "streaming": [],
+    "forbrugsafregnet": false
+   },
+   "saet": {}
+  },
+  {
+   "udbyder": "flexii",
+   "kilde": "flexii.dk",
+   "url": "https://www.flexii.dk/fri-tale-fri-data-4g",
+   "aflaest": "2026-12-16",
+   "udloeber": "2026-12-30",
+   "match": {
+    "data_gb": 9999,
+    "pris": 144,
+    "femg": false,
+    "eu_gb": 40
+   },
+   "ny": {
+    "id": "flexii-m-p4-fri",
+    "navn": "Flexii Fri Data 4G",
+    "tale": "fri",
+    "sms": "fri",
+    "esim": true,
+    "binding": 0,
+    "oprettelse": 0,
+    "intro_pris": null,
+    "intro_mdr": 0,
+    "streaming": [],
+    "forbrugsafregnet": false
+   },
+   "saet": {}
+  },
+  {
+   "udbyder": "flexii",
+   "kilde": "flexii.dk",
+   "url": "https://www.flexii.dk/bestemselvmobilabonnement",
+   "aflaest": "2026-12-16",
+   "udloeber": "2026-12-30",
+   "match": {
+    "data_gb": 10,
+    "pris": 39,
+    "femg": false,
+    "eu_gb": 0
+   },
+   "ny": {
+    "id": "flexii-m-dk4-10",
+    "navn": "Flexii 10 GB 4G kun Danmark",
+    "tale": "fri",
+    "sms": "fri",
+    "esim": true,
+    "binding": 0,
+    "oprettelse": 0,
+    "intro_pris": 19,
+    "intro_mdr": 3,
+    "streaming": [],
+    "forbrugsafregnet": false
+   },
+   "saet": {}
+  },
+  {
+   "udbyder": "flexii",
+   "kilde": "flexii.dk",
+   "url": "https://www.flexii.dk/bestemselvmobilabonnement",
+   "aflaest": "2026-12-16",
+   "udloeber": "2026-12-30",
+   "match": {
+    "data_gb": 20,
+    "pris": 59,
+    "femg": false,
+    "eu_gb": 0
+   },
+   "ny": {
+    "id": "flexii-m-dk4-20",
+    "navn": "Flexii 20 GB 4G kun Danmark",
+    "tale": "fri",
+    "sms": "fri",
+    "esim": true,
+    "binding": 0,
+    "oprettelse": 0,
+    "intro_pris": 29,
+    "intro_mdr": 3,
+    "streaming": [],
+    "forbrugsafregnet": false
+   },
+   "saet": {}
+  },
+  {
+   "udbyder": "flexii",
+   "kilde": "flexii.dk",
+   "url": "https://www.flexii.dk/bestemselvmobilabonnement",
+   "aflaest": "2026-12-16",
+   "udloeber": "2026-12-30",
+   "match": {
+    "data_gb": 50,
+    "pris": 69,
+    "femg": false,
+    "eu_gb": 0
+   },
+   "ny": {
+    "id": "flexii-m-dk4-50",
+    "navn": "Flexii 50 GB 4G kun Danmark",
+    "tale": "fri",
+    "sms": "fri",
+    "esim": true,
+    "binding": 0,
+    "oprettelse": 0,
+    "intro_pris": 34,
+    "intro_mdr": 3,
+    "streaming": [],
+    "forbrugsafregnet": false
+   },
+   "saet": {}
+  },
+  {
+   "udbyder": "flexii",
+   "kilde": "flexii.dk",
+   "url": "https://www.flexii.dk/bestemselvmobilabonnement",
+   "aflaest": "2026-12-16",
+   "udloeber": "2026-12-30",
+   "match": {
+    "data_gb": 100,
+    "pris": 79,
+    "femg": false,
+    "eu_gb": 0
+   },
+   "ny": {
+    "id": "flexii-m-dk4-100",
+    "navn": "Flexii 100 GB 4G kun Danmark",
+    "tale": "fri",
+    "sms": "fri",
+    "esim": true,
+    "binding": 0,
+    "oprettelse": 0,
+    "intro_pris": 39,
+    "intro_mdr": 3,
+    "streaming": [],
+    "forbrugsafregnet": false
+   },
+   "saet": {}
+  },
+  {
+   "udbyder": "flexii",
+   "kilde": "flexii.dk",
+   "url": "https://www.flexii.dk/bestemselvmobilabonnement",
+   "aflaest": "2026-12-16",
+   "udloeber": "2026-12-30",
+   "match": {
+    "data_gb": 200,
+    "pris": 109,
+    "femg": false,
+    "eu_gb": 0
+   },
+   "ny": {
+    "id": "flexii-m-dk4-200",
+    "navn": "Flexii 200 GB 4G kun Danmark",
+    "tale": "fri",
+    "sms": "fri",
+    "esim": true,
+    "binding": 0,
+    "oprettelse": 0,
+    "intro_pris": 54,
+    "intro_mdr": 3,
+    "streaming": [],
+    "forbrugsafregnet": false
+   },
+   "saet": {}
+  },
+  {
+   "udbyder": "flexii",
+   "kilde": "flexii.dk",
+   "url": "https://www.flexii.dk/bestemselvmobilabonnement",
+   "aflaest": "2026-12-16",
+   "udloeber": "2026-12-30",
+   "match": {
+    "data_gb": 500,
+    "pris": 129,
+    "femg": false,
+    "eu_gb": 0
+   },
+   "ny": {
+    "id": "flexii-m-dk4-500",
+    "navn": "Flexii 500 GB 4G kun Danmark",
+    "tale": "fri",
+    "sms": "fri",
+    "esim": true,
+    "binding": 0,
+    "oprettelse": 0,
+    "intro_pris": 64,
+    "intro_mdr": 3,
+    "streaming": [],
+    "forbrugsafregnet": false
+   },
+   "saet": {}
+  },
+  {
+   "udbyder": "flexii",
+   "kilde": "flexii.dk",
+   "url": "https://www.flexii.dk/bestemselvmobilabonnement",
+   "aflaest": "2026-12-16",
+   "udloeber": "2026-12-30",
+   "match": {
+    "data_gb": 1000,
+    "pris": 134,
+    "femg": false,
+    "eu_gb": 0
+   },
+   "ny": {
+    "id": "flexii-m-dk4-1000",
+    "navn": "Flexii 1000 GB 4G kun Danmark",
+    "tale": "fri",
+    "sms": "fri",
+    "esim": true,
+    "binding": 0,
+    "oprettelse": 0,
+    "intro_pris": 67,
+    "intro_mdr": 3,
+    "streaming": [],
+    "forbrugsafregnet": false
+   },
+   "saet": {}
+  },
+  {
+   "udbyder": "flexii",
+   "kilde": "flexii.dk",
+   "url": "https://www.flexii.dk/bestemselvmobilabonnement",
+   "aflaest": "2026-12-16",
+   "udloeber": "2026-12-30",
+   "match": {
+    "data_gb": 10,
+    "pris": 44,
+    "femg": true,
+    "eu_gb": 0
+   },
+   "ny": {
+    "id": "flexii-m-dk5-10",
+    "navn": "Flexii 10 GB 5G kun Danmark",
+    "tale": "fri",
+    "sms": "fri",
+    "esim": true,
+    "binding": 0,
+    "oprettelse": 0,
+    "intro_pris": 22,
+    "intro_mdr": 3,
+    "streaming": [],
+    "forbrugsafregnet": false
+   },
+   "saet": {}
+  },
+  {
+   "udbyder": "flexii",
+   "kilde": "flexii.dk",
+   "url": "https://www.flexii.dk/bestemselvmobilabonnement",
+   "aflaest": "2026-12-16",
+   "udloeber": "2026-12-30",
+   "match": {
+    "data_gb": 20,
+    "pris": 64,
+    "femg": true,
+    "eu_gb": 0
+   },
+   "ny": {
+    "id": "flexii-m-dk5-20",
+    "navn": "Flexii 20 GB 5G kun Danmark",
+    "tale": "fri",
+    "sms": "fri",
+    "esim": true,
+    "binding": 0,
+    "oprettelse": 0,
+    "intro_pris": 32,
+    "intro_mdr": 3,
+    "streaming": [],
+    "forbrugsafregnet": false
+   },
+   "saet": {}
+  },
+  {
+   "udbyder": "flexii",
+   "kilde": "flexii.dk",
+   "url": "https://www.flexii.dk/bestemselvmobilabonnement",
+   "aflaest": "2026-12-16",
+   "udloeber": "2026-12-30",
+   "match": {
+    "data_gb": 50,
+    "pris": 74,
+    "femg": true,
+    "eu_gb": 0
+   },
+   "ny": {
+    "id": "flexii-m-dk5-50",
+    "navn": "Flexii 50 GB 5G kun Danmark",
+    "tale": "fri",
+    "sms": "fri",
+    "esim": true,
+    "binding": 0,
+    "oprettelse": 0,
+    "intro_pris": 37,
+    "intro_mdr": 3,
+    "streaming": [],
+    "forbrugsafregnet": false
+   },
+   "saet": {}
+  },
+  {
+   "udbyder": "flexii",
+   "kilde": "flexii.dk",
+   "url": "https://www.flexii.dk/bestemselvmobilabonnement",
+   "aflaest": "2026-12-16",
+   "udloeber": "2026-12-30",
+   "match": {
+    "data_gb": 100,
+    "pris": 84,
+    "femg": true,
+    "eu_gb": 0
+   },
+   "ny": {
+    "id": "flexii-m-dk5-100",
+    "navn": "Flexii 100 GB 5G kun Danmark",
+    "tale": "fri",
+    "sms": "fri",
+    "esim": true,
+    "binding": 0,
+    "oprettelse": 0,
+    "intro_pris": 42,
+    "intro_mdr": 3,
+    "streaming": [],
+    "forbrugsafregnet": false
+   },
+   "saet": {}
+  },
+  {
+   "udbyder": "flexii",
+   "kilde": "flexii.dk",
+   "url": "https://www.flexii.dk/bestemselvmobilabonnement",
+   "aflaest": "2026-12-16",
+   "udloeber": "2026-12-30",
+   "match": {
+    "data_gb": 200,
+    "pris": 114,
+    "femg": true,
+    "eu_gb": 0
+   },
+   "ny": {
+    "id": "flexii-m-dk5-200",
+    "navn": "Flexii 200 GB 5G kun Danmark",
+    "tale": "fri",
+    "sms": "fri",
+    "esim": true,
+    "binding": 0,
+    "oprettelse": 0,
+    "intro_pris": 57,
+    "intro_mdr": 3,
+    "streaming": [],
+    "forbrugsafregnet": false
+   },
+   "saet": {}
+  },
+  {
+   "udbyder": "flexii",
+   "kilde": "flexii.dk",
+   "url": "https://www.flexii.dk/bestemselvmobilabonnement",
+   "aflaest": "2026-12-16",
+   "udloeber": "2026-12-30",
+   "match": {
+    "data_gb": 500,
+    "pris": 134,
+    "femg": true,
+    "eu_gb": 0
+   },
+   "ny": {
+    "id": "flexii-m-dk5-500",
+    "navn": "Flexii 500 GB 5G kun Danmark",
+    "tale": "fri",
+    "sms": "fri",
+    "esim": true,
+    "binding": 0,
+    "oprettelse": 0,
+    "intro_pris": 67,
+    "intro_mdr": 3,
+    "streaming": [],
+    "forbrugsafregnet": false
+   },
+   "saet": {}
+  },
+  {
+   "udbyder": "flexii",
+   "kilde": "flexii.dk",
+   "url": "https://www.flexii.dk/bestemselvmobilabonnement",
+   "aflaest": "2026-12-16",
+   "udloeber": "2026-12-30",
+   "match": {
+    "data_gb": 1000,
+    "pris": 139,
+    "femg": true,
+    "eu_gb": 0
+   },
+   "ny": {
+    "id": "flexii-m-dk5-1000",
+    "navn": "Flexii 1000 GB 5G kun Danmark",
+    "tale": "fri",
+    "sms": "fri",
+    "esim": true,
+    "binding": 0,
+    "oprettelse": 0,
+    "intro_pris": 69,
+    "intro_mdr": 3,
+    "streaming": [],
+    "forbrugsafregnet": false
+   },
+   "saet": {}
+  },
+  {
+   "udbyder": "flexii",
+   "kilde": "flexii.dk",
+   "url": "https://www.flexii.dk/bestemselvmobilabonnement",
+   "aflaest": "2026-12-16",
+   "udloeber": "2026-12-30",
+   "match": {
+    "data_gb": 15,
+    "pris": 49,
+    "femg": false,
+    "eu_gb": 20
+   },
+   "ny": {
+    "id": "flexii-m-eu4-15",
+    "navn": "Flexii 15 GB 4G",
+    "tale": "fri",
+    "sms": "fri",
+    "esim": true,
+    "binding": 0,
+    "oprettelse": 0,
+    "intro_pris": 24,
+    "intro_mdr": 3,
+    "streaming": [],
+    "forbrugsafregnet": false
+   },
+   "saet": {}
+  },
+  {
+   "udbyder": "flexii",
+   "kilde": "flexii.dk",
+   "url": "https://www.flexii.dk/bestemselvmobilabonnement",
+   "aflaest": "2026-12-16",
+   "udloeber": "2026-12-30",
+   "match": {
+    "data_gb": 25,
+    "pris": 69,
+    "femg": false,
+    "eu_gb": 20
+   },
+   "ny": {
+    "id": "flexii-m-eu4-25",
+    "navn": "Flexii 25 GB 4G",
+    "tale": "fri",
+    "sms": "fri",
+    "esim": true,
+    "binding": 0,
+    "oprettelse": 0,
+    "intro_pris": 34,
+    "intro_mdr": 3,
+    "streaming": [],
+    "forbrugsafregnet": false
+   },
+   "saet": {}
+  },
+  {
+   "udbyder": "flexii",
+   "kilde": "flexii.dk",
+   "url": "https://www.flexii.dk/bestemselvmobilabonnement",
+   "aflaest": "2026-12-16",
+   "udloeber": "2026-12-30",
+   "match": {
+    "data_gb": 55,
+    "pris": 79,
+    "femg": false,
+    "eu_gb": 20
+   },
+   "ny": {
+    "id": "flexii-m-eu4-55",
+    "navn": "Flexii 55 GB 4G",
+    "tale": "fri",
+    "sms": "fri",
+    "esim": true,
+    "binding": 0,
+    "oprettelse": 0,
+    "intro_pris": 39,
+    "intro_mdr": 3,
+    "streaming": [],
+    "forbrugsafregnet": false
+   },
+   "saet": {}
+  },
+  {
+   "udbyder": "flexii",
+   "kilde": "flexii.dk",
+   "url": "https://www.flexii.dk/bestemselvmobilabonnement",
+   "aflaest": "2026-12-16",
+   "udloeber": "2026-12-30",
+   "match": {
+    "data_gb": 110,
+    "pris": 89,
+    "femg": false,
+    "eu_gb": 30
+   },
+   "ny": {
+    "id": "flexii-m-eu4-110",
+    "navn": "Flexii 110 GB 4G",
+    "tale": "fri",
+    "sms": "fri",
+    "esim": true,
+    "binding": 0,
+    "oprettelse": 0,
+    "intro_pris": 44,
+    "intro_mdr": 3,
+    "streaming": [],
+    "forbrugsafregnet": false
+   },
+   "saet": {}
+  },
+  {
+   "udbyder": "flexii",
+   "kilde": "flexii.dk",
+   "url": "https://www.flexii.dk/bestemselvmobilabonnement",
+   "aflaest": "2026-12-16",
+   "udloeber": "2026-12-30",
+   "match": {
+    "data_gb": 220,
+    "pris": 119,
+    "femg": false,
+    "eu_gb": 30
+   },
+   "ny": {
+    "id": "flexii-m-eu4-220",
+    "navn": "Flexii 220 GB 4G",
+    "tale": "fri",
+    "sms": "fri",
+    "esim": true,
+    "binding": 0,
+    "oprettelse": 0,
+    "intro_pris": 59,
+    "intro_mdr": 3,
+    "streaming": [],
+    "forbrugsafregnet": false
+   },
+   "saet": {}
+  },
+  {
+   "udbyder": "flexii",
+   "kilde": "flexii.dk",
+   "url": "https://www.flexii.dk/bestemselvmobilabonnement",
+   "aflaest": "2026-12-16",
+   "udloeber": "2026-12-30",
+   "match": {
+    "data_gb": 550,
+    "pris": 139,
+    "femg": false,
+    "eu_gb": 30
+   },
+   "ny": {
+    "id": "flexii-m-eu4-550",
+    "navn": "Flexii 550 GB 4G",
+    "tale": "fri",
+    "sms": "fri",
+    "esim": true,
+    "binding": 0,
+    "oprettelse": 0,
+    "intro_pris": 69,
+    "intro_mdr": 3,
+    "streaming": [],
+    "forbrugsafregnet": false
+   },
+   "saet": {}
+  },
+  {
+   "udbyder": "flexii",
+   "kilde": "flexii.dk",
+   "url": "https://www.flexii.dk/bestemselvmobilabonnement",
+   "aflaest": "2026-12-16",
+   "udloeber": "2026-12-30",
+   "match": {
+    "data_gb": 15,
+    "pris": 54,
+    "femg": true,
+    "eu_gb": 20
+   },
+   "ny": {
+    "id": "flexii-m-eu5-15",
+    "navn": "Flexii 15 GB 5G",
+    "tale": "fri",
+    "sms": "fri",
+    "esim": true,
+    "binding": 0,
+    "oprettelse": 0,
+    "intro_pris": 27,
+    "intro_mdr": 3,
+    "streaming": [],
+    "forbrugsafregnet": false
+   },
+   "saet": {}
+  },
+  {
+   "udbyder": "flexii",
+   "kilde": "flexii.dk",
+   "url": "https://www.flexii.dk/bestemselvmobilabonnement",
+   "aflaest": "2026-12-16",
+   "udloeber": "2026-12-30",
+   "match": {
+    "data_gb": 25,
+    "pris": 74,
+    "femg": true,
+    "eu_gb": 20
+   },
+   "ny": {
+    "id": "flexii-m-eu5-25",
+    "navn": "Flexii 25 GB 5G",
+    "tale": "fri",
+    "sms": "fri",
+    "esim": true,
+    "binding": 0,
+    "oprettelse": 0,
+    "intro_pris": 37,
+    "intro_mdr": 3,
+    "streaming": [],
+    "forbrugsafregnet": false
+   },
+   "saet": {}
+  },
+  {
+   "udbyder": "flexii",
+   "kilde": "flexii.dk",
+   "url": "https://www.flexii.dk/bestemselvmobilabonnement",
+   "aflaest": "2026-12-16",
+   "udloeber": "2026-12-30",
+   "match": {
+    "data_gb": 55,
+    "pris": 84,
+    "femg": true,
+    "eu_gb": 20
+   },
+   "ny": {
+    "id": "flexii-m-eu5-55",
+    "navn": "Flexii 55 GB 5G",
+    "tale": "fri",
+    "sms": "fri",
+    "esim": true,
+    "binding": 0,
+    "oprettelse": 0,
+    "intro_pris": 42,
+    "intro_mdr": 3,
+    "streaming": [],
+    "forbrugsafregnet": false
+   },
+   "saet": {}
+  },
+  {
+   "udbyder": "flexii",
+   "kilde": "flexii.dk",
+   "url": "https://www.flexii.dk/bestemselvmobilabonnement",
+   "aflaest": "2026-12-16",
+   "udloeber": "2026-12-30",
+   "match": {
+    "data_gb": 110,
+    "pris": 94,
+    "femg": true,
+    "eu_gb": 30
+   },
+   "ny": {
+    "id": "flexii-m-eu5-110",
+    "navn": "Flexii 110 GB 5G",
+    "tale": "fri",
+    "sms": "fri",
+    "esim": true,
+    "binding": 0,
+    "oprettelse": 0,
+    "intro_pris": 47,
+    "intro_mdr": 3,
+    "streaming": [],
+    "forbrugsafregnet": false
+   },
+   "saet": {}
+  },
+  {
+   "udbyder": "flexii",
+   "kilde": "flexii.dk",
+   "url": "https://www.flexii.dk/bestemselvmobilabonnement",
+   "aflaest": "2026-12-16",
+   "udloeber": "2026-12-30",
+   "match": {
+    "data_gb": 220,
+    "pris": 124,
+    "femg": true,
+    "eu_gb": 30
+   },
+   "ny": {
+    "id": "flexii-m-eu5-220",
+    "navn": "Flexii 220 GB 5G",
+    "tale": "fri",
+    "sms": "fri",
+    "esim": true,
+    "binding": 0,
+    "oprettelse": 0,
+    "intro_pris": 62,
+    "intro_mdr": 3,
+    "streaming": [],
+    "forbrugsafregnet": false
+   },
+   "saet": {}
+  },
+  {
+   "udbyder": "flexii",
+   "kilde": "flexii.dk",
+   "url": "https://www.flexii.dk/bestemselvmobilabonnement",
+   "aflaest": "2026-12-16",
+   "udloeber": "2026-12-30",
+   "match": {
+    "data_gb": 550,
+    "pris": 144,
+    "femg": true,
+    "eu_gb": 40
+   },
+   "ny": {
+    "id": "flexii-m-eu5-550",
+    "navn": "Flexii 550 GB 5G",
+    "tale": "fri",
+    "sms": "fri",
+    "esim": true,
+    "binding": 0,
+    "oprettelse": 0,
+    "intro_pris": 72,
+    "intro_mdr": 3,
+    "streaming": [],
+    "forbrugsafregnet": false
+   },
+   "saet": {}
+  },
+  {
+   "udbyder": "flexii",
+   "kilde": "flexii.dk",
+   "url": "https://www.flexii.dk/mobilabonnement",
+   "aflaest": "2026-12-16",
+   "udloeber": "2026-12-21",
+   "match": {
+    "data_gb": 20,
+    "pris": 69,
+    "eu_gb": 20
+   },
+   "saet": {
+    "intro_pris": 51,
+    "intro_mdr": 6
+   }
+  },
+  {
+   "udbyder": "flexii",
+   "kilde": "flexii.dk",
+   "url": "https://www.flexii.dk/mobilabonnement",
+   "aflaest": "2026-12-16",
+   "udloeber": "2026-12-21",
+   "match": {
+    "data_gb": 50,
+    "pris": 89,
+    "eu_gb": 30
+   },
+   "saet": {
+    "intro_pris": 66,
+    "intro_mdr": 6
+   }
+  },
+  {
+   "udbyder": "flexii",
+   "kilde": "flexii.dk",
+   "url": "https://www.flexii.dk/fri-tale-150-gb-5g",
+   "aflaest": "2026-12-16",
+   "udloeber": "2026-12-21",
+   "match": {
+    "data_gb": 150,
+    "pris": 109,
+    "eu_gb": 30
+   },
+   "saet": {
+    "intro_pris": 81,
+    "intro_mdr": 6
+   }
+  },
+  {
+   "udbyder": "flexii",
+   "kilde": "flexii.dk",
+   "url": "https://www.flexii.dk/mobilabonnement",
+   "aflaest": "2026-12-16",
+   "udloeber": "2026-12-21",
+   "match": {
+    "data_gb": 9999,
+    "pris": 149,
+    "eu_gb": 40
+   },
+   "saet": {
+    "intro_pris": 111,
+    "intro_mdr": 6
+   }
+  },
+  {
+   "udbyder": "flexii",
+   "kilde": "flexii.dk",
+   "url": "https://www.flexii.dk/fri-tale-20-gb",
+   "aflaest": "2026-12-16",
+   "udloeber": "2026-12-21",
+   "match": {
+    "data_gb": 20,
+    "pris": 59,
+    "femg": false,
+    "eu_gb": 20
+   },
+   "saet": {
+    "intro_pris": 44,
+    "intro_mdr": 6
+   }
+  },
+  {
+   "udbyder": "flexii",
+   "kilde": "flexii.dk",
+   "url": "https://www.flexii.dk/fri-tale-50-gb",
+   "aflaest": "2026-12-16",
+   "udloeber": "2026-12-21",
+   "match": {
+    "data_gb": 50,
+    "pris": 79,
+    "femg": false,
+    "eu_gb": 20
+   },
+   "saet": {
+    "intro_pris": 59,
+    "intro_mdr": 6
+   }
+  },
+  {
+   "udbyder": "flexii",
+   "kilde": "flexii.dk",
+   "url": "https://www.flexii.dk/fri-tale-150-gb",
+   "aflaest": "2026-12-16",
+   "udloeber": "2026-12-21",
+   "match": {
+    "data_gb": 150,
+    "pris": 99,
+    "femg": false,
+    "eu_gb": 30
+   },
+   "saet": {
+    "intro_pris": 74,
+    "intro_mdr": 6
+   }
+  },
+  {
+   "udbyder": "flexii",
+   "kilde": "flexii.dk",
+   "url": "https://www.flexii.dk/fri-tale-fri-data-4g",
+   "aflaest": "2026-12-16",
+   "udloeber": "2026-12-21",
+   "match": {
+    "data_gb": 9999,
+    "pris": 144,
+    "femg": false,
+    "eu_gb": 40
+   },
+   "saet": {
+    "intro_pris": 108,
+    "intro_mdr": 6
+   }
+  },
+  {
+   "udbyder": "greentel",
+   "kilde": "greentel.dk",
+   "url": "https://www.greentel.dk/mobilabonnement/",
+   "aflaest": "2026-12-16",
+   "udloeber": "2027-03-31",
+   "match": {
+    "data_gb": 30,
+    "pris": 89
+   },
+   "saet": {
+    "eu_gb": 20
+   }
+  },
+  {
+   "udbyder": "greentel",
+   "kilde": "greentel.dk",
+   "url": "https://www.greentel.dk/mobilabonnement/",
+   "aflaest": "2026-12-16",
+   "udloeber": "2027-03-31",
+   "match": {
+    "data_gb": 50,
+    "pris": 99
+   },
+   "saet": {
+    "eu_gb": 22
+   }
+  },
+  {
    "udbyder": "cbb-mobil",
    "kilde": "cbb.dk",
    "url": "https://www.cbb.dk/shop/mobilabonnementer",
@@ -95,6 +1227,17 @@
    "match": {},
    "saet": {
     "periode_dage": 30
+   }
+  },
+  {
+   "udbyder": "flexii",
+   "kilde": "flexii.dk",
+   "url": "https://www.flexii.dk/mobilabonnement",
+   "aflaest": "2026-12-16",
+   "udloeber": "2027-03-31",
+   "match": {},
+   "saet": {
+    "esim": true
    }
   }
  ]
