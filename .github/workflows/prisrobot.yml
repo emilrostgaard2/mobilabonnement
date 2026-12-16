@@ -36,3 +36,14 @@ jobs:
             git pull --rebase origin main && git push && break
             sleep 5
           done
+      - name: Giv besked, hvis noget skal læses i hånden
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          d = json.load(open("data/prisrobot_log.json"))
+          for a in d["afvigelser"]:
+              print("AFVIGELSE:", a["udbyder"], a["abonnement"])
+          for f in d["kunne_ikke_laeses"]:
+              print("KUNNE IKKE LÆSES:", f["udbyder"], f["url"], f["besked"][:120])
+          sys.exit(1 if d["afvigelser"] or d["kunne_ikke_laeses"] else 0)
+          PY
