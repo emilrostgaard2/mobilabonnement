@@ -791,6 +791,177 @@
    "uden_provision": true,
    "logo_w": 96,
    "logo_h": 120
+  },
+  {
+   "slug": "norlys",
+   "navn": "Norlys",
+   "logo": "norlys.webp",
+   "netvaerk": "TN-Network",
+   "ejer": "Norlys Telco A/S",
+   "hjemmeside": "https://norlys.dk",
+   "grundlagt": null,
+   "tagline": "Fri data på alle abonnementer, du vælger hastigheden",
+   "kort": "Norlys sælger kun fri data. Prisen afhænger af hastigheden: op til 10, 100 eller 1000 Mbit.",
+   "anmeldelse": "Norlys har lavet sine mobilabonnementer om, så alle har fri data, fri tale og fri sms. I stedet for at vælge en datamængde vælger du en hastighed. Op til 10 Mbit koster 149 kr. om måneden, op til 100 Mbit koster 199 kr., og op til 1000 Mbit koster 289 kr.\n\nDet gør Norlys svær at sammenligne med de andre på listen. 149 kr. for fri data er billigt, men 10 Mbit er en lav hastighed, og Norlys skriver selv, at du kan forvente 8 til 10 Mbit. Det rækker til beskeder, musik og video i HD, men ikke til at bruge mobilen som internet derhjemme. Jeg har derfor skrevet hastigheden på hvert kort.\n\nUdlandsdata følger hastigheden: 40, 50 eller 70 GB, og Norlys oplyser, at de gælder i 80 lande og ikke kun i EU. Betaler du ikke med automatisk kortbetaling, kommer der 15 kr. oveni om måneden i betalingsgebyr.\n\nJeg får ikke provision fra Norlys. Linket går direkte til Norlys' egen butik.",
+   "fordele": [
+    "Fri data, fri tale og fri sms på alle abonnementer",
+    "Udlandsdata gælder i 80 lande ifølge Norlys",
+    "Ekstra brugere i familien for 129 kr. om måneden pr. person",
+    "eSIM kan vælges ved bestilling"
+   ],
+   "ulemper": [
+    "Det billigste abonnement er begrænset til 10 Mbit",
+    "15 kr. om måneden i gebyr uden automatisk kortbetaling",
+    "Telefonen er lukket i weekenden"
+   ],
+   "bedst_til": "Dig der vil have fri data til en fast pris og kan leve med en lavere hastighed.",
+   "daarligt_til": "Dig der bruger lidt data og hellere vil betale for en lille pakke.",
+   "faq": [
+    {
+     "sp": "Hvad betyder hastigheden i Norlys' abonnementer?",
+     "sv": "Du har fri data uanset valg, men hastigheden har et loft på 10, 100 eller 1000 Mbit. Norlys oplyser en forventet hastighed på 8–10 Mbit for det billigste."
+    },
+    {
+     "sp": "Hvor meget data har jeg i udlandet hos Norlys?",
+     "sv": "40 GB med op til 10 Mbit, 50 GB med op til 100 Mbit og 70 GB med op til 1000 Mbit. Norlys oplyser, at det gælder i 80 lande."
+    },
+    {
+     "sp": "Hvornår kan jeg ringe til Norlys om mobil?",
+     "sv": "Mandag til torsdag kl. 8–17 og fredag kl. 8–16 på telefon 80 40 40 40."
+    }
+   ],
+   "trustpilot": {
+    "score": 3.6,
+    "antal": 91061,
+    "hentet": "2026-12-16"
+   },
+   "ejer_note": null,
+   "kundeservice": {
+    "tlf": "80 40 40 40",
+    "tider": "Mandag–torsdag kl. 8–17, fredag kl. 8–16",
+    "email": null,
+    "chat": null,
+    "ingen_telefon": false,
+    "spaerring": null,
+    "url": "https://norlys.dk/kontakt/mobil/",
+    "kontrolleret": "2026-12-16"
+   },
+   "adresse": null,
+   "uden_provision": true
+  },
+  {
+   "slug": "altibox",
+   "navn": "Altibox",
+   "logo": "altibox.webp",
+   "netvaerk": "TDC NET",
+   "ejer": "Altibox Danmark A/S",
+   "hjemmeside": "https://www.altibox.dk",
+   "grundlagt": null,
+   "tagline": "Seks abonnementer på TDC's net med halv pris i tre måneder",
+   "kort": "Altibox har seks abonnementer fra 2 GB til fri data på TDC's net. Introtilbuddet giver halv pris i tre måneder, men binder dig i seks.",
+   "anmeldelse": "Altibox er mest kendt for fibernet, men sælger også seks mobilabonnementer. Det mindste har 2 GB og 2 timers tale til 49 kr. om måneden, og det største har fri data til 259 kr. De fem største har fri tale, og alle har fri sms og mms. Altibox oplyser selv, at de bruger TDC's mobilnet.\n\nLige nu er der halv pris de første tre måneder på alle seks. Tilbuddet har en hage, som de fleste andre på listen ikke har: seks måneders binding. Mindsteprisen står på Altibox' side, og for 30 GB er den 537 kr. Regn på den, ikke på introprisen.\n\nEU-data er rundhåndet i den mindre ende. 10 GB-abonnementet kan bruges fuldt ud i EU, og 30 GB giver 25 GB i EU.\n\nJeg får ikke provision fra Altibox på mobil. Linket går direkte til altibox.dk.",
+   "fordele": [
+    "TDC's mobilnet",
+    "Fri sms og mms på alle abonnementer",
+    "Meget EU-data i forhold til datamængden på de små abonnementer",
+    "0 kr. i oprettelse"
+   ],
+   "ulemper": [
+    "Seks måneders binding, når du tager introtilbuddet",
+    "Opsigelsen er løbende måned plus en måned",
+    "Fri data koster 259 kr. om måneden efter tilbuddet"
+   ],
+   "bedst_til": "Dig der vil på TDC's net og har det fint med at være bundet i et halvt år.",
+   "daarligt_til": "Dig der vil kunne skifte fra måned til måned.",
+   "faq": [
+    {
+     "sp": "Har Altibox binding på mobilabonnementer?",
+     "sv": "Introtilbuddet med halv pris i tre måneder har seks måneders binding. Derefter er opsigelsen løbende måned plus en måned, oplyser Altibox."
+    },
+    {
+     "sp": "Hvilket mobilnet bruger Altibox?",
+     "sv": "Altibox oplyser på deres egen side, at de bruger TDC's mobilnet."
+    },
+    {
+     "sp": "Hvad koster Altibox efter de første tre måneder?",
+     "sv": "Normalpriserne er 49, 89, 119, 139, 169 og 259 kr. om måneden for henholdsvis 2 GB, 10 GB, 30 GB, 60 GB, 100 GB og fri data."
+    }
+   ],
+   "trustpilot": {
+    "score": 4.2,
+    "antal": 5078,
+    "hentet": "2026-12-16"
+   },
+   "ejer_note": null,
+   "kundeservice": {
+    "tlf": "70 300 600",
+    "tider": null,
+    "email": null,
+    "chat": null,
+    "ingen_telefon": false,
+    "spaerring": null,
+    "url": "https://www.altibox.dk/mobilabonnementer",
+    "kontrolleret": "2026-12-16"
+   },
+   "adresse": null,
+   "uden_provision": true
+  },
+  {
+   "slug": "nettalk",
+   "navn": "Nettalk",
+   "logo": "nettalk.webp",
+   "netvaerk": "TDC NET",
+   "ejer": "Netto",
+   "hjemmeside": "https://www.nettalk.dk",
+   "grundlagt": null,
+   "tagline": "Nettos teleselskab med ekstra data, når du handler i Netto",
+   "kort": "Nettalk er Nettos eget teleselskab. Fire abonnementer med fri tale på TDC's net, uden binding og uden introtilbud.",
+   "anmeldelse": "Nettalk kalder sig Nettos eget teleselskab og har fire abonnementer: 20 GB til 89 kr., 60 GB til 119 kr., 100 GB til 139 kr. og fri data til 219 kr. om måneden. Alle har fri tale og fri sms og mms, og Nettalk oplyser TDC netværk og ingen binding. De tre største er mærket med 5G på Nettalks side, det mindste er ikke.\n\nPrisen er den samme hver måned. Der er intet introtilbud, så mindsteprisen er bare én måneds pris. Det gør Nettalk nem at regne på.\n\nDet særlige er koblingen til Netto. Handler du for et vist beløb om måneden i Nettos butikker, får du ekstra data uden at betale mere, og Nettalk skriver, at du kan få op til dobbelt så meget. Jeg har kun de faste datamængder med i sammenligningen, for den ekstra data afhænger af, hvor meget du handler.\n\nJeg får ikke provision fra Nettalk. Linket går direkte til nettalk.dk.",
+   "fordele": [
+    "Samme pris hver måned uden introtilbud",
+    "Ingen binding",
+    "TDC's net",
+    "Ekstra data, hvis du handler i Netto"
+   ],
+   "ulemper": [
+    "Kun fire abonnementer, og det mindste er 20 GB",
+    "20 GB-abonnementet er ikke mærket med 5G",
+    "Den ekstra data kræver, at du handler for et vist beløb i Netto"
+   ],
+   "bedst_til": "Dig der alligevel handler i Netto og vil have en fast pris på TDC's net.",
+   "daarligt_til": "Dig der kun har brug for få gigabyte.",
+   "faq": [
+    {
+     "sp": "Hvem står bag Nettalk?",
+     "sv": "Nettalk beskriver sig selv som Nettos eget teleselskab."
+    },
+    {
+     "sp": "Hvordan får jeg ekstra data hos Nettalk?",
+     "sv": "Ved at handle i Nettos butikker. Nettalk viser på sin side, hvor meget ekstra data du får ved køb for 500, 1.000, 2.500 og 4.000 kr. om måneden."
+    },
+    {
+     "sp": "Har alle Nettalks abonnementer 5G?",
+     "sv": "På Nettalks side er 60 GB, 100 GB og Fri Data mærket med 5G. 20 GB-abonnementet har ikke mærket."
+    }
+   ],
+   "trustpilot": {
+    "score": 3.8,
+    "antal": 1643,
+    "hentet": "2026-12-16"
+   },
+   "ejer_note": null,
+   "kundeservice": {
+    "tlf": "70 10 01 02",
+    "tider": null,
+    "email": "kundeservice@nettalk.dk",
+    "chat": null,
+    "ingen_telefon": false,
+    "spaerring": null,
+    "url": "https://www.nettalk.dk/",
+    "kontrolleret": "2026-12-16"
+   },
+   "adresse": null,
+   "uden_provision": true
   }
  ]
 }
