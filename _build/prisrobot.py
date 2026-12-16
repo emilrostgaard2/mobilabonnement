@@ -104,7 +104,7 @@ def kontroller(regler, tekster):
             ok.append(i)
         else:
             d = re.search(data_moenster(gb), t, re.I)
-            afvig.append({"udbyder": u, "abonnement": navn, "data_gb": gb,
+            afvig.append({"regel": i, "udbyder": u, "abonnement": navn, "data_gb": gb,
                           "pris": pris, "intro_pris": intro,
                           "udsnit": (t[max(0, d.start() - 150): d.end() + 250] if d
                                      else "Datamængden står slet ikke på siden"),
@@ -262,6 +262,19 @@ def main():
             r["udloeber"] = nyt_udloeb
             r["aflaest"] = i_dag.isoformat()
             r["aflaest_af"] = "robot"
+            aendret += 1
+
+    # Står pris og data ikke længere sammen hos selskabet, må abonnementet højst
+    # blive stående i tre dage mere. Så når et menneske at læse siden, og en
+    # forkert pris bliver ikke hængende. Gælder kun, når resten af selskabets
+    # side blev genkendt; ellers er det siden, der er lavet om.
+    kort_frist = (i_dag + timedelta(days=3)).isoformat()
+    for a in afvig:
+        r = regler[a.pop("regel")]
+        n_ok, n_alle = pr_udbyder[a["udbyder"]]
+        if n_ok * 2 >= n_alle and r.get("udloeber", "") > kort_frist:
+            r["udloeber"] = kort_frist
+            a["forkortet_til"] = kort_frist
             aendret += 1
 
     log = {"koert": i_dag.isoformat(),
