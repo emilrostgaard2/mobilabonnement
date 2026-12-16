@@ -439,7 +439,7 @@ def skriv(sti, html, prioritet="0.7", hyppighed="weekly", i_sitemap=True):
     if "[[" in html:
         html = indsaet_kattabeller(html)
     # Selskaber uden aftale: almindeligt link, ikke mærket som betalt
-    html = re.sub(r'(<a\b[^>]*href="https://www\.(?:callme|unotel|telenor|3)\.dk/[^"]*"[^>]*?)rel="sponsored nofollow noopener"',
+    html = re.sub(r'(<a\b[^>]*href="https://(?:www\.|shop\.)?(?:callme|unotel|telenor|3|norlys|altibox|nettalk)\.dk/[^"]*"[^>]*?)rel="sponsored nofollow noopener"',
                   r'\1rel="noopener"', html)
     # Fællesblokke står kun på den side, der ejer emnet. Alle andre sider får dem fjernet,
     # så den samme tabel ikke går igen på tværs af sitet.
@@ -1559,7 +1559,7 @@ def _vaelger_kort(lab, a, vinder=False):
     <ul class="vk-fordele">{li}</ul>
     <a class="knap knap-primaer vk-knap" href="{a['link']}" rel="sponsored nofollow noopener"
       target="_blank" data-udgaaende="{e(u['slug'])}" data-abonnement="{e(a['id'])}">Gå til {e(u['navn'])} <span aria-hidden="true">→</span></a>
-    <small class="vk-mikro">Annoncelink · du bestiller hos {e(u['navn'])}</small>
+    <small class="vk-mikro">{'Link uden provision' if u.get('uden_provision') else 'Annoncelink'} · du bestiller hos {e(u['navn'])}</small>
   </div>
 </div>"""
 
@@ -12926,6 +12926,9 @@ DRIFT_NET = {
     "unotel": "TDC NET",
     "telenor": "TN-Network",
     "3": "3",
+    "norlys": "TN-Network",
+    "altibox": "TDC NET",
+    "nettalk": "TDC NET",
 }
 
 

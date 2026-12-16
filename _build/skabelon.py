@@ -140,6 +140,8 @@ def _kort_dato(iso):
 
 def _kildetekst(a, u):
     m = a.get("manuel")
+    if m and a.get("uden_provision"):
+        return f"Pris aflæst på {e(m['kilde'])} {e(_kort_dato(m['aflaest']))}"
     if m:
         return (f"Pris aflæst på {e(m['kilde'])} {e(_kort_dato(m['aflaest']))}, "
                 f"fordi {e(u['navn'])}s datafeed viste en ældre pris")
@@ -972,6 +974,8 @@ def prisrække(a, u, billigst_pr_gb=False, gnsnit_aar=None, dyn=None,
         prisblok += f'<div class="pk-under">{kr(aar)} kr. det første år</div>'
     if a.get("uden_provision"):
         prisblok += f'<div class="pk-manuel">Jeg får ikke provision fra {e(u["navn"])}</div>'
+    if a.get("bemaerk"):
+        prisblok += f'<div class="pk-manuel">{e(a["bemaerk"])}</div>'
     if a.get("periode_dage"):
         prisblok += f'<div class="pk-manuel">Prisen gælder pr. {a["periode_dage"]} dage. Snittet er regnet om til et helt år.</div>'
     if a.get("manuel"):
