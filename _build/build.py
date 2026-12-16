@@ -2125,7 +2125,7 @@ def prisaendringer(maks=8):
     if not aendret and not nye and not vaek:
         return f"""
   <h2 id="aendringer">Ændringer siden sidste måling</h2>
-  <p class="krydslink">Ingen af de {len(nu["priser"])} abonnementer har ændret pris
+  <p class="krydslink">Ingen af de {len(nu["priser"])} abonnementer, jeg måler automatisk, har ændret pris
   siden {e(dansk_dato(date.fromisoformat(foer["dato"])))}. Jeg måler to gange i døgnet — se hele udviklingen på
   <a href="/prisudvikling/">prisudvikling</a>.</p>"""
 
@@ -14390,7 +14390,8 @@ kurven kræver mindst to. Kom tilbage om en uge — så er der noget at se.</p>
         dage = len(maalinger)
         indhold_midt = f"""<h2>Hvad tallene viser</h2>
 <p>Jeg har {dage} målinger fra {e(dansk_dato(date.fromisoformat(først["dato"])))} til {e(dansk_dato(date.fromisoformat(sidst["dato"])))}. Hver
-måling dækker {sidst["antal"]} abonnementer fra {sidst["udbydere"]} udbydere.</p>
+måling dækker {sidst["antal"]} abonnementer fra {sidst["udbydere"]} udbydere, nemlig dem med produktfeed.
+Abonnementer, jeg aflæser på selskabernes egne sider, er ikke med i målingerne.</p>
 {_kurve(maalinger)}
 {_udviklingstabel(maalinger)}
 {prisindeks_tabel(maalinger)}"""
