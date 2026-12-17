@@ -1,0 +1,59 @@
+{
+ "_om": "Adresser, der mangler i kortlægningens CSV, men findes på tjekditnet.dk. Slået op i hånden. Niende tal i profilen (1) markerer tillægget. Skal lægges ind igen, når adressedata genereres.",
+ "adresser": [
+  {
+   "vej": "Blærevej",
+   "postnr": "9600",
+   "husnr": "109",
+   "mobil_ned_op_til": 600,
+   "fast": "ingen",
+   "kilde": "https://tjekditnet.dk/",
+   "aflaest": "2026-12-17"
+  },
+  {
+   "vej": "Blærevej",
+   "postnr": "9600",
+   "husnr": "113",
+   "mobil_ned_op_til": 100,
+   "fast": "ingen",
+   "kilde": "https://tjekditnet.dk/",
+   "aflaest": "2026-12-17"
+  },
+  {
+   "vej": "Blærevej",
+   "postnr": "9600",
+   "husnr": "113B",
+   "mobil_ned_op_til": 100,
+   "fast": "ingen",
+   "kilde": "https://tjekditnet.dk/",
+   "aflaest": "2026-12-17"
+  },
+  {
+   "vej": "Blærevej",
+   "postnr": "9600",
+   "husnr": "113C",
+   "mobil_ned_op_til": 200,
+   "fast": "ingen",
+   "kilde": "https://tjekditnet.dk/",
+   "aflaest": "2026-12-17"
+  },
+  {
+   "vej": "Blærevej",
+   "postnr": "9600",
+   "husnr": "114",
+   "mobil_ned_op_til": 100,
+   "fast": "ingen",
+   "kilde": "https://tjekditnet.dk/",
+   "aflaest": "2026-12-17"
+  },
+  {
+   "vej": "Blærevej",
+   "postnr": "9600",
+   "husnr": "115",
+   "mobil_ned_op_til": 200,
+   "fast": "ingen",
+   "kilde": "https://tjekditnet.dk/",
+   "aflaest": "2026-12-17"
+  }
+ ]
+}
