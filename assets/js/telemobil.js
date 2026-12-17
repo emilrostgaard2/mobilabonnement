@@ -1033,11 +1033,28 @@ function tmRel(href) {
     var tom = overlay.querySelector("[data-hp-tom]");
     var sidstFokus = null;
 
+    var hentet = false;
+    function hentRaekker() {
+      var kilde = overlay.getAttribute("data-hp-kilde");
+      var liste = overlay.querySelector(".hp-liste");
+      if (hentet || !kilde || !liste) return;
+      hentet = true;
+      fetch(kilde).then(function (r) { return r.json(); }).then(function (d) {
+        liste.innerHTML = d.html;
+        raekker = Array.prototype.slice.call(overlay.querySelectorAll(".hp-raekke"));
+        filtrer();
+      }).catch(function () {
+        hentet = false;
+        window.location.href = "/billigste-mobilabonnement/";
+      });
+    }
+
     function aaben(ev) {
       // Ctrl/cmd-klik og midterklik skal stadig kunne åbne siden i ny fane
       if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button > 0) return;
       ev.preventDefault();
       sidstFokus = document.activeElement;
+      hentRaekker();
       overlay.hidden = false;
       document.body.style.overflow = "hidden";
       var f = overlay.querySelector(".hp-luk");
