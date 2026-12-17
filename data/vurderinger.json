@@ -54,6 +54,34 @@
     "alt": "Skærmbillede af hastighedsmåling på Telenors 5G-net: 304,36 Mbit/s download",
     "tekst": "Min egen måling på speedtest.net 17. december 2026 kl. 17.54 på Telenors 5G-net: 304 Mbit/s download. Speedtest angav Telenor Denmark, Aalborg. Det er én måling ét sted og siger ikke noget om hastigheden hos dig."
    }
+  },
+  "/udbydere/lebara/": {
+   "tekst": "Lebara er for mig det oplagte valg, hvis du bare vil have en lav, fast pris. Der er ingen introtilbud, så regningen er den samme om et år. Går du op i 5G, skal du kigge et andet sted.",
+   "dato": "2026-12-17"
+  },
+  "/hvem-ringer-til-mig/": {
+   "tekst": "Ringer et udenlandsk nummer, jeg ikke kender, ringer jeg ikke tilbage. Er det vigtigt, lægger de en besked. Det er tilbagekaldet, svindlerne tjener på.",
+   "dato": "2026-12-17"
+  },
+  "/driftsstatus/": {
+   "tekst": "Virker mobilen ikke, er det sjældent hele nettet, der er nede. Jeg ville altid genstarte telefonen først og derefter tjekke selskabets egen driftsside, før jeg ringer til kundeservice.",
+   "dato": "2026-12-17"
+  },
+  "/landekoder/": {
+   "tekst": "Jeg slår altid landekoden op, før jeg ringer tilbage til et nummer, jeg ikke kender. Det tager ti sekunder og kan spare en dyr regning.",
+   "dato": "2026-12-17"
+  },
+  "/guides/mobilabonnement-trods-rki/": {
+   "tekst": "Står du i RKI, er taletidskort den hurtigste vej til et nummer, der virker. Du betaler forud, så der er ingen kreditvurdering.",
+   "dato": "2026-12-17"
+  },
+  "/guides/mistet-telefon/": {
+   "tekst": "Det første, jeg ville gøre, er at låse telefonen og spærre simkortet hos selskabet. Telefonen kan erstattes. Det er adgangen til dit nummer og MitID, der haster.",
+   "dato": "2026-12-17"
+  },
+  "/mobilabonnement-med-streaming/": {
+   "tekst": "Streaming i abonnementet er kun en god handel, hvis du alligevel ville betale for tjenesten. Regn på, hvad mobildelen koster alene, før du lader dig friste af pakken.",
+   "dato": "2026-12-17"
   }
  }
 }
