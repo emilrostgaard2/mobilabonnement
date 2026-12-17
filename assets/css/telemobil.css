@@ -2173,7 +2173,7 @@ body{overflow-x:clip;max-width:100%;position:relative}
    Tidligere tvang en senere regel fire kolonner på alle skærme, så footeren
    løb ud over kanten på mobil. Nu: én række på stor skærm, tre, to og til
    sidst én kolonne. Står sidst, så den vinder over ældre regler. */
-.fod-gitter{display:grid;grid-template-columns:1.5fr repeat(5,minmax(0,1fr));gap:2rem;margin-bottom:2rem}
+.fod-gitter{display:grid;grid-template-columns:1.5fr repeat(3,minmax(0,1fr));gap:2rem;margin-bottom:2rem}
 .fod-gitter > *{min-width:0}
 .fod-gitter a{overflow-wrap:break-word;hyphens:auto}
 @media (max-width:1100px){
