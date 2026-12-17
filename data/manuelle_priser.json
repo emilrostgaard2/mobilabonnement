@@ -5,8 +5,8 @@
    "udbyder": "greentel",
    "kilde": "greentel.dk",
    "url": "https://www.greentel.dk/mobilabonnement/billige-abonnementer/",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "match": {
     "data_gb": 5,
     "pris": 55,
@@ -27,14 +27,15 @@
     "forbrugsafregnet": false
    },
    "saet": {},
-   "robot_plads": 0
+   "robot_plads": 0,
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "greentel",
    "kilde": "greentel.dk",
    "url": "https://www.greentel.dk/mobilabonnement/billige-abonnementer/",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "match": {
     "data_gb": 10,
     "pris": 65,
@@ -55,14 +56,15 @@
     "forbrugsafregnet": false
    },
    "saet": {},
-   "robot_plads": 0
+   "robot_plads": 0,
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "greentel",
    "kilde": "greentel.dk",
    "url": "https://www.greentel.dk/mobilabonnement/fri-tale/",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "match": {
     "data_gb": 15,
     "pris": 79,
@@ -83,14 +85,15 @@
     "forbrugsafregnet": false
    },
    "saet": {},
-   "robot_plads": 0
+   "robot_plads": 0,
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "greentel",
    "kilde": "greentel.dk",
    "url": "https://www.greentel.dk/mobilabonnement/billige-abonnementer/",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "match": {
     "data_gb": 20,
     "pris": 79,
@@ -111,14 +114,15 @@
     "forbrugsafregnet": false
    },
    "saet": {},
-   "robot_plads": 0
+   "robot_plads": 0,
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "greentel",
    "kilde": "greentel.dk",
    "url": "https://www.greentel.dk/mobilabonnement/fri-tale/",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "match": {
     "data_gb": 100,
     "pris": 119,
@@ -139,14 +143,15 @@
     "forbrugsafregnet": false
    },
    "saet": {},
-   "robot_plads": 0
+   "robot_plads": 0,
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "greentel",
    "kilde": "greentel.dk",
    "url": "https://www.greentel.dk/mobilabonnement/fri-tale/",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "match": {
     "data_gb": 1000,
     "pris": 189,
@@ -167,14 +172,15 @@
     "forbrugsafregnet": false
    },
    "saet": {},
-   "robot_plads": 0
+   "robot_plads": 0,
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/fri-tale-20-gb",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "match": {
     "data_gb": 20,
     "pris": 59,
@@ -194,14 +200,15 @@
     "streaming": [],
     "forbrugsafregnet": false
    },
-   "saet": {}
+   "saet": {},
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/fri-tale-50-gb",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "match": {
     "data_gb": 50,
     "pris": 79,
@@ -221,14 +228,15 @@
     "streaming": [],
     "forbrugsafregnet": false
    },
-   "saet": {}
+   "saet": {},
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/fri-tale-150-gb",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "match": {
     "data_gb": 150,
     "pris": 99,
@@ -248,14 +256,15 @@
     "streaming": [],
     "forbrugsafregnet": false
    },
-   "saet": {}
+   "saet": {},
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/fri-tale-fri-data-4g",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "match": {
     "data_gb": 9999,
     "pris": 144,
@@ -275,14 +284,15 @@
     "streaming": [],
     "forbrugsafregnet": false
    },
-   "saet": {}
+   "saet": {},
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/bestemselvmobilabonnement",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "match": {
     "data_gb": 10,
     "pris": 39,
@@ -302,14 +312,15 @@
     "streaming": [],
     "forbrugsafregnet": false
    },
-   "saet": {}
+   "saet": {},
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/bestemselvmobilabonnement",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "match": {
     "data_gb": 20,
     "pris": 59,
@@ -329,14 +340,15 @@
     "streaming": [],
     "forbrugsafregnet": false
    },
-   "saet": {}
+   "saet": {},
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/bestemselvmobilabonnement",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "match": {
     "data_gb": 50,
     "pris": 69,
@@ -356,14 +368,15 @@
     "streaming": [],
     "forbrugsafregnet": false
    },
-   "saet": {}
+   "saet": {},
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/bestemselvmobilabonnement",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "match": {
     "data_gb": 100,
     "pris": 79,
@@ -383,14 +396,15 @@
     "streaming": [],
     "forbrugsafregnet": false
    },
-   "saet": {}
+   "saet": {},
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/bestemselvmobilabonnement",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "match": {
     "data_gb": 200,
     "pris": 109,
@@ -410,14 +424,15 @@
     "streaming": [],
     "forbrugsafregnet": false
    },
-   "saet": {}
+   "saet": {},
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/bestemselvmobilabonnement",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "match": {
     "data_gb": 500,
     "pris": 129,
@@ -437,14 +452,15 @@
     "streaming": [],
     "forbrugsafregnet": false
    },
-   "saet": {}
+   "saet": {},
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/bestemselvmobilabonnement",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "match": {
     "data_gb": 1000,
     "pris": 134,
@@ -464,14 +480,15 @@
     "streaming": [],
     "forbrugsafregnet": false
    },
-   "saet": {}
+   "saet": {},
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/bestemselvmobilabonnement",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "match": {
     "data_gb": 10,
     "pris": 44,
@@ -491,14 +508,15 @@
     "streaming": [],
     "forbrugsafregnet": false
    },
-   "saet": {}
+   "saet": {},
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/bestemselvmobilabonnement",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "match": {
     "data_gb": 20,
     "pris": 64,
@@ -518,14 +536,15 @@
     "streaming": [],
     "forbrugsafregnet": false
    },
-   "saet": {}
+   "saet": {},
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/bestemselvmobilabonnement",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "match": {
     "data_gb": 50,
     "pris": 74,
@@ -545,14 +564,15 @@
     "streaming": [],
     "forbrugsafregnet": false
    },
-   "saet": {}
+   "saet": {},
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/bestemselvmobilabonnement",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "match": {
     "data_gb": 100,
     "pris": 84,
@@ -572,14 +592,15 @@
     "streaming": [],
     "forbrugsafregnet": false
    },
-   "saet": {}
+   "saet": {},
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/bestemselvmobilabonnement",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "match": {
     "data_gb": 200,
     "pris": 114,
@@ -599,14 +620,15 @@
     "streaming": [],
     "forbrugsafregnet": false
    },
-   "saet": {}
+   "saet": {},
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/bestemselvmobilabonnement",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "match": {
     "data_gb": 500,
     "pris": 134,
@@ -626,14 +648,15 @@
     "streaming": [],
     "forbrugsafregnet": false
    },
-   "saet": {}
+   "saet": {},
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/bestemselvmobilabonnement",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "match": {
     "data_gb": 1000,
     "pris": 139,
@@ -653,14 +676,15 @@
     "streaming": [],
     "forbrugsafregnet": false
    },
-   "saet": {}
+   "saet": {},
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/bestemselvmobilabonnement",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "match": {
     "data_gb": 15,
     "pris": 49,
@@ -680,14 +704,15 @@
     "streaming": [],
     "forbrugsafregnet": false
    },
-   "saet": {}
+   "saet": {},
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/bestemselvmobilabonnement",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "match": {
     "data_gb": 25,
     "pris": 69,
@@ -707,14 +732,15 @@
     "streaming": [],
     "forbrugsafregnet": false
    },
-   "saet": {}
+   "saet": {},
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/bestemselvmobilabonnement",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "match": {
     "data_gb": 55,
     "pris": 79,
@@ -734,14 +760,15 @@
     "streaming": [],
     "forbrugsafregnet": false
    },
-   "saet": {}
+   "saet": {},
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/bestemselvmobilabonnement",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "match": {
     "data_gb": 110,
     "pris": 89,
@@ -761,14 +788,15 @@
     "streaming": [],
     "forbrugsafregnet": false
    },
-   "saet": {}
+   "saet": {},
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/bestemselvmobilabonnement",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "match": {
     "data_gb": 220,
     "pris": 119,
@@ -788,14 +816,15 @@
     "streaming": [],
     "forbrugsafregnet": false
    },
-   "saet": {}
+   "saet": {},
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/bestemselvmobilabonnement",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "match": {
     "data_gb": 550,
     "pris": 139,
@@ -815,14 +844,15 @@
     "streaming": [],
     "forbrugsafregnet": false
    },
-   "saet": {}
+   "saet": {},
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/bestemselvmobilabonnement",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "match": {
     "data_gb": 15,
     "pris": 54,
@@ -842,14 +872,15 @@
     "streaming": [],
     "forbrugsafregnet": false
    },
-   "saet": {}
+   "saet": {},
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/bestemselvmobilabonnement",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "match": {
     "data_gb": 25,
     "pris": 74,
@@ -869,14 +900,15 @@
     "streaming": [],
     "forbrugsafregnet": false
    },
-   "saet": {}
+   "saet": {},
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/bestemselvmobilabonnement",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "match": {
     "data_gb": 55,
     "pris": 84,
@@ -896,14 +928,15 @@
     "streaming": [],
     "forbrugsafregnet": false
    },
-   "saet": {}
+   "saet": {},
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/bestemselvmobilabonnement",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "match": {
     "data_gb": 110,
     "pris": 94,
@@ -923,14 +956,15 @@
     "streaming": [],
     "forbrugsafregnet": false
    },
-   "saet": {}
+   "saet": {},
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/bestemselvmobilabonnement",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "match": {
     "data_gb": 220,
     "pris": 124,
@@ -950,14 +984,15 @@
     "streaming": [],
     "forbrugsafregnet": false
    },
-   "saet": {}
+   "saet": {},
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/bestemselvmobilabonnement",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "match": {
     "data_gb": 550,
     "pris": 144,
@@ -977,14 +1012,15 @@
     "streaming": [],
     "forbrugsafregnet": false
    },
-   "saet": {}
+   "saet": {},
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/mobilabonnement",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "match": {
     "data_gb": 20,
     "pris": 69,
@@ -1000,8 +1036,8 @@
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/mobilabonnement",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "match": {
     "data_gb": 50,
     "pris": 89,
@@ -1017,8 +1053,8 @@
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/fri-tale-150-gb-5g",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "match": {
     "data_gb": 150,
     "pris": 109,
@@ -1034,8 +1070,8 @@
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/mobilabonnement",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "match": {
     "data_gb": 9999,
     "pris": 149,
@@ -1051,8 +1087,8 @@
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/fri-tale-20-gb",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "match": {
     "data_gb": 20,
     "pris": 59,
@@ -1069,8 +1105,8 @@
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/fri-tale-50-gb",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "match": {
     "data_gb": 50,
     "pris": 79,
@@ -1087,8 +1123,8 @@
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/fri-tale-150-gb",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "match": {
     "data_gb": 150,
     "pris": 99,
@@ -1105,8 +1141,8 @@
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/fri-tale-fri-data-4g",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "match": {
     "data_gb": 9999,
     "pris": 144,
@@ -1242,8 +1278,8 @@
    "udbyder": "oister",
    "kilde": "oister.dk",
    "url": "https://www.oister.dk/mobilabonnement/",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "match": {
     "data_gb": 40,
     "pris": 99
@@ -1252,14 +1288,15 @@
     "intro_pris": 69,
     "intro_mdr": 6
    },
-   "robot_plads": 1
+   "robot_plads": 1,
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "oister",
    "kilde": "oister.dk",
    "url": "https://www.oister.dk/mobilabonnement/",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "match": {
     "data_gb": 100,
     "pris": 119
@@ -1268,14 +1305,15 @@
     "intro_pris": 89,
     "intro_mdr": 6
    },
-   "robot_plads": 1
+   "robot_plads": 1,
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "oister",
    "kilde": "oister.dk",
    "url": "https://www.oister.dk/mobilabonnement/",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "match": {
     "data_gb": 9999,
     "pris": 199
@@ -1284,7 +1322,8 @@
     "intro_pris": 149,
     "intro_mdr": 6
    },
-   "robot_plads": 0
+   "robot_plads": 0,
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "cbb-mobil",
@@ -1540,8 +1579,8 @@
    "udbyder": "call-me",
    "kilde": "callme.dk",
    "url": "https://www.callme.dk/abonnementer/mobil/",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "fuld": true,
    "match": {
     "data_gb": 30,
@@ -1567,14 +1606,15 @@
     "uden_provision": true
    },
    "saet": {},
-   "robot_plads": 0
+   "robot_plads": 0,
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "call-me",
    "kilde": "callme.dk",
    "url": "https://www.callme.dk/abonnementer/mobil/",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "fuld": true,
    "match": {
     "data_gb": 50,
@@ -1600,14 +1640,15 @@
     "uden_provision": true
    },
    "saet": {},
-   "robot_plads": 0
+   "robot_plads": 0,
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "call-me",
    "kilde": "callme.dk",
    "url": "https://www.callme.dk/abonnementer/mobil/",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "fuld": true,
    "match": {
     "data_gb": 80,
@@ -1633,14 +1674,15 @@
     "uden_provision": true
    },
    "saet": {},
-   "robot_plads": 0
+   "robot_plads": 0,
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "call-me",
    "kilde": "callme.dk",
    "url": "https://www.callme.dk/abonnementer/mobil/",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "fuld": true,
    "match": {
     "data_gb": 9999,
@@ -1666,14 +1708,15 @@
     "uden_provision": true
    },
    "saet": {},
-   "robot_plads": 0
+   "robot_plads": 0,
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "unotel",
    "kilde": "unotel.dk",
    "url": "https://www.unotel.dk/mobilabonnementer",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "fuld": true,
    "match": {
     "data_gb": 30,
@@ -1699,14 +1742,15 @@
     "uden_provision": true
    },
    "saet": {},
-   "robot_plads": 0
+   "robot_plads": 0,
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "unotel",
    "kilde": "unotel.dk",
    "url": "https://www.unotel.dk/mobilabonnementer",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "fuld": true,
    "match": {
     "data_gb": 60,
@@ -1732,14 +1776,15 @@
     "uden_provision": true
    },
    "saet": {},
-   "robot_plads": 0
+   "robot_plads": 0,
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "unotel",
    "kilde": "unotel.dk",
    "url": "https://www.unotel.dk/mobilabonnementer",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "fuld": true,
    "match": {
     "data_gb": 9999,
@@ -1765,14 +1810,15 @@
     "uden_provision": true
    },
    "saet": {},
-   "robot_plads": 0
+   "robot_plads": 0,
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "telenor",
    "kilde": "telenor.dk",
    "url": "https://www.telenor.dk/shop/abonnementer/abonnementer-til-dig/",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "fuld": true,
    "match": {
     "data_gb": 30,
@@ -1798,14 +1844,15 @@
     "uden_provision": true
    },
    "saet": {},
-   "robot_plads": 0
+   "robot_plads": 0,
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "telenor",
    "kilde": "telenor.dk",
    "url": "https://www.telenor.dk/shop/abonnementer/abonnementer-til-dig/",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "fuld": true,
    "match": {
     "data_gb": 80,
@@ -1831,14 +1878,15 @@
     "uden_provision": true
    },
    "saet": {},
-   "robot_plads": 0
+   "robot_plads": 0,
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "telenor",
    "kilde": "telenor.dk",
    "url": "https://www.telenor.dk/shop/abonnementer/abonnementer-til-dig/",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "fuld": true,
    "match": {
     "data_gb": 120,
@@ -1864,14 +1912,15 @@
     "uden_provision": true
    },
    "saet": {},
-   "robot_plads": 0
+   "robot_plads": 0,
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "telenor",
    "kilde": "telenor.dk",
    "url": "https://www.telenor.dk/shop/abonnementer/abonnementer-til-dig/",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "fuld": true,
    "match": {
     "data_gb": 9999,
@@ -1897,14 +1946,15 @@
     "uden_provision": true
    },
    "saet": {},
-   "robot_plads": 0
+   "robot_plads": 0,
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "3",
    "kilde": "3.dk",
    "url": "https://www.3.dk/shop/abonnementer/3-timer-3-gb-mobilabonnement/",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "fuld": true,
    "match": {
     "data_gb": 3,
@@ -1930,14 +1980,15 @@
     "uden_provision": true
    },
    "saet": {},
-   "robot_plads": 0
+   "robot_plads": 0,
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "3",
    "kilde": "3.dk",
    "url": "https://www.3.dk/shop/abonnementer/8-timer-8-gb-mobilabonnement/",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "fuld": true,
    "match": {
     "data_gb": 8,
@@ -1963,14 +2014,15 @@
     "uden_provision": true
    },
    "saet": {},
-   "robot_plads": 0
+   "robot_plads": 0,
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "3",
    "kilde": "3.dk",
    "url": "https://www.3.dk/shop/abonnementer/15-timer-15-gb-mobilabonnement/",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "fuld": true,
    "match": {
     "data_gb": 15,
@@ -1996,14 +2048,15 @@
     "uden_provision": true
    },
    "saet": {},
-   "robot_plads": 0
+   "robot_plads": 0,
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "3",
    "kilde": "3.dk",
    "url": "https://www.3.dk/shop/abonnementer/fri-tale-20-gb/",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "fuld": true,
    "match": {
     "data_gb": 20,
@@ -2029,14 +2082,15 @@
     "uden_provision": true
    },
    "saet": {},
-   "robot_plads": 0
+   "robot_plads": 0,
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "3",
    "kilde": "3.dk",
    "url": "https://www.3.dk/shop/abonnementer/fri-tale-50-gb/",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "fuld": true,
    "match": {
     "data_gb": 50,
@@ -2062,14 +2116,15 @@
     "uden_provision": true
    },
    "saet": {},
-   "robot_plads": 0
+   "robot_plads": 0,
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "3",
    "kilde": "3.dk",
    "url": "https://www.3.dk/shop/abonnementer/fri-tale-100-gb/",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "fuld": true,
    "match": {
     "data_gb": 100,
@@ -2095,14 +2150,15 @@
     "uden_provision": true
    },
    "saet": {},
-   "robot_plads": 0
+   "robot_plads": 0,
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "3",
    "kilde": "3.dk",
    "url": "https://www.3.dk/shop/abonnementer/fri-tale-fri-data/",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "fuld": true,
    "match": {
     "data_gb": 9999,
@@ -2128,14 +2184,15 @@
     "uden_provision": true
    },
    "saet": {},
-   "robot_plads": 0
+   "robot_plads": 0,
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "norlys",
    "kilde": "norlys.dk",
    "url": "https://shop.norlys.dk/mobil/abonnementer/fri-data/bestil-abonnement/",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "fuld": true,
    "match": {
     "data_gb": 9999,
@@ -2163,14 +2220,15 @@
     "loft_mbit": 10
    },
    "saet": {},
-   "robot_plads": 0
+   "robot_plads": 0,
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "norlys",
    "kilde": "norlys.dk",
    "url": "https://shop.norlys.dk/mobil/abonnementer/fri-data/bestil-abonnement/",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "fuld": true,
    "match": {
     "data_gb": 9999,
@@ -2197,14 +2255,15 @@
     "bemaerk": "Hastighed op til 100 Mbit. 15 kr./md. i gebyr uden kortbetaling",
     "loft_mbit": 100
    },
-   "saet": {}
+   "saet": {},
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "norlys",
    "kilde": "norlys.dk",
    "url": "https://shop.norlys.dk/mobil/abonnementer/fri-data/bestil-abonnement/",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "fuld": true,
    "match": {
     "data_gb": 9999,
@@ -2230,14 +2289,15 @@
     "uden_provision": true,
     "bemaerk": "Hastighed op til 1000 Mbit. 15 kr./md. i gebyr uden kortbetaling"
    },
-   "saet": {}
+   "saet": {},
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "altibox",
    "kilde": "altibox.dk",
    "url": "https://www.altibox.dk/mobilabonnementer",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "fuld": true,
    "match": {
     "data_gb": 2,
@@ -2264,14 +2324,15 @@
     "bemaerk": "6 måneders binding med introtilbuddet"
    },
    "saet": {},
-   "robot_plads": 0
+   "robot_plads": 0,
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "altibox",
    "kilde": "altibox.dk",
    "url": "https://www.altibox.dk/mobilabonnementer",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "fuld": true,
    "match": {
     "data_gb": 10,
@@ -2298,14 +2359,15 @@
     "bemaerk": "6 måneders binding med introtilbuddet"
    },
    "saet": {},
-   "robot_plads": 0
+   "robot_plads": 0,
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "altibox",
    "kilde": "altibox.dk",
    "url": "https://www.altibox.dk/mobilabonnementer",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "fuld": true,
    "match": {
     "data_gb": 30,
@@ -2332,14 +2394,15 @@
     "bemaerk": "6 måneders binding med introtilbuddet"
    },
    "saet": {},
-   "robot_plads": 0
+   "robot_plads": 0,
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "altibox",
    "kilde": "altibox.dk",
    "url": "https://www.altibox.dk/mobilabonnementer",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "fuld": true,
    "match": {
     "data_gb": 60,
@@ -2366,14 +2429,15 @@
     "bemaerk": "6 måneders binding med introtilbuddet"
    },
    "saet": {},
-   "robot_plads": 0
+   "robot_plads": 0,
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "altibox",
    "kilde": "altibox.dk",
    "url": "https://www.altibox.dk/mobilabonnementer",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "fuld": true,
    "match": {
     "data_gb": 100,
@@ -2400,14 +2464,15 @@
     "bemaerk": "6 måneders binding med introtilbuddet"
    },
    "saet": {},
-   "robot_plads": 0
+   "robot_plads": 0,
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "altibox",
    "kilde": "altibox.dk",
    "url": "https://www.altibox.dk/mobilabonnementer",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "fuld": true,
    "match": {
     "data_gb": 9999,
@@ -2434,14 +2499,15 @@
     "bemaerk": "6 måneders binding med introtilbuddet"
    },
    "saet": {},
-   "robot_plads": 0
+   "robot_plads": 0,
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "nettalk",
    "kilde": "nettalk.dk",
    "url": "https://www.nettalk.dk/",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "fuld": true,
    "match": {
     "data_gb": 20,
@@ -2467,14 +2533,15 @@
     "uden_provision": true
    },
    "saet": {},
-   "robot_plads": 0
+   "robot_plads": 0,
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "nettalk",
    "kilde": "nettalk.dk",
    "url": "https://www.nettalk.dk/",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "fuld": true,
    "match": {
     "data_gb": 60,
@@ -2500,14 +2567,15 @@
     "uden_provision": true
    },
    "saet": {},
-   "robot_plads": 0
+   "robot_plads": 0,
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "nettalk",
    "kilde": "nettalk.dk",
    "url": "https://www.nettalk.dk/",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "fuld": true,
    "match": {
     "data_gb": 100,
@@ -2533,14 +2601,15 @@
     "uden_provision": true
    },
    "saet": {},
-   "robot_plads": 0
+   "robot_plads": 0,
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "nettalk",
    "kilde": "nettalk.dk",
    "url": "https://www.nettalk.dk/",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-17",
+   "udloeber": "2026-12-31",
    "fuld": true,
    "match": {
     "data_gb": 9999,
@@ -2566,7 +2635,8 @@
     "uden_provision": true
    },
    "saet": {},
-   "robot_plads": 0
+   "robot_plads": 0,
+   "aflaest_af": "robot"
   }
  ]
 }

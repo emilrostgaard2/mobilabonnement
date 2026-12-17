@@ -1,5 +1,5 @@
 {
- "koert": "2026-12-16",
+ "koert": "2026-12-17",
  "selskaber_laest": [
   "3",
   "altibox",
@@ -27,7 +27,7 @@
   "telenor": "4 af 4",
   "unotel": "3 af 3"
  },
- "forlaenget": 0,
+ "forlaenget": 78,
  "rettet_af_robotten": [],
  "afvigelser": [],
  "kunne_ikke_laeses": []
