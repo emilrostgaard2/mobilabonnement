@@ -244,7 +244,8 @@
     var kort = tek.map(function (t) { var a = billigst(t[0], t[2]); return a ? kortHtml(t[1], a, !nr++) : ""; })
       .filter(Boolean).slice(0, 3).join("");
     res.innerHTML = '<div class="adr-kort"><h2>Det kan du få på ' + esc(felt.value) + "</h2><ul>" + liste + "</ul>" +
-      '<p class="adr-note">Kilde: Digitaliseringsstyrelsens Bredbåndskortlægning 2026, hastigheder udbudt til private. ' +
+      '<p class="adr-note">' + (f[8] ? "Kilde: slået op på Digitaliseringsstyrelsens tjekditnet.dk 17. december 2026, fordi adressen mangler i kortlægningens datafil. "
+        : "Kilde: Digitaliseringsstyrelsens Bredbåndskortlægning 2026, hastigheder udbudt til private. ") +
       "Kortlægningen viser ikke, hvilke selskaber der leverer på adressen, så bekræft altid hos selskabet." +
       (mdl ? " 5G-hastigheden svinger med dækningen indendørs og belastningen på masten." : "") + "</p>" +
       (liste2 ? '<a class="adr-hop" href="#sammenlign">Se alle tilbud på adressen</a>' : "") + "</div>" +
