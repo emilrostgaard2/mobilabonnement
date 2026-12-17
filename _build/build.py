@@ -700,7 +700,9 @@ def _manuelle_priser(liste):
                 # abonnementet slet ikke står i feedet.
                 gl = a.get("manuel") or {}
                 a["manuel"] = dict(maerke, ny=maerke["ny"] or gl.get("ny", False),
-                                   vilkaar=maerke["vilkaar"] and gl.get("vilkaar", True))
+                                   vilkaar=maerke["vilkaar"] and gl.get("vilkaar", True),
+                                   # Den nyeste kontrol tæller, uanset hvilken regel der kom sidst.
+                                   aflaest=max(maerke.get("aflaest") or "", gl.get("aflaest") or "") or None)
         elif r.get("ny") and (egne or r.get("fuld")):
             # "fuld": selskabet er ikke i feedet, så posten bærer alle felter selv
             ny = dict(egne[0]) if egne else {"udbyder": r["udbyder"]}
