@@ -1651,7 +1651,7 @@ def vaelger():
                     f'<small>fra {kr(round(fra))} kr.</small></a>')
         billigst = min(k, key=gns12)
         start = min(k, key=visningspris)
-        tdc = [a for a in k if UMAP[a["udbyder"]].get("netvaerk") == "TDC NET"]
+        tdc = [a for a in k if UMAP[a["udbyder"]].get("netvaerk") == "TDC NET" and not a["binding"]]
         daek = min(tdc, key=gns12) if tdc else None
         valgte, kort = set(), []
         for lab, a in [("Billigst over 12 måneder", billigst),
@@ -2004,7 +2004,7 @@ def hurtigvalg():
         ("Mest data pr. krone", sorted([a for a in med_data if a["data_gb"] < 9999],
                                        key=lambda a: a["pris"] / a["data_gb"]),
          "Laveste pris pr. gigabyte"),
-        ("Billigst på TDC NET", sorted(tdc, key=lambda a: a["pris"]),
+        ("Billigst på TDC NET", sorted([a for a in tdc if _brugbar(a)], key=lambda a: a["pris"]),
          "Laveste månedspris på TDC NET"),
         ("Billigste fri data", sorted([a for a in frie if not a.get("loft_mbit")], key=lambda a: a["pris"]),
          "Ubegrænset data i Danmark"),
@@ -3009,9 +3009,17 @@ ligger — lav månedspris og god værdi er ikke det samme.</p>
 <th>Pris pr. GB</th></tr></thead><tbody>{raekker}</tbody></table><!--/fb:rl-->"""
 
 
+def _brugbar(a):
+    """Et abonnement skal have mindst 5 GB og ingen binding, før det kåres som
+    billigst på et net eller med en teknologi. Ellers vinder en pakke, ingen ville vælge."""
+    return a["data_gb"] >= 5 and not a["binding"]
+
+
 def tabel_aarsomkostning(antal=10):
     raekker = ""
-    for a in [x for x in ABON if x["data_gb"] > 0][:antal]:
+    def _aarspris(x):
+        return round(gns12(x) * 12) if gns12(x) is not None else x["pris"] * 12 + x.get("oprettelse", 0)
+    for a in sorted([x for x in ABON if x["data_gb"] > 0 and x["pris"] > 0], key=_aarspris)[:antal]:
         u = UMAP[a["udbyder"]]
         aar = round(gns12(a) * 12) if gns12(a) is not None else a["pris"] * 12 + a.get("oprettelse", 0)
         besparelse = round(max(gns12(x) or 0 for x in ABON) * 12) - aar
@@ -3541,10 +3549,10 @@ def redaktionens_valg():
             f"Laveste normalpris pr. gigabyte i sammenligningen: "
             f"{_kr2(v['pris'] / v['data_gb'])} kr. pr. GB.{_naest} Det tal gør "
             f"abonnementer af forskellig størrelse sammenlignelige."))
-    if tdc:
-        v = min(tdc, key=lambda a: gns12(a) or 9e9)
+    if [a for a in tdc if _brugbar(a)]:
+        v = min([a for a in tdc if _brugbar(a)], key=lambda a: gns12(a) or 9e9)
         valg.append((v, "Billigst på TDC NET",
-            f"Laveste snitpris det første år på TDC NET. Vælg den, hvis TDC NET dækker "
+            f"Laveste snitpris det første år på TDC NET blandt abonnementer med mindst 5 GB og uden binding. Vælg den, hvis TDC NET dækker "
             f"bedst der, hvor du bor eller pendler — tjek netejernes egne dækningskort, "
             f"før du skifter."))
     if frie:
@@ -3870,11 +3878,13 @@ def _faq_billigste_ekstra():
                          f"om måneden i snit. Normalprisen er {kr(a['pris'])} kr. Alle {len(fd)} abonnementer "
                          "med fri data står på siden om mobilabonnement med fri data."})
     g5 = [a for a in b if a.get("femg")]
-    if g5 and len(g5) < len(b):
-        a = min(g5, key=lambda x: (gns12(x), x["pris"]))
+    g5b = [a for a in g5 if _brugbar(a)]
+    if g5b and len(g5) < len(b):
+        a = min(g5b, key=lambda x: (gns12(x), x["pris"]))
         ud.append({"sp": "Hvad er det billigste mobilabonnement med 5G?",
-                   "sv": f"{_fuldnavn(a)} med {kr(round(gns12(a)))} kr. om måneden i snit det første år. "
-                         f"{len(g5)} af {len(b)} abonnementer har 5G ifølge selskabernes prisfeed."})
+                   "sv": f"Blandt abonnementer med mindst 5 GB og uden binding er det {_fuldnavn(a)} med "
+                         f"{kr(round(gns12(a)))} kr. om måneden i snit det første år. "
+                         f"{len(g5)} af {len(b)} abonnementer har 5G ifølge selskabernes egne oplysninger."})
     return ud
 
 
@@ -4645,7 +4655,7 @@ def byg_billigste():
     sti = "/billigste-mobilabonnement/"
     titel = med_maaned(f"Billigste mobilabonnement: {D['antal']} priser sammenlignet")
     besk = (f"Se det billigste mobilabonnement i min sammenligning lige nu. {D['antal']} abonnementer "
-            f"sammenlignet på pris, data og pris pr. GB. Opdateret {OPDATERET}.")
+            f"sammenlignet på pris, data og pris pr. GB. Sorteret efter prisen for hele det første år.")
     krumme = [("/", "Forside"), (None, "Billigste mobilabonnement")]
 
     faq = [
@@ -20573,7 +20583,7 @@ med link til denne side. Priserne kommer fra selskabernes datafeeds og egne pris
 <a href="/prisarkiv/">prisarkivet</a>.</p>
 </section>"""
     byg_statisk(sti, f"Mobilpriser i Danmark {maaned} {aar} — nøgletal og priser",
-                f"Mobilpriser i Danmark pr. {OPDATERET}: billigste abonnement pr. datamængde, typiske "
+                f"Mobilpriser i Danmark lige nu: billigste abonnement pr. datamængde, typiske "
                 f"normalpriser, vilkår og seneste prisændringer. {len(N['alle'])} abonnementer.",
                 "Nøgletal", "Mobilpriser i Danmark lige nu", brod, prioritet="0.8",
                 jsonld_ekstra={"@type": "Dataset", "name": "Mobilpriser i Danmark",
