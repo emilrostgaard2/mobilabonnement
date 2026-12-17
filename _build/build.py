@@ -7102,6 +7102,105 @@ def udbyder_faktaboks(u, egne):
 </div>"""
 
 
+def _billigste_andet(a):
+    """Billigste abonnement hos et ANDET selskab, der giver mindst det samme det første år:
+    data, fri tale, 5G og EU-data, uden binding, uden hastighedsloft og uden streaming."""
+    kand = [x for x in ABON if x["udbyder"] != a["udbyder"] and x["pris"] > 0 and not x["binding"]
+            and not x.get("loft_mbit") and not x.get("streaming")
+            and x["data_gb"] >= a["data_gb"]
+            and (x.get("femg") or not a.get("femg"))
+            and (x.get("tale") == "fri" or a.get("tale") != "fri")
+            and (x.get("eu_gb") or 0) >= min(a.get("eu_gb") or 0, 10)]
+    return min(kand, key=lambda x: gns12(x) or 9e9) if kand else None
+
+
+def udbyder_ligeud(u, egne):
+    """Det, tallene siger om selskabet, sagt ligeud. Hver linje er regnet på kortene
+    på siden, så afsnittet er forskelligt fra selskab til selskab og følger priserne."""
+    navn = u["navn"]
+    mine = [a for a in egne if a["pris"] > 0 and not a.get("streaming")]
+    if len(mine) < 2:
+        return ""
+    n = len(mine)
+    li = []
+
+    # 1. Pris mod de andre selskaber
+    forskel = []
+    for a in [x for x in mine if not x.get("loft_mbit")]:
+        alt = _billigste_andet(a)
+        if alt:
+            forskel.append((round(gns12(a) * 12) - round(gns12(alt) * 12), a, alt))
+    if forskel:
+        vinder = [f for f in forskel if f[0] <= 0]
+        forskel.sort(key=lambda f: f[0])
+        if vinder:
+            bedst = forskel[0]
+            tekst = (f"<strong>Pris:</strong> {len(vinder)} af {n} abonnementer er billigst i deres størrelse det første år. "
+                     f"Størst forspring har {e(_fuldnavn(bedst[1]))}")
+            tekst += (f", som er {kr(-bedst[0])} kr. billigere end det nærmeste, {e(_fuldnavn(bedst[2]))}."
+                      if bedst[0] < 0 else f", som koster det samme som {e(_fuldnavn(bedst[2]))}.")
+        else:
+            t = forskel[0]
+            tekst = (f"<strong>Pris:</strong> Ingen af {e(_gen(navn))} abonnementer er billigst i deres størrelse. "
+                     f"Tættest på er {e(_fuldnavn(t[1]))}, som det første år koster {kr(t[0])} kr. mere end {e(_fuldnavn(t[2]))}.")
+        vaerst = forskel[-1]
+        if vaerst[0] > 0 and vaerst[1] is not forskel[0][1]:
+            tekst += (f" Længst fra er {e(_fuldnavn(vaerst[1]))}: {kr(vaerst[0])} kr. mere det første år end "
+                      f"{e(_fuldnavn(vaerst[2]))}.")
+        li.append(tekst)
+
+    # 2. Introtilbud
+    intro = [a for a in mine if a.get("intro_pris") and a.get("intro_mdr")]
+    if not intro:
+        li.append("<strong>Introtilbud:</strong> Ingen. Prisen er den samme hver måned, så der er ingen regning, der stiger af sig selv.")
+    else:
+        v = max(intro, key=lambda a: a["pris"] / a["intro_pris"])
+        taber = [a for a in intro if (lambda alt: alt and _intro_tal(alt)[2] < _intro_tal(a)[2])(_fast_alternativ(a))]
+        tekst = (f"<strong>Introtilbud:</strong> {'Alle ' + str(n) if len(intro) == n else str(len(intro)) + ' af ' + str(n)} abonnementer har introtilbud. "
+                 f"Størst er springet på {e(_fuldnavn(v))}: {kr(v['intro_pris'])} kr. i "
+                 f"{'1 måned' if v['intro_mdr'] == 1 else str(v['intro_mdr']) + ' måneder'} og derefter {kr(v['pris'])} kr.")
+        if taber:
+            tekst += (f" For {len(taber)} af dem findes en fast pris hos et andet selskab, som er billigere over to år. "
+                      f'Se <a href="/introtilbud/">regnestykket for alle introtilbud</a>.')
+        else:
+            tekst += " Ingen af dem bliver slået af en fast pris over to år, så rabatten er reel."
+        li.append(tekst)
+
+    # 3. Binding
+    bund = [a for a in mine if a["binding"]]
+    if bund:
+        li.append(f"<strong>Binding:</strong> {'Alle ' + str(n) if len(bund) == n else str(len(bund)) + ' af ' + str(n)} abonnementer har "
+                  f"{max(a['binding'] for a in bund)} måneders binding. Det er usædvanligt: {len([a for a in ABON if a['pris'] > 0 and not a['binding']])} "
+                  f"af {len([a for a in ABON if a['pris'] > 0])} abonnementer i min sammenligning har ingen.")
+    else:
+        li.append("<strong>Binding:</strong> Ingen. Du kan skifte, den dag prisen stiger.")
+
+    # 4. 5G
+    uden5 = [a for a in mine if not a.get("femg")]
+    if not uden5:
+        li.append("<strong>5G:</strong> På alle abonnementer.")
+    elif len(uden5) == n:
+        li.append("<strong>5G:</strong> Ingen af abonnementerne er mærket med 5G i mine data.")
+    else:
+        li.append(f"<strong>5G:</strong> {len(uden5)} af {n} abonnementer er uden 5G. Se mærket på hvert kort.")
+
+    # 5. Særlige forhold
+    if any(a.get("loft_mbit") for a in mine):
+        li.append("<strong>Hastighed:</strong> Fri data har et loft på hastigheden. Det billigste abonnement er begrænset til "
+                  f"{min(a['loft_mbit'] for a in mine if a.get('loft_mbit'))} Mbit, og det er ikke det samme som fri data i fuld fart.")
+    if any(a.get("periode_dage") for a in mine):
+        li.append("<strong>Betaling:</strong> Pakkerne gælder 30 dage ad gangen. Det giver 12,17 betalinger på et år og ikke 12, "
+                  "og det er regnet med i årsprisen her på siden.")
+    if any((a.get("eu_gb") or 0) == 0 for a in mine):
+        k = len([a for a in mine if (a.get("eu_gb") or 0) == 0])
+        li.append(f"<strong>Udlandet:</strong> {k} af {n} abonnementer har ingen EU-data. De virker kun i Danmark.")
+
+    return (f'<h2 id="lige-ud">Lige ud: det siger tallene om {e(navn)}</h2>\n'
+            f'<ul class="pilliste">{"".join("<li>" + x + "</li>" for x in li)}</ul>\n'
+            f'<p class="kildenote">Regnet på kortene her på siden {e(OPDATERET)}. Sammenligningen gælder abonnementer med mindst samme '
+            f'datamængde, fri tale, 5G og EU-data og uden binding. Nettet kan være et andet, så tjek dækningen. Abonnementer med streaming er ikke med.</p>')
+
+
 def byg_udbyder(u):
     sti = f"/udbydere/{u['slug']}/"
     egne = [a for a in ABON if a["udbyder"] == u["slug"]]
@@ -7167,6 +7266,8 @@ def byg_udbyder(u):
   {gennemgangslinje(OPDATERET, f"Vilkår fra {_gen(u['navn'])} egen hjemmeside")}
 
   {udbyder_faktaboks(u, egne)}
+
+  {udbyder_ligeud(u, egne)}
 
   {vores_vurdering(u, egne)}
   {loyalty_udbyder(u)}
