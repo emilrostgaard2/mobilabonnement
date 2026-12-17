@@ -3031,7 +3031,8 @@ def tabel_aarsomkostning(antal=10):
                     f'<td class="ja">{kr(besparelse)} kr.</td></tr>')
     return f"""<h3>Hvad koster abonnementet på et helt år?</h3>
 <p>Her er den samlede udgift det første år for de billigste abonnementer, inklusive intropris
-og oprettelse, og hvad du sparer i forhold til markedets dyreste.{" Lyca Mobile sælger pakker, der gælder 30 dage, så et år er 12,17 betalinger og ikke 12." if any(a.get("periode_dage") for a in ABON) else ""}</p>
+og oprettelse, og hvad du sparer i forhold til markedets dyreste. Hvad introtilbuddene koster,
+når de er slut, har jeg regnet ud på siden om <a href="/introtilbud/">introtilbud</a>.{" Lyca Mobile sælger pakker, der gælder 30 dage, så et år er 12,17 betalinger og ikke 12." if any(a.get("periode_dage") for a in ABON) else ""}</p>
 <table><thead><tr><th>Abonnement</th><th>Pr. md.</th><th>Oprettelse</th>
 <th>Første år</th><th>Sparet mod dyreste</th></tr></thead><tbody>{raekker}</tbody></table>"""
 
@@ -3389,6 +3390,7 @@ def vejviser(aktuel=""):
         ("/danskernes-forbrug/", "Markedet i tal", "priser og forbrug"),
         ("/mobilpriser/", "Mobilpriser lige nu", "nøgletal til at citere"),
         ("/prisarkiv/", "Prisarkiv", "hver målt prisændring"),
+        ("/introtilbud/", "Introtilbud", "hvad de koster, når tilbuddet er slut"),
         ("/guides/", "Alle guides", f"{len(GUIDER)} gennemgange"),
         ("/anmeldelser/", "Anmeldelser",
          f"{len({a['udbyder'] for a in ABON if a['pris'] > 0})} selskaber vurderet"),
@@ -5987,9 +5989,6 @@ def byg_vs(slug_a, slug_b):
                 if ua["netvaerk"] != ub["netvaerk"] else
                 f"Ja, begge kører på {_netnavn(ua)}. Dækningen er dermed den "
                 "samme, og valget står på pris, vilkår og kundeservice.")},
-        {"sp": f"Kan jeg skifte fra {ua['navn']} til {ub['navn']} og beholde mit nummer?",
-         "sv": f"Ja. Du bestiller hos {ub['navn']} og oplyser dit nummer — de opsiger selv "
-               f"{ua['navn']} og flytter nummeret. Det er gratis og tager typisk få dage."},
         {"sp": f"Har {ua['navn']} eller {ub['navn']} flest abonnementer?",
          "sv": ((f"De har lige mange: {_antal_ab(len(pa))} hver i min sammenligning. "
                  if len(pa) == len(pb) else
@@ -13378,13 +13377,6 @@ du beholder dit nummer, når du skifter.</p>
          "sv": f"{navn} kører på {net}."
                + (f" Det gør {_og_liste(samme_net)} også, så de er ramt samtidig ved "
                   f"nedbrud på nettet." if samme_net else "")},
-        {"sp": f"Hvorfor virker {navn} ikke hos mig, men hos andre?",
-         "sv": "Så er det sandsynligvis din telefon eller dit simkort. Genstart "
-               "telefonen, og prøv at tage simkortet ud og sætte det i igen."},
-        {"sp": f"Får jeg kompensation, hvis {navn} er nede?",
-         "sv": "Ikke automatisk. Ved længerevarende nedbrud kan du kræve "
-               "forholdsmæssigt afslag, men du skal selv bede om det og "
-               "dokumentere varigheden."},
     ]
 
     skriv(sti, shell(
@@ -14264,6 +14256,169 @@ def byg_statisk(sti, titel, besk, etiket, h1, brodtekst, prioritet="0.5", jsonld
         jsonld=[graf(*noder)],
     ), prioritet=prioritet, hyppighed="monthly")
 
+
+
+# ------------------------------------------------------------ INTROTILBUD
+def _intro_tal(a):
+    """År 1, år 2 og to år i alt for et abonnement, i hele kroner."""
+    aar1 = round(gns12(a) * 12)
+    aar2 = round(a["pris"] * (365 / a["periode_dage"] if a.get("periode_dage") else 12))
+    return aar1, aar2, aar1 + aar2
+
+
+def _fast_alternativ(a):
+    """Billigste abonnement med fast pris, der giver mindst det samme: data, tale,
+    EU-data, ingen binding og intet hastighedsloft."""
+    kand = [x for x in ABON if x["pris"] > 0 and not x.get("intro_pris") and not x["binding"]
+            and not x.get("loft_mbit") and not x.get("streaming")
+            and x["data_gb"] >= a["data_gb"]
+            and (x.get("femg") or not a.get("femg"))
+            and (x.get("tale") == "fri" or a.get("tale") != "fri")
+            and (x.get("eu_gb") or 0) >= min(a.get("eu_gb") or 0, 10)]
+    return min(kand, key=lambda x: _intro_tal(x)[2]) if kand else None
+
+
+def byg_introtilbud():
+    # Abonnementer med streaming er holdt ude: prisen dækker mere end mobilen.
+    alle = [a for a in ABON if a["pris"] > 0 and not a.get("streaming")]
+    intro = [a for a in alle if a.get("intro_pris") and a.get("intro_mdr")]
+    if len(intro) < 5:
+        return
+
+    def gange(x):
+        return (f"{x:.1f}".replace(".", ",").replace(",0", "")) + " gange"
+
+    def mdr(n):
+        return "1 måned" if n == 1 else f"{n} mdr."
+
+    def _netnavn(a):
+        n = UMAP[a["udbyder"]]["netvaerk"]
+        return "3's net" if n == "3" else n
+    faktor = sorted(a["pris"] / a["intro_pris"] for a in intro)
+    median_f = faktor[len(faktor) // 2]
+    vaerst = max(intro, key=lambda a: a["pris"] / a["intro_pris"])
+    selskaber = sorted({a["udbyder"] for a in intro})
+
+    def rk(a):
+        aar1, aar2, _ = _intro_tal(a)
+        return (f'<tr><td><a href="/udbydere/{a["udbyder"]}/">{e(_fuldnavn(a))}</a></td>'
+                f'<td class="tal">{kr(a["intro_pris"])} kr. i {mdr(a["intro_mdr"])}</td>'
+                f'<td class="tal">{kr(a["pris"])} kr.</td>'
+                f'<td class="tal"><strong>{gange(a["pris"] / a["intro_pris"])}</strong></td>'
+                f'<td class="tal">{kr(aar1)} kr.</td><td class="tal">{kr(aar2)} kr.</td>'
+                f'<td class="tal">+{kr(aar2 - aar1)} kr.</td></tr>')
+
+    top = sorted(intro, key=lambda a: -(a["pris"] / a["intro_pris"]))[:15]
+    tabel_top = "".join(rk(a) for a in top)
+
+    # Dom: introtilbud, hvor et abonnement med fast pris er billigere over to år.
+    taber, holder = [], []
+    for a in intro:
+        alt = _fast_alternativ(a)
+        if not alt:
+            continue
+        to_a, to_alt = _intro_tal(a)[2], _intro_tal(alt)[2]
+        (taber if to_alt < to_a else holder).append((a, alt, to_a - to_alt))
+    taber.sort(key=lambda x: -x[2])
+    holder.sort(key=lambda x: x[2])
+
+    def domrk(a, alt, forskel):
+        return (f'<tr><td><a href="/udbydere/{a["udbyder"]}/">{e(_fuldnavn(a))}</a><br>'
+                f'<small>{kr(a["intro_pris"])} kr. i {mdr(a["intro_mdr"])}, derefter {kr(a["pris"])} kr. · {e(_netnavn(a))}</small></td>'
+                f'<td class="tal">{kr(_intro_tal(a)[2])} kr.</td>'
+                f'<td><a href="/udbydere/{alt["udbyder"]}/">{e(_fuldnavn(alt))}</a><br>'
+                f'<small>{kr(alt["pris"])} kr. hver måned · {e(_netnavn(alt))}</small></td>'
+                f'<td class="tal">{kr(_intro_tal(alt)[2])} kr.</td>'
+                f'<td class="tal"><strong>{kr(abs(forskel))} kr.</strong></td></tr>')
+
+    pr_selskab = ""
+    for slug in selskaber:
+        egne = [a for a in alle if a["udbyder"] == slug]
+        med = [a for a in egne if a in intro]
+        snit = sum(a["pris"] / a["intro_pris"] for a in med) / len(med)
+        pr_selskab += (f'<tr><td><a href="/udbydere/{slug}/"><strong>{e(UMAP[slug]["navn"])}</strong></a></td>'
+                       f'<td class="tal">{len(med)} af {len(egne)}</td>'
+                       f'<td class="tal">{gange(snit)}</td>'
+                       f'<td class="tal">{min(a["intro_mdr"] for a in med)}–{max(a["intro_mdr"] for a in med)} mdr.</td></tr>'
+                       ).replace("–" + str(max(a["intro_mdr"] for a in med)) + " mdr.",
+                                 ("–" + str(max(a["intro_mdr"] for a in med)) + " mdr.")
+                                 if min(a["intro_mdr"] for a in med) != max(a["intro_mdr"] for a in med) else " mdr.")
+    uden = sorted({UMAP[a["udbyder"]]["navn"] for a in alle} - {UMAP[s_]["navn"] for s_ in selskaber})
+
+    v1, v2, _ = _intro_tal(vaerst)
+    dom_tekst = ""
+    if taber:
+        dom_tekst += f"""<h2 id="ville-ikke-tage">Introtilbud, jeg ikke ville tage</h2>
+<p>Her er min holdning: et introtilbud er kun et godt køb, hvis det også er billigst, når
+tilbuddet er slut. For {len(taber)} af de {len(intro)} introtilbud findes der et abonnement med fast pris,
+som giver mindst lige så meget data og er billigere over to år. Dem ville jeg ikke vælge,
+medmindre du med sikkerhed skifter igen, før introperioden udløber.</p>
+<div class="tabelramme"><table class="datatabel">
+<caption>Introtilbud, hvor et abonnement med fast pris er billigere over 24 måneder. Opdateret {e(OPDATERET)}.</caption>
+<thead><tr><th scope="col">Introtilbud</th><th scope="col">To år i alt</th>
+<th scope="col">Billigere med fast pris</th><th scope="col">To år i alt</th><th scope="col">Du betaler ekstra</th></tr></thead>
+<tbody>{"".join(domrk(*x) for x in taber[:12])}</tbody></table></div>
+<p>Alternativet er valgt mekanisk: det billigste abonnement uden introtilbud og uden binding med mindst
+samme datamængde, fri tale, 5G og EU-data, hvis introtilbuddet har det. Nettet kan være et andet,
+og det står under hvert navn, så tjek dækningen, før du vælger alternativet. Abonnementer med
+streaming er ikke med i regnestykket. Priserne er dem, der står på kortene i dag, og på hvert kort
+kan du se, hvor prisen kommer fra, og hvornår den er hentet. Jeg får provision fra nogle af selskaberne i begge kolonner og ingen fra andre. Det ændrer ikke på regnestykket.</p>
+"""
+    if holder:
+        dom_tekst += f"""<h2 id="holder">Introtilbud, der holder</h2>
+<p>{len(holder)} introtilbud er billigere over to år end det bedste abonnement med fast pris og samme indhold.
+Her er rabatten reel, også efter prisen er steget.</p>
+<div class="tabelramme"><table class="datatabel">
+<caption>Introtilbud, der er billigere over 24 måneder end bedste faste pris. Opdateret {e(OPDATERET)}.</caption>
+<thead><tr><th scope="col">Introtilbud</th><th scope="col">To år i alt</th>
+<th scope="col">Bedste faste pris</th><th scope="col">To år i alt</th><th scope="col">Du sparer</th></tr></thead>
+<tbody>{"".join(domrk(*x) for x in holder[:12])}</tbody></table></div>
+"""
+    brod = f"""<section class="sektion baand-smal artikel">
+<div class="udtag"><p><strong>Kort svar:</strong> {len(intro)} af {len(alle)} mobilabonnementer i min sammenligning
+uden streaming har introtilbud. I det typiske tilfælde er normalprisen {gange(median_f)} introprisen.
+Det største spring er {e(_fuldnavn(vaerst))}: {kr(vaerst["intro_pris"])} kr. i {mdr(vaerst["intro_mdr"])} og derefter
+{kr(vaerst["pris"])} kr. Det giver {kr(v1)} kr. det første år og {kr(v2)} kr. det andet.</p></div>
+
+<p>Prisen i en annonce er næsten altid introprisen. Den gælder i nogle måneder, og så stiger regningen
+af sig selv. Jeg har regnet på alle {len(intro)} introtilbud fra {len(selskaber)} selskaber: hvor meget prisen stiger,
+hvad det første og det andet år koster, og om et abonnement med fast pris havde været billigere.</p>
+
+<h2 id="stoerste-spring">De 15 største spring fra intropris til normalpris</h2>
+<div class="tabelramme"><table class="datatabel">
+<caption>Introtilbud sorteret efter, hvor mange gange prisen stiger. Opdateret {e(OPDATERET)}.</caption>
+<thead><tr><th scope="col">Abonnement</th><th scope="col">Intropris</th><th scope="col">Normalpris</th>
+<th scope="col">Stigning</th><th scope="col">År 1</th><th scope="col">År 2</th><th scope="col">Mere i år 2</th></tr></thead>
+<tbody>{tabel_top}</tbody></table></div>
+<p>År 1 er alle betalinger de første 12 måneder inklusive oprettelse. År 2 er normalprisen i 12 måneder.
+Ingen af tallene er selskabernes egne; jeg har regnet dem ud fra pris og introperiode.</p>
+
+{dom_tekst}
+<h2 id="selskaber">Hvem bruger introtilbud, og hvem gør ikke?</h2>
+<div class="tabelramme"><table class="datatabel">
+<caption>Selskaber med introtilbud. Opdateret {e(OPDATERET)}.</caption>
+<thead><tr><th scope="col">Selskab</th><th scope="col">Abonnementer med intro</th>
+<th scope="col">Normalpris i forhold til intropris</th><th scope="col">Introperiode</th></tr></thead>
+<tbody>{pr_selskab}</tbody></table></div>
+<p>{_og(uden)} har ingen introtilbud i min sammenligning lige nu. Hos dem er der ingen introperiode, der udløber.</p>
+
+<h2 id="saadan">Sådan undgår du at betale for meget</h2>
+<ul class="pilliste">
+  <li><strong>Sæt en påmindelse</strong> den dag, introperioden slutter. Uden binding kan du skifte med
+  30 dages varsel, og det nye selskab flytter nummeret.</li>
+  <li><strong>Sammenlign på hele året</strong>, ikke på den første regning. Det er derfor, alle lister her
+  er sorteret efter <a href="/12-maaneders-prisen/">12-måneders-prisen</a>.</li>
+  <li><strong>Se efter binding.</strong> Et introtilbud med binding kan du ikke forlade, når prisen stiger.</li>
+</ul>
+<p>Prisændringer på de abonnementer, jeg måler automatisk, står i <a href="/prisarkiv/">prisarkivet</a>,
+og de aktuelle priser finder du under <a href="/billigste-mobilabonnement/">billigste mobilabonnement</a>.</p>
+</section>"""
+    byg_statisk("/introtilbud/",
+                med_maaned("Introtilbud på mobil: så meget stiger prisen"),
+                f"{len(intro)} introtilbud på mobilabonnementer regnet igennem: hvor meget prisen stiger bagefter, "
+                f"hvad år 1 og år 2 koster, og hvilke tilbud en fast pris slår.",
+                "Introtilbud", "Introtilbud på mobilabonnementer: hvad koster de, når tilbuddet er slut?",
+                brod, prioritet="0.7")
 
 
 # ------------------------------------------------------------ PRISUDVIKLING
@@ -19993,8 +20148,6 @@ def byg_alternativer(u):
     samme_navne = sorted({UMAP[x['udbyder']]['navn'] for x in samme_net})
     faq = [
         {"sp": f"Hvad er et billigere alternativ til {navn}?", "sv": kort},
-        {"sp": f"Kan jeg beholde mit nummer, når jeg skifter fra {navn}?",
-         "sv": f"Ja. Det nye selskab flytter nummeret og opsiger {navn} for dig. Det er gratis."},
         {"sp": f"Hvilke selskaber bruger samme net som {navn}?",
          "sv": (f"{navn} kører på {netnavn}. I min sammenligning gør {_og(samme_navne)} det også."
                 if samme_navne else "Se netværket for hvert selskab på siden om mobilnetværk.")},
@@ -21162,6 +21315,7 @@ def main():
     byg_billigste()
     byg_fridata()
     byg_prisudvikling()
+    byg_introtilbud()
     byg_kampagne_undersider()
     byg_kampagner()
 
