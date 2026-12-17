@@ -83,6 +83,13 @@ VAERKTOEJER_OEVRIGE = [
     ("/pin-og-puk-kode/", "PIN- og PUK-kode", "Simkortet er spærret?"),
 ]
 
+# Topmenuen viser kun de mest søgte. Resten nås fra oversigterne og fra footeren.
+NAV_SAMMENLIGN = {"/billigste-mobilabonnement/", "/bedste-mobilabonnement/", "/kampagner/",
+                  "/mobilabonnement-med-fri-data/", "/mobilabonnement-med-fri-tale/",
+                  "/mobilabonnement-uden-binding/", "/mobilabonnement-med-5g/"}
+NAV_BREDBAAND = {"/bredbaand/", "/bredbaand/fibernet/", "/bredbaand/5g/",
+                 "/bredbaand/udbydere/", "/bredbaand/adressetjek/"}
+
 MENU = [
     ("/billigste-mobilabonnement/", "Billigste mobilabonnement"),
     ("/bedste-mobilabonnement/", "Bedste mobilabonnement"),
@@ -403,7 +410,7 @@ def shell(*, sti, titel, beskrivelse, indhold, jsonld=None, krumme=None,
 
     sammenlign_punkter = "".join(
         f'<a href="{h}"{aktiv(h)}><span class="mp-navn">{e(t)}</span></a>'
-        for h, t, _b in SAMMENLIGN_MENU
+        for h, t, _b in SAMMENLIGN_MENU if h in NAV_SAMMENLIGN
     )
 
     vaerktoej_punkter = "".join(
@@ -412,7 +419,7 @@ def shell(*, sti, titel, beskrivelse, indhold, jsonld=None, krumme=None,
     )
     bredbaand_punkter = "".join(
         f'<a href="{h}"{aktiv(h)}><span class="mp-navn">{e(t)}</span></a>'
-        for h, t in BREDBAAND_MENU
+        for h, t in BREDBAAND_MENU if h in NAV_BREDBAAND
     )
     udbyder_punkter = "".join(
         f'<a href="/udbydere/{u["slug"]}/"{aktiv("/udbydere/" + u["slug"] + "/")}>'
@@ -424,6 +431,7 @@ def shell(*, sti, titel, beskrivelse, indhold, jsonld=None, krumme=None,
         for u in NAV_UDBYDERE
     )
 
+    aktiv_u = ' aria-current="page"' if sti.startswith("/udbydere/") else ""
     navpunkter = f'''
 <div class="nav-gruppe">
   <button type="button" class="nav-knap" aria-expanded="false" aria-controls="menu-sammenlign">
@@ -437,16 +445,7 @@ def shell(*, sti, titel, beskrivelse, indhold, jsonld=None, krumme=None,
   </button>
   <div class="nav-menu nav-menu-enkel" id="menu-bredbaand">{bredbaand_punkter}</div>
 </div>
-<div class="nav-gruppe">
-  <button type="button" class="nav-knap" aria-expanded="false" aria-controls="menu-udbydere">
-    Udbydere <span class="pil-ned" aria-hidden="true"></span>
-  </button>
-  <div class="nav-menu nav-menu-logoer" id="menu-udbydere">
-    {udbyder_punkter}
-    <a href="/udbydere/" class="nav-alle">Alle mobilselskaber og anmeldelser</a>
-    {'<a href="/bredbaand/udbydere/" class="nav-alle">Internetudbydere</a>' if BREDBAAND_MENU else ''}
-  </div>
-</div>'''
+<a href="/udbydere/"{aktiv_u}>Mobilselskaber</a>'''
     for href, tekst in MENU:
         if href in ("/billigste-mobilabonnement/", "/bedste-mobilabonnement/"):
             continue
@@ -606,48 +605,28 @@ def fod(opdateret):
       <div>
         <div class="fodtitel">Flere sammenligninger</div>
         <ul>
-          <li><a href="/">Sammenlign mobilabonnementer</a></li>
-          <li><a href="/udbydere/">Alle udbydere</a></li>
-          <li><a href="/mobilabonnement-med-telefon/">Med telefon</a></li>
-          <li><a href="/mobilabonnement-uden-data/">Uden data</a></li>
+          <li><a href="/mobilabonnement-med-streaming/">Med streaming</a></li>
+          <li><a href="/mobilabonnement-med-musik/">Med musik</a></li>
+          <li><a href="/mobilabonnement-under-100-kr/">Under 100 kr.</a></li>
+          <li><a href="/mobilabonnement-til-boern/">Til børn</a></li>
           <li><a href="/mobilabonnement-til-unge/">Til unge</a></li>
           <li><a href="/mobilabonnement-til-aeldre/">Til ældre</a></li>
+          <li><a href="/mobilabonnement-med-telefon/">Med telefon</a></li>
           <li><a href="/taletidskort/">Taletidskort</a></li>
-          <li><a href="/prisudvikling/">Prisudvikling</a></li>
-          <li><a href="/prisarkiv/">Prisarkiv</a></li>
-        </ul>
-      </div>
-
-      {bredbaandsfod()}
-
-      <div>
-        <div class="fodtitel">Efter datamængde</div>
-        <ul>
-          <li><a href="/mobilabonnement-1-10-gb/">1–10 GB</a></li>
-          <li><a href="/mobilabonnement-10-30-gb/">10–30 GB</a></li>
-          <li><a href="/mobilabonnement-30-50-gb/">30–50 GB</a></li>
-          <li><a href="/mobilabonnement-50-gb/">50 GB og op</a></li>
-          <li><a href="/mobilabonnement-100-gb/">100 GB og op</a></li>
-          <li><a href="/hvad-koster-et-mobilabonnement/">Hvad koster det?</a></li>
         </ul>
       </div>
 
       <div>
-        <div class="fodtitel">Værktøjer og guides</div>
+        <div class="fodtitel">Værktøjer</div>
         <ul>
-          <li><a href="/guides/">Alle guides</a></li>
-          <li><a href="/daekningskort/">Dækningstjek</a></li>
-          <li><a href="/speedtest/">Hastighedstest</a></li>
-          <li><a href="/prisberegner/">Prisberegner</a></li>
-          <li><a href="/driftsstatus/">Driftsstatus</a></li>
-          <li><a href="/kampagner/">Kampagner</a></li>
-          <li><a href="/netvaerk/">Mobilnetværk</a></li>
           <li><a href="/hvem-ringer-til-mig/">Hvem ringer til mig?</a></li>
           <li><a href="/landekoder/">Landekoder</a></li>
+          <li><a href="/driftsstatus/">Driftsstatus</a></li>
+          <li><a href="/daekningskort/">Dækningstjek</a></li>
+          <li><a href="/speedtest/">Hastighedstest</a></li>
           <li><a href="/pin-og-puk-kode/">PIN- og PUK-kode</a></li>
-          <li><a href="/mobilabonnement-med-streaming/tjenester/">Streaming pr. tjeneste</a></li>
-          <li><a href="/ordbog/">Teleordbog</a></li>
-          <li><a href="/aabne-data/">Åbne prisdata</a></li>
+          <li><a href="/introtilbud/">Introtilbud</a></li>
+          <li><a href="/prisudvikling/">Prisudvikling</a></li>
         </ul>
       </div>
 
@@ -657,14 +636,11 @@ def fod(opdateret):
           <li><a href="/om-os/">Om Telemobil og mig</a></li>
           <li><a href="/om/emil-rostgaard/">{e(FORFATTER['navn'])}</a></li>
           <li><a href="/metode/">Min metode</a></li>
-          <li><a href="/telemobil-score/">Telemobil-scoren</a></li>
           <li><a href="/anmeldelser/">Anmeldelser af selskaber</a></li>
           <li><a href="/saadan-tjener-vi-penge/">Sådan tjener Telemobil penge</a></li>
           <li><a href="/kontakt/">Kontakt</a></li>
-          <li><a href="/presse/">Presse</a></li>
-          <li><a href="/mobilpriser/">Mobilpriser i tal</a></li>
           <li><a href="/rettelser/">Rettelser</a></li>
-          <li><a href="https://www.linkedin.com/company/telemobil-dk/" rel="me noopener" target="_blank">Telemobil på LinkedIn</a></li>
+          <li><a href="/presse/">Presse</a></li>
         </ul>
       </div>
     </div>
@@ -675,7 +651,6 @@ def fod(opdateret):
         <a href="/privatlivspolitik/">Privatliv</a>
         <a href="/cookiepolitik/">Cookies</a>
         <button type="button" class="fod-knap" data-cookievalg>Cookieindstillinger</button>
-        <a href="/saadan-tjener-vi-penge/">Annonceoplysning</a>
       </span>
     </div>
     <p class="fod-provision">Telemobil modtager provision fra udvalgte udbydere, når du
@@ -690,8 +665,8 @@ def fod(opdateret):
 def afsloering(kort=False):
     if kort:
         return ('<p class="afsloering"><a href="/saadan-tjener-vi-penge/">Sådan tjener Telemobil penge</a></p>')
-    return ('<p class="afsloering"><strong>Annoncørinformation:</strong> Jeg får provision fra de fleste '
-            'selskaber, når du bestiller via et link. Ingen kan betale for en bedre placering. '
+    return ('<p class="afsloering"><strong>Annoncørinformation:</strong> Jeg får provision via de fleste links. '
+            'Ingen kan betale for en bedre placering. '
             '<a href="/saadan-tjener-vi-penge/">Se forretningsmodellen</a>.</p>')
 
 
@@ -712,7 +687,7 @@ def forfatterboks(gennemgået=None):
   <div>
     <h3>{e(f['navn'])}</h3>
     <div class="rolle">{e(f['rolle'])}</div>
-    <p>{e(f['bio'].split(". ")[0].rstrip(".") + ".")}</p>
+    <p class="fb-bio">{e(f['bio'].split(". ")[0].rstrip(".") + ".")}</p>
     {cvr}
     <div class="links">
       <a href="/om/emil-rostgaard/">Om mig</a>
@@ -749,13 +724,13 @@ def _afsloering(abonnementer):
             f'når du bestiller via dem. Det koster ikke ekstra og påvirker aldrig rækkefølgen. {link}</p>')
 
 
-def gennemgangslinje(opdateret, fakta="Priser fra selskabernes produktfeeds via Adtraction og fra selskabernes egne sider"):
+def gennemgangslinje(opdateret, fakta=""):
     """Forfatternavnet linker til profilsiden. Et navn uden link kan ikke
     efterprøves — og så er det ikke et tillidssignal, bare en påstand."""
     return f"""<div class="gennemgang">
   <span>Skrevet af <a href="/om/emil-rostgaard/" rel="author"><b>{e(FORFATTER['navn'])}</b></a></span>
   <span>Opdateret <b>{e(opdateret)}</b></span>
-  <span>{e(fakta)}</span>
+  {f"<span>{e(fakta)}</span>" if fakta else ""}
 </div>"""
 
 
@@ -1217,9 +1192,8 @@ def pristabel(abonnementer, udbydere_map, *, titel, undertitel, filtre=True,
       <button type="button" class="knap knap-linje knap-lille" data-nulstil>Nulstil filtre</button></p>
     {visflere}
     <div class="listefod">
-      <span>Klik <strong>Se detaljer</strong> for EU-data, pris pr. GB og den reelle
-      12-måneders pris, hvor intropris, normalpris og oprettelse regnes sammen.</span>
-      <span>Kilde: selskabernes produktfeeds via Adtraction og selskabernes egne sider</span>
+      <span><strong>Se detaljer</strong> viser EU-data, pris pr. GB og 12-måneders-prisen.</span>
+      <span>Kilde: selskabernes datafeeds og egne prissider</span>
     </div>
   </div>
   {afsloering(kort=True)}

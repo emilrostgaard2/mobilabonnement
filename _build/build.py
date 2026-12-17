@@ -377,7 +377,8 @@ _KILDER_IKKE = ("/", "/kontakt/", "/cookiepolitik/", "/privatlivspolitik/", "/om
 def _indsaet_kilder(sti, html):
     """Prissider uden egen kildeliste får en kort, sand en: hvor tallene på siden kommer fra."""
     if (sti in _KILDER_IKKE or sti.startswith("/om/") or sti in NOINDEX or "</main>" not in html
-            or "Kilder og grundlag" in html or 'class="kildeliste"' in html):
+            or "Kilder og grundlag" in html or 'class="kildeliste"' in html
+            or 'class="listefod"' in html):
         return html
     net = sti.startswith(("/bredbaand/", "/internet-priser/"))
     if net:
@@ -450,6 +451,11 @@ _FAELLES_EJERE = {
 }
 
 
+_BIO_SIDER = {"/", "/billigste-mobilabonnement/", "/bedste-mobilabonnement/",
+              "/mobilabonnement-med-fri-data/", "/mobilabonnement-med-fri-tale/",
+              "/mobilabonnement-uden-binding/", "/udbydere/", "/bredbaand/"}
+
+
 def skriv(sti, html, prioritet="0.7", hyppighed="weekly", i_sitemap=True):
     # Kategoriteksterne indeholder pladsholdere til tabeller, der først kan
     # beregnes her. Løses ét sted frem for i hver enkelt sidebygger.
@@ -458,6 +464,10 @@ def skriv(sti, html, prioritet="0.7", hyppighed="weekly", i_sitemap=True):
     # Selskaber uden aftale: almindeligt link, ikke mærket som betalt
     html = re.sub(r'(<a\b[^>]*href="https://(?:www\.|shop\.)?(?:callme|unotel|telenor|3|norlys|altibox|nettalk)\.dk/[^"]*"[^>]*?)rel="sponsored nofollow noopener"',
                   r'\1rel="noopener"', html)
+    # Bioen i forfatterboksen står kun på de vigtigste oversigter. Andre sider har navn,
+    # rolle og link til profilen, så den samme sætning ikke går igen på 140 sider.
+    if sti not in _BIO_SIDER:
+        html = re.sub(r'\s*<p class="fb-bio">.*?</p>', "", html, flags=re.S)
     # Fællesblokke står kun på den side, der ejer emnet. Alle andre sider får dem fjernet,
     # så den samme tabel ikke går igen på tværs af sitet.
     for _kode, _ejere in _FAELLES_EJERE.items():
@@ -3452,7 +3462,6 @@ def vejviser(aktuel=""):
     valgt = valgt[:10]
     punkter = "".join(f'<a href="{h}"><b>{e(t)}</b><span>{e(u)}</span></a>' for h, t, u in valgt)
     return f"""<h2>Vælg din vej videre</h2>
-<p>Relaterede oversigter med antal abonnementer eller laveste pris, hvor det giver mening.</p>
 <div class="vejviser">{punkter}</div>"""
 
 
@@ -3689,9 +3698,7 @@ def begrebslink():
 
     Tabellen stod ordret på nitten sider. Google ser gentaget indhold, og
     læseren scroller forbi. Den bor nu ét sted, og resten linker til den."""
-    return """<p class="krydslink">Støder du på et ord, du ikke kender — MVNO,
-datastop, fair use, nummerportering — så står det forklaret i min
-<a href="/ordbog/">teleordbog</a>.</p>"""
+    return """<p class="krydslink">Ukendte ord står i <a href="/ordbog/">teleordbogen</a>.</p>"""
 
 
 def fejllink():
