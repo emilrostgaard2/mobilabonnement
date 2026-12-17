@@ -375,8 +375,8 @@ internet var to af de faste udgifter, hvor jeg hurtigt kunne se, at der var peng
 at regne efter. Det er stadig udgangspunktet for Telemobil.</p>
 
 <p>Selv har jeg internet fra Hiper, fordi jeg synes, det er godt internet til prisen, og
-mobilabonnement hos Telmore. Begge selskaber er med i min sammenligning, og jeg kan få
-provision fra dem ligesom fra de andre. De får ingen fordel af, at jeg selv er kunde.</p>
+mobilabonnement med fri data hos Telenor. Begge selskaber er med i min sammenligning. Fra Hiper kan jeg få
+provision ligesom fra de fleste andre, fra Telenor får jeg ingen på mobil. Ingen af dem får en fordel af, at jeg selv er kunde.</p>
 
 <p>Jeg følger priserne dagligt, og det er mine egne tal, du ser i tabellerne og på
 <a href="/mobilpriser/">siden med nøgletal</a>. Flere aviser har brugt dem, og dem kan du se

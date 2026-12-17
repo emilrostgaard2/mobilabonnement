@@ -221,13 +221,23 @@ def _dato_fra_iso(iso):
         return ""
 
 
+def _vurderingsbillede(v):
+    """Emils eget billede, fx et skærmbillede af en måling, med en ærlig billedtekst."""
+    b = v.get("billede")
+    if not b:
+        return ""
+    return (f'\n  <figure style="margin:.8rem 0 0"><img src="{e(b["src"])}" width="{b["w"]}" height="{b["h"]}" '
+            f'alt="{e(b["alt"])}" loading="lazy" style="max-width:100%;height:auto;border:1px solid #dfe5ec;border-radius:10px">'
+            f'<figcaption style="font-size:.86rem;color:#5b6775;margin-top:.35rem">{e(b["tekst"])}</figcaption></figure>')
+
+
 def _vurderingsboks(v):
     vd = _dato_fra_iso(v.get("dato"))
     return f"""
 <aside class="emils-vurdering">
   <img src="{skabelon.FORFATTER['billede']}" width="56" height="56" alt="{e(skabelon.FORFATTER['navn'])}" loading="lazy">
   <div><h2>{e(v.get('titel') or 'Min vurdering')}</h2>
-  <p>{e(v['tekst'])}</p>
+  <p>{e(v['tekst'])}</p>{_vurderingsbillede(v)}
   <p class="ev-af"><a href="/om/emil-rostgaard/">{e(skabelon.FORFATTER['navn'])}</a>{(", " + e(vd)) if vd else ""}</p></div>
 </aside>
 """
@@ -23058,7 +23068,7 @@ have data i udlandet, og det kræver ingen udskiftning af kort.</p>
   <p>Det begyndte, da jeg flyttede hjemmefra og selv skulle betale regningerne. Mobil og internet
   var to af de faste udgifter, hvor jeg hurtigt kunne se, at der var penge at spare ved at regne efter.</p>
   <p>I dag har jeg selv internet fra Hiper, fordi jeg synes, det er godt internet til prisen, og
-  mobilabonnement hos Telmore. Begge er med i sammenligningen på lige fod med de andre selskaber.</p>
+  mobilabonnement med fri data hos Telenor. Begge er med i sammenligningen på lige fod med de andre selskaber.</p>
   <p>Mobilmarkedet er fyldt med intropriser, der ser billige ud i tre måneder og dyre ud i ni.
   De fleste sammenligninger viser det store tal fra annoncen. Jeg ville lave en, der viser,
   hvad abonnementet faktisk koster over et år, og som husker priserne fra dag til dag, så
