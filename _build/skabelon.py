@@ -689,16 +689,10 @@ def fod(opdateret):
 
 def afsloering(kort=False):
     if kort:
-        return ('<p class="afsloering"><strong>Sådan tjener Telemobil penge:</strong> Telemobil '
-                'modtager provision fra de fleste selskaber, når du bestiller via mine links. Det påvirker ikke '
-                'rækkefølgen i tabellerne, som sorteres efter den metode, der står over tabellen — aldrig efter provision. '
-                '<a href="/saadan-tjener-vi-penge/">Læs mere</a>.</p>')
-    return ('<p class="afsloering"><strong>Annoncørinformation:</strong> Telemobil er gratis at '
-            'bruge. Jeg modtager provision fra udvalgte udbydere, når du klikker videre og '
-            'bestiller. Det koster dig ikke ekstra, og det ændrer ikke sorteringen i mine '
-            'tabeller, som aldrig sker efter provision. Udbydere kan ikke betale sig til en bedre '
-            'placering eller en bedre omtale. <a href="/saadan-tjener-vi-penge/">Se hele '
-            'forretningsmodellen</a>.</p>')
+        return ('<p class="afsloering"><a href="/saadan-tjener-vi-penge/">Sådan tjener Telemobil penge</a></p>')
+    return ('<p class="afsloering"><strong>Annoncørinformation:</strong> Jeg får provision fra de fleste '
+            'selskaber, når du bestiller via et link. Ingen kan betale for en bedre placering. '
+            '<a href="/saadan-tjener-vi-penge/">Se forretningsmodellen</a>.</p>')
 
 
 def forfatterboks(gennemgået=None):
@@ -711,16 +705,14 @@ def forfatterboks(gennemgået=None):
         url = FIRMA.get("cvr_url")
         nr = (f'<a href="{e(url)}" rel="noopener nofollow" target="_blank">'
               f'CVR {e(FIRMA["cvr"])}</a>' if url else f'CVR {e(FIRMA["cvr"])}')
-        cvr = (f'<p class="fb-selskab">Telemobil drives af <strong>{navn}</strong>, '
-               f'{nr}. Du kan slå selskabet op i Det Centrale '
-               f'Virksomhedsregister.</p>')
+        cvr = (f'<p class="fb-selskab">Telemobil drives af <strong>{navn}</strong>, {nr}.</p>')
     return f"""<aside class="forfatter">
   <img src="{f['billede']}" width="88" height="88"
        alt="{e(f['navn'])}, stifter af Telemobil" loading="lazy">
   <div>
     <h3>{e(f['navn'])}</h3>
     <div class="rolle">{e(f['rolle'])}</div>
-    <p>{e(f['bio'])}</p>
+    <p>{e(f['bio'].split(". ")[0].rstrip(".") + ".")}</p>
     {cvr}
     <div class="links">
       <a href="/om/emil-rostgaard/">Om mig</a>

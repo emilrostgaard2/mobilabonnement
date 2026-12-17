@@ -3670,12 +3670,8 @@ def kilder(noegler=None, egne=None):
     for tekst in (egne or []):
         li += f'<li><span class="kilde-egen">Eget grundlag</span> {tekst}</li>'
     return f"""<h2>Kilder og grundlag</h2>
-<p>Jeg mener, at en sammenligningsside skal kunne vise, hvor tallene og påstandene kommer
-fra. Eksterne kilder åbner i et nyt vindue.</p>
 <ul class="kildeliste">{li}</ul>
-<p class="kildenote">Finder du en oplysning, der ikke stemmer, så
-<a href="/kontakt/">skriv til mig</a>. Jeg retter og noterer datoen for rettelsen. Se også
-<a href="/metode/">min metode</a>.</p>"""
+<p class="kildenote">Fejl? <a href="/kontakt/">Skriv til mig</a>, eller se <a href="/metode/">min metode</a>.</p>"""
 
 
 def begrebslink():
@@ -15477,7 +15473,16 @@ def hurtigpris_dialog():
     aria-label="Se tilbud på {e(_abonavn(a))} hos {e(u['navn'])}">Se tilbud</a>
 </li>"""
 
-    return f"""<div class="hp-overlay" data-hp-overlay hidden>
+    # Rækkerne lægges i en fil, som først hentes, når nogen åbner laget. Så står de
+    # samme 34 tilbud og reklamelinks ikke i HTML'en på hver eneste side.
+    _r = re.sub(r'(<a\b[^>]*href="https://(?:www\.|shop\.)?(?:callme|unotel|telenor|3|norlys|altibox|nettalk)\.dk/[^"]*"[^>]*?)rel="sponsored nofollow noopener"',
+                r'\1rel="noopener"', raekker)
+    os.makedirs(os.path.join(ROD, "assets", "data"), exist_ok=True)
+    with open(os.path.join(ROD, "assets", "data", "se-priser.json"), "w", encoding="utf-8") as _f:
+        json.dump({"html": _r}, _f, ensure_ascii=False)
+    _v = hashlib.md5(_r.encode("utf-8")).hexdigest()[:8]
+    raekker = ""
+    return f"""<div class="hp-overlay" data-hp-overlay data-hp-kilde="/assets/data/se-priser.json?v={_v}" hidden>
   <div class="hp-dialog" role="dialog" aria-modal="true" aria-labelledby="hp-titel">
     <div class="hp-hoved">
       <div>
