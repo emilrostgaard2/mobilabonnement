@@ -4586,8 +4586,23 @@ def byg_forside():
 
     krumme = [(None, "Forside")]
 
+    n_fri = sum(1 for x in ABON if x["data_gb"] >= 9999)
     krop = f"""
 {omtale_stribe()}
+
+<section class="sektion baand behov">
+  <h2>Hvad leder du efter?</h2>
+  <div class="behov-gitter">
+    {"".join(f'<a class="behov-flise" href="{h}"><b>{e(t)}</b><span>{e(u)}</span></a>' for h, t, u in [
+      ("/billigste-mobilabonnement/", "Billigste", f"Alle {D['antal']} priser, sorteret efter hele første år"),
+      ("/mobilabonnement-med-fri-data/", "Fri data", f"De {n_fri} uden loft, og hvad fri data koster ekstra"),
+      ("/mobilabonnement-med-fri-tale/", "Fri tale", "Billigste i hver datastørrelse og på hvert net"),
+      ("/mobilabonnement-uden-binding/", "Uden binding", "Regler, varsel og hvor binding stadig findes"),
+      ("/bedste-mobilabonnement/", "Bedste", "Rangeret efter pris, data, net og vilkår"),
+      ("/introtilbud/", "Introtilbud", "Hvad de koster, når tilbuddet er slut"),
+    ])}
+  </div>
+</section>
 
 {(lambda valg: pristabel(valg, UMAP,
            titel="Sammenlign mobilabonnementer",
@@ -4600,33 +4615,6 @@ def byg_forside():
   <p style="margin:0"><a class="knap knap-linje" href="/billigste-mobilabonnement/">Se alle {D['antal']} abonnementer med filter</a></p>
 </section>
 
-{mini_beregner()}
-
-{forside_internet()}
-
-{hf_hvordan()}
-
-{forside_guide()}
-
-{quiz()}
-
-
-<section class="sektion baand behov">
-  <h2>Find abonnementet efter dit behov</h2>
-  <div class="behov-gitter">
-    {"".join(f'<a class="behov-flise" href="{h}"><b>{e(t)}</b><span>{e(u)}</span></a>' for h, t, u in [
-      ("/billigste-mobilabonnement/", "Billigste", "Laveste pris over hele året"),
-      ("/mobilabonnement-med-fri-data/", "Fri data", "Streaming og hotspot uden loft"),
-      ("/mobilabonnement-med-fri-tale/", "Fri tale", "Ring så meget, du vil"),
-      ("/mobilabonnement-uden-binding/", "Uden binding", "Skift, når du vil"),
-      ("/mobilabonnement-til-boern/", "Til børn", "Datastop og lav pris"),
-      ("/mobilabonnement-til-aeldre/", "Til ældre", "Enkelt og billigt"),
-      ("/mobilabonnement-med-streaming/", "Med streaming", "Netflix, Viaplay og HBO Max"),
-      ("/mobilabonnement-med-esim/", "Med eSIM", "Klar samme dag"),
-    ])}
-  </div>
-</section>
-
 <section class="sektion baand">
   <div class="sektion-hoved afslør">
     <h2>De {D['antal_udbydere']} selskaber jeg følger</h2>
@@ -4637,8 +4625,13 @@ def byg_forside():
   </div>
 </section>
 
-
 <section class="sektion baand-smal">{erfaring("forside")}</section>
+
+{forside_guide()}
+
+{quiz()}
+
+{forside_internet()}
 
 <section class="sektion baand-smal">
   {forfatterboks()}
@@ -4649,8 +4642,8 @@ def byg_forside():
     return skriv(sti, shell(
         sti=sti, titel=titel, beskrivelse=besk, opdateret=OPDATERET, toc=False,
         hero=hero_forside(), efter_hero=logolinje(), krumme=krumme,
-        indhold=krop + faqblok(faq),
-        jsonld=[graf(ORG, TJENESTE, PERSON, WEBSITE, krummeld(krumme), faqld(faq),
+        indhold=krop,
+        jsonld=[graf(ORG, TJENESTE, PERSON, WEBSITE, krummeld(krumme),
                      listeld(ABON_AAR, "Mobilabonnementer i Danmark"))],
     ), prioritet="1.0", hyppighed="daily")
 
@@ -19514,8 +19507,7 @@ def udbyder_kundeservice(u):
             dato = f" {dansk_dato(date.fromisoformat(ks['kontrolleret']))}"
         kontrol = (f'<p class="ks-kilde">Kontrolleret{dato} på '
                    f'<a href="{e(ks["url"])}" rel="nofollow noopener" target="_blank">'
-                   f'{_gen(navn)} egen side</a>. Åbningstider kan ændre sig på helligdage — '
-                   f'tjek selskabets side, før du ringer.</p>')
+                   f'{_gen(navn)} egen side</a>.</p>')
     boks = (f'<dl class="ks-boks">{liste}</dl>{kontrol}' if liste else
             f'<p>Kontaktoplysninger står på {_gen(navn)} egen hjemmeside under kundeservice '
             f'eller kontakt.</p>')
@@ -20427,7 +20419,7 @@ def vurdering_regler(u, egne):
              + (f" EU-data: {kr(min(eu))}–{kr(max(eu))} GB." if eu and min(eu) != max(eu)
                 else f" EU-data: {kr(eu[0])} GB." if eu else ""))
     if uden_b == n and uden_o == n:
-        dom, forkl = "Stærke", "Du kan skifte når som helst, uden at det koster noget."
+        dom, forkl = "Stærke", f"Ingen binding og ingen oprettelse på nogen af {_gen(navn)} {n} abonnementer."
     elif uden_b == n:
         dom, forkl = "Gode", "Ingen binding, men oprettelse på nogle abonnementer."
     else:
