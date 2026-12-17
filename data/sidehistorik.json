@@ -141,7 +141,7 @@
  },
  "/driftsstatus/": {
   "dato": "2026-12-17",
-  "hash": "e3f8ce4fe30b8eb3",
+  "hash": "fee5079b50f287ad",
   "v": 1
  },
  "/driftsstatus/3/": {
@@ -458,7 +458,7 @@
  },
  "/hvem-ringer-til-mig/": {
   "dato": "2026-12-17",
-  "hash": "f623709e95febdd3",
+  "hash": "c8e93bed92ed7e83",
   "v": 1
  },
  "/internet-priser/": {
@@ -558,7 +558,7 @@
  },
  "/landekoder/": {
   "dato": "2026-12-17",
-  "hash": "5dd19776b0c085f3",
+  "hash": "18107e2a6c552cc1",
   "v": 1
  },
  "/metode/": {
@@ -650,7 +650,7 @@
  },
  "/mobilabonnement-med-streaming/": {
   "dato": "2026-12-17",
-  "hash": "79e7cef8fd9241cf",
+  "hash": "3f4368ba44e88652",
   "v": 1
  },
  "/mobilabonnement-med-streaming/tjenester/": {
@@ -985,7 +985,7 @@
  },
  "/udbydere/lebara/": {
   "dato": "2026-12-17",
-  "hash": "15b3378106ca2228",
+  "hash": "8a06ff8077598810",
   "v": 1
  },
  "/udbydere/lebara/alternativer/": {
