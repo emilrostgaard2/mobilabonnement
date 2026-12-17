@@ -123,6 +123,15 @@
             html: "<b>" + esc(valgt.vej) + " " + esc(h[0]) + "</b> <span>" + valgt.p + " " + esc(valgt.k) + "</span>" };
         });
       vis(ud);
+      // Husnummeret står ikke i kortlægningen: sig det, i stedet for at feltet bare er tomt
+      if (!ud.length && rest) {
+        res.innerHTML = '<div class="adr-kort" data-adr-tom><p><b>' + esc(valgt.vej) + " " + esc(rest.toUpperCase()) + ", " + valgt.p +
+          "</b> står ikke i Bredbåndskortlægningen 2026, som mit adressetjek bygger på. Jeg kan derfor ikke sige, hvad der " +
+          "kan leveres på adressen. Det er ikke det samme som, at der ingen dækning er. Slå adressen op på " +
+          '<a href="https://tjekditnet.dk/" target="_blank" rel="noopener">tjekditnet.dk</a>, eller spørg selskabet direkte.</p></div>';
+        res.hidden = false;
+        if (std) std.hidden = true;
+      } else if (res.querySelector("[data-adr-tom]")) { res.hidden = true; }
     }).catch(fejl);
   }
   function opdater() {
