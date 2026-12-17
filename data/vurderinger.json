@@ -1,5 +1,5 @@
 {
- "_om": "Emil Rostgaards egne vurderinger. Udkast skrevet med hjælp, læst og godkendt af Emil 24. november 2026. Vises som boks på siden. 'foer' angiver et sted i siden, når den ikke har en forfatterlinje.",
+ "_om": "Emil Rostgaards egne vurderinger. Udkast skrevet med hjælp, læst og godkendt af Emil 24. november 2026. Vises som boks på siden. 'foer' angiver et sted i siden, når den ikke har en forfatterlinje. Tilføjet 17. december 2026: Emils egen erfaring med at skifte selskab, med hans egne ord.",
  "vurderinger": {
   "/": {
    "foer": "<h2 id=\"saadan-sammenligner-du-mobilabonnementer\">",
@@ -44,6 +44,10 @@
    "titel": "Jeg er selv kunde",
    "dato": "2026-12-10",
    "tekst": "Jeg har selv mobilabonnement hos Telmore. Det giver ikke Telmore en bedre plads i mine tabeller. De er sorteret efter pris, og jeg kan få provision fra Telmore ligesom fra de fleste andre selskaber."
+  },
+  "/guides/skift-mobilselskab/": {
+   "tekst": "Jeg skiftede selv mobilselskab i starten af 2026, og det gik nemt.",
+   "dato": "2026-12-17"
   }
  }
 }
