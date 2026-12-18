@@ -9724,7 +9724,7 @@ def by_statistik_pr_postnr():
         for _, huse in d["v"]:
             for h in huse.split():
                 f = d["f"][int(h.rsplit(":", 1)[1])]
-                fdl, ful, kdl, kul, xdl, mdl, mul, tdl = f
+                fdl, ful, kdl, kul, xdl, mdl, mul, tdl = f[:8]
                 fast = max(fdl, kdl, xdl, tdl)
                 for t in maal:
                     t["n"] += 1
