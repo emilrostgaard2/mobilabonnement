@@ -1,5 +1,5 @@
 {
- "koert": "2026-12-17",
+ "koert": "2026-12-18",
  "selskaber_laest": [
   "3",
   "altibox",
@@ -19,16 +19,57 @@
   "3": "7 af 7",
   "altibox": "6 af 6",
   "call-me": "4 af 4",
-  "flexii": "38 af 38",
+  "flexii": "37 af 38",
   "greentel": "6 af 6",
   "nettalk": "4 af 4",
   "norlys": "3 af 3",
-  "oister": "3 af 3",
+  "oister": "0 af 3",
   "telenor": "4 af 4",
   "unotel": "3 af 3"
  },
  "forlaenget": 78,
  "rettet_af_robotten": [],
- "afvigelser": [],
+ "afvigelser": [
+  {
+   "udbyder": "flexii",
+   "abonnement": "flexii 9999 GB 149 kr.",
+   "data_gb": 9999,
+   "pris": 149,
+   "intro_pris": 111,
+   "udsnit": "IL SENEST 21. DEC. 150 GB DATA OG 30 GB I EU 81 KR. PR. MÅNED PR/MD I 6 MDR.* HEREFTER 109,-/MD. BESTIL SENEST 21. DEC. BESTIL NU Læs mere > FRI TALE FRI DATA 40 GB DATA I EU 37,- 149 ,- PR/MD I 2 MDR.* HEREFTER 149,-/MD. FAIR USE-GRÆNSE: 2 TB. TOM 20. DEC FRI GB DATA OG 40 GB I EU 37 KR. PR. MÅNED PR/MD I 2 MDR.* HEREFTER 149,-/MD. FAIR USE-GRÆNSE: 2 TB. TOM 20. DEC BESTIL NU Læs mere > Fri tale & fri SM",
+   "besked": "Datamængde og pris står ikke længere sammen på selskabets side",
+   "kørsler_i_træk": 1
+  },
+  {
+   "udbyder": "oister",
+   "abonnement": "oister 40 GB 99 kr.",
+   "data_gb": 40,
+   "pris": 99,
+   "intro_pris": 69,
+   "udsnit": "oggle for Marketing cookie Hop til indhold 0 Antal varer i kurven: 0 Søg på Oister.dk Søg Mit OiSTER Mobilabonnement 12 timer - 12 GB data Fri tale - 40 GB data Fri tale - 100 GB data Fri tale - Fri data Med tilbehør Med streaming Til børn Til seniorer Til det lille forbrug Internet Internet til hjemmet Mobilt bredbånd / På farten Mobiler & tilbehør Mobiler Apple Samsung Motorola Tablets og computere A",
+   "besked": "Datamængde og pris står ikke længere sammen på selskabets side",
+   "kørsler_i_træk": 1
+  },
+  {
+   "udbyder": "oister",
+   "abonnement": "oister 100 GB 119 kr.",
+   "data_gb": 100,
+   "pris": 119,
+   "intro_pris": 89,
+   "udsnit": "okie Hop til indhold 0 Antal varer i kurven: 0 Søg på Oister.dk Søg Mit OiSTER Mobilabonnement 12 timer - 12 GB data Fri tale - 40 GB data Fri tale - 100 GB data Fri tale - Fri data Med tilbehør Med streaming Til børn Til seniorer Til det lille forbrug Internet Internet til hjemmet Mobilt bredbånd / På farten Mobiler & tilbehør Mobiler Apple Samsung Motorola Tablets og computere Apple Samsung WiFi og mo",
+   "besked": "Datamængde og pris står ikke længere sammen på selskabets side",
+   "kørsler_i_træk": 1
+  },
+  {
+   "udbyder": "oister",
+   "abonnement": "oister 9999 GB 199 kr.",
+   "data_gb": 9999,
+   "pris": 199,
+   "intro_pris": 149,
+   "udsnit": "okie Marketing Toggle for Marketing cookie Hop til indhold 0 Antal varer i kurven: 0 Søg på Oister.dk Søg Mit OiSTER Mobilabonnement 12 timer - 12 GB data Fri tale - 40 GB data Fri tale - 100 GB data Fri tale - Fri data Med tilbehør Med streaming Til børn Til seniorer Til det lille forbrug Internet Internet til hjemmet Mobilt bredbånd / På farten Mobiler & tilbehør Mobiler Apple Samsung Motorola Tablets o",
+   "besked": "Datamængde og pris står ikke længere sammen på selskabets side",
+   "kørsler_i_træk": 1
+  }
+ ],
  "kunne_ikke_laeses": []
 }
