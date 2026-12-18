@@ -1070,20 +1070,19 @@
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/mobilabonnement",
-   "aflaest": "2026-12-17",
-   "udloeber": "2026-12-31",
+   "aflaest": "2026-12-18",
+   "udloeber": "2026-12-21",
    "match": {
     "data_gb": 9999,
     "pris": 149,
     "eu_gb": 40
    },
    "saet": {
-    "intro_pris": 111,
-    "intro_mdr": 6
+    "intro_pris": 37,
+    "intro_mdr": 2,
+    "bemaerk": "Introprisen gælder ved bestilling senest 20. december 2026."
    },
-   "aflaest_af": "robot",
-   "robot_afvig": 1,
-   "robot_afvig_dato": "2026-12-18"
+   "aflaest_af": "hånd"
   },
   {
    "udbyder": "flexii",
@@ -1280,58 +1279,69 @@
    "udbyder": "oister",
    "kilde": "oister.dk",
    "url": "https://www.oister.dk/mobilabonnement/",
-   "aflaest": "2026-12-17",
-   "udloeber": "2026-12-31",
+   "aflaest": "2026-12-18",
+   "udloeber": "2027-01-01",
    "match": {
     "data_gb": 40,
     "pris": 99
    },
    "saet": {
-    "intro_pris": 69,
+    "intro_pris": 49,
     "intro_mdr": 6
    },
    "robot_plads": 1,
-   "aflaest_af": "robot",
-   "robot_afvig": 1,
-   "robot_afvig_dato": "2026-12-18"
+   "aflaest_af": "hånd"
   },
   {
    "udbyder": "oister",
    "kilde": "oister.dk",
    "url": "https://www.oister.dk/mobilabonnement/",
-   "aflaest": "2026-12-17",
-   "udloeber": "2026-12-31",
+   "aflaest": "2026-12-18",
+   "udloeber": "2027-01-01",
    "match": {
     "data_gb": 100,
     "pris": 119
    },
    "saet": {
-    "intro_pris": 89,
-    "intro_mdr": 6
+    "intro_pris": 54,
+    "intro_mdr": 6,
+    "pris": 109
    },
    "robot_plads": 1,
-   "aflaest_af": "robot",
-   "robot_afvig": 1,
-   "robot_afvig_dato": "2026-12-18"
+   "aflaest_af": "hånd"
   },
   {
    "udbyder": "oister",
    "kilde": "oister.dk",
    "url": "https://www.oister.dk/mobilabonnement/",
-   "aflaest": "2026-12-17",
-   "udloeber": "2026-12-31",
+   "aflaest": "2026-12-18",
+   "udloeber": "2027-01-01",
    "match": {
     "data_gb": 9999,
     "pris": 199
    },
    "saet": {
-    "intro_pris": 149,
+    "intro_pris": 99,
     "intro_mdr": 6
    },
    "robot_plads": 0,
-   "aflaest_af": "robot",
-   "robot_afvig": 1,
-   "robot_afvig_dato": "2026-12-18"
+   "aflaest_af": "hånd"
+  },
+  {
+   "udbyder": "oister",
+   "kilde": "oister.dk",
+   "url": "https://www.oister.dk/mobilabonnement/",
+   "aflaest": "2026-12-18",
+   "udloeber": "2027-01-01",
+   "match": {
+    "data_gb": 12,
+    "pris": 69
+   },
+   "saet": {
+    "intro_pris": 34,
+    "intro_mdr": 6
+   },
+   "aflaest_af": "hånd"
   },
   {
    "udbyder": "cbb-mobil",
