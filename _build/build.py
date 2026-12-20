@@ -7609,6 +7609,9 @@ GUIDER = [
     ("/guides/flyt-internettet/", "Sådan tager du internettet med, når du flytter",
      "Tidsplan, opsigelsesvarsel og de fejl der koster penge.",
      "flyt-internettet", "Flyttekasser og en router i en tom stue", "Flytning", 7),
+    ("/guides/intropris-og-normalpris/", "Introprisen er den mindste del af regningen",
+     "Sponsoreret: Tobias Bang fra Find Mobilabonnement regner på intropris og normalpris.",
+     "undgaa-hoej-regning", "Kvinde gennemgår sin mobilregning ved køkkenbordet", "Sponsoreret", 4),
     ("/guides/mistet-telefon/", "Mistet eller stjålet telefon",
      "Spær simkort og MitID, lås telefonen og anmeld tyveriet — i den rigtige rækkefølge.",
      "mistet-telefon", "Kvinde på café ringer for at spærre sit simkort", "Hjælp", 7),
@@ -16812,6 +16815,98 @@ tjekke ved brugt køb.</p>
                    "have mistet sin telefon")
 
 
+def byg_intropris_sponsoreret():
+    """Sponsoreret artikel fra Find Mobilabonnement (aftalt af Emil 20. dec. 2026).
+
+    Betalt indhold: mærket som annonce øverst, linket har rel="sponsored", og siden
+    har hverken min forfatterboks eller mit navn i de strukturerede data, fordi
+    teksten ikke er min. De fire normalpriser er kontrolleret mod mine egne data
+    20. december 2026.
+    """
+    sti = "/guides/intropris-og-normalpris/"
+    etiket = "Intropris og normalpris"
+    titel = "Introprisen er den mindste del af regningen"
+    besk = ("Sponsoreret artikel: Tobias Bang fra Find Mobilabonnement regner på, hvad intropris "
+            "og normalpris betyder for årets mobilregning.")
+    fm = '<a href="https://find-mobilabonnement.dk/" rel="sponsored noopener" target="_blank">Find Mobilabonnement</a>'
+    krumme = [("/", "Forside"), ("/guides/", "Guides"), (None, etiket)]
+    krop = f"""<section class="sektion baand-smal artikel">
+<p class="gennemgangslinje"><strong>Annonce.</strong> Sponsoreret indhold, skrevet af og betalt af Find Mobilabonnement. Offentliggjort 20. december 2026.</p>
+
+<div class="udtag"><p><strong>Kort svar:</strong> Introprisen gælder typisk kun de første par
+måneder. Resten af året betaler du normalpris, og derfor er det den, du bør sammenligne på.
+Mellem det billigste og det dyreste af fire abonnementer i artiklen er der 480 kr. om året
+til normalpris.</p></div>
+
+<p>Mange vælger deres mobilabonnement ud fra introprisen, men den gælder typisk kun de første
+par måneder. Resten af året betaler du normalpris. Tobias Bang, der driver sammenligningssiden
+{fm} og tjekker priserne hver dag, har regnet på, hvad det betyder for regningen. Han har også
+prøvet at bruge kampagnerne til sin egen fordel og sparede 474 kr. på et år ved at skifte
+selskab på de rigtige tidspunkter.</p>
+
+<h2 id="normalpris">Normalprisen bestemmer, hvad du betaler</h2>
+<p>Kampagnerne skifter hele tiden, men normalprisen ligger som regel fast. Den er derfor det
+bedste sted at starte, når du sammenligner. Tabellen viser fire abonnementer, og hvad de koster
+over et år til normalpris.</p>
+<div class="tabel-rul">
+<table class="tabel">
+  <caption>Normalpriser 20. december 2026</caption>
+  <thead><tr><th scope="col">Abonnement</th><th scope="col">Normalpris pr. md.</th>
+    <th scope="col">Pris for 12 mdr.</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Flexii 50 GB</th><td>89 kr.</td><td>1.068 kr.</td></tr>
+    <tr><th scope="row">OiSTER 40 GB</th><td>99 kr.</td><td>1.188 kr.</td></tr>
+    <tr><th scope="row">eesy 30 GB</th><td>129 kr.</td><td>1.548 kr.</td></tr>
+    <tr><th scope="row">CBB 60 GB</th><td>129 kr.</td><td>1.548 kr.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Forskellen mellem det billigste og det dyreste abonnement i tabellen er 480 kr. om året.
+En kampagne på et par måneder opvejer sjældent det, hvis du bliver i abonnementet bagefter.</p>
+<blockquote><p>"Det er let at lade sig lokke af en intropris på 19 eller 29 kr. Men et par
+billige måneder betyder meget mindre end resten af året til normalpris. Derfor sorterer jeg
+mine lister efter, hvad abonnementet koster over 12 måneder til normalpris," siger Tobias.</p></blockquote>
+
+<h2 id="30-dage">Pas på 30-dages pakker</h2>
+<p>Nogle selskaber, blandt andre Lebara og Lyca Mobile, sælger pakker, der gælder i 30 dage
+og ikke en kalendermåned. Det giver 13 betalinger om året i stedet for 12. En pakke til 99 kr.
+koster altså 1.287 kr. om året og ikke 1.188 kr. Det er ikke skjult, men det står sjældent i
+den pris, du ser først.</p>
+
+<h2 id="skift">Sådan sparede Tobias 474 kr.</h2>
+<p>Tobias har selv brugt kampagnerne bevidst. Han startede på Flexii 50 GB til 59 kr. om
+måneden i seks måneder. Da kampagnen sluttede, skiftede han til eesy 30 GB, hvor han betalte
+6 kr. om måneden i to måneder. Derefter gik han tilbage til Flexii som ny kunde og fik 57 kr.
+om måneden i fire måneder.</p>
+<p>Han betalte 594 kr. for hele året, svarende til knap 50 kr. om måneden. Havde han blevet
+på Flexii til normalpris på 89 kr. om måneden, havde det kostet 1.068 kr. Han sparede altså
+44 %.</p>
+<blockquote><p>"Det kræver ikke andet end en påmindelse i kalenderen. Du beholder dit nummer,
+og det nye selskab sørger for flytningen, så du skal ikke selv opsige noget," forklarer han.</p></blockquote>
+<p>Det kan ikke betale sig for alle at skifte hvert halve år. Men hvis du bliver, er det
+normalprisen, der skal være lav, og ikke introprisen.</p>
+
+<h2 id="om">Om Tobias og Find Mobilabonnement</h2>
+<p>Tobias Bang er uddannet multimediedesigner og har arbejdet i telebranchen hos TDC
+Brands/Nuuday og TDC Erhverv i kundeservice og de digitale teams, der styrede priser og
+hjemmesider. I dag driver han Find Mobilabonnement alene.</p>
+</section>
+<section class="sektion baand-smal">
+  {laesvidere([("/introtilbud/", "Introtilbud: hvad de koster, når tilbuddet er slut"),
+               ("/billigste-mobilabonnement/", "Billigste mobilabonnement"),
+               ("/guides/skift-mobilselskab/", "Sådan skifter du mobilselskab"),
+               ("/guides/nummerflytning/", "Nummerflytning")])}
+</section>
+"""
+    return skriv(sti, shell(
+        sti=sti, titel=titel, beskrivelse=besk, opdateret="20. december 2026",
+        hero=hero_side("Sponsoreret", titel, "Sponsoreret artikel fra Find Mobilabonnement om "
+                       "intropris, normalpris og hvad du betaler over et helt år."),
+        efter_hero="", krumme=krumme, indhold=krop,
+        jsonld=[graf(ORG, WEBSITE, krummeld(krumme))],
+    ), prioritet="0.5")
+
+
 # ------------------------------------------------------------ NYE GUIDES (NOV. 2026)
 # Fire støtteartikler til pengesiderne. Alle tal beregnes fra feedet ved hver
 # kørsel, så teksten aldrig kan sige noget andet end tabellerne.
@@ -19440,6 +19535,7 @@ ikke skal have et nyt.</p>
 def byg_q4():
     byg_black_friday()
     byg_mistet_telefon()
+    byg_intropris_sponsoreret()
     byg_studierabat()
     byg_fri_data_eller_100()
     byg_nummerflytning()
