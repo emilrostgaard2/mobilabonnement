@@ -16831,7 +16831,7 @@ def byg_intropris_sponsoreret():
     fm = '<a href="https://find-mobilabonnement.dk/" rel="sponsored noopener" target="_blank">Find Mobilabonnement</a>'
     krumme = [("/", "Forside"), ("/guides/", "Guides"), (None, etiket)]
     krop = f"""<section class="sektion baand-smal artikel">
-<p class="gennemgangslinje"><strong>Annonce.</strong> Sponsoreret indhold, skrevet af og betalt af Find Mobilabonnement. Offentliggjort 20. december 2026.</p>
+<p class="gennemgangslinje"><strong>Sponsoreret.</strong> Offentliggjort 20. december 2026.</p>
 
 <div class="udtag"><p><strong>Kort svar:</strong> Introprisen gælder typisk kun de første par
 måneder. Resten af året betaler du normalpris, og derfor er det den, du bør sammenligne på.
