@@ -1,5 +1,5 @@
 {
- "koert": "2026-12-20",
+ "koert": "2026-12-21",
  "selskaber_laest": [
   "3",
   "altibox",
@@ -19,7 +19,7 @@
   "3": "7 af 7",
   "altibox": "6 af 6",
   "call-me": "4 af 4",
-  "flexii": "38 af 38",
+  "flexii": "37 af 38",
   "greentel": "6 af 6",
   "nettalk": "4 af 4",
   "norlys": "3 af 3",
@@ -29,6 +29,17 @@
  },
  "forlaenget": 79,
  "rettet_af_robotten": [],
- "afvigelser": [],
+ "afvigelser": [
+  {
+   "udbyder": "flexii",
+   "abonnement": "flexii 9999 GB 149 kr.",
+   "data_gb": 9999,
+   "pris": 149,
+   "intro_pris": 37,
+   "udsnit": "IL SENEST 21. DEC. 150 GB DATA OG 30 GB I EU 81 KR. PR. MÅNED PR/MD I 6 MDR.* HEREFTER 109,-/MD. BESTIL SENEST 21. DEC. BESTIL NU Læs mere > FRI TALE FRI DATA 40 GB DATA I EU 111,- 149 ,- PR/MD I 6 MDR.* HEREFTER 149,-/MD. FAIR USE-GRÆNSE: 2 TB. TOM 21 DEC FRI GB DATA OG 40 GB I EU 111 KR. PR. MÅNED PR/MD I 6 MDR.* HEREFTER 149,-/MD. FAIR USE-GRÆNSE: 2 TB. TOM 21 DEC BESTIL NU Læs mere > Fri tale & fri SM",
+   "besked": "Datamængde og pris står ikke længere sammen på selskabets side",
+   "kørsler_i_træk": 1
+  }
+ ],
  "kunne_ikke_laeses": []
 }
