@@ -464,6 +464,9 @@ def skriv(sti, html, prioritet="0.7", hyppighed="weekly", i_sitemap=True):
     # Selskaber uden aftale: almindeligt link, ikke mærket som betalt
     html = re.sub(r'(<a\b[^>]*href="https://(?:www\.|shop\.)?(?:callme|unotel|telenor|3|norlys|altibox|nettalk)\.dk/[^"]*"[^>]*?)rel="sponsored nofollow noopener"',
                   r'\1rel="noopener"', html)
+    # FlexOffers' ejerskabskontrol (Emil, 21. dec. 2026): skal stå på forsiden.
+    if sti == "/" and 'name="fo-verify"' not in html:
+        html = html.replace("</title>", '</title>\n<meta name="fo-verify" content="dfb6f05f-da98-4bba-a31c-4c4a299bba1c">', 1)
     # Bioen i forfatterboksen står kun på de vigtigste oversigter. Andre sider har navn,
     # rolle og link til profilen, så den samme sætning ikke går igen på 140 sider.
     if sti not in _BIO_SIDER:
