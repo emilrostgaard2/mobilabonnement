@@ -1,5 +1,5 @@
 {
- "koert": "2026-12-21",
+ "koert": "2026-12-22",
  "selskaber_laest": [
   "3",
   "altibox",
@@ -19,7 +19,7 @@
   "3": "7 af 7",
   "altibox": "6 af 6",
   "call-me": "4 af 4",
-  "flexii": "37 af 38",
+  "flexii": "26 af 38",
   "greentel": "6 af 6",
   "nettalk": "4 af 4",
   "norlys": "3 af 3",
@@ -27,16 +27,127 @@
   "telenor": "4 af 4",
   "unotel": "3 af 3"
  },
- "forlaenget": 79,
+ "forlaenget": 80,
  "rettet_af_robotten": [],
  "afvigelser": [
+  {
+   "udbyder": "flexii",
+   "abonnement": "Flexii 20 GB 4G",
+   "data_gb": 20,
+   "pris": 59,
+   "intro_pris": 44,
+   "udsnit": "onnementer Bestem selv Hvorfor Flexii Hjælp Mit Flexii log ind Mobilabonnement Se vores mest populære tilbud - lige nu med rabat et HELT år! FRI TALE 20 GB DATA 20 GB DATA I EU 59,- 69 ,- PR/MD 1 ÅR.* HEREFTER 69,-/MD. BESTIL SENEST 4. JAN. 20 GB DATA OG 20 GB I EU 59 KR. PR. MÅNED PR/MD 1 ÅR.* HEREFTER 69,-/MD. BESTIL SENEST 4. JAN. BESTIL NU Læs mere > FRI TALE 50 GB DATA 30 GB DATA I EU 79,- 89 ,- P",
+   "besked": "Datamængde og pris står ikke længere sammen på selskabets side",
+   "kørsler_i_træk": 1
+  },
+  {
+   "udbyder": "flexii",
+   "abonnement": "Flexii 50 GB 4G",
+   "data_gb": 50,
+   "pris": 79,
+   "intro_pris": 59,
+   "udsnit": "D. BESTIL SENEST 4. JAN. 20 GB DATA OG 20 GB I EU 59 KR. PR. MÅNED PR/MD 1 ÅR.* HEREFTER 69,-/MD. BESTIL SENEST 4. JAN. BESTIL NU Læs mere > FRI TALE 50 GB DATA 30 GB DATA I EU 79,- 89 ,- PR/MD 1 ÅR.* HEREFTER 89,-/MD. BESTIL SENEST 4. JAN. 50 GB DATA OG 30 GB I EU 79 KR. PR. MÅNED PR/MD 1 ÅR.* HEREFTER 89,-/MD. BESTIL SENEST 4. JAN. BESTIL NU Læs mere > FRI TALE 150 GB DATA 30 GB DATA I EU 94,- 109 ,-",
+   "besked": "Datamængde og pris står ikke længere sammen på selskabets side",
+   "kørsler_i_træk": 1
+  },
+  {
+   "udbyder": "flexii",
+   "abonnement": "Flexii 150 GB 4G",
+   "data_gb": 150,
+   "pris": 99,
+   "intro_pris": 74,
+   "udsnit": "D. BESTIL SENEST 4. JAN. 50 GB DATA OG 30 GB I EU 79 KR. PR. MÅNED PR/MD 1 ÅR.* HEREFTER 89,-/MD. BESTIL SENEST 4. JAN. BESTIL NU Læs mere > FRI TALE 150 GB DATA 30 GB DATA I EU 94,- 109 ,- PR/MD 1 ÅR.* HEREFTER 109,-/MD. BESTIL SENEST 4. JAN. 150 GB DATA OG 30 GB I EU 94 KR. PR. MÅNED PR/MD 1 ÅR.* HEREFTER 109,-/MD. BESTIL SENEST 4. JAN. BESTIL NU Læs mere > FRI TALE FRI DATA 40 GB DATA I EU 129,- 149 ",
+   "besked": "Datamængde og pris står ikke længere sammen på selskabets side",
+   "kørsler_i_træk": 1
+  },
+  {
+   "udbyder": "flexii",
+   "abonnement": "Flexii Fri Data 4G",
+   "data_gb": 9999,
+   "pris": 144,
+   "intro_pris": 108,
+   "udsnit": " BESTIL SENEST 4. JAN. 150 GB DATA OG 30 GB I EU 94 KR. PR. MÅNED PR/MD 1 ÅR.* HEREFTER 109,-/MD. BESTIL SENEST 4. JAN. BESTIL NU Læs mere > FRI TALE FRI DATA 40 GB DATA I EU 129,- 149 ,- PR/MD 1 ÅR.* HEREFTER 149,-/MD. FAIR USE-GRÆNSE: 2 TB. TOM 4 JAN FRI GB DATA OG 40 GB I EU 129 KR. PR. MÅNED PR/MD 1 ÅR.* HEREFTER 149,-/MD. FAIR USE-GRÆNSE: 2 TB. TOM 4 JAN BESTIL NU Læs mere > Fri tale & fri SMS Gratis",
+   "besked": "Datamængde og pris står ikke længere sammen på selskabets side",
+   "kørsler_i_træk": 1
+  },
+  {
+   "udbyder": "flexii",
+   "abonnement": "flexii 20 GB 69 kr.",
+   "data_gb": 20,
+   "pris": 69,
+   "intro_pris": 51,
+   "udsnit": "onnementer Bestem selv Hvorfor Flexii Hjælp Mit Flexii log ind Mobilabonnement Se vores mest populære tilbud - lige nu med rabat et HELT år! FRI TALE 20 GB DATA 20 GB DATA I EU 59,- 69 ,- PR/MD 1 ÅR.* HEREFTER 69,-/MD. BESTIL SENEST 4. JAN. 20 GB DATA OG 20 GB I EU 59 KR. PR. MÅNED PR/MD 1 ÅR.* HEREFTER 69,-/MD. BESTIL SENEST 4. JAN. BESTIL NU Læs mere > FRI TALE 50 GB DATA 30 GB DATA I EU 79,- 89 ,- P",
+   "besked": "Datamængde og pris står ikke længere sammen på selskabets side",
+   "kørsler_i_træk": 1
+  },
+  {
+   "udbyder": "flexii",
+   "abonnement": "flexii 50 GB 89 kr.",
+   "data_gb": 50,
+   "pris": 89,
+   "intro_pris": 66,
+   "udsnit": "D. BESTIL SENEST 4. JAN. 20 GB DATA OG 20 GB I EU 59 KR. PR. MÅNED PR/MD 1 ÅR.* HEREFTER 69,-/MD. BESTIL SENEST 4. JAN. BESTIL NU Læs mere > FRI TALE 50 GB DATA 30 GB DATA I EU 79,- 89 ,- PR/MD 1 ÅR.* HEREFTER 89,-/MD. BESTIL SENEST 4. JAN. 50 GB DATA OG 30 GB I EU 79 KR. PR. MÅNED PR/MD 1 ÅR.* HEREFTER 89,-/MD. BESTIL SENEST 4. JAN. BESTIL NU Læs mere > FRI TALE 150 GB DATA 30 GB DATA I EU 94,- 109 ,-",
+   "besked": "Datamængde og pris står ikke længere sammen på selskabets side",
+   "kørsler_i_træk": 1
+  },
+  {
+   "udbyder": "flexii",
+   "abonnement": "flexii 150 GB 109 kr.",
+   "data_gb": 150,
+   "pris": 109,
+   "intro_pris": 81,
+   "udsnit": "D. BESTIL SENEST 4. JAN. 50 GB DATA OG 30 GB I EU 79 KR. PR. MÅNED PR/MD 1 ÅR.* HEREFTER 89,-/MD. BESTIL SENEST 4. JAN. BESTIL NU Læs mere > FRI TALE 150 GB DATA 30 GB DATA I EU 94,- 109 ,- PR/MD 1 ÅR.* HEREFTER 109,-/MD. BESTIL SENEST 4. JAN. 150 GB DATA OG 30 GB I EU 94 KR. PR. MÅNED PR/MD 1 ÅR.* HEREFTER 109,-/MD. BESTIL SENEST 4. JAN. BESTIL NU Læs mere > FRI TALE FRI DATA 40 GB DATA I EU 129,- 149 ",
+   "besked": "Datamængde og pris står ikke længere sammen på selskabets side",
+   "kørsler_i_træk": 1
+  },
   {
    "udbyder": "flexii",
    "abonnement": "flexii 9999 GB 149 kr.",
    "data_gb": 9999,
    "pris": 149,
    "intro_pris": 37,
-   "udsnit": "IL SENEST 21. DEC. 150 GB DATA OG 30 GB I EU 81 KR. PR. MÅNED PR/MD I 6 MDR.* HEREFTER 109,-/MD. BESTIL SENEST 21. DEC. BESTIL NU Læs mere > FRI TALE FRI DATA 40 GB DATA I EU 111,- 149 ,- PR/MD I 6 MDR.* HEREFTER 149,-/MD. FAIR USE-GRÆNSE: 2 TB. TOM 21 DEC FRI GB DATA OG 40 GB I EU 111 KR. PR. MÅNED PR/MD I 6 MDR.* HEREFTER 149,-/MD. FAIR USE-GRÆNSE: 2 TB. TOM 21 DEC BESTIL NU Læs mere > Fri tale & fri SM",
+   "udsnit": " BESTIL SENEST 4. JAN. 150 GB DATA OG 30 GB I EU 94 KR. PR. MÅNED PR/MD 1 ÅR.* HEREFTER 109,-/MD. BESTIL SENEST 4. JAN. BESTIL NU Læs mere > FRI TALE FRI DATA 40 GB DATA I EU 129,- 149 ,- PR/MD 1 ÅR.* HEREFTER 149,-/MD. FAIR USE-GRÆNSE: 2 TB. TOM 4 JAN FRI GB DATA OG 40 GB I EU 129 KR. PR. MÅNED PR/MD 1 ÅR.* HEREFTER 149,-/MD. FAIR USE-GRÆNSE: 2 TB. TOM 4 JAN BESTIL NU Læs mere > Fri tale & fri SMS Gratis",
+   "besked": "Datamængde og pris står ikke længere sammen på selskabets side",
+   "kørsler_i_træk": 2,
+   "forkortet_til": "2026-12-25"
+  },
+  {
+   "udbyder": "flexii",
+   "abonnement": "flexii 20 GB 59 kr.",
+   "data_gb": 20,
+   "pris": 59,
+   "intro_pris": 44,
+   "udsnit": "onnementer Bestem selv Hvorfor Flexii Hjælp Mit Flexii log ind Mobilabonnement Se vores mest populære tilbud - lige nu med rabat et HELT år! FRI TALE 20 GB DATA 20 GB DATA I EU 59,- 69 ,- PR/MD 1 ÅR.* HEREFTER 69,-/MD. BESTIL SENEST 4. JAN. 20 GB DATA OG 20 GB I EU 59 KR. PR. MÅNED PR/MD 1 ÅR.* HEREFTER 69,-/MD. BESTIL SENEST 4. JAN. BESTIL NU Læs mere > FRI TALE 50 GB DATA 30 GB DATA I EU 79,- 89 ,- P",
+   "besked": "Datamængde og pris står ikke længere sammen på selskabets side",
+   "kørsler_i_træk": 1
+  },
+  {
+   "udbyder": "flexii",
+   "abonnement": "flexii 50 GB 79 kr.",
+   "data_gb": 50,
+   "pris": 79,
+   "intro_pris": 59,
+   "udsnit": "D. BESTIL SENEST 4. JAN. 20 GB DATA OG 20 GB I EU 59 KR. PR. MÅNED PR/MD 1 ÅR.* HEREFTER 69,-/MD. BESTIL SENEST 4. JAN. BESTIL NU Læs mere > FRI TALE 50 GB DATA 30 GB DATA I EU 79,- 89 ,- PR/MD 1 ÅR.* HEREFTER 89,-/MD. BESTIL SENEST 4. JAN. 50 GB DATA OG 30 GB I EU 79 KR. PR. MÅNED PR/MD 1 ÅR.* HEREFTER 89,-/MD. BESTIL SENEST 4. JAN. BESTIL NU Læs mere > FRI TALE 150 GB DATA 30 GB DATA I EU 94,- 109 ,-",
+   "besked": "Datamængde og pris står ikke længere sammen på selskabets side",
+   "kørsler_i_træk": 1
+  },
+  {
+   "udbyder": "flexii",
+   "abonnement": "flexii 150 GB 99 kr.",
+   "data_gb": 150,
+   "pris": 99,
+   "intro_pris": 74,
+   "udsnit": "D. BESTIL SENEST 4. JAN. 50 GB DATA OG 30 GB I EU 79 KR. PR. MÅNED PR/MD 1 ÅR.* HEREFTER 89,-/MD. BESTIL SENEST 4. JAN. BESTIL NU Læs mere > FRI TALE 150 GB DATA 30 GB DATA I EU 94,- 109 ,- PR/MD 1 ÅR.* HEREFTER 109,-/MD. BESTIL SENEST 4. JAN. 150 GB DATA OG 30 GB I EU 94 KR. PR. MÅNED PR/MD 1 ÅR.* HEREFTER 109,-/MD. BESTIL SENEST 4. JAN. BESTIL NU Læs mere > FRI TALE FRI DATA 40 GB DATA I EU 129,- 149 ",
+   "besked": "Datamængde og pris står ikke længere sammen på selskabets side",
+   "kørsler_i_træk": 1
+  },
+  {
+   "udbyder": "flexii",
+   "abonnement": "flexii 9999 GB 144 kr.",
+   "data_gb": 9999,
+   "pris": 144,
+   "intro_pris": 108,
+   "udsnit": " BESTIL SENEST 4. JAN. 150 GB DATA OG 30 GB I EU 94 KR. PR. MÅNED PR/MD 1 ÅR.* HEREFTER 109,-/MD. BESTIL SENEST 4. JAN. BESTIL NU Læs mere > FRI TALE FRI DATA 40 GB DATA I EU 129,- 149 ,- PR/MD 1 ÅR.* HEREFTER 149,-/MD. FAIR USE-GRÆNSE: 2 TB. TOM 4 JAN FRI GB DATA OG 40 GB I EU 129 KR. PR. MÅNED PR/MD 1 ÅR.* HEREFTER 149,-/MD. FAIR USE-GRÆNSE: 2 TB. TOM 4 JAN BESTIL NU Læs mere > Fri tale & fri SMS Gratis",
    "besked": "Datamængde og pris står ikke længere sammen på selskabets side",
    "kørsler_i_træk": 1
   }
