@@ -5,8 +5,8 @@
    "udbyder": "greentel",
    "kilde": "greentel.dk",
    "url": "https://www.greentel.dk/mobilabonnement/billige-abonnementer/",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "match": {
     "data_gb": 5,
     "pris": 55,
@@ -34,8 +34,8 @@
    "udbyder": "greentel",
    "kilde": "greentel.dk",
    "url": "https://www.greentel.dk/mobilabonnement/billige-abonnementer/",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "match": {
     "data_gb": 10,
     "pris": 65,
@@ -63,8 +63,8 @@
    "udbyder": "greentel",
    "kilde": "greentel.dk",
    "url": "https://www.greentel.dk/mobilabonnement/fri-tale/",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "match": {
     "data_gb": 15,
     "pris": 79,
@@ -92,8 +92,8 @@
    "udbyder": "greentel",
    "kilde": "greentel.dk",
    "url": "https://www.greentel.dk/mobilabonnement/billige-abonnementer/",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "match": {
     "data_gb": 20,
     "pris": 79,
@@ -121,8 +121,8 @@
    "udbyder": "greentel",
    "kilde": "greentel.dk",
    "url": "https://www.greentel.dk/mobilabonnement/fri-tale/",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "match": {
     "data_gb": 100,
     "pris": 119,
@@ -150,8 +150,8 @@
    "udbyder": "greentel",
    "kilde": "greentel.dk",
    "url": "https://www.greentel.dk/mobilabonnement/fri-tale/",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "match": {
     "data_gb": 1000,
     "pris": 189,
@@ -202,8 +202,8 @@
    },
    "saet": {},
    "aflaest_af": "robot",
-   "robot_afvig": 3,
-   "robot_afvig_dato": "2026-12-24"
+   "robot_afvig": 4,
+   "robot_afvig_dato": "2026-12-25"
   },
   {
    "udbyder": "flexii",
@@ -232,8 +232,8 @@
    },
    "saet": {},
    "aflaest_af": "robot",
-   "robot_afvig": 3,
-   "robot_afvig_dato": "2026-12-24"
+   "robot_afvig": 4,
+   "robot_afvig_dato": "2026-12-25"
   },
   {
    "udbyder": "flexii",
@@ -262,8 +262,8 @@
    },
    "saet": {},
    "aflaest_af": "robot",
-   "robot_afvig": 3,
-   "robot_afvig_dato": "2026-12-24"
+   "robot_afvig": 4,
+   "robot_afvig_dato": "2026-12-25"
   },
   {
    "udbyder": "flexii",
@@ -292,15 +292,15 @@
    },
    "saet": {},
    "aflaest_af": "robot",
-   "robot_afvig": 3,
-   "robot_afvig_dato": "2026-12-24"
+   "robot_afvig": 4,
+   "robot_afvig_dato": "2026-12-25"
   },
   {
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/bestemselvmobilabonnement",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "match": {
     "data_gb": 10,
     "pris": 39,
@@ -327,8 +327,8 @@
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/bestemselvmobilabonnement",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "match": {
     "data_gb": 20,
     "pris": 59,
@@ -355,8 +355,8 @@
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/bestemselvmobilabonnement",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "match": {
     "data_gb": 50,
     "pris": 69,
@@ -383,8 +383,8 @@
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/bestemselvmobilabonnement",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "match": {
     "data_gb": 100,
     "pris": 79,
@@ -411,8 +411,8 @@
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/bestemselvmobilabonnement",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "match": {
     "data_gb": 200,
     "pris": 109,
@@ -439,8 +439,8 @@
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/bestemselvmobilabonnement",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "match": {
     "data_gb": 500,
     "pris": 129,
@@ -467,8 +467,8 @@
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/bestemselvmobilabonnement",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "match": {
     "data_gb": 1000,
     "pris": 134,
@@ -495,8 +495,8 @@
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/bestemselvmobilabonnement",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "match": {
     "data_gb": 10,
     "pris": 44,
@@ -523,8 +523,8 @@
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/bestemselvmobilabonnement",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "match": {
     "data_gb": 20,
     "pris": 64,
@@ -551,8 +551,8 @@
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/bestemselvmobilabonnement",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "match": {
     "data_gb": 50,
     "pris": 74,
@@ -579,8 +579,8 @@
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/bestemselvmobilabonnement",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "match": {
     "data_gb": 100,
     "pris": 84,
@@ -607,8 +607,8 @@
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/bestemselvmobilabonnement",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "match": {
     "data_gb": 200,
     "pris": 114,
@@ -635,8 +635,8 @@
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/bestemselvmobilabonnement",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "match": {
     "data_gb": 500,
     "pris": 134,
@@ -663,8 +663,8 @@
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/bestemselvmobilabonnement",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "match": {
     "data_gb": 1000,
     "pris": 139,
@@ -691,8 +691,8 @@
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/bestemselvmobilabonnement",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "match": {
     "data_gb": 15,
     "pris": 49,
@@ -719,8 +719,8 @@
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/bestemselvmobilabonnement",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "match": {
     "data_gb": 25,
     "pris": 69,
@@ -747,8 +747,8 @@
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/bestemselvmobilabonnement",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "match": {
     "data_gb": 55,
     "pris": 79,
@@ -775,8 +775,8 @@
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/bestemselvmobilabonnement",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "match": {
     "data_gb": 110,
     "pris": 89,
@@ -803,8 +803,8 @@
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/bestemselvmobilabonnement",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "match": {
     "data_gb": 220,
     "pris": 119,
@@ -831,8 +831,8 @@
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/bestemselvmobilabonnement",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "match": {
     "data_gb": 550,
     "pris": 139,
@@ -859,8 +859,8 @@
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/bestemselvmobilabonnement",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "match": {
     "data_gb": 15,
     "pris": 54,
@@ -887,8 +887,8 @@
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/bestemselvmobilabonnement",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "match": {
     "data_gb": 25,
     "pris": 74,
@@ -915,8 +915,8 @@
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/bestemselvmobilabonnement",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "match": {
     "data_gb": 55,
     "pris": 84,
@@ -943,8 +943,8 @@
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/bestemselvmobilabonnement",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "match": {
     "data_gb": 110,
     "pris": 94,
@@ -971,8 +971,8 @@
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/bestemselvmobilabonnement",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "match": {
     "data_gb": 220,
     "pris": 124,
@@ -999,8 +999,8 @@
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/bestemselvmobilabonnement",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "match": {
     "data_gb": 550,
     "pris": 144,
@@ -1039,8 +1039,8 @@
     "intro_mdr": 6
    },
    "aflaest_af": "robot",
-   "robot_afvig": 3,
-   "robot_afvig_dato": "2026-12-24"
+   "robot_afvig": 4,
+   "robot_afvig_dato": "2026-12-25"
   },
   {
    "udbyder": "flexii",
@@ -1058,8 +1058,8 @@
     "intro_mdr": 6
    },
    "aflaest_af": "robot",
-   "robot_afvig": 3,
-   "robot_afvig_dato": "2026-12-24"
+   "robot_afvig": 4,
+   "robot_afvig_dato": "2026-12-25"
   },
   {
    "udbyder": "flexii",
@@ -1077,8 +1077,8 @@
     "intro_mdr": 6
    },
    "aflaest_af": "robot",
-   "robot_afvig": 3,
-   "robot_afvig_dato": "2026-12-24"
+   "robot_afvig": 4,
+   "robot_afvig_dato": "2026-12-25"
   },
   {
    "udbyder": "flexii",
@@ -1097,8 +1097,8 @@
     "bemaerk": "Introprisen gælder ved bestilling senest 20. december 2026."
    },
    "aflaest_af": "robot",
-   "robot_afvig": 4,
-   "robot_afvig_dato": "2026-12-24"
+   "robot_afvig": 5,
+   "robot_afvig_dato": "2026-12-25"
   },
   {
    "udbyder": "flexii",
@@ -1117,8 +1117,8 @@
     "intro_mdr": 6
    },
    "aflaest_af": "robot",
-   "robot_afvig": 3,
-   "robot_afvig_dato": "2026-12-24"
+   "robot_afvig": 4,
+   "robot_afvig_dato": "2026-12-25"
   },
   {
    "udbyder": "flexii",
@@ -1137,8 +1137,8 @@
     "intro_mdr": 6
    },
    "aflaest_af": "robot",
-   "robot_afvig": 3,
-   "robot_afvig_dato": "2026-12-24"
+   "robot_afvig": 4,
+   "robot_afvig_dato": "2026-12-25"
   },
   {
    "udbyder": "flexii",
@@ -1157,8 +1157,8 @@
     "intro_mdr": 6
    },
    "aflaest_af": "robot",
-   "robot_afvig": 3,
-   "robot_afvig_dato": "2026-12-24"
+   "robot_afvig": 4,
+   "robot_afvig_dato": "2026-12-25"
   },
   {
    "udbyder": "flexii",
@@ -1177,8 +1177,8 @@
     "intro_mdr": 6
    },
    "aflaest_af": "robot",
-   "robot_afvig": 3,
-   "robot_afvig_dato": "2026-12-24"
+   "robot_afvig": 4,
+   "robot_afvig_dato": "2026-12-25"
   },
   {
    "udbyder": "greentel",
@@ -1303,8 +1303,8 @@
    "udbyder": "oister",
    "kilde": "oister.dk",
    "url": "https://www.oister.dk/mobilabonnement/",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "match": {
     "data_gb": 40,
     "pris": 99
@@ -1320,8 +1320,8 @@
    "udbyder": "oister",
    "kilde": "oister.dk",
    "url": "https://www.oister.dk/mobilabonnement/",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "match": {
     "data_gb": 100,
     "pris": 119
@@ -1338,8 +1338,8 @@
    "udbyder": "oister",
    "kilde": "oister.dk",
    "url": "https://www.oister.dk/mobilabonnement/",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "match": {
     "data_gb": 9999,
     "pris": 199
@@ -1355,8 +1355,8 @@
    "udbyder": "oister",
    "kilde": "oister.dk",
    "url": "https://www.oister.dk/mobilabonnement/",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "match": {
     "data_gb": 12,
     "pris": 69
@@ -1622,8 +1622,8 @@
    "udbyder": "call-me",
    "kilde": "callme.dk",
    "url": "https://www.callme.dk/abonnementer/mobil/",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "fuld": true,
    "match": {
     "data_gb": 30,
@@ -1656,8 +1656,8 @@
    "udbyder": "call-me",
    "kilde": "callme.dk",
    "url": "https://www.callme.dk/abonnementer/mobil/",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "fuld": true,
    "match": {
     "data_gb": 50,
@@ -1690,8 +1690,8 @@
    "udbyder": "call-me",
    "kilde": "callme.dk",
    "url": "https://www.callme.dk/abonnementer/mobil/",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "fuld": true,
    "match": {
     "data_gb": 80,
@@ -1724,8 +1724,8 @@
    "udbyder": "call-me",
    "kilde": "callme.dk",
    "url": "https://www.callme.dk/abonnementer/mobil/",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "fuld": true,
    "match": {
     "data_gb": 9999,
@@ -1758,8 +1758,8 @@
    "udbyder": "unotel",
    "kilde": "unotel.dk",
    "url": "https://www.unotel.dk/mobilabonnementer",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "fuld": true,
    "match": {
     "data_gb": 30,
@@ -1792,8 +1792,8 @@
    "udbyder": "unotel",
    "kilde": "unotel.dk",
    "url": "https://www.unotel.dk/mobilabonnementer",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "fuld": true,
    "match": {
     "data_gb": 60,
@@ -1826,8 +1826,8 @@
    "udbyder": "unotel",
    "kilde": "unotel.dk",
    "url": "https://www.unotel.dk/mobilabonnementer",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "fuld": true,
    "match": {
     "data_gb": 9999,
@@ -1860,8 +1860,8 @@
    "udbyder": "telenor",
    "kilde": "telenor.dk",
    "url": "https://www.telenor.dk/shop/abonnementer/abonnementer-til-dig/",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "fuld": true,
    "match": {
     "data_gb": 30,
@@ -1894,8 +1894,8 @@
    "udbyder": "telenor",
    "kilde": "telenor.dk",
    "url": "https://www.telenor.dk/shop/abonnementer/abonnementer-til-dig/",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "fuld": true,
    "match": {
     "data_gb": 80,
@@ -1928,8 +1928,8 @@
    "udbyder": "telenor",
    "kilde": "telenor.dk",
    "url": "https://www.telenor.dk/shop/abonnementer/abonnementer-til-dig/",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "fuld": true,
    "match": {
     "data_gb": 120,
@@ -1962,8 +1962,8 @@
    "udbyder": "telenor",
    "kilde": "telenor.dk",
    "url": "https://www.telenor.dk/shop/abonnementer/abonnementer-til-dig/",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "fuld": true,
    "match": {
     "data_gb": 9999,
@@ -1996,8 +1996,8 @@
    "udbyder": "3",
    "kilde": "3.dk",
    "url": "https://www.3.dk/shop/abonnementer/3-timer-3-gb-mobilabonnement/",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "fuld": true,
    "match": {
     "data_gb": 3,
@@ -2030,8 +2030,8 @@
    "udbyder": "3",
    "kilde": "3.dk",
    "url": "https://www.3.dk/shop/abonnementer/8-timer-8-gb-mobilabonnement/",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "fuld": true,
    "match": {
     "data_gb": 8,
@@ -2064,8 +2064,8 @@
    "udbyder": "3",
    "kilde": "3.dk",
    "url": "https://www.3.dk/shop/abonnementer/15-timer-15-gb-mobilabonnement/",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "fuld": true,
    "match": {
     "data_gb": 15,
@@ -2098,8 +2098,8 @@
    "udbyder": "3",
    "kilde": "3.dk",
    "url": "https://www.3.dk/shop/abonnementer/fri-tale-20-gb/",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "fuld": true,
    "match": {
     "data_gb": 20,
@@ -2132,8 +2132,8 @@
    "udbyder": "3",
    "kilde": "3.dk",
    "url": "https://www.3.dk/shop/abonnementer/fri-tale-50-gb/",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "fuld": true,
    "match": {
     "data_gb": 50,
@@ -2166,8 +2166,8 @@
    "udbyder": "3",
    "kilde": "3.dk",
    "url": "https://www.3.dk/shop/abonnementer/fri-tale-100-gb/",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "fuld": true,
    "match": {
     "data_gb": 100,
@@ -2200,8 +2200,8 @@
    "udbyder": "3",
    "kilde": "3.dk",
    "url": "https://www.3.dk/shop/abonnementer/fri-tale-fri-data/",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "fuld": true,
    "match": {
     "data_gb": 9999,
@@ -2234,8 +2234,8 @@
    "udbyder": "norlys",
    "kilde": "norlys.dk",
    "url": "https://shop.norlys.dk/mobil/abonnementer/fri-data/bestil-abonnement/",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "fuld": true,
    "match": {
     "data_gb": 9999,
@@ -2270,8 +2270,8 @@
    "udbyder": "norlys",
    "kilde": "norlys.dk",
    "url": "https://shop.norlys.dk/mobil/abonnementer/fri-data/bestil-abonnement/",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "fuld": true,
    "match": {
     "data_gb": 9999,
@@ -2305,8 +2305,8 @@
    "udbyder": "norlys",
    "kilde": "norlys.dk",
    "url": "https://shop.norlys.dk/mobil/abonnementer/fri-data/bestil-abonnement/",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "fuld": true,
    "match": {
     "data_gb": 9999,
@@ -2339,8 +2339,8 @@
    "udbyder": "altibox",
    "kilde": "altibox.dk",
    "url": "https://www.altibox.dk/mobilabonnementer",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "fuld": true,
    "match": {
     "data_gb": 2,
@@ -2374,8 +2374,8 @@
    "udbyder": "altibox",
    "kilde": "altibox.dk",
    "url": "https://www.altibox.dk/mobilabonnementer",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "fuld": true,
    "match": {
     "data_gb": 10,
@@ -2409,8 +2409,8 @@
    "udbyder": "altibox",
    "kilde": "altibox.dk",
    "url": "https://www.altibox.dk/mobilabonnementer",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "fuld": true,
    "match": {
     "data_gb": 30,
@@ -2444,8 +2444,8 @@
    "udbyder": "altibox",
    "kilde": "altibox.dk",
    "url": "https://www.altibox.dk/mobilabonnementer",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "fuld": true,
    "match": {
     "data_gb": 60,
@@ -2479,8 +2479,8 @@
    "udbyder": "altibox",
    "kilde": "altibox.dk",
    "url": "https://www.altibox.dk/mobilabonnementer",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "fuld": true,
    "match": {
     "data_gb": 100,
@@ -2514,8 +2514,8 @@
    "udbyder": "altibox",
    "kilde": "altibox.dk",
    "url": "https://www.altibox.dk/mobilabonnementer",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "fuld": true,
    "match": {
     "data_gb": 9999,
@@ -2549,8 +2549,8 @@
    "udbyder": "nettalk",
    "kilde": "nettalk.dk",
    "url": "https://www.nettalk.dk/",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "fuld": true,
    "match": {
     "data_gb": 20,
@@ -2583,8 +2583,8 @@
    "udbyder": "nettalk",
    "kilde": "nettalk.dk",
    "url": "https://www.nettalk.dk/",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "fuld": true,
    "match": {
     "data_gb": 60,
@@ -2617,8 +2617,8 @@
    "udbyder": "nettalk",
    "kilde": "nettalk.dk",
    "url": "https://www.nettalk.dk/",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "fuld": true,
    "match": {
     "data_gb": 100,
@@ -2651,8 +2651,8 @@
    "udbyder": "nettalk",
    "kilde": "nettalk.dk",
    "url": "https://www.nettalk.dk/",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "fuld": true,
    "match": {
     "data_gb": 9999,
