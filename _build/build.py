@@ -7612,6 +7612,12 @@ GUIDER = [
     ("/guides/flyt-internettet/", "Sådan tager du internettet med, når du flytter",
      "Tidsplan, opsigelsesvarsel og de fejl der koster penge.",
      "flyt-internettet", "Flyttekasser og en router i en tom stue", "Flytning", 7),
+    ("/guides/overdrag-mobilabonnement/", "Overdrag et mobilabonnement til en anden",
+     "Krav, pris og frister hos syv selskaber, og hvad du gør ved dødsfald, og når barnet fylder 18.",
+     "til-familie", "Familie kigger sammen på mobilen", "Rettigheder", 8),
+    ("/guides/gebyrer-mobilabonnement/", "Gebyrer, der ikke står i månedsprisen",
+     "Betalingsgebyr, rykker, oprettelse og simkort hos fem selskaber, og hvordan du undgår dem.",
+     "hvad-koster", "Kvinde regner på sin mobilregning", "Pris", 8),
     ("/guides/intropris-og-normalpris/", "Introprisen er den mindste del af regningen",
      "Sponsoreret: Tobias Bang fra Find Mobilabonnement regner på intropris og normalpris.",
      "undgaa-hoej-regning", "Kvinde gennemgår sin mobilregning ved køkkenbordet", "Sponsoreret", 4),
@@ -16910,6 +16916,538 @@ hjemmesider. I dag driver han Find Mobilabonnement alene.</p>
     ), prioritet="0.5")
 
 
+# ------------------------------------------------------------ TO GUIDER (DEC. 2026)
+# Overdragelse og gebyrer. Alt om selskabernes regler og priser er aflæst på
+# selskabernes egne hjælpesider og prislister 25. december 2026. Tal om oprettelse
+# regnes fra abonnementerne ved hver kørsel.
+
+KILDER.update({
+    "yousee_overdrag": ("YouSee: Sådan overdrager du dit abonnement",
+                        "https://yousee.dk/hjaelp/artikler/sadan-overdrager-du-dit-abonnement-til-en-anden",
+                        "Fremgangsmåde i butik og i Mit YouSee, frister"),
+    "yousee_gebyrer": ("YouSee: Engangsbetalinger og gebyrer",
+                       "https://yousee.dk/hjaelp/artikler/engangsbetalinger-og-gebyrer",
+                       "Prisliste for mobil, regning og betaling"),
+    "telmore_overdrag": ("Telmore: Overdrag nummer",
+                         "https://www.telmore.dk/hjaelp/abonnement/overdragelse-af-nummer",
+                         "Kun nummeret følger med, 48 timers frist"),
+    "telmore_priser": ("Telmore: Priser og gebyrer",
+                       "https://www.telmore.dk/mobilabonnement/priser",
+                       "Gebyrer og engangsbetalinger for mobil"),
+    "telenor_vilkaar": ("Telenor: Vilkår for privatkunder",
+                        "https://www.telenor.dk/imagevault/publishedmedia/i7yz5sdb1xpwccl3lucb/Telenor-Vilkaar-for-privatkunder-v77-pr-04-09-2025.pdf",
+                        "Afsnittet om ejerskifte: binding, samtykke og gæld"),
+    "telenor_selvhjaelp": ("Telenor: Selvhjælp",
+                           "https://www.telenor.dk/kundeservice/selvhjaelp/",
+                           "Ejerskifte til en pårørende, når ejeren ikke kan få MitID"),
+    "telenor_gebyrer": ("Telenor: Gebyrer på din regning",
+                        "https://www.telenor.dk/kundeservice/kob-og-regning/regning/gebyrer-pa-din-regning/",
+                        "Prisliste for privatkunder"),
+    "cbb_overdrag": ("CBB Mobil: Overdrag dit mobilnummer til en anden",
+                     "https://www.cbb.dk/hjaelp/mit-cbb/nummer-og-abonnement/overdrag-dit-nummer-til-en-anden",
+                     "Formular, krav til ny ejer, simkort og betalingskort"),
+    "cbb_priser": ("CBB Mobil: Priser på ydelser og services",
+                   "https://www.cbb.dk/hjaelp/vilkar-og-priser/generelle-priser/generelle-priser",
+                   "Samlet liste over gebyrer"),
+    "tre_overdrag": ("3: Overdrag abonnement",
+                     "https://www.3.dk/hjalp/abonnement-og-nummer/aendring-og-opsigelse/overdragelse/",
+                     "Online og manuel overdragelse, krav og tillægstjenester"),
+    "tre_priser": ("3: Generelle priser",
+                   "https://www.3.dk/hjalp/udlandprivat/priser/priser-generelle/",
+                   "Gebyrer og betalingsmetoder"),
+    "oister_overdrag": ("OiSTER: Overdragelse",
+                        "https://www.oister.dk/hjalp/abonnement/overdragelse/",
+                        "Overdragelse på Mit OiSTER, krav og dødsfald"),
+    "oister_fuldmagt": ("OiSTER: Fuldmagt til flytning af mobilnummer",
+                        "https://OiSTER.dk/globalassets/filer/fuldmagt.pdf",
+                        "Ejeren af nummeret skal underskrive ved nummerflytning"),
+    "callme_overdrag": ("Call me: Overdragelse",
+                        "https://www.callme.dk/kundeservice/abonnement/overdragelse/",
+                        "Krav til modtager, behandlingstid, binding og forsikring"),
+    "norlys_doedsbo": ("Norlys: Håndtering af abonnementer ved dødsfald",
+                       "https://norlys.dk/kundeservice/doedsbo/",
+                       "Overdragelse kun til en person på samme adresse"),
+    "forbrug_rykker": ("Forbrug.dk: Rykkergebyrer, hvad er reglerne?",
+                       "https://forbrug.dk/regler/opslagsvaerk-forbrugerleksikon/rykkergebyrer",
+                       "Højst 100 kr., højst tre rykkere, mindst 10 dage imellem"),
+    "fo_mindstepris": ("Forbrugerombudsmanden: Oprettelsesgebyr skal indregnes i mindsteprisen",
+                       "https://forbrugerombudsmanden.dk/find-sager/sager/markedsfoeringsloven/sager-efter-markedsfoeringsloven/prismarkedsfoering/oprettelsesgebyr-skal-indregnes-i-mindsteprisen",
+                       "Oprettelse, faste gebyrer og binding skal med i ét samlet beløb"),
+    "fo_abonnement": ("Forbrugerombudsmanden: Oplysningskrav ved online salg af abonnementer",
+                      "https://www.forbrugerombudsmanden.dk/longreads/oplysningskrav-ved-online-salg-af-abonnementer/",
+                      "Mindsteprisen i bindingsperioden skal oplyses"),
+})
+
+
+def _fold(punkter):
+    """Fold-ud-felter inde i en artikel. Indholdet står i HTML'en fra start."""
+    return '<div class="faq">' + "".join(
+        f"<details><summary>{e(t)}</summary>{h}</details>" for t, h in punkter) + "</div>"
+
+
+def _statbaand(tal):
+    return ('<div class="statbaand" style="margin:1.6rem 0">' + "".join(
+        f'<div class="stat"><b>{e(b)}</b><span>{e(s)}</span></div>' for b, s in tal) + "</div>")
+
+
+def byg_overdrag_mobilabonnement():
+    sti = "/guides/overdrag-mobilabonnement/"
+    figur = """<figure style="margin:1.6rem 0">
+<svg viewBox="0 0 640 170" role="img" aria-labelledby="ovd-t ovd-d" style="width:100%;height:auto;max-width:640px;display:block">
+  <title id="ovd-t">Sådan foregår en overdragelse</title>
+  <desc id="ovd-d">Nuværende ejer starter overdragelsen hos selskabet. Selskabet sender en godkendelse til den nye ejer, som godkender og sætter sin egen betaling op.</desc>
+  <g font-family="inherit" font-size="19" text-anchor="middle">
+    <rect x="4" y="40" width="180" height="90" rx="14" fill="#EEF1FF" stroke="#3D5AFE" stroke-width="2"/>
+    <text x="94" y="78" font-weight="700" fill="#141B3D">Nuværende ejer</text>
+    <text x="94" y="104" fill="#5C6489" font-size="16">starter og godkender</text>
+    <rect x="230" y="40" width="180" height="90" rx="14" fill="#F8FAFE" stroke="#5C6489" stroke-width="2"/>
+    <text x="320" y="78" font-weight="700" fill="#141B3D">Selskabet</text>
+    <text x="320" y="104" fill="#5C6489" font-size="16">tjekker binding</text>
+    <rect x="456" y="40" width="180" height="90" rx="14" fill="#E6FBF4" stroke="#007A55" stroke-width="2"/>
+    <text x="546" y="78" font-weight="700" fill="#141B3D">Ny ejer</text>
+    <text x="546" y="104" fill="#5C6489" font-size="16">godkender og betaler</text>
+    <path d="M188 85h34m-10-8 10 8-10 8" fill="none" stroke="#3D5AFE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M414 85h34m-10-8 10 8-10 8" fill="none" stroke="#3D5AFE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
+<figcaption style="font-size:.86rem;color:var(--graa);margin-top:.4rem">Tre parter skal sige ja: den, der afgiver nummeret, selskabet og den, der overtager det.</figcaption>
+</figure>"""
+    selskaber = _fold([
+        ("YouSee: i butik samme dag eller i Mit YouSee",
+         '<p>I en YouSee-butik møder I begge op med pas eller kørekort, og så sker overdragelsen '
+         'med det samme. I Mit YouSee vælger du abonnementet, derefter Bruger og ejer og Skift ejer, '
+         'og skriver den nye ejers navn, mail og mobilnummer. Den nye ejer får en invitation på mail '
+         'og skal acceptere inden for fem dage. Uden om butikken sker overdragelsen inden for fem '
+         'hverdage. Ejerskifte koster 0 kr. på YouSees prisliste. Mobilnumre oprettet før 9. februar '
+         '2024 og overdragelse ved dødsfald har hver sin vejledning hos YouSee. '
+         'Se <a href="/udbydere/yousee/">YouSees abonnementer og vilkår</a>.</p>'),
+        ("Telmore: kun nummeret følger med",
+         '<p>Du overdrager nummeret i Mit Telmore-appen, og modtageren godkender via en mail ved at '
+         'indtaste sit CPR-nummer. Det skal ske inden 48 timer, ellers annulleres overdragelsen. '
+         'Det er gratis. Hos Telmore er det kun nummeret, der skifter ejer: abonnementet og de '
+         'tjenester, der hører til, bliver afmeldt, og den nye ejer skal selv vælge abonnement og '
+         'tilmelde betaling. Forbrug, betalinger og beskeder bliver slettet. '
+         'Se <a href="/udbydere/telmore/">Telmores abonnementer</a>, før den nye ejer vælger.</p>'),
+        ("Telenor: ikke i bindingsperioden",
+         '<p>Telenors vilkår siger, at du ikke kan overdrage abonnementet i bindingsperioden. '
+         'Efter bindingen kræver et ejerskifte Telenors samtykke og et skriftligt samtykke fra både '
+         'dig og den, der overtager, og al gæld skal være betalt. Kan den nye ejer ikke overtage det '
+         'eksisterende abonnement, får vedkommende et andet abonnement og dermed et andet nummer. '
+         'Telenors prisliste for mobil har ikke en pris for ejerskifte, så spørg kundeservice, før '
+         'I går i gang. Se <a href="/udbydere/telenor/">Telenors abonnementer</a>.</p>'),
+        ("CBB Mobil: formular med to underskrifter",
+         '<p>Du laver en ejeroverdragelsesformular i Mit CBB. Den skal printes, underskrives af jer '
+         'begge og sendes retur til CBB. Den nye ejer skal være fyldt 18 år og have dansk '
+         'folkeregisteradresse. Det er gratis. Nummer, simkort og abonnement følger med, og der '
+         'bliver ikke sendt et nyt simkort. Alle betalingskort bliver afmeldt, så den nye ejer skal '
+         'tilmelde sit eget kort i appen. Har nummeret eSIM, skal den nye ejer selv bestille et nyt '
+         'eSIM bagefter. Se <a href="/udbydere/cbb-mobil/">CBB Mobils abonnementer</a>.</p>'),
+        ("3: online med MitID på 24 timer",
+         '<p>Hos 3 kan både den, der afgiver, og den, der modtager, starte overdragelsen online '
+         'med MitID. Behandlingstiden er 24 timer. Der findes også en fuldmagtsformular, som 3 '
+         'svarer på inden for fem hverdage. Den nye ejer skal være fyldt 18 år, have fast adresse i '
+         'Danmark og opfylde 3\'s kreditpolitik, og der må ikke være en udestående saldo hos 3. '
+         'Du skal selv give simkortet videre. Tillægstjenester som streaming og forsikring følger '
+         'ikke med. 3 oplyser ikke en pris for overdragelse på siden. '
+         'Se <a href="/udbydere/3/">3\'s abonnementer</a>.</p>'),
+        ("OiSTER: begge godkender på Mit OiSTER",
+         '<p>Du starter overdragelsen på Mit OiSTER, og modtageren godkender via en mail inden for '
+         '48 timer. Ellers bliver den annulleret. Det er gratis. Modtageren skal være fyldt 18 år, '
+         'have fast bopæl i Danmark, opfylde OiSTERs kreditpolitik og bruge en anden mailadresse '
+         'end din. Et abonnement med binding kan ikke overdrages, før bindingen er slut. '
+         'Betalingskort og MobilePay bliver afmeldt, og et eSIM skal bestilles på ny af den nye ejer. '
+         'Se <a href="/udbydere/oister/">OiSTERs abonnementer</a>.</p>'),
+        ("Call me: op til 24 timer, i nogle tilfælde 14 dage",
+         '<p>Overdragelsen bestilles online hos Call me. Den nuværende ejer skal have en gyldig '
+         'mailadresse registreret, ellers bliver overdragelsen forsinket eller afvist. Modtageren '
+         'skal være fyldt 18 år, have fast adresse i Danmark og blive kreditgodkendt af Call me. '
+         'Har du binding, bliver resten af bindingsperioden opkrævet på din sidste regning. '
+         'En forsikring kan ikke overdrages og bliver opsagt automatisk. Call me oplyser ikke en '
+         'pris for overdragelse på siden. Se <a href="/udbydere/call-me/">Call mes abonnementer</a>.</p>'),
+    ])
+    situationer = _fold([
+        ("Dit barn er fyldt 18 år",
+         '<p>En person under 18 år kan ikke stå som juridisk ejer af et mobilnummer. Det skriver '
+         'Telmore direkte, og de øvrige selskaber kræver, at den nye ejer er fyldt 18. Indtil da '
+         'står en forælder som ejer og barnet som bruger. På 18-årsdagen kan nummeret overdrages, '
+         'så den unge selv hæfter for regningen. Læs også '
+         '<a href="/guides/barnets-foerste-mobil/">guiden til barnets første mobil</a> og se '
+         '<a href="/mobilabonnement-til-unge/">mobilabonnementer til unge</a>.</p>'),
+        ("Ejeren er død",
+         '<p>Du kan enten opsige abonnementet eller få nummeret over i dit eget navn. Hos CBB '
+         'udfylder du den almindelige ejeroverdragelse og skriver på den, at den tidligere ejer '
+         'er afgået ved døden. OiSTER har en særlig formular, behandler den inden for fem hverdage '
+         'og kan fjerne en eventuel binding. Norlys overdrager kun til en person, der er registreret '
+         'på samme adresse som afdøde. YouSee og Call me har hver sin vejledning til dødsfald.</p>'),
+        ("Ejeren kan ikke få MitID",
+         '<p>Telenor nævner selv ejerskifte som en løsning, når en kunde ikke kan få MitID: en '
+         'pårørende med MitID overtager abonnementet og står for betalingen fremover. Telenor '
+         'beder om, at I sidder sammen, når I kontakter kundeservice, fordi den nuværende ejer skal '
+         'kunne identificeres og sige ja. Se også '
+         '<a href="/mobilabonnement-til-aeldre/">mobilabonnementer til ældre</a>.</p>'),
+        ("Nummeret skal til eller fra et firma",
+         '<p>Telmore, OiSTER, 3 og Call me skriver, at et nummer kan overdrages til en virksomhed. '
+         'Hos 3 kan overdragelsen ske mellem privat og erhverv i begge retninger. Et erhvervsnummer '
+         'logges typisk ind med CVR-nummer i stedet for MitID.</p>'),
+        ("I er gået fra hinanden",
+         '<p>Står din tidligere partner som ejer af dit nummer, er det en almindelig overdragelse, '
+         'og ejeren skal godkende den. Uden ejerens ja kan selskabet ikke flytte nummeret til dig. '
+         'Det samme gælder, hvis du vil tage nummeret med til et andet selskab: fuldmagten skal '
+         'underskrives af den, der står som ejer.</p>'),
+    ])
+    brod = f"""<section class="sektion baand-smal artikel">
+<div class="udtag"><p><strong>Kort svar:</strong> Du kan overdrage dit mobilnummer til en anden,
+når I begge godkender det, og den nye ejer er fyldt 18 år. Det er gratis hos YouSee, Telmore,
+CBB Mobil og OiSTER og tager fra samme dag til 14 dage. Hos de fleste følger abonnementet med,
+men hos Telmore er det kun nummeret. Har du binding eller ubetalte regninger, kan selskabet
+sige nej.</p></div>
+
+<p>At overdrage et mobilabonnement betyder, at en anden person bliver juridisk ejer af
+nummeret. Det er ejeren, selskabet sender regningen til, og ejeren, der kan ændre og opsige
+abonnementet. Den, der bruger telefonen til daglig, kan godt være en anden. Derfor bliver
+overdragelse aktuel, når et barn fylder 18, når et par går fra hinanden, når en forælder ikke
+længere selv kan klare det digitale, eller når nogen dør.</p>
+
+{_statbaand([("0 kr.", "hos YouSee, Telmore, CBB og OiSTER"), ("18 år", "mindstealder for ny ejer"),
+             ("48 timer", "godkendelsesfrist hos Telmore og OiSTER"), ("14 dage", "længste behandlingstid, jeg har fundet")])}
+
+<h2 id="saadan-foregaar-det">Sådan foregår en overdragelse</h2>
+<p>Fremgangsmåden er den samme hos alle selskaber, selv om knapperne hedder noget forskelligt.
+Den nuværende ejer sætter overdragelsen i gang, selskabet tjekker, at der ikke står noget i
+vejen, og den nye ejer godkender.</p>
+{figur}
+<ol class="trin">
+<li><strong>Tjek binding og regninger</strong>
+Har du binding, siger Telenor og OiSTER nej, indtil den er slut, og Call me opkræver resten
+af bindingsperioden. Hos 3 må der ikke være en udestående saldo.</li>
+<li><strong>Find den nye ejers oplysninger</strong>
+Selskaberne beder om fulde navn, mail og mobilnummer. Hos YouSee skal oplysningerne passe
+med dem, den nye ejer bruger til sit YouSee Login.</li>
+<li><strong>Start overdragelsen i selvbetjeningen</strong>
+Det sker i selskabets app eller på Min side. CBB bruger en formular, som I begge skal
+underskrive på papir, og YouSee kan også klare det i en butik.</li>
+<li><strong>Den nye ejer godkender</strong>
+Godkendelsen kommer på mail. Fristen er 48 timer hos Telmore og OiSTER og fem dage hos YouSee.
+Bliver den ikke overholdt, skal I starte forfra.</li>
+<li><strong>Den nye ejer sætter betaling og simkort op</strong>
+Betalingskort følger ikke med. Har nummeret eSIM, skal den nye ejer hos CBB og OiSTER selv
+bestille et nyt.</li>
+</ol>
+
+<h2 id="krav-til-ny-ejer">Det kræver selskaberne af den nye ejer</h2>
+<p>Kravene er næsten ens fra selskab til selskab. Den nye ejer skal være fyldt 18 år og have
+adresse i Danmark. 3, OiSTER og Call me laver desuden en kreditvurdering, og 3 og Call me
+skriver, at en registrering i RKI kan begrænse muligheden. Står den nye ejer i RKI, så læs
+<a href="/guides/mobilabonnement-trods-rki/">guiden til mobilabonnement trods RKI</a>, før I
+går i gang.</p>
+<div class="tabelscroll">
+<table class="tabel">
+  <caption>Overdragelse hos syv selskaber, aflæst på selskabernes egne sider 25. december 2026</caption>
+  <thead><tr><th scope="col">Selskab</th><th scope="col">Pris</th><th scope="col">Hvor</th>
+    <th scope="col">Tid</th><th scope="col">Følger abonnementet med?</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">YouSee</th><td>0 kr.</td><td>Butik eller Mit YouSee</td><td>Straks i butik, ellers inden for 5 hverdage</td><td>Ja</td></tr>
+    <tr><th scope="row">Telmore</th><td>0 kr.</td><td>Mit Telmore-appen</td><td>Modtager har 48 timer</td><td>Nej, kun nummeret</td></tr>
+    <tr><th scope="row">Telenor</th><td>Ikke oplyst</td><td>Kundeservice</td><td>Ikke oplyst</td><td>Ja, hvis den nye ejer kan overtage det</td></tr>
+    <tr><th scope="row">CBB Mobil</th><td>0 kr.</td><td>Formular fra Mit CBB</td><td>Ikke oplyst</td><td>Ja</td></tr>
+    <tr><th scope="row">3</th><td>Ikke oplyst</td><td>Online med MitID</td><td>24 timer</td><td>Ja, uden tillægstjenester</td></tr>
+    <tr><th scope="row">OiSTER</th><td>0 kr.</td><td>Mit OiSTER</td><td>Modtager har 48 timer</td><td>Ja</td></tr>
+    <tr><th scope="row">Call me</th><td>Ikke oplyst</td><td>Online</td><td>Op til 24 timer, i nogle tilfælde 14 dage</td><td>Ja, uden forsikring</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="dit-selskab">Sådan gør du hos dit selskab</h2>
+<p>Fold dit selskab ud for at se, hvad det selv skriver om fremgangsmåden.</p>
+{selskaber}
+
+<div class="advarsel">
+<p><strong>Vær opmærksom på Telmore:</strong> her bliver abonnementet og alle tjenester afmeldt,
+når nummeret skifter ejer. Den nye ejer står med et nummer uden abonnement og skal selv
+bestille et. Gør det samme dag, så telefonen ikke står uden forbindelse.</p>
+</div>
+
+<h2 id="saerlige-situationer">Særlige situationer</h2>
+{situationer}
+
+<h2 id="overdragelse-eller-nummerflytning">Overdragelse eller nummerflytning?</h2>
+<p>En overdragelse skifter ejer, men ikke selskab. Vil den nye ejer hellere have nummeret
+hos et andet selskab, er det en <a href="/guides/nummerflytning/">nummerflytning</a>. Her
+skal den, der står som ejer hos det nuværende selskab, underskrive en fuldmagt, og det nye
+selskab klarer resten. Det kan være den nemmeste vej, hvis den nye ejer alligevel vil have et
+billigere abonnement: så slipper I for først at overdrage og derefter
+<a href="/guides/skift-mobilselskab/">skifte selskab</a>.</p>
+<div class="tip">
+<h3>Brug skiftet til at tjekke prisen</h3>
+<p>Et abonnement, der har kørt i mange år, er sjældent det billigste. Når nummeret alligevel
+skal have ny ejer, er det et godt tidspunkt at sammenligne. Se de
+<a href="/billigste-mobilabonnement/">billigste mobilabonnementer</a> eller abonnementer
+<a href="/mobilabonnement-uden-binding/">uden binding</a>, så den nye ejer kan skifte igen
+uden omkostninger.</p>
+</div>
+
+<h2 id="efter-overdragelsen">Tjekliste efter overdragelsen</h2>
+<ol class="trin">
+<li><strong>Tilmeld betaling</strong>
+CBB og OiSTER afmelder alle betalingskort ved overdragelsen. Tilmeld kort eller MobilePay
+med det samme, så den første regning ikke ender som en rykker. Se
+<a href="/guides/gebyrer-mobilabonnement/">hvad en rykker og et betalingsgebyr koster</a>.</li>
+<li><strong>Få styr på simkortet</strong>
+Et fysisk simkort følger med og skal bare gives videre. Et eSIM skal hos CBB og OiSTER
+bestilles på ny af den nye ejer. Læs mere om <a href="/guides/esim/">eSIM</a> og
+<a href="/guides/simkort/">simkort</a>.</li>
+<li><strong>Tilmeld tjenesterne igen</strong>
+Streaming, forsikring og andre tilvalg følger ikke med hos 3 og Call me. Den nye ejer skal
+selv tilmelde dem, der stadig skal bruges.</li>
+<li><strong>Tjek den sidste regning</strong>
+Hos 3 og Call me får den, der afgiver nummeret, en slutregning for forbruget frem til
+overdragelsesdagen. Den nye ejer betaler fra dagen efter.</li>
+</ol>
+
+{kilder(["yousee_overdrag", "yousee_gebyrer", "telmore_overdrag", "telenor_vilkaar",
+         "telenor_selvhjaelp", "cbb_overdrag", "cbb_priser", "tre_overdrag", "oister_overdrag",
+         "oister_fuldmagt", "callme_overdrag", "norlys_doedsbo"],
+        ["Regler og priser er aflæst på selskabernes egne sider 25. december 2026. Hvor der står "
+         "ikke oplyst, har jeg ikke kunnet finde oplysningen hos selskabet."])}
+</section>"""
+    faq = [
+        {"sp": "Koster det noget at overdrage et mobilabonnement?",
+         "sv": "Det er gratis hos YouSee, Telmore, CBB Mobil og OiSTER. Telenor, 3 og Call me "
+               "oplyser ikke en pris for overdragelse af mobil på de sider, jeg har læst."},
+        {"sp": "Kan jeg overdrage et abonnement med binding?",
+         "sv": "Ikke hos Telenor og OiSTER, før bindingen er slut. Call me overdrager nummeret, "
+               "men opkræver resten af bindingsperioden på den sidste regning."},
+        {"sp": "Hvor lang tid tager en overdragelse?",
+         "sv": "Fra samme dag til 14 dage. YouSee gør det med det samme i en butik, 3 oplyser "
+               "24 timer online, og Call me skriver op til 24 timer, i nogle tilfælde 14 dage."},
+        {"sp": "Kan en person under 18 år eje et mobilnummer?",
+         "sv": "Nej. Den nye ejer skal være fyldt 18 år hos alle de selskaber, jeg har slået op. "
+               "Indtil da står en forælder som ejer og barnet som bruger."},
+        {"sp": "Følger simkortet med, når nummeret skifter ejer?",
+         "sv": "Ja, et fysisk simkort følger med og skal gives videre. Har nummeret eSIM, skal "
+               "den nye ejer hos CBB Mobil og OiSTER selv bestille et nyt efter overdragelsen."},
+    ]
+    byg_guide(
+        sti, "Overdrag mobilabonnement", "Overdrag et mobilabonnement til en anden",
+        "Overdrag mobilabonnement: sådan skifter nummeret ejer",
+        "Sådan overdrager du et mobilnummer til en anden: krav, pris og frister hos YouSee, "
+        "Telmore, Telenor, CBB, 3, OiSTER og Call me, trin for trin.",
+        brod, faq,
+        [("/guides/nummerflytning/", "Nummerflytning: tid, fejl og kompensation"),
+         ("/guides/skift-mobilselskab/", "Sådan skifter du mobilselskab"),
+         ("/mobilabonnement-til-familie/", "Mobilabonnement til familien"),
+         ("/guides/opsig-mobilabonnement/", "Opsig mobilabonnement")],
+        billede="til-familie", altbillede="Familie kigger sammen på mobilen")
+
+
+def byg_gebyrer_mobilabonnement():
+    sti = "/guides/gebyrer-mobilabonnement/"
+    med = [a for a in ABON if (a.get("oprettelse") or 0) > 0]
+    n_alle, n_med = len(ABON), len(med)
+    hvem = sorted({UMAP[a["udbyder"]]["navn"] for a in med if a["udbyder"] in UMAP})
+    hoejst = max((a["oprettelse"] for a in med), default=0)
+    if n_med:
+        opr = (f"Af de {n_alle} abonnementer, jeg følger, har {n_med} en oprettelse, der koster "
+               f"penge. Den højeste er {hoejst} kr. Det gælder abonnementer hos "
+               f"{', '.join(hvem[:-1]) + ' og ' + hvem[-1] if len(hvem) > 1 else hvem[0]}.")
+    else:
+        opr = (f"Ingen af de {n_alle} abonnementer, jeg følger, har en oprettelse, der koster "
+               "penge, når du bestiller på nettet.")
+    figur = """<figure style="margin:1.6rem 0">
+<svg viewBox="0 0 640 200" role="img" aria-labelledby="geb-t geb-d" style="width:100%;height:auto;max-width:640px;display:block">
+  <title id="geb-t">Konstrueret eksempel på en første regning</title>
+  <desc id="geb-d">Et abonnement til 99 kr. om måneden bliver til 284 kr. på første regning, når der lægges oprettelse på 70 kr., betalingsgebyr på 15 kr. og et rykkergebyr på 100 kr. oveni.</desc>
+  <g font-family="inherit" font-size="18" font-weight="700">
+    <rect x="0" y="8" width="257" height="40" rx="8" fill="#3D5AFE"/>
+    <text x="12" y="34" fill="#fff">Abonnement 99 kr.</text>
+    <rect x="0" y="56" width="182" height="40" rx="8" fill="#7C4DFF"/>
+    <text x="12" y="82" fill="#fff">Oprettelse 70 kr.</text>
+    <rect x="0" y="104" width="39" height="40" rx="8" fill="#FFC53D"/>
+    <text x="49" y="130" fill="#141B3D">Betalingsgebyr 15 kr.</text>
+    <rect x="0" y="152" width="260" height="40" rx="8" fill="#FF5C7A"/>
+    <text x="12" y="178" fill="#141B3D">Rykker 100 kr.</text>
+    <text x="636" y="40" text-anchor="end" fill="#141B3D" font-size="30">284 kr.</text>
+    <text x="636" y="66" text-anchor="end" fill="#5C6489" font-size="16" font-weight="400">i stedet for 99 kr.</text>
+  </g>
+</svg>
+<figcaption style="font-size:.86rem;color:var(--graa);margin-top:.4rem">Konstrueret eksempel: beløbene er lagt sammen for at vise, hvordan gebyrer kan fylde på en første regning. Satserne svarer til oprettelsen i Telenors prisliste, YouSees gebyr for Betalingsservice og lovens loft for rykkere.</figcaption>
+</figure>"""
+    forklaring = _fold([
+        ("Oprettelse",
+         '<p>Et engangsbeløb for at blive oprettet som kunde. Mange selskaber har sat det til '
+         '0 kr. på nettet, men det kan koste noget i en butik: hos YouSee er oprettelsen 0 kr. '
+         'på yousee.dk og 99 kr. i butik.</p>'),
+        ("Betalingsgebyr",
+         '<p>Et månedligt beløb for den måde, du betaler på. Kortbetaling er gratis hos YouSee, '
+         'Telenor, 3 og CBB. Betalingsservice, girokort og regning på papir eller i '
+         'e-Boks koster.</p>'),
+        ("Rykkergebyr",
+         '<p>Et gebyr for at blive mindet om en regning, du ikke har betalt til tiden. Loven '
+         'sætter loftet til 100 kr. pr. rykker.</p>'),
+        ("Genåbning",
+         '<p>Betaler du ikke, kan selskabet lukke for abonnementet. Når regningen er betalt, '
+         'koster det et gebyr at få åbnet igen.</p>'),
+        ("Nyt simkort og eSIM",
+         '<p>Et gebyr for at få et nyt simkort, fx hvis det gamle er blevet væk eller ikke '
+         'passer i en ny telefon. Et eSIM er ofte gratis. Læs mere om '
+         '<a href="/guides/simkort/">simkort</a> og <a href="/guides/esim/">eSIM</a>.</p>'),
+        ("Nummerskift og guldnummer",
+         '<p>Vil du have et nyt nummer, koster det et mindre gebyr hos de fleste. Særligt '
+         'eftertragtede numre sælges for sig: et guldnummer koster 399 kr. hos CBB og 500 kr. hos '
+         'Telmore og 3.</p>'),
+    ])
+    brod = f"""<section class="sektion baand-smal artikel">
+<div class="udtag"><p><strong>Kort svar:</strong> De gebyrer, du oftest møder på et
+mobilabonnement, er betalingsgebyr, rykkergebyr, gebyr for nyt simkort og oprettelse.
+Betalingsservice koster 15 til 19 kr. om måneden hos YouSee, 3 og Telenor, en rykker koster
+100 kr., og et nyt simkort op til 100 kr. Betaler du med kort eller MobilePay og bestiller
+simkortet selv, slipper du for de fleste.</p></div>
+
+<p>Månedsprisen er det tal, selskaberne skriver med stort. Gebyrerne står i en prisliste,
+de færreste åbner. Jeg har læst prislisterne hos fem selskaber og samlet det, der kan lande
+på din regning ud over selve abonnementet. De fleste af gebyrerne kan du helt undgå, når du
+ved, hvad der udløser dem.</p>
+
+{_statbaand([("100 kr.", "lovens loft for et rykkergebyr"), ("3", "rykkere med gebyr er det højeste"),
+             ("0 kr.", "for kortbetaling hos YouSee, Telenor, 3 og CBB"), ("15–19 kr.", "pr. måned for Betalingsservice")])}
+
+<h2 id="hvad-kan-du-moede">De gebyrer, du kan møde</h2>
+<p>Gebyrerne falder i tre grupper: dem, du betaler én gang i starten, dem, der kommer hver
+måned, og dem, der kun kommer, hvis noget går galt.</p>
+{figur}
+{forklaring}
+
+<h2 id="betalingsgebyr">Betalingsgebyr: det faste gebyr hver måned</h2>
+<p>Det er det gebyr, der koster mest over tid, fordi det kommer igen hver måned. 15 kr. om
+måneden er 180 kr. om året, og det er mere end forskellen mellem mange af de
+<a href="/billigste-mobilabonnement/">billigste mobilabonnementer</a>.</p>
+<div class="tabelscroll">
+<table class="tabel">
+  <caption>Betalingsgebyr pr. måned, aflæst i selskabernes prislister 25. december 2026</caption>
+  <thead><tr><th scope="col">Selskab</th><th scope="col">Kort</th><th scope="col">MobilePay</th>
+    <th scope="col">Betalingsservice</th><th scope="col">Andet</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">YouSee</th><td>0 kr.</td><td>0 kr.</td><td>15 kr.</td><td>Girokort 49 kr.</td></tr>
+    <tr><th scope="row">Telenor</th><td>0 kr.</td><td>Ikke oplyst</td><td>19 kr.</td><td>Regning på papir 49 kr.</td></tr>
+    <tr><th scope="row">3</th><td>0 kr.</td><td>0 kr.</td><td>15 kr.</td><td>Regning i e-Boks 49 kr.</td></tr>
+    <tr><th scope="row">CBB Mobil</th><td colspan="4">Betalingsgebyr 0 kr. ifølge prislisten</td></tr>
+    <tr><th scope="row">Telmore</th><td colspan="4">Ikke oplyst på prislisten</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Hos Telenor er den første regning gratis uanset betalingsmåde. Norlys skriver ved sine
+mobilabonnementer, at der kommer 15 kr. om måneden i gebyr, hvis du ikke betaler med kort.
+Se <a href="/udbydere/norlys/">Norlys' abonnementer</a>.</p>
+
+<h2 id="engangsgebyrer">Engangsgebyrer: oprettelse, simkort og nummerskift</h2>
+<div class="tabelscroll">
+<table class="tabel">
+  <caption>Engangsgebyrer, aflæst i selskabernes prislister 25. december 2026</caption>
+  <thead><tr><th scope="col">Selskab</th><th scope="col">Oprettelse</th><th scope="col">Nyt simkort</th>
+    <th scope="col">eSIM</th><th scope="col">Nyt nummer</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">YouSee</th><td>0 kr. på nettet, 99 kr. i butik</td><td>99 kr.</td><td>Ikke oplyst</td><td>99 kr.</td></tr>
+    <tr><th scope="row">Telenor</th><td>70 kr. i prislisten, 0 kr. i netbutikken</td><td>49 kr.</td><td>0 kr.</td><td>99 kr.</td></tr>
+    <tr><th scope="row">Telmore</th><td>0 kr.</td><td>99 kr., 0 kr. via Mit Telmore</td><td>49 kr., 0 kr. via Mit Telmore</td><td>50 kr.</td></tr>
+    <tr><th scope="row">CBB Mobil</th><td>0 kr.</td><td>99 kr.</td><td>0 kr.</td><td>30 kr.</td></tr>
+    <tr><th scope="row">3</th><td>100 kr. i prislisten, 0 kr. i netbutikken</td><td>100 kr.</td><td>0 kr. ved skift til eSIM</td><td>Ikke oplyst</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Prislisten og netbutikken siger ikke altid det samme. Telenors prisliste har en
+oprettelse på 70 kr. og 3's på 100 kr., men begge selskaber skrev "Gratis oprettelse" ved
+deres mobilabonnementer i netbutikken 25. december 2026. Det er prisen i kurven, der gælder.</p>
+<p>{opr} Oprettelsen står på hvert abonnement i mine lister og er regnet med i prisen for
+det første år.</p>
+<div class="tip">
+<h3>Bestil simkortet selv</h3>
+<p>Telmore tager 99 kr. for et nyt simkort, men 0 kr., hvis du selv bestiller det på Mit
+Telmore. Hos Telenor og CBB er et eSIM gratis. Har du en telefon, der kan bruge
+<a href="/guides/esim/">eSIM</a>, er det den billigste vej til et nyt simkort.</p>
+</div>
+
+<h2 id="rykker-og-genaabning">Rykker og genåbning: når regningen ikke bliver betalt</h2>
+<p>Et rykkergebyr må højst være 100 kr. Det står i renteloven. Selskabet må højst tage gebyr
+for tre rykkere for den samme regning, og der skal gå mindst 10 dage imellem dem. YouSee,
+Telenor, Telmore og 3 tager alle 100 kr. pr. rykker.</p>
+<p>Bliver regningen ved med at stå ubetalt, lukker selskabet for abonnementet. At få det
+åbnet igen koster 200 kr. hos YouSee, Telenor og 3. Hos Telenor koster det 350 kr., hvis
+abonnementet har været lukket helt. Telenor sender sagen til inkasso efter den anden rykker.</p>
+<div class="advarsel">
+<p><strong>Det dyreste forløb:</strong> tre rykkere på 100 kr. og en genåbning på 200 kr. er
+500 kr. oven i den regning, du ikke fik betalt. Tilmeld kort eller MobilePay, så betalingen
+sker af sig selv. Læs også <a href="/guides/undgaa-hoej-regning/">sådan undgår du en høj
+mobilregning</a>.</p>
+</div>
+
+<h2 id="mindstepris">Mindstepris: det tal, der samler det hele</h2>
+<p>Mindsteprisen er det mindste beløb, du kommer til at betale som følge af aftalen.
+Forbrugerombudsmanden har slået fast, at oprettelse, faste gebyrer og binding skal regnes
+med og vises som ét samlet beløb. Har abonnementet binding, skal mindsteprisen for hele
+bindingsperioden oplyses.</p>
+<p>Uden binding er mindsteprisen typisk bare oprettelsen plus den første måned, og derfor
+siger den ikke meget om, hvad abonnementet koster på sigt. Her er normalprisen vigtigere.
+Se <a href="/introtilbud/">hvad introtilbud koster, når tilbuddet er slut</a>, og find
+abonnementer <a href="/mobilabonnement-uden-binding/">uden binding</a>.</p>
+
+<h2 id="undgaa-gebyrerne">Sådan undgår du gebyrerne</h2>
+<ol class="trin">
+<li><strong>Betal med kort eller MobilePay</strong>
+Kortbetaling koster 0 kr. hos YouSee, Telenor, 3 og CBB, og betalingen sker automatisk, så
+du ikke får en rykker.</li>
+<li><strong>Bestil på nettet</strong>
+YouSee tager 99 kr. for oprettelse i en butik og 0 kr. på nettet.</li>
+<li><strong>Vælg eSIM eller bestil simkortet selv</strong>
+Det sparer op til 100 kr., hver gang du skal have et nyt.</li>
+<li><strong>Læs prisen i kurven</strong>
+Oprettelse og mindstepris skal stå der, før du betaler. Passer tallet ikke med det, du så
+i annoncen, så lad være.</li>
+<li><strong>Tjek regningen efter den første måned</strong>
+Et betalingsgebyr, du ikke regnede med, opdager du hurtigst her. Ser du en prisstigning, har
+du særlige rettigheder: læs <a href="/guides/prisstigning-mobilabonnement/">guiden til
+prisstigninger</a>.</li>
+</ol>
+<p>Vil du helt væk fra et selskab med mange gebyrer, så se
+<a href="/guides/skift-mobilselskab/">hvordan du skifter mobilselskab</a>. Skal nummeret i
+stedet have en ny ejer, er det gratis hos flere selskaber: læs
+<a href="/guides/overdrag-mobilabonnement/">guiden til at overdrage et mobilabonnement</a>.</p>
+
+{kilder(["yousee_gebyrer", "telenor_gebyrer", "telmore_priser", "cbb_priser", "tre_priser",
+         "forbrug_rykker", "fo_mindstepris", "fo_abonnement"],
+        ["Gebyrerne er aflæst i selskabernes prislister 25. december 2026. Tallet for oprettelse "
+         "er regnet fra de abonnementer, siden følger, og opdateres sammen med priserne."])}
+</section>"""
+    faq = [
+        {"sp": "Hvad er mindsteprisen på et mobilabonnement?",
+         "sv": "Det mindste beløb, du kommer til at betale som følge af aftalen. Oprettelse, "
+               "faste gebyrer og en eventuel bindingsperiode skal være regnet med."},
+        {"sp": "Hvor meget må et rykkergebyr koste?",
+         "sv": "Højst 100 kr. pr. rykker. Der må højst tages gebyr for tre rykkere for den samme "
+               "regning, og der skal gå mindst 10 dage imellem dem."},
+        {"sp": "Koster det noget at betale med Betalingsservice?",
+         "sv": "Ja, hos flere selskaber. YouSee og 3 tager 15 kr. om måneden og Telenor 19 kr. "
+               "Kortbetaling er gratis hos alle tre."},
+        {"sp": "Hvad koster et nyt simkort?",
+         "sv": "Mellem 49 og 100 kr. hos de selskaber, jeg har slået op. Et eSIM er gratis hos "
+               "Telenor og CBB Mobil, og Telmore tager 0 kr., hvis du selv bestiller på Mit Telmore."},
+        {"sp": "Koster det noget at oprette et mobilabonnement?",
+         "sv": "Ofte ikke. YouSee, Telmore og CBB Mobil har 0 kr. i oprettelse på nettet. Telenors "
+               "prisliste siger 70 kr. og 3's 100 kr., men begge havde gratis oprettelse i "
+               "netbutikken 25. december 2026."},
+    ]
+    byg_guide(
+        sti, "Gebyrer på mobilabonnement", "Gebyrer, der ikke står i månedsprisen",
+        "Gebyrer på mobilabonnement: det står ikke i prisen",
+        "Betalingsgebyr, rykker, oprettelse og nyt simkort: se hvad fem mobilselskaber tager i "
+        "gebyr, hvad loven siger, og hvordan du undgår dem.",
+        brod, faq,
+        [("/billigste-mobilabonnement/", "Billigste mobilabonnement"),
+         ("/introtilbud/", "Introtilbud: hvad de koster bagefter"),
+         ("/guides/undgaa-hoej-regning/", "Undgå høj mobilregning"),
+         ("/guides/betaler-du-for-meget/", "Betaler du for meget for mobilen?")],
+        billede="hvad-koster", altbillede="Kvinde regner på sin mobilregning")
+
+
 # ------------------------------------------------------------ NYE GUIDES (NOV. 2026)
 # Fire støtteartikler til pengesiderne. Alle tal beregnes fra feedet ved hver
 # kørsel, så teksten aldrig kan sige noget andet end tabellerne.
@@ -19539,6 +20077,8 @@ def byg_q4():
     byg_black_friday()
     byg_mistet_telefon()
     byg_intropris_sponsoreret()
+    byg_overdrag_mobilabonnement()
+    byg_gebyrer_mobilabonnement()
     byg_studierabat()
     byg_fri_data_eller_100()
     byg_nummerflytning()
