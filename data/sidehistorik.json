@@ -30,23 +30,23 @@
   "v": 1
  },
  "/bredbaand/": {
-  "dato": "2026-12-24",
-  "hash": "690e5f768635a98e",
+  "dato": "2026-12-25",
+  "hash": "4e008eaf661a1256",
   "v": 1
  },
  "/bredbaand/5g/": {
-  "dato": "2026-12-24",
-  "hash": "608bb32f8fcde78c",
+  "dato": "2026-12-25",
+  "hash": "cdf4787e82e6dc14",
   "v": 1
  },
  "/bredbaand/adressetjek/": {
-  "dato": "2026-12-24",
-  "hash": "d3df9d81188614e4",
+  "dato": "2026-12-25",
+  "hash": "53f6e02ef2104a16",
   "v": 1
  },
  "/bredbaand/fibernet/": {
-  "dato": "2026-12-24",
-  "hash": "1c633b706e5a3a91",
+  "dato": "2026-12-25",
+  "hash": "888d552078dd20cf",
   "v": 1
  },
  "/bredbaand/guides/": {
@@ -55,8 +55,8 @@
   "v": 1
  },
  "/bredbaand/kabel-internet/": {
-  "dato": "2026-12-24",
-  "hash": "62b8fa851f81d8f0",
+  "dato": "2026-12-25",
+  "hash": "0da351d766c13619",
   "v": 1
  },
  "/bredbaand/udbydere/": {
@@ -65,18 +65,18 @@
   "v": 1
  },
  "/bredbaand/udbydere/3-internet/": {
-  "dato": "2026-12-24",
-  "hash": "626f6e974234aba7",
+  "dato": "2026-12-25",
+  "hash": "25e9f7240cca8d0b",
   "v": 1
  },
  "/bredbaand/udbydere/bornfiber/": {
-  "dato": "2026-12-24",
-  "hash": "b4a42efb488aa64b",
+  "dato": "2026-12-25",
+  "hash": "891f987e858ee2dc",
   "v": 1
  },
  "/bredbaand/udbydere/callme/": {
-  "dato": "2026-12-24",
-  "hash": "e4d4811024f9dc1f",
+  "dato": "2026-12-25",
+  "hash": "450a2c7c4892f062",
   "v": 1
  },
  "/bredbaand/udbydere/cbb/": {
@@ -85,43 +85,43 @@
   "v": 1
  },
  "/bredbaand/udbydere/duka/": {
-  "dato": "2026-12-24",
-  "hash": "fdf04312266395ce",
+  "dato": "2026-12-25",
+  "hash": "91ee27a8c80e6a94",
   "v": 1
  },
  "/bredbaand/udbydere/eesy/": {
-  "dato": "2026-12-24",
-  "hash": "218c7d6ce070790f",
+  "dato": "2026-12-25",
+  "hash": "0d228a09d6bf6df0",
   "v": 1
  },
  "/bredbaand/udbydere/ewii/": {
-  "dato": "2026-12-24",
-  "hash": "64878f354b8a3a62",
+  "dato": "2026-12-25",
+  "hash": "ded6489eb8b6d68f",
   "v": 1
  },
  "/bredbaand/udbydere/hiper/": {
-  "dato": "2026-12-24",
-  "hash": "6e101762320d3a05",
+  "dato": "2026-12-25",
+  "hash": "c55d09ef83afadac",
   "v": 1
  },
  "/bredbaand/udbydere/norlys/": {
-  "dato": "2026-12-24",
-  "hash": "a9f768d673b9a193",
+  "dato": "2026-12-25",
+  "hash": "ef06005bf26625f8",
   "v": 1
  },
  "/bredbaand/udbydere/oister/": {
-  "dato": "2026-12-24",
-  "hash": "d06a999f15300ac3",
+  "dato": "2026-12-25",
+  "hash": "258b76d530e76729",
   "v": 1
  },
  "/bredbaand/udbydere/telmore/": {
-  "dato": "2026-12-24",
-  "hash": "73bdd464ccb51d52",
+  "dato": "2026-12-25",
+  "hash": "eeef8ad8370efe08",
   "v": 1
  },
  "/bredbaand/udbydere/yousee/": {
-  "dato": "2026-12-24",
-  "hash": "30f39ae4b7b0abae",
+  "dato": "2026-12-25",
+  "hash": "4fec2011ee4b96fb",
   "v": 1
  },
  "/cookiepolitik/": {
@@ -230,8 +230,8 @@
   "v": 1
  },
  "/guides/": {
-  "dato": "2026-12-20",
-  "hash": "31a7fffb13864efa",
+  "dato": "2026-12-25",
+  "hash": "71da796aedb8d734",
   "v": 2
  },
  "/guides/5g-internet-eller-fiber/": {
@@ -287,6 +287,11 @@
  "/guides/fri-data-eller-100-gb/": {
   "dato": "2026-11-01",
   "hash": "f4fb0e1048d7e9c7",
+  "v": 2
+ },
+ "/guides/gebyrer-mobilabonnement/": {
+  "dato": "2026-12-25",
+  "hash": "fa6b014cc3b6e269",
   "v": 2
  },
  "/guides/god-internethastighed/": {
@@ -405,6 +410,11 @@
  "/guides/opsig-mobilabonnement/telmore/": {
   "dato": "2026-09-17",
   "hash": "7dd0049d31600884"
+ },
+ "/guides/overdrag-mobilabonnement/": {
+  "dato": "2026-12-25",
+  "hash": "117b3ef5c160b5e5",
+  "v": 2
  },
  "/guides/ping-og-svartid/": {
   "dato": "2026-11-03",
