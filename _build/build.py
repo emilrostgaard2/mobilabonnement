@@ -1547,8 +1547,8 @@ def hero_forside():
   {_hero_foto("billigste")}
   <div class="baand">
     <h1>Sammenlign mobilabonnementer fra danske udbydere</h1>
-    <p class="led">Vælg, hvor meget data du bruger. Så viser jeg de billigste abonnementer
-    regnet på hele året.</p>
+    <p class="led">Vælg, hvor meget data du bruger. Så viser jeg abonnementerne i den størrelse,
+    sorteret efter prisen for hele året.</p>
     <p class="hf-tillid"><span>{D['antal']} abonnementer fra {D['antal_udbydere']} selskaber</span><span>Priser opdateret {e(OPDATERET)}</span><span>Ingen betalt placering</span></p>
     {'<p class="hf-internet">Leder du efter internet? <a href="/bredbaand/">Se billigste bredbånd</a> eller <a href="/bredbaand/adressetjek/">tjek din adresse</a>.</p>' if BB else ''}
     {vaelger()}
@@ -4597,7 +4597,7 @@ def byg_forside():
   <h2>Hvad leder du efter?</h2>
   <div class="behov-gitter">
     {"".join(f'<a class="behov-flise" href="{h}"><b>{e(t)}</b><span>{e(u)}</span></a>' for h, t, u in [
-      ("/billigste-mobilabonnement/", "Billigste", f"Alle {D['antal']} priser, sorteret efter hele første år"),
+      ("/billigste-mobilabonnement/", "Billigste mobilabonnement", f"Alle {D['antal']} priser, sorteret efter hele første år"),
       ("/mobilabonnement-med-fri-data/", "Fri data", f"De {n_fri} uden loft, og hvad fri data koster ekstra"),
       ("/mobilabonnement-med-fri-tale/", "Fri tale", "Billigste i hver datastørrelse og på hvert net"),
       ("/mobilabonnement-uden-binding/", "Uden binding", "Regler, varsel og hvor binding stadig findes"),
@@ -4609,13 +4609,13 @@ def byg_forside():
 
 {(lambda valg: pristabel(valg, UMAP,
            titel="Sammenlign mobilabonnementer",
-           undertitel=f"Her er det billigste abonnement hos hvert af de {len(valg)} selskaber, jeg følger, "
-                      "regnet på hvad det koster i snit det første år: intropris, normalpris og oprettelse lagt sammen. "
+           undertitel=f"Ét abonnement fra hvert af de {len(valg)} selskaber, jeg følger: det, der koster mindst "
+                      "i snit det første år, når intropris, normalpris og oprettelse er lagt sammen. "
                       f"I alt sammenligner jeg {D['antal']} abonnementer.",
            filtre=False, vis=len(valg), billigst_id=valg[0]['id']))(_en_pr_selskab())}
 
 <section class="sektion baand" style="padding-top:0">
-  <p style="margin:0"><a class="knap knap-linje" href="/billigste-mobilabonnement/">Se alle {D['antal']} abonnementer med filter</a></p>
+  <p style="margin:0"><a class="knap knap-linje" href="/billigste-mobilabonnement/">Se de billigste mobilabonnementer: alle {D['antal']} med filter</a></p>
 </section>
 
 <section class="sektion baand">
