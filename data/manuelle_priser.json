@@ -179,8 +179,8 @@
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/fri-tale-20-gb",
-   "aflaest": "2026-12-21",
-   "udloeber": "2026-12-26",
+   "aflaest": "2026-12-28",
+   "udloeber": "2027-01-05",
    "match": {
     "data_gb": 20,
     "pris": 59,
@@ -201,16 +201,14 @@
     "forbrugsafregnet": false
    },
    "saet": {},
-   "aflaest_af": "robot",
-   "robot_afvig": 6,
-   "robot_afvig_dato": "2026-12-27"
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/fri-tale-50-gb",
-   "aflaest": "2026-12-21",
-   "udloeber": "2026-12-26",
+   "aflaest": "2026-12-28",
+   "udloeber": "2027-01-05",
    "match": {
     "data_gb": 50,
     "pris": 79,
@@ -231,16 +229,14 @@
     "forbrugsafregnet": false
    },
    "saet": {},
-   "aflaest_af": "robot",
-   "robot_afvig": 6,
-   "robot_afvig_dato": "2026-12-27"
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/fri-tale-150-gb",
-   "aflaest": "2026-12-21",
-   "udloeber": "2026-12-26",
+   "aflaest": "2026-12-28",
+   "udloeber": "2027-01-05",
    "match": {
     "data_gb": 150,
     "pris": 99,
@@ -261,16 +257,14 @@
     "forbrugsafregnet": false
    },
    "saet": {},
-   "aflaest_af": "robot",
-   "robot_afvig": 6,
-   "robot_afvig_dato": "2026-12-27"
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/fri-tale-fri-data-4g",
-   "aflaest": "2026-12-21",
-   "udloeber": "2026-12-26",
+   "aflaest": "2026-12-28",
+   "udloeber": "2027-01-05",
    "match": {
     "data_gb": 9999,
     "pris": 144,
@@ -291,9 +285,7 @@
     "forbrugsafregnet": false
    },
    "saet": {},
-   "aflaest_af": "robot",
-   "robot_afvig": 6,
-   "robot_afvig_dato": "2026-12-27"
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "flexii",
@@ -1027,85 +1019,80 @@
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/mobilabonnement",
-   "aflaest": "2026-12-21",
-   "udloeber": "2026-12-26",
+   "aflaest": "2026-12-28",
+   "udloeber": "2027-01-05",
    "match": {
     "data_gb": 20,
     "pris": 69,
     "eu_gb": 20
    },
    "saet": {
-    "intro_pris": 51,
-    "intro_mdr": 6
+    "intro_pris": 59,
+    "intro_mdr": 12,
+    "bemaerk": "Introprisen gælder ved bestilling senest 4. januar 2027."
    },
-   "aflaest_af": "robot",
-   "robot_afvig": 6,
-   "robot_afvig_dato": "2026-12-27"
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/mobilabonnement",
-   "aflaest": "2026-12-21",
-   "udloeber": "2026-12-26",
+   "aflaest": "2026-12-28",
+   "udloeber": "2027-01-05",
    "match": {
     "data_gb": 50,
     "pris": 89,
     "eu_gb": 30
    },
    "saet": {
-    "intro_pris": 66,
-    "intro_mdr": 6
+    "intro_pris": 79,
+    "intro_mdr": 12,
+    "bemaerk": "Introprisen gælder ved bestilling senest 4. januar 2027."
    },
-   "aflaest_af": "robot",
-   "robot_afvig": 6,
-   "robot_afvig_dato": "2026-12-27"
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/fri-tale-150-gb-5g",
-   "aflaest": "2026-12-21",
-   "udloeber": "2026-12-26",
+   "aflaest": "2026-12-28",
+   "udloeber": "2027-01-05",
    "match": {
     "data_gb": 150,
     "pris": 109,
     "eu_gb": 30
    },
    "saet": {
-    "intro_pris": 81,
-    "intro_mdr": 6
+    "intro_pris": 94,
+    "intro_mdr": 12,
+    "bemaerk": "Introprisen gælder ved bestilling senest 4. januar 2027."
    },
-   "aflaest_af": "robot",
-   "robot_afvig": 6,
-   "robot_afvig_dato": "2026-12-27"
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/mobilabonnement",
-   "aflaest": "2026-12-20",
-   "udloeber": "2026-12-25",
+   "aflaest": "2026-12-28",
+   "udloeber": "2027-01-05",
    "match": {
     "data_gb": 9999,
     "pris": 149,
     "eu_gb": 40
    },
    "saet": {
-    "intro_pris": 37,
-    "intro_mdr": 2,
-    "bemaerk": "Introprisen gælder ved bestilling senest 20. december 2026."
+    "intro_pris": 129,
+    "intro_mdr": 12,
+    "bemaerk": "Introprisen gælder ved bestilling senest 4. januar 2027."
    },
-   "aflaest_af": "robot",
-   "robot_afvig": 7,
-   "robot_afvig_dato": "2026-12-27"
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/fri-tale-20-gb",
-   "aflaest": "2026-12-21",
-   "udloeber": "2026-12-26",
+   "aflaest": "2026-12-28",
+   "udloeber": "2027-01-05",
    "match": {
     "data_gb": 20,
     "pris": 59,
@@ -1113,19 +1100,18 @@
     "eu_gb": 20
    },
    "saet": {
-    "intro_pris": 44,
-    "intro_mdr": 6
+    "intro_pris": 52,
+    "intro_mdr": 12,
+    "bemaerk": "Introprisen gælder ved bestilling senest 4. januar 2027."
    },
-   "aflaest_af": "robot",
-   "robot_afvig": 6,
-   "robot_afvig_dato": "2026-12-27"
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/fri-tale-50-gb",
-   "aflaest": "2026-12-21",
-   "udloeber": "2026-12-26",
+   "aflaest": "2026-12-28",
+   "udloeber": "2027-01-05",
    "match": {
     "data_gb": 50,
     "pris": 79,
@@ -1133,19 +1119,18 @@
     "eu_gb": 20
    },
    "saet": {
-    "intro_pris": 59,
-    "intro_mdr": 6
+    "intro_pris": 69,
+    "intro_mdr": 12,
+    "bemaerk": "Introprisen gælder ved bestilling senest 4. januar 2027."
    },
-   "aflaest_af": "robot",
-   "robot_afvig": 6,
-   "robot_afvig_dato": "2026-12-27"
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/fri-tale-150-gb",
-   "aflaest": "2026-12-21",
-   "udloeber": "2026-12-26",
+   "aflaest": "2026-12-28",
+   "udloeber": "2027-01-05",
    "match": {
     "data_gb": 150,
     "pris": 99,
@@ -1153,19 +1138,18 @@
     "eu_gb": 30
    },
    "saet": {
-    "intro_pris": 74,
-    "intro_mdr": 6
+    "intro_pris": 84,
+    "intro_mdr": 12,
+    "bemaerk": "Introprisen gælder ved bestilling senest 4. januar 2027."
    },
-   "aflaest_af": "robot",
-   "robot_afvig": 6,
-   "robot_afvig_dato": "2026-12-27"
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "flexii",
    "kilde": "flexii.dk",
    "url": "https://www.flexii.dk/fri-tale-fri-data-4g",
-   "aflaest": "2026-12-21",
-   "udloeber": "2026-12-26",
+   "aflaest": "2026-12-28",
+   "udloeber": "2027-01-05",
    "match": {
     "data_gb": 9999,
     "pris": 144,
@@ -1173,12 +1157,11 @@
     "eu_gb": 40
    },
    "saet": {
-    "intro_pris": 108,
-    "intro_mdr": 6
+    "intro_pris": 124,
+    "intro_mdr": 12,
+    "bemaerk": "Introprisen gælder ved bestilling senest 4. januar 2027."
    },
-   "aflaest_af": "robot",
-   "robot_afvig": 6,
-   "robot_afvig_dato": "2026-12-27"
+   "aflaest_af": "robot"
   },
   {
    "udbyder": "greentel",
@@ -1372,8 +1355,8 @@
    "udbyder": "cbb-mobil",
    "kilde": "cbb.dk",
    "url": "https://www.cbb.dk/shop/mobilabonnementer",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-28",
+   "udloeber": "2027-01-11",
    "match": {
     "data_gb": 60,
     "pris": 129,
@@ -1386,8 +1369,8 @@
    "udbyder": "cbb-mobil",
    "kilde": "cbb.dk",
    "url": "https://www.cbb.dk/shop/mobilabonnementer",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-28",
+   "udloeber": "2027-01-11",
    "match": {
     "data_gb": 60,
     "pris": 129
@@ -1404,8 +1387,8 @@
    "udbyder": "cbb-mobil",
    "kilde": "cbb.dk",
    "url": "https://www.cbb.dk/shop/mobilabonnementer",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-28",
+   "udloeber": "2027-01-11",
    "match": {
     "data_gb": 80,
     "pris": 139
@@ -1422,8 +1405,8 @@
    "udbyder": "cbb-mobil",
    "kilde": "cbb.dk",
    "url": "https://www.cbb.dk/shop/mobilabonnementer",
-   "aflaest": "2026-12-16",
-   "udloeber": "2026-12-30",
+   "aflaest": "2026-12-28",
+   "udloeber": "2027-01-11",
    "match": {
     "data_gb": 80,
     "pris": 149,
