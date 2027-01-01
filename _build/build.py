@@ -1271,7 +1271,7 @@ def _prisspec(a):
     if a.get("intro_pris") is not None and a.get("intro_mdr"):
         intro = dict(normal, name=f"Intropris de første {a['intro_mdr']} måneder",
                      price=a["intro_pris"],
-                     eligibleDuration={"@type": "QuantitativeValue", "value": a["intro_mdr"],
+                     billingDuration={"@type": "QuantitativeValue", "value": a["intro_mdr"],
                                        "unitCode": "MON"})
         return [intro, normal]
     return normal
@@ -1295,13 +1295,13 @@ def listeld(abonnementer, navn):
                     + ((", fri EU-data" if a["eu_gb"] >= 9999 else f", {a['eu_gb']} GB EU-data") if a.get("eu_gb") else "")
                     + ". " + ("Ingen binding." if a["binding"] == 0
                               else f"{a['binding']} mdr. binding.")),
-                "sku": a["id"],
                 "image": DOMAENE + f"/assets/img/logoer/{u['logo']}",
                 "brand": {"@type": "Brand", "name": u["navn"]},
                 "category": "Mobilabonnement",
                 "areaServed": {"@type": "Country", "name": "Danmark"},
                 "offers": {
                     "@type": "Offer",
+                    "sku": a["id"],
                     "price": a["pris"],
                     "priceCurrency": "DKK",
                     "availability": "https://schema.org/InStock",
